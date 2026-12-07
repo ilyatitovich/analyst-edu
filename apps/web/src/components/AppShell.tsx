@@ -1,10 +1,11 @@
 import { Link, NavLink, Outlet } from 'react-router';
 import { useQuery } from '@tanstack/react-query';
 import { ApiError, api } from '../lib/api';
-import { KeyboardProvider } from '../keyboard';
+import { KeyboardProvider, useKeyboard } from '../keyboard';
 import { useRouteFocus } from '../hooks/useRouteFocus';
 import { ShortcutHelpDialog } from './ShortcutHelpDialog';
 import { CommandPalette } from './CommandPalette';
+import { Kbd } from './Kbd';
 
 const navClass = ({ isActive }: { isActive: boolean }) =>
   [
@@ -13,6 +14,21 @@ const navClass = ({ isActive }: { isActive: boolean }) =>
       ? 'bg-teal-700 text-white'
       : 'text-slate-700 hover:bg-teal-50 hover:text-teal-900',
   ].join(' ');
+
+function ShortcutsButton() {
+  const { setHelpOpen } = useKeyboard();
+  return (
+    <button
+      type="button"
+      className="inline-flex items-center gap-1.5 rounded-md border border-slate-300 px-3 py-1.5 hover:bg-slate-50"
+      title="Keyboard shortcuts"
+      onClick={() => setHelpOpen(true)}
+    >
+      Shortcuts
+      <Kbd commandId="system.help" />
+    </button>
+  );
+}
 
 function AppShellInner() {
   useRouteFocus();
@@ -60,13 +76,7 @@ function AppShellInner() {
             </NavLink>
           </nav>
           <div className="ms-auto flex items-center gap-3 text-sm text-slate-600">
-            <Link
-              to="/settings/keyboard"
-              className="rounded-md border border-slate-300 px-3 py-1.5 hover:bg-slate-50"
-              title="Keyboard shortcuts"
-            >
-              Shortcuts
-            </Link>
+            <ShortcutsButton />
             {user ? (
               <>
                 <span>

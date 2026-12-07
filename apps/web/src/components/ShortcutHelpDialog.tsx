@@ -1,4 +1,4 @@
-import { Link } from 'react-router';
+import { useNavigate } from 'react-router';
 import { Dialog } from './Dialog';
 import { Kbd } from './Kbd';
 import {
@@ -19,6 +19,7 @@ const GROUP_ORDER: CommandGroup[] = [
 ];
 
 export function ShortcutHelpDialog() {
+  const navigate = useNavigate();
   const { helpOpen, setHelpOpen, scopes, getBindings } = useKeyboard();
 
   const visible = COMMANDS.filter((command) => {
@@ -45,13 +46,18 @@ export function ShortcutHelpDialog() {
         <p className="mt-1 text-sm text-slate-500">
           Press{' '}
           <Kbd commandId="system.help" /> to toggle this help. Customize in{' '}
-          <Link
-            to="/settings/keyboard"
+          <button
+            type="button"
             className="font-medium text-teal-700 hover:underline"
-            onClick={() => setHelpOpen(false)}
+            onClick={() => {
+              setHelpOpen(false);
+              queueMicrotask(() => {
+                void navigate('/settings/keyboard');
+              });
+            }}
           >
             settings
-          </Link>
+          </button>
           .
         </p>
       </div>

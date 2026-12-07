@@ -1,4 +1,4 @@
-import { createBrowserRouter, RouterProvider } from 'react-router';
+import { createBrowserRouter, Link, RouterProvider } from 'react-router';
 import { AppShell } from './components/AppShell';
 import { DashboardPage } from './pages/DashboardPage';
 import { KeyboardSettingsPage } from './pages/KeyboardSettingsPage';
@@ -9,6 +9,22 @@ import { PlaygroundPage } from './pages/PlaygroundPage';
 import { SkillDetailPage } from './pages/SkillDetailPage';
 import { SkillTreePage } from './pages/SkillTreePage';
 import { TaskWorkspacePage } from './pages/TaskWorkspacePage';
+
+function NotFoundPage() {
+  return (
+    <main className="mx-auto max-w-lg px-4 py-16 sm:px-6">
+      <h1 className="text-2xl font-semibold text-slate-900">Page not found</h1>
+      <p className="mt-2 text-slate-600">
+        That URL does not match a route in the app.
+      </p>
+      <p className="mt-6">
+        <Link to="/" className="font-medium text-teal-700 hover:underline">
+          Back to dashboard
+        </Link>
+      </p>
+    </main>
+  );
+}
 
 const router = createBrowserRouter([
   {
@@ -21,8 +37,11 @@ const router = createBrowserRouter([
       { path: 'metrics', Component: MetricsListPage },
       { path: 'metrics/:slug', Component: MetricDetailPage },
       { path: 'playground', Component: PlaygroundPage },
+      // Flat multi-segment path — more reliable under Vite HMR than a
+      // path-only parent without its own Outlet.
       { path: 'settings/keyboard', Component: KeyboardSettingsPage },
       { path: 'login', Component: LoginPage },
+      { path: '*', Component: NotFoundPage },
     ],
   },
 ]);
