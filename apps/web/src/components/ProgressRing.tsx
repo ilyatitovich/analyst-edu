@@ -22,10 +22,10 @@ export function ProgressRing({
   const ratio = max > 0 ? Math.min(1, value / max) : 0;
   const offset = circumference * (1 - ratio);
   const color = mastered
-    ? '#0f766e'
+    ? 'var(--ds-gray-1000)'
     : locked
-      ? '#94a3b8'
-      : '#0d9488';
+      ? 'var(--ds-gray-500)'
+      : 'var(--ds-gray-1000)';
 
   return (
     <div
@@ -39,7 +39,7 @@ export function ProgressRing({
           cy={size / 2}
           r={radius}
           fill="none"
-          stroke="#e2e8f0"
+          stroke="var(--ds-gray-200)"
           strokeWidth={stroke}
         />
         <circle
@@ -55,7 +55,7 @@ export function ProgressRing({
           className="transition-[stroke-dashoffset] duration-500"
         />
       </svg>
-      <span className="absolute text-xs font-semibold text-slate-700">
+      <span className="absolute text-xs font-semibold text-[var(--ds-gray-900)]">
         {mastered ? '✓' : `${value}/${max}`}
       </span>
     </div>

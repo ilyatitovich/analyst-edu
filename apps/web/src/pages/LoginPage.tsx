@@ -90,7 +90,7 @@ export function LoginPage() {
         ) : null}
         <button
           type="submit"
-          className="rounded-md bg-teal-700 px-4 py-2 text-sm font-medium text-white hover:bg-teal-800 disabled:opacity-60"
+          className="btn-primary disabled:opacity-60"
           disabled={mutation.isPending}
         >
           {mutation.isPending
@@ -107,7 +107,7 @@ export function LoginPage() {
             Need an account?{' '}
             <button
               type="button"
-              className="font-medium text-teal-700 hover:underline"
+              className="font-medium text-[var(--ds-blue-700)] hover:underline"
               onClick={() => setMode('register')}
             >
               Register
@@ -118,7 +118,7 @@ export function LoginPage() {
             Already registered?{' '}
             <button
               type="button"
-              className="font-medium text-teal-700 hover:underline"
+              className="font-medium text-[var(--ds-blue-700)] hover:underline"
               onClick={() => setMode('login')}
             >
               Log in
@@ -126,7 +126,7 @@ export function LoginPage() {
           </>
         )}
         {' · '}
-        <Link to="/" className="text-teal-700 hover:underline">
+        <Link to="/" className="text-[var(--ds-blue-700)] hover:underline">
           Back
         </Link>
       </p>
