@@ -1,0 +1,30 @@
+slug: mrr
+title: Monthly Recurring Revenue
+domain: saas
+dataset: saas
+definition: Normalized monthly value of active subscriptions at a point in time.
+formula: "MRR = SUM(subscription.mrr) WHERE status = 'active'"
+interpretation: >
+  MRR is the SaaS growth heartbeat. Bridge new, expansion, contraction, and
+  churned MRR to explain month-over-month change.
+pitfalls:
+  - Annual contracts must be divided by 12 consistently.
+  - Counting trial or paused subscriptions as active inflates MRR.
+tags: [saas, revenue]
+related: [churn_rate]
+sql:
+  postgres: |
+    SELECT DATE_TRUNC('month', started_at)::date AS month,
+           SUM(mrr) AS mrr
+    FROM subscriptions
+    WHERE status = 'active'
+    GROUP BY 1
+    ORDER BY 1;
+  clickhouse: |
+    SELECT toStartOfMonth(started_at) AS month,
+           sum(mrr) AS mrr
+    FROM subscriptions
+    WHERE status = 'active'
+    GROUP BY month
+    ORDER BY month;
+tasks: []

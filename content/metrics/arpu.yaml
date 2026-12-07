@@ -1,0 +1,60 @@
+slug: arpu
+title: Average Revenue Per User
+domain: product
+dataset: ecommerce
+definition: Revenue in a period divided by the number of users (often active users) in that period.
+formula: "ARPU = revenue / users"
+interpretation: >
+  ARPU bridges engagement and monetization. Clarify whether the denominator is
+  all registered users, MAU, or paying users (ARPPU).
+pitfalls:
+  - Using registered users as the denominator dilutes ARPU for dormant bases.
+  - Refunds booked in a later period can make daily ARPU jitter.
+tags: [revenue, product]
+related: [aov, ltv, mau]
+sql:
+  postgres: |
+    WITH revenue AS (
+      SELECT DATE_TRUNC('month', o.ordered_at)::date AS month,
+             SUM(oi.quantity * oi.unit_price) AS revenue
+      FROM orders o
+      JOIN order_items oi ON oi.order_id = o.order_id
+      WHERE o.status = 'completed'
+      GROUP BY 1
+    ),
+    actives AS (
+      SELECT DATE_TRUNC('month', started_at)::date AS month,
+             COUNT(DISTINCT user_id) AS users
+      FROM sessions
+      GROUP BY 1
+    )
+    SELECT a.month,
+           r.revenue,
+           a.users,
+           ROUND(r.revenue / NULLIF(a.users, 0), 2) AS arpu
+    FROM actives a
+    LEFT JOIN revenue r USING (month)
+    ORDER BY a.month;
+  clickhouse: |
+    WITH revenue AS (
+      SELECT toStartOfMonth(o.ordered_at) AS month,
+             sum(oi.quantity * oi.unit_price) AS revenue
+      FROM orders o
+      INNER JOIN order_items oi ON oi.order_id = o.order_id
+      WHERE o.status = 'completed'
+      GROUP BY month
+    ),
+    actives AS (
+      SELECT toStartOfMonth(started_at) AS month,
+             uniqExact(user_id) AS users
+      FROM sessions
+      GROUP BY month
+    )
+    SELECT a.month,
+           r.revenue,
+           a.users,
+           round(r.revenue / nullIf(a.users, 0), 2) AS arpu
+    FROM actives a
+    LEFT JOIN revenue r USING (month)
+    ORDER BY a.month;
+tasks: []

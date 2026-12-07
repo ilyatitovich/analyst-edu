@@ -34,6 +34,9 @@ export function AppShell() {
             <NavLink to="/learn/sql" className={navClass}>
               Learn SQL
             </NavLink>
+            <NavLink to="/metrics" className={navClass}>
+              Metrics
+            </NavLink>
             <NavLink to="/playground" className={navClass}>
               Playground
             </NavLink>

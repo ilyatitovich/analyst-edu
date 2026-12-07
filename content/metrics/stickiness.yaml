@@ -1,0 +1,53 @@
+slug: stickiness
+title: Stickiness (DAU / MAU)
+domain: product
+dataset: ecommerce
+definition: Ratio of daily active users to monthly active users — a proxy for how habit-forming the product is.
+formula: "stickiness(day) = DAU(day) / MAU(month_of_day)"
+interpretation: >
+  Higher stickiness means a larger share of monthly users return on a given day.
+  Consumer products often sit in the 0.1–0.3 range; B2B tools can be lower.
+pitfalls:
+  - Mixing calendar MAU with trailing DAU windows invents fake trends.
+  - Early in the month MAU is incomplete if you use calendar-month MAU.
+tags: [engagement, product]
+related: [dau, mau]
+sql:
+  postgres: |
+    WITH daily AS (
+      SELECT DATE(started_at) AS day, COUNT(DISTINCT user_id) AS dau
+      FROM sessions
+      GROUP BY 1
+    ),
+    monthly AS (
+      SELECT DATE_TRUNC('month', started_at)::date AS month,
+             COUNT(DISTINCT user_id) AS mau
+      FROM sessions
+      GROUP BY 1
+    )
+    SELECT d.day,
+           d.dau,
+           m.mau,
+           ROUND(d.dau::numeric / NULLIF(m.mau, 0), 4) AS stickiness
+    FROM daily d
+    JOIN monthly m ON DATE_TRUNC('month', d.day)::date = m.month
+    ORDER BY d.day;
+  clickhouse: |
+    WITH daily AS (
+      SELECT toDate(started_at) AS day, uniqExact(user_id) AS dau
+      FROM sessions
+      GROUP BY day
+    ),
+    monthly AS (
+      SELECT toStartOfMonth(started_at) AS month, uniqExact(user_id) AS mau
+      FROM sessions
+      GROUP BY month
+    )
+    SELECT d.day,
+           d.dau,
+           m.mau,
+           round(d.dau / nullIf(m.mau, 0), 4) AS stickiness
+    FROM daily d
+    INNER JOIN monthly m ON toStartOfMonth(d.day) = m.month
+    ORDER BY d.day;
+tasks: []

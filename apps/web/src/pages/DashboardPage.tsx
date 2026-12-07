@@ -100,8 +100,8 @@ export function DashboardPage() {
             title="Metrics dictionary"
             description="Definitions, formulas, pitfalls, and runnable SQL against edu datasets."
             unlocked
-            meta="Coming next"
-            to="/playground"
+            meta="Browse metrics"
+            to="/metrics"
           />
           {PHASE2_TRACKS.filter(
             (extra) => !(tracks.data ?? []).some((t) => t.slug === extra.slug),

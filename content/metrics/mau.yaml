@@ -1,0 +1,28 @@
+slug: mau
+title: Monthly Active Users
+domain: product
+dataset: ecommerce
+definition: Count of distinct users active in a rolling or calendar month window.
+formula: "MAU(month) = COUNT(DISTINCT user_id) WHERE activity_date IN month"
+interpretation: >
+  MAU smooths daily noise and is the denominator for stickiness (DAU/MAU).
+  Prefer a consistent calendar or trailing-30-day definition across reports.
+pitfalls:
+  - Calendar-month vs trailing-30-day MAU are not comparable without labeling.
+  - Deduplicate carefully when users appear in multiple session tables.
+tags: [engagement, product]
+related: [dau, stickiness]
+sql:
+  postgres: |
+    SELECT DATE_TRUNC('month', started_at)::date AS month,
+           COUNT(DISTINCT user_id) AS mau
+    FROM sessions
+    GROUP BY 1
+    ORDER BY 1;
+  clickhouse: |
+    SELECT toStartOfMonth(started_at) AS month,
+           uniqExact(user_id) AS mau
+    FROM sessions
+    GROUP BY month
+    ORDER BY month;
+tasks: []

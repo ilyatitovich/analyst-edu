@@ -1,0 +1,59 @@
+slug: churn_rate
+title: Logo Churn Rate
+domain: saas
+dataset: saas
+definition: Share of active accounts at the start of a period that cancel by the end of the period.
+formula: "churn = cancelled_in_period / active_at_period_start"
+interpretation: >
+  Logo churn tracks account loss; revenue churn tracks MRR loss. High logo
+  churn with low revenue churn often means small customers leaving.
+pitfalls:
+  - Denominator must be start-of-period actives, not end-of-period.
+  - Downgrades are contraction, not logo churn, unless the account fully cancels.
+tags: [saas, retention]
+related: [mrr]
+sql:
+  postgres: |
+    WITH bounds AS (
+      SELECT DATE_TRUNC('month', CURRENT_DATE - INTERVAL '1 month')::date AS month_start,
+             DATE_TRUNC('month', CURRENT_DATE)::date AS month_end
+    ),
+    start_active AS (
+      SELECT COUNT(*) AS n
+      FROM subscriptions s, bounds b
+      WHERE s.started_at < b.month_start
+        AND (s.ended_at IS NULL OR s.ended_at >= b.month_start)
+    ),
+    cancelled AS (
+      SELECT COUNT(*) AS n
+      FROM subscriptions s, bounds b
+      WHERE s.ended_at >= b.month_start
+        AND s.ended_at < b.month_end
+        AND s.status = 'cancelled'
+    )
+    SELECT sa.n AS active_start,
+           c.n AS cancelled,
+           ROUND(c.n::numeric / NULLIF(sa.n, 0), 4) AS churn_rate
+    FROM start_active sa, cancelled c;
+  clickhouse: |
+    WITH
+      month_start AS (SELECT toStartOfMonth(today() - INTERVAL 1 MONTH) AS d),
+      month_end AS (SELECT toStartOfMonth(today()) AS d),
+      start_active AS (
+        SELECT count() AS n
+        FROM subscriptions
+        WHERE started_at < (SELECT d FROM month_start)
+          AND (ended_at IS NULL OR ended_at >= (SELECT d FROM month_start))
+      ),
+      cancelled AS (
+        SELECT count() AS n
+        FROM subscriptions
+        WHERE ended_at >= (SELECT d FROM month_start)
+          AND ended_at < (SELECT d FROM month_end)
+          AND status = 'cancelled'
+      )
+    SELECT sa.n AS active_start,
+           c.n AS cancelled,
+           round(c.n / nullIf(sa.n, 0), 4) AS churn_rate
+    FROM start_active sa, cancelled c;
+tasks: []

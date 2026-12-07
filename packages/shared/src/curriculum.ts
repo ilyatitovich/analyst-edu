@@ -26,19 +26,3 @@ export const TracksFileSchema = z.object({
   tracks: z.array(TrackSchema).min(1),
 });
 export type TracksFile = z.infer<typeof TracksFileSchema>;
-
-export const MetricContentSchema = z.object({
-  slug: z.string().min(1),
-  title: z.string().min(1),
-  domain: z.string().min(1),
-  definition: z.string().min(1),
-  formula: z.string().default(''),
-  pitfalls: z.array(z.string()).default([]),
-  tags: z.array(z.string()).default([]),
-  related: z.array(z.string()).default([]),
-  sql: z
-    .record(z.string(), z.string())
-    .default({}),
-  tasks: z.array(z.string().min(1)).default([]),
-});
-export type MetricContent = z.infer<typeof MetricContentSchema>;

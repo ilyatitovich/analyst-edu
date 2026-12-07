@@ -1,0 +1,42 @@
+slug: aov
+title: Average Order Value
+domain: ecommerce
+dataset: ecommerce
+definition: Mean revenue per completed order over a period.
+formula: "AOV = SUM(order_revenue) / COUNT(orders)"
+interpretation: >
+  AOV explains whether revenue growth comes from more orders or richer carts.
+  Segment by channel, device, or cohort before acting on a headline AOV change.
+pitfalls:
+  - Including cancelled or refunded orders understates or overstates AOV.
+  - Mixing currencies without FX conversion makes AOV meaningless.
+tags: [revenue, ecommerce]
+related: [gmv, arpu]
+sql:
+  postgres: |
+    SELECT DATE_TRUNC('day', o.ordered_at)::date AS day,
+           SUM(oi.quantity * oi.unit_price) AS revenue,
+           COUNT(DISTINCT o.order_id) AS orders,
+           ROUND(
+             SUM(oi.quantity * oi.unit_price) / NULLIF(COUNT(DISTINCT o.order_id), 0),
+             2
+           ) AS aov
+    FROM orders o
+    JOIN order_items oi ON oi.order_id = o.order_id
+    WHERE o.status = 'completed'
+    GROUP BY 1
+    ORDER BY 1;
+  clickhouse: |
+    SELECT toDate(o.ordered_at) AS day,
+           sum(oi.quantity * oi.unit_price) AS revenue,
+           uniqExact(o.order_id) AS orders,
+           round(
+             sum(oi.quantity * oi.unit_price) / nullIf(uniqExact(o.order_id), 0),
+             2
+           ) AS aov
+    FROM orders o
+    INNER JOIN order_items oi ON oi.order_id = o.order_id
+    WHERE o.status = 'completed'
+    GROUP BY day
+    ORDER BY day;
+tasks: []

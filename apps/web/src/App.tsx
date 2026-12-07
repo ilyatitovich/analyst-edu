@@ -2,6 +2,8 @@ import { createBrowserRouter, RouterProvider } from 'react-router';
 import { AppShell } from './components/AppShell';
 import { DashboardPage } from './pages/DashboardPage';
 import { LoginPage } from './pages/LoginPage';
+import { MetricDetailPage } from './pages/MetricDetailPage';
+import { MetricsListPage } from './pages/MetricsListPage';
 import { PlaygroundPage } from './pages/PlaygroundPage';
 import { SkillDetailPage } from './pages/SkillDetailPage';
 import { SkillTreePage } from './pages/SkillTreePage';
@@ -15,6 +17,8 @@ const router = createBrowserRouter([
       { path: 'learn/:trackSlug', Component: SkillTreePage },
       { path: 'learn/:trackSlug/:skillSlug', Component: SkillDetailPage },
       { path: 'tasks/:taskId', Component: TaskWorkspacePage },
+      { path: 'metrics', Component: MetricsListPage },
+      { path: 'metrics/:slug', Component: MetricDetailPage },
       { path: 'playground', Component: PlaygroundPage },
       { path: 'login', Component: LoginPage },
     ],

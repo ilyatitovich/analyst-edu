@@ -1,0 +1,56 @@
+slug: retention_d7
+title: Day-7 Retention
+domain: product
+dataset: mobile_game
+definition: Share of installs that return with a session on calendar day 7 after install.
+formula: "D7 retention = users_active_on_day_7 / installs"
+interpretation: >
+  D7 retention is an early product-market signal for apps and games. Plot by
+  install cohort and platform before declaring a regression.
+pitfalls:
+  - Day-N usually means calendar day N, not a rolling 7×24h window — pick one.
+  - Excluding same-day reinstalls without a stable install_id double-counts.
+tags: [retention, product, mobile]
+related: [dau, ltv]
+sql:
+  postgres: |
+    WITH cohorts AS (
+      SELECT install_id, DATE(installed_at) AS install_day
+      FROM installs
+    ),
+    returned AS (
+      SELECT c.install_day,
+             COUNT(DISTINCT c.install_id) AS installs,
+             COUNT(DISTINCT CASE
+               WHEN DATE(s.started_at) = c.install_day + 7 THEN c.install_id
+             END) AS retained_d7
+      FROM cohorts c
+      LEFT JOIN sessions s ON s.install_id = c.install_id
+      GROUP BY 1
+    )
+    SELECT install_day,
+           installs,
+           retained_d7,
+           ROUND(retained_d7::numeric / NULLIF(installs, 0), 4) AS retention_d7
+    FROM returned
+    ORDER BY install_day;
+  clickhouse: |
+    WITH cohorts AS (
+      SELECT install_id, toDate(installed_at) AS install_day
+      FROM installs
+    ),
+    returned AS (
+      SELECT c.install_day,
+             uniqExact(c.install_id) AS installs,
+             uniqExactIf(c.install_id, toDate(s.started_at) = c.install_day + 7) AS retained_d7
+      FROM cohorts c
+      LEFT JOIN sessions s ON s.install_id = c.install_id
+      GROUP BY c.install_day
+    )
+    SELECT install_day,
+           installs,
+           retained_d7,
+           round(retained_d7 / nullIf(installs, 0), 4) AS retention_d7
+    FROM returned
+    ORDER BY install_day;
+tasks: []

@@ -1,5 +1,8 @@
 import type {
   CommunitySolution,
+  MetricDetail,
+  MetricDomainSummary,
+  MetricSummary,
   PublicUser,
   QueryResult,
   RunQueryRequest,
@@ -195,4 +198,25 @@ export const api = {
     request<CommunitySolution[]>(
       `/progress/tasks/${encodeURIComponent(taskId)}/solutions`,
     ),
+
+  listMetricDomains: () =>
+    request<MetricDomainSummary[]>('/metrics/domains'),
+  listMetrics: (filters?: { domain?: string; q?: string; tag?: string }) => {
+    const params = new URLSearchParams();
+    if (filters?.domain) {
+      params.set('domain', filters.domain);
+    }
+    if (filters?.q) {
+      params.set('q', filters.q);
+    }
+    if (filters?.tag) {
+      params.set('tag', filters.tag);
+    }
+    const query = params.toString();
+    return request<MetricSummary[]>(
+      `/metrics${query ? `?${query}` : ''}`,
+    );
+  },
+  getMetric: (slug: string) =>
+    request<MetricDetail>(`/metrics/${encodeURIComponent(slug)}`),
 };

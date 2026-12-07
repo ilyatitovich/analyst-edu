@@ -1,0 +1,34 @@
+slug: srm
+title: Sample Ratio Mismatch
+domain: ab_testing
+dataset: mobile_game
+definition: Test that observed assignment counts match the intended traffic split; a significant mismatch flags instrumentation bugs.
+formula: "SRM via chi-square on (observed vs expected) assignment counts"
+interpretation: >
+  Fail SRM before reading conversion lifts. A mismatch often means a redirect
+  bug, bot filter, or delayed logging — not a real treatment effect.
+pitfalls:
+  - Running SRM only on converters hides assignment bugs upstream.
+  - Multiple concurrent experiments can interact with eligibility filters.
+tags: [ab_testing, quality]
+related: [conversion_rate]
+sql:
+  postgres: |
+    SELECT experiment_id,
+           variant,
+           COUNT(*) AS assigned,
+           ROUND(COUNT(*)::numeric / SUM(COUNT(*)) OVER (PARTITION BY experiment_id), 4)
+             AS observed_share
+    FROM ab_assignments
+    GROUP BY experiment_id, variant
+    ORDER BY experiment_id, variant;
+  clickhouse: |
+    SELECT experiment_id,
+           variant,
+           count() AS assigned,
+           round(count() / sum(count()) OVER (PARTITION BY experiment_id), 4)
+             AS observed_share
+    FROM ab_assignments
+    GROUP BY experiment_id, variant
+    ORDER BY experiment_id, variant;
+tasks: []

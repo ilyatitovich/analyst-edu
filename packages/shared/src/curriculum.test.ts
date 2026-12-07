@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
-import { MetricContentSchema, TracksFileSchema } from './curriculum.js';
+import { TracksFileSchema } from './curriculum.js';
+import { MetricContentSchema } from './metrics.js';
 
 describe('TracksFileSchema', () => {
   it('parses a minimal tracks file', () => {
@@ -29,9 +30,11 @@ describe('MetricContentSchema', () => {
       slug: 'dau',
       title: 'Daily Active Users',
       domain: 'product',
+      dataset: 'ecommerce',
       definition: 'Distinct users per day',
     });
     assert.equal(parsed.formula, '');
+    assert.equal(parsed.interpretation, '');
     assert.deepEqual(parsed.tags, []);
   });
 });

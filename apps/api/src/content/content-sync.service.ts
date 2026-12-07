@@ -126,13 +126,24 @@ export class ContentSyncService {
     for (const { metric } of metrics) {
       let domainId = domainIdBySlug.get(metric.domain);
       if (!domainId) {
+        const meta = DOMAIN_META[metric.domain] ?? {
+          title: titleCase(metric.domain),
+          description: '',
+          sortOrder: 99,
+        };
         const domain = await this.prisma.metricDomain.upsert({
           where: { slug: metric.domain },
           create: {
             slug: metric.domain,
-            title: titleCase(metric.domain),
+            title: meta.title,
+            description: meta.description,
+            sortOrder: meta.sortOrder,
           },
-          update: {},
+          update: {
+            title: meta.title,
+            description: meta.description,
+            sortOrder: meta.sortOrder,
+          },
         });
         domainId = domain.id;
         domainIdBySlug.set(metric.domain, domainId);
@@ -145,20 +156,24 @@ export class ContentSyncService {
           title: metric.title,
           definition: metric.definition,
           formula: metric.formula,
+          interpretation: metric.interpretation,
           pitfalls: metric.pitfalls,
           tags: metric.tags,
           relatedSlugs: metric.related,
           sqlByDialect: metric.sql,
+          dataset: metric.dataset,
           domainId,
         },
         update: {
           title: metric.title,
           definition: metric.definition,
           formula: metric.formula,
+          interpretation: metric.interpretation,
           pitfalls: metric.pitfalls,
           tags: metric.tags,
           relatedSlugs: metric.related,
           sqlByDialect: metric.sql,
+          dataset: metric.dataset,
           domainId,
         },
       });
@@ -285,6 +300,37 @@ export class ContentSyncService {
     });
   }
 }
+
+const DOMAIN_META: Record<
+  string,
+  { title: string; description: string; sortOrder: number }
+> = {
+  product: {
+    title: 'Product analytics',
+    description: 'Engagement, retention, and monetization metrics.',
+    sortOrder: 1,
+  },
+  ecommerce: {
+    title: 'E-commerce',
+    description: 'Orders, revenue, and catalog performance.',
+    sortOrder: 2,
+  },
+  saas: {
+    title: 'SaaS',
+    description: 'Subscriptions, MRR, and account health.',
+    sortOrder: 3,
+  },
+  growth: {
+    title: 'Growth',
+    description: 'Acquisition funnels and conversion.',
+    sortOrder: 4,
+  },
+  ab_testing: {
+    title: 'A/B testing',
+    description: 'Experiment sanity checks and readout metrics.',
+    sortOrder: 5,
+  },
+};
 
 function titleCase(value: string): string {
   return value

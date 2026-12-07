@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react';
-import { useSearchParams } from 'react-router';
-import { useMutation } from '@tanstack/react-query';
+import { Link, useSearchParams } from 'react-router';
+import { useMutation, useQuery } from '@tanstack/react-query';
 import type { DatasetSlug, QueryResult } from '@analyst-edu/shared';
 import { DialectDatasetPicker } from '../components/DialectDatasetPicker';
 import { ResultsGrid } from '../components/ResultsGrid';
@@ -33,11 +33,86 @@ function asDialect(value: string | null): 'postgres' | 'clickhouse' {
   return value === 'clickhouse' ? 'clickhouse' : 'postgres';
 }
 
+function sqlFromMetric(
+  sqlByDialect: Record<string, string>,
+  dialect: 'postgres' | 'clickhouse',
+): string {
+  return (
+    sqlByDialect[dialect] ??
+    sqlByDialect.postgres ??
+    sqlByDialect.clickhouse ??
+    ''
+  );
+}
+
 export function PlaygroundPage() {
-  const [params, setParams] = useSearchParams();
+  const [params] = useSearchParams();
+  const metricSlug = params.get('metric');
+  const sqlParam = params.get('sql');
   const dialect = asDialect(params.get('dialect'));
-  const dataset = asDataset(params.get('dataset'));
-  const [sql, setSql] = useState(params.get('sql') ?? DEFAULT_SQL);
+
+  const metric = useQuery({
+    queryKey: ['metrics', 'detail', metricSlug],
+    queryFn: () => api.getMetric(metricSlug!),
+    enabled: Boolean(metricSlug),
+  });
+
+  // Remount the editor when the inbound metric/SQL seed changes.
+  const seedKey = [
+    metricSlug ?? '',
+    sqlParam ?? '',
+    dialect,
+    metric.data?.slug ?? '',
+  ].join(':');
+
+  if (metricSlug && metric.isLoading) {
+    return (
+      <main className="mx-auto max-w-7xl px-4 py-6 sm:px-6">
+        <p className="text-slate-500">Loading metric SQL…</p>
+      </main>
+    );
+  }
+
+  const metricSql = metric.data
+    ? sqlFromMetric(metric.data.sqlByDialect, dialect)
+    : '';
+  const initialSql = sqlParam ?? (metricSql || DEFAULT_SQL);
+  const initialDataset = asDataset(
+    params.get('dataset') ?? metric.data?.dataset ?? null,
+  );
+
+  return (
+    <PlaygroundEditor
+      key={seedKey}
+      initialSql={initialSql}
+      initialDialect={dialect}
+      initialDataset={initialDataset}
+      metricSlug={metricSlug}
+      metricTitle={metric.data?.title}
+      metricSqlByDialect={metric.data?.sqlByDialect}
+    />
+  );
+}
+
+function PlaygroundEditor({
+  initialSql,
+  initialDialect,
+  initialDataset,
+  metricSlug,
+  metricTitle,
+  metricSqlByDialect,
+}: {
+  initialSql: string;
+  initialDialect: 'postgres' | 'clickhouse';
+  initialDataset: DatasetSlug;
+  metricSlug: string | null;
+  metricTitle?: string;
+  metricSqlByDialect?: Record<string, string>;
+}) {
+  const [params, setParams] = useSearchParams();
+  const dialect = asDialect(params.get('dialect') ?? initialDialect);
+  const dataset = asDataset(params.get('dataset') ?? initialDataset);
+  const [sql, setSql] = useState(initialSql);
   const [result, setResult] = useState<QueryResult | null>(null);
   const [error, setError] = useState<string | null>(null);
 
@@ -70,6 +145,19 @@ export function PlaygroundPage() {
       <p className="mt-2 max-w-2xl text-slate-600">
         Free editor on any sandbox dataset. Queries are read-only with row and
         time limits.
+        {metricSlug && metricTitle ? (
+          <>
+            {' '}
+            Loaded from{' '}
+            <Link
+              to={`/metrics/${metricSlug}`}
+              className="font-medium text-teal-700 hover:underline"
+            >
+              {metricTitle}
+            </Link>
+            .
+          </>
+        ) : null}
       </p>
 
       <div className="mt-6 flex flex-wrap items-end justify-between gap-3">
@@ -85,6 +173,12 @@ export function PlaygroundPage() {
             const nextParams = new URLSearchParams(params);
             nextParams.set('dialect', next);
             setParams(nextParams, { replace: true });
+            if (metricSqlByDialect && metricSlug && params.get('sql') == null) {
+              const nextSql = sqlFromMetric(metricSqlByDialect, next);
+              if (nextSql) {
+                setSql(nextSql);
+              }
+            }
           }}
           onDatasetChange={(next) => {
             const nextParams = new URLSearchParams(params);

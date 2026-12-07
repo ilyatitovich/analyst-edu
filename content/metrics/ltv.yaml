@@ -1,0 +1,40 @@
+slug: ltv
+title: Customer Lifetime Value
+domain: product
+dataset: ecommerce
+definition: Expected net revenue attributable to a customer over their lifetime with the product.
+formula: "LTV ≈ ARPU × gross_margin × average_lifetime_months"
+interpretation: >
+  Simplified historical LTV sums observed revenue per cohort. Predictive LTV
+  uses survival or Markov models. Always state the window (e.g. 12-month LTV).
+pitfalls:
+  - Comparing LTV across cohorts of different ages without age-normalizing.
+  - Ignoring refunds, payment fees, and COGS overstates economic LTV.
+tags: [revenue, product, retention]
+related: [arpu, retention_d7]
+sql:
+  postgres: |
+    SELECT u.acquisition_channel,
+           COUNT(DISTINCT u.user_id) AS customers,
+           ROUND(
+             SUM(oi.quantity * oi.unit_price) / NULLIF(COUNT(DISTINCT u.user_id), 0),
+             2
+           ) AS historical_ltv
+    FROM users u
+    LEFT JOIN orders o ON o.user_id = u.user_id AND o.status = 'completed'
+    LEFT JOIN order_items oi ON oi.order_id = o.order_id
+    GROUP BY 1
+    ORDER BY historical_ltv DESC NULLS LAST;
+  clickhouse: |
+    SELECT u.acquisition_channel,
+           uniqExact(u.user_id) AS customers,
+           round(
+             sum(oi.quantity * oi.unit_price) / nullIf(uniqExact(u.user_id), 0),
+             2
+           ) AS historical_ltv
+    FROM users u
+    LEFT JOIN orders o ON o.user_id = u.user_id AND o.status = 'completed'
+    LEFT JOIN order_items oi ON oi.order_id = o.order_id
+    GROUP BY u.acquisition_channel
+    ORDER BY historical_ltv DESC NULLS LAST;
+tasks: []

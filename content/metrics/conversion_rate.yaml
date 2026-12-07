@@ -1,0 +1,57 @@
+slug: conversion_rate
+title: Conversion Rate
+domain: growth
+dataset: ecommerce
+definition: Share of users (or sessions) that complete a target action such as purchase.
+formula: "conversion = converters / entrants"
+interpretation: >
+  Conversion is only meaningful with a clear funnel step and population.
+  Report absolute converters alongside the rate to avoid base-rate illusions.
+pitfalls:
+  - Session-based vs user-based conversion rates tell different stories.
+  - Multi-touch journeys make last-touch conversion attribution fragile.
+tags: [growth, funnel]
+related: [aov, gmv]
+sql:
+  postgres: |
+    WITH sessions_day AS (
+      SELECT DATE(started_at) AS day, COUNT(DISTINCT user_id) AS entrants
+      FROM sessions
+      GROUP BY 1
+    ),
+    buyers AS (
+      SELECT DATE(ordered_at) AS day, COUNT(DISTINCT user_id) AS converters
+      FROM orders
+      WHERE status = 'completed'
+      GROUP BY 1
+    )
+    SELECT s.day,
+           s.entrants,
+           COALESCE(b.converters, 0) AS converters,
+           ROUND(
+             COALESCE(b.converters, 0)::numeric / NULLIF(s.entrants, 0),
+             4
+           ) AS conversion_rate
+    FROM sessions_day s
+    LEFT JOIN buyers b USING (day)
+    ORDER BY s.day;
+  clickhouse: |
+    WITH sessions_day AS (
+      SELECT toDate(started_at) AS day, uniqExact(user_id) AS entrants
+      FROM sessions
+      GROUP BY day
+    ),
+    buyers AS (
+      SELECT toDate(ordered_at) AS day, uniqExact(user_id) AS converters
+      FROM orders
+      WHERE status = 'completed'
+      GROUP BY day
+    )
+    SELECT s.day,
+           s.entrants,
+           ifNull(b.converters, 0) AS converters,
+           round(ifNull(b.converters, 0) / nullIf(s.entrants, 0), 4) AS conversion_rate
+    FROM sessions_day s
+    LEFT JOIN buyers b USING (day)
+    ORDER BY s.day;
+tasks: []

@@ -223,23 +223,26 @@ model MetricDomain {
 }
 
 model Metric {
-  id            String   @id @default(cuid())
-  slug          String   @unique
-  title         String
-  definition    String
-  formula       String   @default("")
-  pitfalls      String[] @default([])
-  tags          String[] @default([])
-  relatedSlugs  String[] @default([])
-  sqlByDialect  Json     @default("{}")
-  domainId      String
-  domain        MetricDomain @relation(fields: [domainId], references: [id], onDelete: Cascade)
-  createdAt     DateTime @default(now())
-  updatedAt     DateTime @updatedAt
+  id              String   @id @default(cuid())
+  slug            String   @unique
+  title           String
+  definition      String
+  formula         String   @default("")
+  interpretation  String   @default("")
+  pitfalls        String[] @default([])
+  tags            String[] @default([])
+  relatedSlugs    String[] @default([])
+  sqlByDialect    Json     @default("{}")
+  dataset         String   @default("ecommerce")
+  domainId        String
+  domain          MetricDomain @relation(fields: [domainId], references: [id], onDelete: Cascade)
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
 
   taskLinks MetricTaskLink[]
 
   @@index([domainId])
+  @@index([dataset])
 }
 
 model MetricTaskLink {
