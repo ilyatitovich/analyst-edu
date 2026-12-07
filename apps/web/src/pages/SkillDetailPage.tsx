@@ -1,7 +1,13 @@
+import { useMemo } from 'react';
 import { Link, useParams } from 'react-router';
 import { useQuery } from '@tanstack/react-query';
+import { KataStatusBadge } from '../components/KataStatusBadge';
 import { Markdown } from '../components/Markdown';
 import { ApiError, api } from '../lib/api';
+import {
+  kataStatusMap,
+  resolveKataStatus,
+} from '../lib/kata-status';
 
 export function SkillDetailPage() {
   const { trackSlug = 'sql', skillSlug = '' } = useParams();
@@ -10,6 +16,22 @@ export function SkillDetailPage() {
     queryFn: () => api.getSkill(skillSlug),
     enabled: Boolean(skillSlug),
   });
+  const me = useQuery({
+    queryKey: ['auth', 'me'],
+    queryFn: api.me,
+    retry: false,
+  });
+  const loggedIn = Boolean(me.data);
+  const progress = useQuery({
+    queryKey: ['progress', 'me'],
+    queryFn: api.progress,
+    enabled: loggedIn,
+    retry: false,
+  });
+  const statuses = useMemo(
+    () => kataStatusMap(progress.data?.taskStatuses),
+    [progress.data?.taskStatuses],
+  );
 
   if (skill.isLoading) {
     return (
@@ -30,6 +52,10 @@ export function SkillDetailPage() {
       </main>
     );
   }
+
+  const solvedCount = skill.data.tasks.filter(
+    (task) => resolveKataStatus(task.id, statuses) === 'solved',
+  ).length;
 
   return (
     <main className="mx-auto max-w-4xl px-4 py-10 sm:px-6">
@@ -61,31 +87,44 @@ export function SkillDetailPage() {
       </section>
 
       <section className="mt-8">
-        <h2 className="text-lg font-semibold text-slate-900">Katas</h2>
+        <div className="flex flex-wrap items-baseline justify-between gap-2">
+          <h2 className="text-lg font-semibold text-slate-900">Katas</h2>
+          {skill.data.tasks.length ? (
+            <p className="text-sm text-slate-500">
+              {solvedCount}/{skill.data.tasks.length} solved
+            </p>
+          ) : null}
+        </div>
         <ul className="mt-3 divide-y divide-slate-200 rounded-xl border border-slate-200 bg-white">
           {skill.data.tasks.length === 0 ? (
             <li className="px-4 py-6 text-sm text-slate-500">
               No katas synced yet for this skill.
             </li>
           ) : (
-            skill.data.tasks.map((task) => (
-              <li key={task.id}>
-                <Link
-                  to={`/tasks/${task.id}`}
-                  className="flex flex-wrap items-center justify-between gap-3 px-4 py-3 hover:bg-teal-50/50"
-                >
-                  <div>
-                    <p className="font-medium text-slate-900">{task.title}</p>
-                    <p className="text-xs text-slate-500">
-                      {task.id} · {task.dataset} · {task.dialects.join(', ')}
-                    </p>
-                  </div>
-                  <span className="rounded bg-slate-100 px-2 py-0.5 text-xs font-medium text-slate-700">
-                    Rank {task.difficulty}/5
-                  </span>
-                </Link>
-              </li>
-            ))
+            skill.data.tasks.map((task) => {
+              const status = resolveKataStatus(task.id, statuses);
+              return (
+                <li key={task.id}>
+                  <Link
+                    to={`/tasks/${task.id}`}
+                    className="flex flex-wrap items-center justify-between gap-3 px-4 py-3 hover:bg-teal-50/50"
+                  >
+                    <div>
+                      <p className="font-medium text-slate-900">{task.title}</p>
+                      <p className="text-xs text-slate-500">
+                        {task.id} · {task.dataset} · {task.dialects.join(', ')}
+                      </p>
+                    </div>
+                    <div className="flex flex-wrap items-center gap-2">
+                      <KataStatusBadge status={status} />
+                      <span className="rounded bg-slate-100 px-2 py-0.5 text-xs font-medium text-slate-700">
+                        Rank {task.difficulty}/5
+                      </span>
+                    </div>
+                  </Link>
+                </li>
+              );
+            })
           )}
         </ul>
       </section>

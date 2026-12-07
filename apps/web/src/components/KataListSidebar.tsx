@@ -1,6 +1,9 @@
 import { useEffect, useId, useRef } from 'react';
 import { Link } from 'react-router';
+import type { KataStatus } from '@analyst-edu/shared';
 import type { TaskSummary } from '../lib/api';
+import { resolveKataStatus } from '../lib/kata-status';
+import { KataStatusBadge, KataStatusMark } from './KataStatusBadge';
 
 type KataListSidebarProps = {
   open: boolean;
@@ -9,7 +12,7 @@ type KataListSidebarProps = {
   skillHref: string;
   tasks: TaskSummary[];
   currentTaskId: string;
-  solvedTaskIds: Set<string>;
+  statuses: Map<string, Exclude<KataStatus, 'todo'>>;
 };
 
 export function KataListSidebar({
@@ -19,11 +22,16 @@ export function KataListSidebar({
   skillHref,
   tasks,
   currentTaskId,
-  solvedTaskIds,
+  statuses,
 }: KataListSidebarProps) {
   const titleId = useId();
   const closeRef = useRef<HTMLButtonElement>(null);
-  const solvedCount = tasks.filter((task) => solvedTaskIds.has(task.id)).length;
+  const solvedCount = tasks.filter(
+    (task) => resolveKataStatus(task.id, statuses) === 'solved',
+  ).length;
+  const attemptedCount = tasks.filter(
+    (task) => resolveKataStatus(task.id, statuses) === 'attempted',
+  ).length;
 
   useEffect(() => {
     if (!open) return;
@@ -76,7 +84,10 @@ export function KataListSidebar({
               </Link>
             </h2>
             <p className="mt-1 text-sm text-slate-500">
-              {solvedCount}/{tasks.length} solved
+              {solvedCount} solved
+              {attemptedCount ? ` · ${attemptedCount} attempted` : ''}
+              {' · '}
+              {tasks.length} total
             </p>
           </div>
           <button
@@ -96,7 +107,7 @@ export function KataListSidebar({
             </li>
           ) : (
             tasks.map((task, index) => {
-              const solved = solvedTaskIds.has(task.id);
+              const status = resolveKataStatus(task.id, statuses);
               const current = task.id === currentTaskId;
               return (
                 <li key={task.id}>
@@ -111,26 +122,20 @@ export function KataListSidebar({
                     ].join(' ')}
                     onClick={onClose}
                   >
-                    <span
-                      className={[
-                        'mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full border text-[11px] font-semibold',
-                        solved
-                          ? 'border-teal-600 bg-teal-600 text-white'
-                          : current
-                            ? 'border-teal-700 text-teal-800'
-                            : 'border-slate-300 text-slate-500',
-                      ].join(' ')}
-                      aria-hidden="true"
-                    >
-                      {solved ? '✓' : index + 1}
-                    </span>
+                    <KataStatusMark
+                      status={status}
+                      index={index + 1}
+                      current={current}
+                    />
                     <span className="min-w-0 flex-1">
-                      <span className="block font-medium leading-snug">
-                        {task.title}
+                      <span className="flex flex-wrap items-center gap-2">
+                        <span className="font-medium leading-snug">
+                          {task.title}
+                        </span>
+                        <KataStatusBadge status={status} />
                       </span>
                       <span className="mt-0.5 block text-xs text-slate-500">
                         Rank {task.difficulty}/5
-                        {solved ? ' · Solved' : ''}
                         {current ? ' · Current' : ''}
                       </span>
                     </span>

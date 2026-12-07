@@ -31,31 +31,40 @@ export class ProgressService {
   ) {}
 
   async getMyProgress(user: AuthUser): Promise<UserProgress> {
-    const [dbUser, skills, lastFailOrRun, passedSubs] = await Promise.all([
-      this.prisma.user.findUniqueOrThrow({ where: { id: user.id } }),
-      this.prisma.skill.findMany({
-        orderBy: { sortOrder: 'asc' },
-        include: {
-          prerequisitesOf: {
-            include: { prerequisite: { select: { id: true, slug: true } } },
+    const [dbUser, skills, lastFailOrRun, passedSubs, attemptedSubs] =
+      await Promise.all([
+        this.prisma.user.findUniqueOrThrow({ where: { id: user.id } }),
+        this.prisma.skill.findMany({
+          orderBy: { sortOrder: 'asc' },
+          include: {
+            prerequisitesOf: {
+              include: { prerequisite: { select: { id: true, slug: true } } },
+            },
+            progress: { where: { userId: user.id } },
           },
-          progress: { where: { userId: user.id } },
-        },
-      }),
-      this.prisma.submission.findFirst({
-        where: {
-          userId: user.id,
-          status: { in: ['failed', 'error', 'passed'] },
-        },
-        orderBy: { createdAt: 'desc' },
-        include: { task: { select: { slug: true } } },
-      }),
-      this.prisma.submission.findMany({
-        where: { userId: user.id, status: 'passed' },
-        distinct: ['taskId'],
-        select: { task: { select: { slug: true } } },
-      }),
-    ]);
+        }),
+        this.prisma.submission.findFirst({
+          where: {
+            userId: user.id,
+            status: { in: ['failed', 'error', 'passed'] },
+          },
+          orderBy: { createdAt: 'desc' },
+          include: { task: { select: { slug: true } } },
+        }),
+        this.prisma.submission.findMany({
+          where: { userId: user.id, status: 'passed' },
+          distinct: ['taskId'],
+          select: { task: { select: { slug: true } } },
+        }),
+        this.prisma.submission.findMany({
+          where: {
+            userId: user.id,
+            status: { in: ['failed', 'error'] },
+          },
+          distinct: ['taskId'],
+          select: { task: { select: { slug: true } } },
+        }),
+      ]);
 
     const mastered = new Set(
       skills
@@ -77,12 +86,29 @@ export class ProgressService {
       };
     });
 
+    const solvedTaskIds = passedSubs.map((row) => row.task.slug);
+    const solvedSet = new Set(solvedTaskIds);
+    const taskStatuses = [
+      ...solvedTaskIds.map((taskId) => ({
+        taskId,
+        status: 'solved' as const,
+      })),
+      ...attemptedSubs
+        .map((row) => row.task.slug)
+        .filter((taskId) => !solvedSet.has(taskId))
+        .map((taskId) => ({
+          taskId,
+          status: 'attempted' as const,
+        })),
+    ];
+
     return {
       xp: dbUser.xp,
       rank: dbUser.rank,
       streakDays: dbUser.streakDays,
       skills: skillProgress,
-      solvedTaskIds: passedSubs.map((row) => row.task.slug),
+      solvedTaskIds,
+      taskStatuses,
       continueTaskId: lastFailOrRun?.task.slug ?? null,
     };
   }

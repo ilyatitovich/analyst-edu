@@ -9,11 +9,16 @@ import type {
 import { CheckDiff } from '../components/CheckDiff';
 import { DialectDatasetPicker } from '../components/DialectDatasetPicker';
 import { KataListSidebar } from '../components/KataListSidebar';
+import { KataStatusBadge } from '../components/KataStatusBadge';
 import { Markdown } from '../components/Markdown';
 import { ResultsGrid } from '../components/ResultsGrid';
 import { SchemaExplorer } from '../components/SchemaExplorer';
 import { SqlEditor } from '../components/SqlEditor';
 import { ApiError, api, type PublicTaskDetail } from '../lib/api';
+import {
+  kataStatusMap,
+  resolveKataStatus,
+} from '../lib/kata-status';
 import { insertAtCursor } from '../lib/sql-insert';
 
 type LeftTab = 'prompt' | 'hints' | 'solutions';
@@ -109,17 +114,26 @@ function TaskWorkspace({ task }: { task: PublicTaskDetail }) {
       ? skillTasks[currentIndex + 1]
       : null;
 
-  const solvedTaskIds = useMemo(() => {
-    const ids = new Set(progress.data?.solvedTaskIds ?? []);
+  const statuses = useMemo(() => {
+    const map = kataStatusMap(progress.data?.taskStatuses);
     if (check?.passed) {
-      ids.add(task.id);
+      map.set(task.id, 'solved');
+    } else if (check && !check.passed) {
+      if (map.get(task.id) !== 'solved') {
+        map.set(task.id, 'attempted');
+      }
     }
-    return ids;
-  }, [progress.data?.solvedTaskIds, check?.passed, task.id]);
+    return map;
+  }, [progress.data?.taskStatuses, check, task.id]);
+
+  const currentStatus = resolveKataStatus(task.id, statuses);
 
   const skillSolvedCount = useMemo(
-    () => skillTasks.filter((item) => solvedTaskIds.has(item.id)).length,
-    [skillTasks, solvedTaskIds],
+    () =>
+      skillTasks.filter(
+        (item) => resolveKataStatus(item.id, statuses) === 'solved',
+      ).length,
+    [skillTasks, statuses],
   );
 
   const runMutation = useMutation({
@@ -189,7 +203,7 @@ function TaskWorkspace({ task }: { task: PublicTaskDetail }) {
         skillHref={skillHref}
         tasks={skillTasks}
         currentTaskId={task.id}
-        solvedTaskIds={solvedTaskIds}
+        statuses={statuses}
       />
 
       <div className="flex flex-wrap items-center justify-between gap-3">
@@ -248,9 +262,12 @@ function TaskWorkspace({ task }: { task: PublicTaskDetail }) {
 
       <div className="mt-2 flex flex-wrap items-end justify-between gap-3">
         <div>
-          <h1 className="text-2xl font-semibold tracking-tight text-slate-900">
-            {task.title}
-          </h1>
+          <div className="flex flex-wrap items-center gap-2">
+            <h1 className="text-2xl font-semibold tracking-tight text-slate-900">
+              {task.title}
+            </h1>
+            <KataStatusBadge status={currentStatus} />
+          </div>
           <p className="mt-1 text-sm text-slate-500">
             Difficulty {task.difficulty}/5 · {task.dataset}
             {currentIndex >= 0

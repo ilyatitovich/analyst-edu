@@ -23,12 +23,22 @@ export const SkillProgressSchema = z.object({
 });
 export type SkillProgress = z.infer<typeof SkillProgressSchema>;
 
+export const KataStatusSchema = z.enum(['todo', 'attempted', 'solved']);
+export type KataStatus = z.infer<typeof KataStatusSchema>;
+
+export const TaskStatusEntrySchema = z.object({
+  taskId: z.string(),
+  status: z.enum(['attempted', 'solved']),
+});
+export type TaskStatusEntry = z.infer<typeof TaskStatusEntrySchema>;
+
 export const UserProgressSchema = z.object({
   xp: z.number().int().nonnegative(),
   rank: z.string(),
   streakDays: z.number().int().nonnegative(),
   skills: z.array(SkillProgressSchema),
   solvedTaskIds: z.array(z.string()).default([]),
+  taskStatuses: z.array(TaskStatusEntrySchema).default([]),
   continueTaskId: z.string().nullable().optional(),
 });
 export type UserProgress = z.infer<typeof UserProgressSchema>;
