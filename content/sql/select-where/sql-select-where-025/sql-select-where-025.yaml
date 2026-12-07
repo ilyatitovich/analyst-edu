@@ -1,0 +1,20 @@
+id: sql-select-where-025
+skill: select-where
+difficulty: 4
+dataset: mobile_game
+dialects: [postgres, clickhouse]
+title: "Gross, store fee, and net revenue"
+prompt: ./prompt.md
+theory_refs: [select-where/expressions]
+hints:
+  - "Filter out refunds first; in Postgres is_refunded is a boolean, in ClickHouse compare with = 0"
+  - "Each column is an expression over sum(amount_usd): multiply by 0.3 for the fee and 0.7 for net"
+  - "Round each column separately to 2 decimal places"
+solution:
+  postgres: ./solution.pg.sql
+  clickhouse: ./solution.ch.sql
+check:
+  mode: resultset
+  order_sensitive: false
+  float_epsilon: 0.01
+  hidden_variants: [mobile_game_v2]

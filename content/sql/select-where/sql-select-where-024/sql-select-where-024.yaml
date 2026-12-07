@@ -1,0 +1,19 @@
+id: sql-select-where-024
+skill: select-where
+difficulty: 4
+dataset: ecommerce
+dialects: [postgres, clickhouse]
+title: "Order lines worth more than 500"
+prompt: ./prompt.md
+theory_refs: [select-where/expressions]
+hints:
+  - "Compute line_total as quantity * unit_price in the SELECT list"
+  - "WHERE runs before SELECT, so Postgres cannot see the line_total alias there — repeat the expression"
+solution:
+  postgres: ./solution.pg.sql
+  clickhouse: ./solution.ch.sql
+check:
+  mode: resultset
+  order_sensitive: false
+  float_epsilon: 0.01
+  hidden_variants: [ecommerce_v2]

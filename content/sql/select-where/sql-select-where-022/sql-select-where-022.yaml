@@ -1,0 +1,19 @@
+id: sql-select-where-022
+skill: select-where
+difficulty: 3
+dataset: ecommerce
+dialects: [postgres, clickhouse]
+title: "Total revenue from order lines"
+prompt: ./prompt.md
+theory_refs: [select-where/expressions]
+hints:
+  - "Line revenue is quantity * unit_price"
+  - "Aggregates accept expressions: sum(quantity * unit_price)"
+solution:
+  postgres: ./solution.pg.sql
+  clickhouse: ./solution.ch.sql
+check:
+  mode: scalar
+  order_sensitive: false
+  float_epsilon: 0.01
+  hidden_variants: [ecommerce_v2]

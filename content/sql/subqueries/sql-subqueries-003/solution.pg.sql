@@ -5,7 +5,7 @@ FROM order_items AS oi
 JOIN orders AS o ON o.order_id = oi.order_id
 WHERE o.status = 'completed'
 GROUP BY oi.order_id
-HAVING SUM(oi.quantity * oi.unit_price) > (
+HAVING SUM(oi.quantity * oi.unit_price) > 2 * (
   SELECT AVG(t.total)
   FROM (
     SELECT SUM(oi2.quantity * oi2.unit_price) AS total

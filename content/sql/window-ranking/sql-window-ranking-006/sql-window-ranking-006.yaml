@@ -3,10 +3,11 @@ skill: window-ranking
 difficulty: 3
 dataset: saas
 dialects: [postgres, clickhouse]
-title: "Rank accounts by active MRR"
+title: "Rank fintech accounts by active MRR"
 prompt: ./prompt.md
 theory_refs: [window-ranking/rank, group-by/basics]
 hints:
+  - "Join subscriptions to accounts to filter on industry = 'fintech'"
   - "Sum mrr per account over active subscriptions first (CTE)"
   - "RANK() leaves gaps after ties: many accounts share the same plan price"
 solution:

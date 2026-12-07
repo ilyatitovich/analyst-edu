@@ -5,7 +5,7 @@ FROM order_items AS oi
 INNER JOIN orders AS o ON o.order_id = oi.order_id
 WHERE o.status = 'completed'
 GROUP BY oi.order_id
-HAVING toFloat64(sum(oi.quantity * oi.unit_price)) > (
+HAVING toFloat64(sum(oi.quantity * oi.unit_price)) > 2 * (
   SELECT avg(t.total)
   FROM (
     SELECT sum(oi2.quantity * oi2.unit_price) AS total

@@ -6,7 +6,7 @@ WITH s AS (
     LEAD(session_id, 1, 0) OVER w AS next_session_id,
     LEAD(started_at, 1, started_at) OVER w AS next_started_at
   FROM sessions
-  WHERE user_id <= 50
+  WHERE user_id <= 20
   WINDOW w AS (PARTITION BY user_id ORDER BY started_at, session_id)
 )
 SELECT

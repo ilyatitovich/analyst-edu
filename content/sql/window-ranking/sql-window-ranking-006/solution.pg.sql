@@ -1,8 +1,10 @@
 WITH account_mrr AS (
-  SELECT account_id, SUM(mrr) AS total_mrr
-  FROM subscriptions
-  WHERE status = 'active'
-  GROUP BY account_id
+  SELECT s.account_id, SUM(s.mrr) AS total_mrr
+  FROM subscriptions AS s
+  JOIN accounts AS a ON a.account_id = s.account_id
+  WHERE s.status = 'active'
+    AND a.industry = 'fintech'
+  GROUP BY s.account_id
 )
 SELECT
   account_id,

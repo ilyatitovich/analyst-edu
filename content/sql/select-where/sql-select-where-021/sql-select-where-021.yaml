@@ -1,0 +1,20 @@
+id: sql-select-where-021
+skill: select-where
+difficulty: 2
+dataset: ecommerce
+dialects: [postgres, clickhouse]
+title: "Black Friday sale prices"
+prompt: ./prompt.md
+theory_refs: [select-where/expressions]
+hints:
+  - "20% off means paying 80% of the price: price * 0.8"
+  - "Round with round(..., 2) and keep the original price column too"
+  - "In Postgres is_active is a boolean; in ClickHouse compare with = 1"
+solution:
+  postgres: ./solution.pg.sql
+  clickhouse: ./solution.ch.sql
+check:
+  mode: resultset
+  order_sensitive: false
+  float_epsilon: 0.01
+  hidden_variants: [ecommerce_v2]

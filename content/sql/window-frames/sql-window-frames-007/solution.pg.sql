@@ -7,4 +7,4 @@ SELECT
     ORDER BY started_at, session_id
   ) AS prev_duration_sec
 FROM sessions
-WHERE install_id <= 100;
+WHERE install_id <= 30;

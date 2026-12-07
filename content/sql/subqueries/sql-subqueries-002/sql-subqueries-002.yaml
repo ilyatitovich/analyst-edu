@@ -3,12 +3,12 @@ skill: subqueries
 difficulty: 2
 dataset: ecommerce
 dialects: [postgres, clickhouse]
-title: "Users with a completed order"
+title: "Users with a refunded order"
 prompt: ./prompt.md
 theory_refs: [subqueries/in]
 hints:
-  - "Build the list of buyer ids in a subquery, then keep users whose id is IN that list"
-  - "Only orders with status = 'completed' count"
+  - "Build the list of user ids with a refund in a subquery, then keep users whose id is IN that list"
+  - "Only orders with status = 'refunded' count"
 solution:
   postgres: ./solution.pg.sql
   clickhouse: ./solution.ch.sql

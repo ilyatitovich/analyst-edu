@@ -3,10 +3,11 @@ skill: window-ranking
 difficulty: 1
 dataset: ecommerce
 dialects: [postgres, clickhouse]
-title: "Number users by signup order"
+title: "Number Q1 2025 users by signup order"
 prompt: ./prompt.md
 theory_refs: [window-ranking/row-number]
 hints:
+  - "WHERE runs before the window function, so the numbering covers only Q1 2025 signups"
   - "ROW_NUMBER never repeats a number, so add a tie-breaker to ORDER BY"
   - "ORDER BY signup_at, user_id makes the numbering deterministic"
 solution:

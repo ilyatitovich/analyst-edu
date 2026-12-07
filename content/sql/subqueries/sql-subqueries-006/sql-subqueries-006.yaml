@@ -3,7 +3,7 @@ skill: subqueries
 difficulty: 3
 dataset: ecommerce
 dialects: [postgres, clickhouse]
-title: "Users with a tablet session (EXISTS)"
+title: "German users with a tablet session (EXISTS)"
 prompt: ./prompt.md
 theory_refs: [subqueries/exists]
 hints:

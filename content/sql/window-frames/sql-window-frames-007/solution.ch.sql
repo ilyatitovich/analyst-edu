@@ -8,4 +8,4 @@ SELECT
     ROWS BETWEEN UNBOUNDED PRECEDING AND UNBOUNDED FOLLOWING
   ) AS prev_duration_sec
 FROM sessions
-WHERE install_id <= 100;
+WHERE install_id <= 30;

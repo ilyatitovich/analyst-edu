@@ -3,13 +3,13 @@ skill: subqueries
 difficulty: 3
 dataset: ecommerce
 dialects: [postgres, clickhouse]
-title: "Orders above average order value"
+title: "Orders above twice the average order value"
 prompt: ./prompt.md
 theory_refs: [subqueries/scalar, subqueries/derived-table]
 hints:
   - "An order's value is SUM(quantity * unit_price) over its order_items rows"
   - "Compute per-order totals in a derived table (subquery in FROM), then average those totals"
-  - "Use HAVING to compare each order's total with the scalar subquery"
+  - "Use HAVING to compare each order's total with 2 * (scalar subquery)"
 solution:
   postgres: ./solution.pg.sql
   clickhouse: ./solution.ch.sql
