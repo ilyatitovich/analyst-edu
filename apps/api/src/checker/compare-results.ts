@@ -10,7 +10,7 @@ const MAX_DIFF_ROWS = 10;
 export interface CompareOptions {
   orderSensitive?: boolean;
   floatEpsilon?: number;
-  /** When false (default), column names are ignored; only arity and values matter. */
+  /** When true (default), expected column aliases must match (case-insensitive). */
   matchColumnNames?: boolean;
 }
 
@@ -27,7 +27,7 @@ export function compareResults(
 ): CompareOutcome {
   const orderSensitive = options.orderSensitive ?? false;
   const floatEpsilon = options.floatEpsilon ?? 0.01;
-  const matchColumnNames = options.matchColumnNames ?? false;
+  const matchColumnNames = options.matchColumnNames ?? true;
 
   if (expected.truncated || actual.truncated) {
     return fail(
@@ -54,7 +54,7 @@ export function compareResults(
     for (let i = 0; i < expected.columns.length; i++) {
       const want = expected.columns[i]!.name;
       const got = actual.columns[i]!.name;
-      if (want !== got) {
+      if (want.toLowerCase() !== got.toLowerCase()) {
         wrongColumns.push(`column ${i + 1}: expected "${want}", got "${got}"`);
       }
     }
@@ -80,15 +80,19 @@ export function compareResults(
   return compareUnordered(expectedRows, actualRows, floatEpsilon);
 }
 
-/** Convenience wrapper that reads order/epsilon from a TaskCheck. */
+/** Convenience wrapper that reads compare options from a TaskCheck. */
 export function compareWithTaskCheck(
   expected: QueryResult,
   actual: QueryResult,
-  check: Pick<TaskCheck, 'order_sensitive' | 'float_epsilon'>,
+  check: Pick<
+    TaskCheck,
+    'order_sensitive' | 'float_epsilon' | 'match_column_names'
+  >,
 ): CompareOutcome {
   return compareResults(expected, actual, {
     orderSensitive: check.order_sensitive,
     floatEpsilon: check.float_epsilon,
+    matchColumnNames: check.match_column_names,
   });
 }
 

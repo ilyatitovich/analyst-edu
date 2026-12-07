@@ -114,6 +114,7 @@ export class ProgressService {
       mode: task.checkMode,
       order_sensitive: task.orderSensitive,
       float_epsilon: task.floatEpsilon,
+      match_column_names: task.matchColumnNames,
       hidden_variants: task.hiddenVariants,
     };
 

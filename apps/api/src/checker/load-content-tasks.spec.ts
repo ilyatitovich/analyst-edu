@@ -48,6 +48,7 @@ check:
     expect(loaded).toHaveLength(1);
     expect(loaded[0]!.task.id).toBe('sql-select-where-001');
     expect(loaded[0]!.task.prompt).toBe('Count the users.');
+    expect(loaded[0]!.task.check.match_column_names).toBe(true);
     expect(loaded[0]!.task.solution?.postgres).toContain('count(*)');
     expect(loaded[0]!.task.solution?.clickhouse).toContain('count()');
   });

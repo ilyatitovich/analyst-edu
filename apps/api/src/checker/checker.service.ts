@@ -190,5 +190,6 @@ function compareScalar(
   return compareWithTaskCheck(expected, actual, {
     order_sensitive: true,
     float_epsilon: check.float_epsilon,
+    match_column_names: check.match_column_names,
   });
 }

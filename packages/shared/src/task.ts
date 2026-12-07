@@ -10,6 +10,8 @@ export const TaskCheckSchema = z.object({
   mode: CheckModeSchema,
   order_sensitive: z.boolean().default(false),
   float_epsilon: z.number().positive().default(0.01),
+  /** When true (default), expected column aliases must match the learner's. */
+  match_column_names: z.boolean().default(true),
   hidden_variants: z.array(z.string()).default([]),
 });
 export type TaskCheck = z.infer<typeof TaskCheckSchema>;

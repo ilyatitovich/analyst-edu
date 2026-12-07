@@ -30,6 +30,7 @@ const ContentTaskYamlSchema = z.object({
     mode: z.enum(['resultset', 'scalar', 'rubric']),
     order_sensitive: z.boolean().default(false),
     float_epsilon: z.number().positive().default(0.01),
+    match_column_names: z.boolean().default(true),
     hidden_variants: z.array(z.string()).default([]),
   }),
 });

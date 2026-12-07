@@ -137,10 +137,11 @@ model Task {
   theoryRefs     String[]  @default([])
   dialects       Dialect[]
   solutions      Json      @default("{}")
-  checkMode      CheckMode @default(resultset)
-  orderSensitive Boolean   @default(false)
-  floatEpsilon   Float     @default(0.01)
-  hiddenVariants String[]  @default([])
+  checkMode         CheckMode @default(resultset)
+  orderSensitive    Boolean   @default(false)
+  floatEpsilon      Float     @default(0.01)
+  matchColumnNames  Boolean   @default(true)
+  hiddenVariants    String[]  @default([])
   skillId        String
   skill          Skill     @relation(fields: [skillId], references: [id], onDelete: Cascade)
   datasetId      String

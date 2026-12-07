@@ -19,6 +19,7 @@ const baseCheck: TaskCheck = {
   mode: 'resultset',
   order_sensitive: false,
   float_epsilon: 0.01,
+  match_column_names: true,
   hidden_variants: ['ecommerce_v2'],
 };
 

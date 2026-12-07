@@ -27,5 +27,6 @@ test('TaskSchema accepts a valid kata', () => {
 
   assert.equal(task.id, 'sql-group-by-007');
   assert.equal(task.kind, 'kata');
+  assert.equal(task.check.match_column_names, true);
   assert.deepEqual(task.dialects, ['postgres', 'clickhouse']);
 });

@@ -80,6 +80,7 @@ describe.skipIf(!sandboxesUp)('CheckerService (integration)', () => {
         mode: 'scalar',
         order_sensitive: false,
         float_epsilon: 0.01,
+        match_column_names: true,
         hidden_variants: ['ecommerce_v2'],
       },
     });

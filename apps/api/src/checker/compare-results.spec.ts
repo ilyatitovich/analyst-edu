@@ -33,12 +33,12 @@ describe('cellsEqual', () => {
 });
 
 describe('compareResults', () => {
-  it('passes when results match ignoring column aliases and order', () => {
+  it('passes when results match ignoring order (column names required by default)', () => {
     const expected = result(['category', 'revenue'], [
       ['Books', 10.0],
       ['Toys', 5.5],
     ]);
-    const actual = result(['cat', 'rev'], [
+    const actual = result(['category', 'revenue'], [
       ['Toys', 5.5001],
       ['Books', 10],
     ]);
@@ -46,6 +46,26 @@ describe('compareResults', () => {
     const outcome = compareResults(expected, actual, {
       orderSensitive: false,
       floatEpsilon: 0.01,
+    });
+
+    expect(outcome.passed).toBe(true);
+  });
+
+  it('fails when column aliases differ', () => {
+    const expected = result(['n'], [[42]]);
+    const actual = result(['count'], [[42]]);
+    const outcome = compareResults(expected, actual);
+
+    expect(outcome.passed).toBe(false);
+    expect(outcome.diff.message).toBe('Column name mismatch');
+    expect(outcome.diff.wrongColumns[0]).toMatch(/expected "n"/);
+  });
+
+  it('can ignore column aliases when matchColumnNames is false', () => {
+    const expected = result(['n'], [[42]]);
+    const actual = result(['count'], [[42]]);
+    const outcome = compareResults(expected, actual, {
+      matchColumnNames: false,
     });
 
     expect(outcome.passed).toBe(true);
@@ -97,7 +117,20 @@ describe('compareResults', () => {
       compareWithTaskCheck(expected, actual, {
         order_sensitive: false,
         float_epsilon: 0.01,
+        match_column_names: true,
       }).passed,
     ).toBe(true);
+  });
+
+  it('enforces match_column_names from TaskCheck', () => {
+    const expected = result(['n'], [[1]]);
+    const actual = result(['count'], [[1]]);
+    expect(
+      compareWithTaskCheck(expected, actual, {
+        order_sensitive: false,
+        float_epsilon: 0.01,
+        match_column_names: true,
+      }).passed,
+    ).toBe(false);
   });
 });

@@ -52,6 +52,7 @@ export interface PublicTaskDetail {
     mode: string;
     order_sensitive: boolean;
     float_epsilon: number;
+    match_column_names: boolean;
     hidden_variants: string[];
   };
 }
@@ -184,6 +185,7 @@ export class CurriculumService {
         mode: task.checkMode,
         order_sensitive: task.orderSensitive,
         float_epsilon: task.floatEpsilon,
+        match_column_names: task.matchColumnNames,
         hidden_variants: task.hiddenVariants,
       },
     };
