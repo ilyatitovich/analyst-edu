@@ -1,0 +1,21 @@
+id: sql-dates-timeseries-009
+skill: dates-timeseries
+kind: kata
+difficulty: 3
+dataset: ecommerce
+dialects: [postgres, clickhouse]
+title: "Daily cancelled orders with a date spine"
+prompt: ./prompt.md
+theory_refs: [dates-timeseries/date-spine]
+hints:
+  - "Build every calendar day in Q4 2025 first (92 days), then LEFT JOIN the daily counts"
+  - "Postgres: generate_series. ClickHouse: toDate('2025-10-01') + arrayJoin(range(92))"
+  - "Days with no cancelled orders must still appear with cancelled_orders = 0"
+solution:
+  postgres: ./solution.pg.sql
+  clickhouse: ./solution.ch.sql
+check:
+  mode: resultset
+  order_sensitive: false
+  float_epsilon: 0.01
+  hidden_variants: [ecommerce_v2]

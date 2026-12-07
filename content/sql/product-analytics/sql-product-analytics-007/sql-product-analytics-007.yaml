@@ -1,0 +1,21 @@
+id: sql-product-analytics-007
+skill: product-analytics
+kind: kata
+difficulty: 3
+dataset: saas
+dialects: [postgres, clickhouse]
+title: "Logo churn rate"
+prompt: ./prompt.md
+theory_refs: [product-analytics/churn]
+hints:
+  - "Count distinct account_id values, not subscription rows"
+  - "logo_churn_rate_pct = 100 * churned_accounts / accounts_with_any_subscription"
+  - "Round to 2 decimal places"
+solution:
+  postgres: ./solution.pg.sql
+  clickhouse: ./solution.ch.sql
+check:
+  mode: resultset
+  order_sensitive: false
+  float_epsilon: 0.02
+  hidden_variants: [saas_v2]

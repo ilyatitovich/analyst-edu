@@ -84,3 +84,14 @@ countIf(signup_at >= '2025-11-01' AND signup_at < '2025-12-01') AS nov_n
 Percent change is `100 * (current - previous) / previous`. Guard the denominator with `NULLIF(previous, 0)`.
 
 **ClickHouse gotcha:** `count()` returns an *unsigned* integer. `dec_n - nov_n` wraps around to a giant number when the result would be negative — cast with `toInt64(...)` first.
+
+## date-spine
+
+A `GROUP BY day` series **skips** days with no events. Charts and period averages usually need those days as zeros.
+
+1. Build every calendar day in the range (`generate_series` in Postgres; `toDate(start) + arrayJoin(range(n))` in ClickHouse).
+2. Aggregate the fact table by day.
+3. `LEFT JOIN` the counts onto the calendar and `COALESCE(..., 0)`.
+
+Finding gap days is the same calendar with `NOT IN` / anti-join instead of coalescing to zero.
+

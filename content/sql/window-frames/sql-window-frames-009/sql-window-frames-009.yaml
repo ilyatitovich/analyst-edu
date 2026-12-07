@@ -1,0 +1,21 @@
+id: sql-window-frames-009
+skill: window-frames
+kind: kata
+difficulty: 4
+dataset: ecommerce
+dialects: [postgres, clickhouse]
+title: "Most and least expensive item per category"
+prompt: ./prompt.md
+theory_refs: [window-frames/first-last-value]
+hints:
+  - "ORDER BY price DESC, item_id so ties are stable"
+  - "FIRST_VALUE is the top of that order (most expensive)"
+  - "LAST_VALUE needs ROWS BETWEEN UNBOUNDED PRECEDING AND UNBOUNDED FOLLOWING — the default frame stops at the current row"
+solution:
+  postgres: ./solution.pg.sql
+  clickhouse: ./solution.ch.sql
+check:
+  mode: resultset
+  order_sensitive: false
+  float_epsilon: 0.01
+  hidden_variants: [ecommerce_v2]

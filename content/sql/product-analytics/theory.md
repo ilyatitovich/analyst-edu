@@ -81,3 +81,34 @@ Conversion = users who did the action / users who could have. Always report the 
 | Is "active" the same everywhere? | One definition per metric |
 | Distinct users or events? | `count(DISTINCT user_id)` for people |
 | Are funnel steps nested? | Subset each step on the previous one |
+
+## arpu
+
+ARPU (average revenue per user) needs an explicit population. A common ecommerce definition is:
+
+```text
+completed revenue / distinct users who could have converted
+```
+
+In these katas the denominator is distinct session users. Always name the denominator ("per session user", "per registered user") — different teams mean different things by "user".
+
+## ltv
+
+Cohort LTV averages revenue **per member of a signup cohort**, including users who never paid (revenue 0). Dropping zeros inflates LTV.
+
+1. Define the cohort (`signup_at` window).
+2. Sum completed revenue per user.
+3. `AVG` over the cohort with a `LEFT JOIN` so non-buyers stay.
+
+Early LTV is not final LTV; say which window of purchases you included.
+
+## churn
+
+Logo churn counts **accounts**, not seats or dollars:
+
+```text
+churned accounts / accounts that ever subscribed
+```
+
+An account is churned if it has a churned subscription row. Revenue churn (lost MRR) is a different metric — do not mix the two in one number.
+

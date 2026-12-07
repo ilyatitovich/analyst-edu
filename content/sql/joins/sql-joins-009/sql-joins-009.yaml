@@ -1,0 +1,20 @@
+id: sql-joins-009
+skill: joins
+kind: kata
+difficulty: 2
+dataset: interview
+dialects: [postgres]
+title: "Employees with their manager names"
+prompt: ./prompt.md
+theory_refs: [joins/self-join]
+hints:
+  - "Join employees to itself: one alias for the employee, one for the manager"
+  - "Match e.manager_id = m.emp_id"
+  - "Employees with a NULL manager_id (top of the tree) are excluded by an inner join"
+solution:
+  postgres: ./solution.pg.sql
+check:
+  mode: resultset
+  order_sensitive: false
+  float_epsilon: 0.01
+  hidden_variants: [interview_v2]

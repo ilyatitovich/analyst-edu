@@ -45,3 +45,16 @@ GROUP BY u.country;
 ```
 
 Joins are covered in depth in the next skill; here you only need the inner `JOIN ... ON` form.
+
+## grouping-sets
+
+`ROLLUP`, `CUBE`, and `GROUPING SETS` compute several group levels in one pass.
+
+```sql
+SELECT COALESCE(category, '(all)') AS category, count(*) AS n
+FROM items
+GROUP BY ROLLUP (category);
+```
+
+`ROLLUP (a, b)` yields `(a,b)`, `(a)`, and `()`. Super-aggregate rows have `NULL` in the rolled-up columns in Postgres — label them with `COALESCE` or `GROUPING(column)`. ClickHouse often uses an empty string instead of `NULL` for the rolled-up key; label with `if(empty(category), '(all)', category)` in an outer select.
+

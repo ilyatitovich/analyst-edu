@@ -1,0 +1,21 @@
+id: sql-product-analytics-005
+skill: product-analytics
+kind: kata
+difficulty: 3
+dataset: ecommerce
+dialects: [postgres, clickhouse]
+title: "ARPU from completed revenue"
+prompt: ./prompt.md
+theory_refs: [product-analytics/arpu]
+hints:
+  - "Numerator = sum of quantity * unit_price for completed orders only"
+  - "Denominator = distinct users who have at least one session (any time)"
+  - "Guard division with NULLIF so a zero denominator becomes NULL instead of an error"
+solution:
+  postgres: ./solution.pg.sql
+  clickhouse: ./solution.ch.sql
+check:
+  mode: resultset
+  order_sensitive: false
+  float_epsilon: 0.02
+  hidden_variants: [ecommerce_v2]

@@ -72,3 +72,13 @@ Putting `s.status = 'active'` in `WHERE` after a `LEFT JOIN` silently turns it i
 ## Self-joins
 
 Join a table to itself using two aliases (for example, rows paired with other rows in the same table). Later skills use this for hierarchies and comparisons.
+
+```sql
+-- Employee + manager name (self-join)
+SELECT e.emp_id, e.name AS employee_name, m.name AS manager_name
+FROM employees e
+JOIN employees m ON e.manager_id = m.emp_id;
+```
+
+Use two aliases for the same table. An inner join drops rows with a NULL `manager_id` (roots of the tree). For "employees who earn more than their manager", compare `e.salary` to `m.salary` after the same join.
+

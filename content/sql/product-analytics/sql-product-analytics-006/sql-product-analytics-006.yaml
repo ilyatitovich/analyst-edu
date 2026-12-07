@@ -1,0 +1,21 @@
+id: sql-product-analytics-006
+skill: product-analytics
+kind: kata
+difficulty: 4
+dataset: ecommerce
+dialects: [postgres, clickhouse]
+title: "Cohort LTV for H1 2025 signups"
+prompt: ./prompt.md
+theory_refs: [product-analytics/ltv]
+hints:
+  - "Cohort = users with signup_at in [2025-01-01, 2025-07-01)"
+  - "Sum completed revenue only for those users, then divide by the cohort size (users with $0 revenue still count)"
+  - "LEFT JOIN cohort users to completed order revenue so zeros stay in the average"
+solution:
+  postgres: ./solution.pg.sql
+  clickhouse: ./solution.ch.sql
+check:
+  mode: resultset
+  order_sensitive: false
+  float_epsilon: 0.02
+  hidden_variants: [ecommerce_v2]

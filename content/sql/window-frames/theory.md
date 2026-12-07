@@ -51,6 +51,28 @@ AVG(x) OVER (
 
 Aggregate to one row per period (a CTE) **before** applying the window, so the window runs over the daily series and not over raw events.
 
+
+## first-last-value
+
+`FIRST_VALUE(x)` / `LAST_VALUE(x)` return a column from the first / last row of the window frame.
+
+```sql
+FIRST_VALUE(name) OVER (
+  PARTITION BY category
+  ORDER BY price DESC, item_id
+)
+```
+
+**Trap:** with `ORDER BY`, the default frame is `RANGE BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW`. `LAST_VALUE` then returns the *current* row, not the last row of the partition. Expand the frame:
+
+```sql
+LAST_VALUE(name) OVER (
+  PARTITION BY category
+  ORDER BY price DESC, item_id
+  ROWS BETWEEN UNBOUNDED PRECEDING AND UNBOUNDED FOLLOWING
+)
+```
+
 ## Dialect notes
 
 | Topic | PostgreSQL | ClickHouse 24.8 |

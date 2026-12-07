@@ -1,0 +1,21 @@
+id: sql-group-by-011
+skill: group-by
+kind: kata
+difficulty: 4
+dataset: ecommerce
+dialects: [postgres, clickhouse]
+title: "Order lines by category with ROLLUP"
+prompt: ./prompt.md
+theory_refs: [group-by/grouping-sets]
+hints:
+  - "GROUP BY ROLLUP(category) adds a super-aggregate row where category is NULL"
+  - "Wrap the category with COALESCE(..., '(all)') so the total row is labelled"
+  - "Count order_items rows, not distinct orders"
+solution:
+  postgres: ./solution.pg.sql
+  clickhouse: ./solution.ch.sql
+check:
+  mode: resultset
+  order_sensitive: false
+  float_epsilon: 0.01
+  hidden_variants: [ecommerce_v2]
