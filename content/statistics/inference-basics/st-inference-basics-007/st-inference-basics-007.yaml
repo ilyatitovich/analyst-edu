@@ -1,0 +1,23 @@
+id: st-inference-basics-007
+skill: inference-basics
+kind: quiz
+difficulty: 3
+title: "Standard error: next step"
+prompt: ./prompt.md
+roles: []
+competencies:
+  - statistics
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Assess the nonresponse mechanism and who is absent.
+    - id: b
+      text: Divide the sample standard deviation by the square root of the sample size.
+    - id: c
+      text: Compare its interval against a meaningful decision threshold.
+  correct:
+    - b
+  explanation: ./explanation.md
+check:
+  mode: choice

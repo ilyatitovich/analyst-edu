@@ -1,0 +1,23 @@
+id: st-inference-basics-016
+skill: inference-basics
+kind: quiz
+difficulty: 4
+title: "Paired design: when to use it"
+prompt: ./prompt.md
+roles: []
+competencies:
+  - statistics
+quiz:
+  type: single
+  options:
+    - id: a
+      text: A huge sample detects an exceptionally small improvement.
+    - id: b
+      text: The same accounts provide before and after measures.
+    - id: c
+      text: An estimate uses the mean of independent observations.
+  correct:
+    - b
+  explanation: ./explanation.md
+check:
+  mode: choice

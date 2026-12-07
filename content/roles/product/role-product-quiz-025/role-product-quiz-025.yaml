@@ -1,0 +1,24 @@
+id: role-product-quiz-025
+skill: role-product
+kind: quiz
+difficulty: 1
+title: "Feedback selection: when to use it"
+prompt: ./prompt.md
+roles:
+  - product
+competencies:
+  - product-sense
+quiz:
+  type: single
+  options:
+    - id: a
+      text: A conversion drop starts exactly with a tracking release.
+    - id: b
+      text: A travel product is naturally used once a quarter.
+    - id: c
+      text: Only highly engaged users answered the redesign survey.
+  correct:
+    - c
+  explanation: ./explanation.md
+check:
+  mode: choice

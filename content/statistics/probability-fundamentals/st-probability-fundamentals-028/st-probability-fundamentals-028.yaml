@@ -1,0 +1,23 @@
+id: st-probability-fundamentals-028
+skill: probability-fundamentals
+kind: quiz
+difficulty: 4
+title: "Sample unit: explain the decision"
+prompt: ./prompt.md
+roles: []
+competencies:
+  - statistics
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Pooling counts gives more influence to larger denominators.
+    - id: b
+      text: Independence makes their covariance zero.
+    - id: c
+      text: Frequent visitors are overrepresented in a session sample.
+  correct:
+    - c
+  explanation: ./explanation.md
+check:
+  mode: choice

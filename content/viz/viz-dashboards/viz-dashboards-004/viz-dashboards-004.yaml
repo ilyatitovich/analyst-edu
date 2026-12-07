@@ -1,0 +1,23 @@
+id: viz-dashboards-004
+skill: viz-dashboards
+kind: quiz
+difficulty: 4
+title: "Stale feed: when to use it"
+prompt: ./prompt.md
+roles: []
+competencies:
+  - visualization
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Operators need to decide which backlog to handle first.
+    - id: b
+      text: Executives want a concise headline and analysts need context for anomalies.
+    - id: c
+      text: Yesterday’s import failed but a KPI still looks plausible.
+  correct:
+    - c
+  explanation: ./explanation.md
+check:
+  mode: choice

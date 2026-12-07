@@ -1,0 +1,24 @@
+id: role-data-quiz-005
+skill: role-data
+kind: quiz
+difficulty: 1
+title: "Schema drift: next step"
+prompt: ./prompt.md
+roles:
+  - data
+competencies:
+  - data-quality
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Check expected partitions individually.
+    - id: b
+      text: Validate units and version the data contract.
+    - id: c
+      text: Identify its downstream consumers and transformations.
+  correct:
+    - b
+  explanation: ./explanation.md
+check:
+  mode: choice

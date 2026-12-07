@@ -1,0 +1,23 @@
+id: st-probability-fundamentals-025
+skill: probability-fundamentals
+kind: quiz
+difficulty: 1
+title: "Expected revenue: explain the decision"
+prompt: ./prompt.md
+roles: []
+competencies:
+  - statistics
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Positive predictive value depends on how frequent fraud is before testing.
+    - id: b
+      text: A few extreme durations can pull the mean away from a typical session.
+    - id: c
+      text: Expectation is an average over the outcome distribution.
+  correct:
+    - c
+  explanation: ./explanation.md
+check:
+  mode: choice

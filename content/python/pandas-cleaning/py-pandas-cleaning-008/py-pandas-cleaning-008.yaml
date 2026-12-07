@@ -1,0 +1,22 @@
+id: py-pandas-cleaning-008
+skill: pandas-cleaning
+kind: kata
+difficulty: 4
+title: "Deduplicate pairs: salary_history"
+prompt: ./prompt.md
+runtime: python
+dataset: interview
+roles: []
+competencies:
+  - python
+hints:
+  - Decide whether missing values should be dropped or treated as a group.
+check:
+  mode: variable
+  expected_variable: result
+  float_epsilon: 0.01
+  hidden_variants:
+    - interview_v2
+solution:
+  python: ./solution.py
+answer: ./answers.json

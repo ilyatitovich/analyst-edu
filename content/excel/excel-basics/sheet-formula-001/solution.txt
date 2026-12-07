@@ -1,0 +1,1 @@
+=AVERAGE(B2:B5)

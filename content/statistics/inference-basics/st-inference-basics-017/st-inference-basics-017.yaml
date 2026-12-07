@@ -1,0 +1,23 @@
+id: st-inference-basics-017
+skill: inference-basics
+kind: quiz
+difficulty: 1
+title: "Standard error: when to use it"
+prompt: ./prompt.md
+roles: []
+competencies:
+  - statistics
+quiz:
+  type: single
+  options:
+    - id: a
+      text: A huge sample detects an exceptionally small improvement.
+    - id: b
+      text: Survey response depends on the outcome even after a huge sample is collected.
+    - id: c
+      text: An estimate uses the mean of independent observations.
+  correct:
+    - c
+  explanation: ./explanation.md
+check:
+  mode: choice

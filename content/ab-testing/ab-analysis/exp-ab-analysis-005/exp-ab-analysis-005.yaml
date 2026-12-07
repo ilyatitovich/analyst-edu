@@ -1,0 +1,23 @@
+id: exp-ab-analysis-005
+skill: ab-analysis
+kind: quiz
+difficulty: 1
+title: "Absolute effect: next step"
+prompt: ./prompt.md
+roles: []
+competencies:
+  - experimentation
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Report one percentage point of absolute lift.
+    - id: b
+      text: Report a 25% relative increase.
+    - id: c
+      text: Treat it as exploratory and validate in fresh data.
+  correct:
+    - a
+  explanation: ./explanation.md
+check:
+  mode: choice

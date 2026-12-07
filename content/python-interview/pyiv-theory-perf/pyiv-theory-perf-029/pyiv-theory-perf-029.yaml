@@ -1,0 +1,24 @@
+id: pyiv-theory-perf-029
+skill: pyiv-theory-perf
+kind: quiz
+difficulty: 1
+title: "Vector arithmetic: explain the decision"
+prompt: ./prompt.md
+runtime: python
+roles: []
+competencies:
+  - python
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Array operations avoid per-row Python callbacks.
+    - id: b
+      text: Repeated rebuilding copies earlier rows unnecessarily.
+    - id: c
+      text: Repeated matches on both sides multiply matching pairs.
+  correct:
+    - a
+  explanation: ./explanation.md
+check:
+  mode: choice

@@ -1,0 +1,23 @@
+id: exp-ab-design-012
+skill: ab-design
+kind: quiz
+difficulty: 4
+title: "Guardrail: when to use it"
+prompt: ./prompt.md
+roles: []
+competencies:
+  - experimentation
+quiz:
+  type: single
+  options:
+    - id: a
+      text: A redesign may show a temporary curiosity spike.
+    - id: b
+      text: A faster checkout might increase errors.
+    - id: c
+      text: Returning users might see different experiences on each visit.
+  correct:
+    - b
+  explanation: ./explanation.md
+check:
+  mode: choice

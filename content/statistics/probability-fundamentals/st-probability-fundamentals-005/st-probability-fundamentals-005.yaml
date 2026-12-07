@@ -1,0 +1,23 @@
+id: st-probability-fundamentals-005
+skill: probability-fundamentals
+kind: quiz
+difficulty: 1
+title: "Expected revenue: next step"
+prompt: ./prompt.md
+roles: []
+competencies:
+  - statistics
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Sum each revenue weighted by its probability.
+    - id: b
+      text: Combine sensitivity, false-positive rate and prevalence.
+    - id: c
+      text: Describe typical duration with a median and report the upper tail separately.
+  correct:
+    - a
+  explanation: ./explanation.md
+check:
+  mode: choice

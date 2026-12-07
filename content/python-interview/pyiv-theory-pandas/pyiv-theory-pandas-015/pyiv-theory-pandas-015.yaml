@@ -1,0 +1,24 @@
+id: pyiv-theory-pandas-015
+skill: pyiv-theory-pandas
+kind: quiz
+difficulty: 3
+title: "Count all rows: when to use it"
+prompt: ./prompt.md
+runtime: python
+roles: []
+competencies:
+  - python
+quiz:
+  type: single
+  options:
+    - id: a
+      text: You need the number of measured amounts per group.
+    - id: b
+      text: Each record needs its department average without changing the row count.
+    - id: c
+      text: You need group sizes including rows whose amount is missing.
+  correct:
+    - c
+  explanation: ./explanation.md
+check:
+  mode: choice

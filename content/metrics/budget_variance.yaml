@@ -1,0 +1,18 @@
+slug: budget_variance
+title: Expense budget variance
+domain: finance
+dataset: finance
+roles:
+  - financial
+  - bi
+definition: Signed difference between actual and budgeted expense; positive means overspend.
+formula: actual expense − budgeted expense
+interpretation: Use expense budget variance to compare like periods or populations under the same definition.
+pitfalls:
+  - Match the reporting period, accounting basis and currency before comparing values.
+tags:
+  - finance
+parent: operating_margin
+interview_questions:
+  - How would you calculate expense budget variance for a single reporting period?
+  - Which timing or classification change could move this metric without changing operating performance?

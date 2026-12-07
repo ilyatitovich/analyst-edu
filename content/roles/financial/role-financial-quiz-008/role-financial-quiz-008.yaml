@@ -1,0 +1,24 @@
+id: role-financial-quiz-008
+skill: role-financial
+kind: quiz
+difficulty: 4
+title: "Balance check: next step"
+prompt: ./prompt.md
+roles:
+  - financial
+competencies:
+  - financial-analysis
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Review near-term cash and obligations by maturity.
+    - id: b
+      text: Compare discounted cash flows using consistent assumptions.
+    - id: c
+      text: Reconcile debits and credits by posting batch.
+  correct:
+    - c
+  explanation: ./explanation.md
+check:
+  mode: choice

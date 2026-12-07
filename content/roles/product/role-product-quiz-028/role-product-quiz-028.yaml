@@ -1,0 +1,24 @@
+id: role-product-quiz-028
+skill: role-product
+kind: quiz
+difficulty: 4
+title: "Rollout decision: when to use it"
+prompt: ./prompt.md
+roles:
+  - product
+competencies:
+  - product-sense
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Signup volume is stable but fewer people see product value.
+    - id: b
+      text: The latest weekly cohort has zero week-four returns.
+    - id: c
+      text: A feature lifts conversion but the interval includes meaningful harm.
+  correct:
+    - c
+  explanation: ./explanation.md
+check:
+  mode: choice

@@ -1,0 +1,18 @@
+slug: seat_activation
+title: Seat activation rate
+domain: product
+dataset: saas
+roles:
+  - product
+  - bi
+definition: Fraction of provisioned seats whose users have completed activation.
+formula: activated seats / provisioned seats
+interpretation: Use seat activation rate to compare like periods or populations under the same definition.
+pitfalls:
+  - Define eligibility and observation windows before comparing cohorts.
+tags:
+  - product
+parent: user_retention
+interview_questions:
+  - How would you calculate seat activation rate for a single reporting period?
+  - How would you distinguish a change in user mix from a change in user behavior?

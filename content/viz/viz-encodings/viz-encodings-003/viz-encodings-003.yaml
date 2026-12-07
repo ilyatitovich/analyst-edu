@@ -1,0 +1,23 @@
+id: viz-encodings-003
+skill: viz-encodings
+kind: quiz
+difficulty: 3
+title: "Redundant labels: next step"
+prompt: ./prompt.md
+roles: []
+competencies:
+  - visualization
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Add labels or distinct shapes in addition to hue.
+    - id: b
+      text: Use a sequential light-to-dark scale.
+    - id: c
+      text: Use a diverging palette centered at zero.
+  correct:
+    - a
+  explanation: ./explanation.md
+check:
+  mode: choice

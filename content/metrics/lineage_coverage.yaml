@@ -1,0 +1,18 @@
+slug: lineage_coverage
+title: Lineage coverage
+domain: data_quality
+dataset: saas
+roles:
+  - data
+  - bi
+definition: Fraction of critical columns traceable to an identified source.
+formula: traced critical columns / critical columns
+interpretation: Use lineage coverage to compare like periods or populations under the same definition.
+pitfalls:
+  - State the evaluation grain and coverage; unchecked records cannot be assumed valid.
+tags:
+  - data_quality
+parent: pipeline_reliability
+interview_questions:
+  - How would you calculate lineage coverage for a single reporting period?
+  - Could one missing partition make this measure look better? How would you detect that?

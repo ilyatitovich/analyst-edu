@@ -1,0 +1,22 @@
+id: py-pandas-basics-004
+skill: pandas-basics
+kind: kata
+difficulty: 4
+title: "Upper tail: items"
+prompt: ./prompt.md
+runtime: python
+dataset: ecommerce
+roles: []
+competencies:
+  - python
+hints:
+  - Inspect the grain and column types before applying a mask. Use nunique for entities and count for nonmissing observations.
+check:
+  mode: variable
+  expected_variable: result
+  float_epsilon: 0.01
+  hidden_variants:
+    - ecommerce_v2
+solution:
+  python: ./solution.py
+answer: ./answers.json

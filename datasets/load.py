@@ -45,17 +45,30 @@ TABLES: dict[str, list[str]] = {
         "follows",
         "events",
     ],
+    "marketing": ["campaigns", "ad_spend", "touchpoints", "conversions"],
+    "finance": [
+        "accounts",
+        "cost_centres",
+        "gl_entries",
+        "budgets",
+        "monthly_revenue",
+    ],
 }
 
 VARIANT_DOMAIN = {
     "ecommerce": "ecommerce",
     "ecommerce_v2": "ecommerce",
+    "ecommerce_incident": "ecommerce",
     "saas": "saas",
     "saas_v2": "saas",
     "mobile_game": "mobile_game",
     "mobile_game_v2": "mobile_game",
     "interview": "interview",
     "interview_v2": "interview",
+    "marketing": "marketing",
+    "marketing_v2": "marketing",
+    "finance": "finance",
+    "finance_v2": "finance",
 }
 
 BOOL_COLUMNS = {

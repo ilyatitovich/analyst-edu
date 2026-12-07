@@ -1,0 +1,24 @@
+id: role-marketing-quiz-032
+skill: role-marketing
+kind: quiz
+difficulty: 4
+title: "Reach: explain the decision"
+prompt: ./prompt.md
+roles:
+  - marketing
+competencies:
+  - marketing-analytics
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Revenue return ignores the costs of fulfilling and reversing sales.
+    - id: b
+      text: Impressions combine audience size with repeated delivery.
+    - id: c
+      text: Average performance does not capture saturation at the margin.
+  correct:
+    - b
+  explanation: ./explanation.md
+check:
+  mode: choice

@@ -1,0 +1,24 @@
+id: role-bi-quiz-013
+skill: role-bi
+kind: quiz
+difficulty: 1
+title: "Accessibility: next step"
+prompt: ./prompt.md
+roles:
+  - bi
+competencies:
+  - business-intelligence
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Add text or shape labels to state indicators.
+    - id: b
+      text: Invalidate affected aggregates after corrected data arrives.
+    - id: c
+      text: Write the inclusion, timing and currency rules once.
+  correct:
+    - a
+  explanation: ./explanation.md
+check:
+  mode: choice

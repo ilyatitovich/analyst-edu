@@ -1,0 +1,24 @@
+id: role-bi-quiz-031
+skill: role-bi
+kind: quiz
+difficulty: 3
+title: "Snapshot stock: explain the decision"
+prompt: ./prompt.md
+roles:
+  - bi
+competencies:
+  - business-intelligence
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Adding stock balances over time is not a valid flow.
+    - id: b
+      text: Current attributes can rewrite historical group membership.
+    - id: c
+      text: A successful render is not evidence that current data arrived.
+  correct:
+    - a
+  explanation: ./explanation.md
+check:
+  mode: choice

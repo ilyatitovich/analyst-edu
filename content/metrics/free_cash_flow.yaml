@@ -1,0 +1,17 @@
+slug: free_cash_flow
+title: Free cash flow
+domain: finance
+dataset: finance
+roles:
+  - financial
+definition: Operating cash available after capital expenditure in the period.
+formula: cash from operations − capital expenditures
+interpretation: Use free cash flow to compare like periods or populations under the same definition.
+pitfalls:
+  - Match the reporting period, accounting basis and currency before comparing values.
+tags:
+  - finance
+parent: cash_conversion_cycle
+interview_questions:
+  - How would you calculate free cash flow for a single reporting period?
+  - Which timing or classification change could move this metric without changing operating performance?

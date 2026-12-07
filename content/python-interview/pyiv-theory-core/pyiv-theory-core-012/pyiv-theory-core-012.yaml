@@ -1,0 +1,24 @@
+id: pyiv-theory-core-012
+skill: pyiv-theory-core
+kind: quiz
+difficulty: 4
+title: "Strict sequence lengths: next step"
+prompt: ./prompt.md
+runtime: python
+roles: []
+competencies:
+  - python
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Use zip(left, right, strict=True).
+    - id: b
+      text: Build a set of IDs.
+    - id: c
+      text: Use list(dict.fromkeys(channels)).
+  correct:
+    - a
+  explanation: ./explanation.md
+check:
+  mode: choice

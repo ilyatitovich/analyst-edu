@@ -1,0 +1,24 @@
+id: pyiv-theory-core-023
+skill: pyiv-theory-core
+kind: quiz
+difficulty: 3
+title: "Boolean zeros: when to use it"
+prompt: ./prompt.md
+runtime: python
+roles: []
+competencies:
+  - python
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Paired columns must fail loudly when their lengths differ.
+    - id: b
+      text: An export contains repeated user IDs; only membership matters.
+    - id: c
+      text: A filter must keep zero revenue but omit None.
+  correct:
+    - c
+  explanation: ./explanation.md
+check:
+  mode: choice

@@ -1,0 +1,23 @@
+id: st-inference-basics-018
+skill: inference-basics
+kind: quiz
+difficulty: 2
+title: "Practical relevance: when to use it"
+prompt: ./prompt.md
+roles: []
+competencies:
+  - statistics
+quiz:
+  type: single
+  options:
+    - id: a
+      text: A huge sample detects an exceptionally small improvement.
+    - id: b
+      text: Survey response depends on the outcome even after a huge sample is collected.
+    - id: c
+      text: A nonlinear statistic has no convenient standard-error formula.
+  correct:
+    - a
+  explanation: ./explanation.md
+check:
+  mode: choice

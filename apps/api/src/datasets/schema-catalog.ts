@@ -169,6 +169,202 @@ const MOBILE_GAME_TABLES: SchemaTable[] = [
   },
 ];
 
+const INTERVIEW_TABLES: SchemaTable[] = [
+  {
+    name: 'departments',
+    columns: [
+      { name: 'dept_id', type: 'bigint' },
+      { name: 'name', type: 'text' },
+    ],
+  },
+  {
+    name: 'employees',
+    columns: [
+      { name: 'emp_id', type: 'bigint' },
+      { name: 'name', type: 'text' },
+      { name: 'dept_id', type: 'bigint' },
+      { name: 'manager_id', type: 'bigint' },
+      { name: 'salary', type: 'numeric' },
+      { name: 'hire_date', type: 'date' },
+    ],
+  },
+  {
+    name: 'salary_history',
+    columns: [
+      { name: 'emp_id', type: 'bigint' },
+      { name: 'salary', type: 'numeric' },
+      { name: 'valid_from', type: 'date' },
+      { name: 'valid_to', type: 'date' },
+    ],
+  },
+  {
+    name: 'logins',
+    columns: [
+      { name: 'login_id', type: 'bigint' },
+      { name: 'emp_id', type: 'bigint' },
+      { name: 'login_date', type: 'date' },
+    ],
+  },
+  {
+    name: 'transactions',
+    columns: [
+      { name: 'txn_id', type: 'bigint' },
+      { name: 'emp_id', type: 'bigint' },
+      { name: 'amount', type: 'numeric' },
+      { name: 'txn_date', type: 'date' },
+    ],
+  },
+  {
+    name: 'customers',
+    columns: [
+      { name: 'customer_id', type: 'bigint' },
+      { name: 'name', type: 'text' },
+    ],
+  },
+  {
+    name: 'products',
+    columns: [
+      { name: 'product_id', type: 'bigint' },
+      { name: 'name', type: 'text' },
+      { name: 'category', type: 'text' },
+      { name: 'price', type: 'numeric' },
+    ],
+  },
+  {
+    name: 'sales',
+    columns: [
+      { name: 'sale_id', type: 'bigint' },
+      { name: 'customer_id', type: 'bigint' },
+      { name: 'product_id', type: 'bigint' },
+      { name: 'sold_at', type: 'timestamptz' },
+      { name: 'quantity', type: 'int' },
+    ],
+  },
+  {
+    name: 'scores',
+    columns: [
+      { name: 'student_id', type: 'bigint' },
+      { name: 'subject', type: 'text' },
+      { name: 'score', type: 'numeric' },
+    ],
+  },
+  {
+    name: 'follows',
+    columns: [
+      { name: 'follower_id', type: 'bigint' },
+      { name: 'followee_id', type: 'bigint' },
+    ],
+  },
+  {
+    name: 'events',
+    columns: [
+      { name: 'event_id', type: 'bigint' },
+      { name: 'user_id', type: 'bigint' },
+      { name: 'event_name', type: 'text' },
+      { name: 'event_at', type: 'timestamptz' },
+    ],
+  },
+];
+
+const MARKETING_TABLES: SchemaTable[] = [
+  {
+    name: 'campaigns',
+    columns: [
+      { name: 'campaign_id', type: 'bigint' },
+      { name: 'name', type: 'text' },
+      { name: 'channel', type: 'text' },
+      { name: 'start_date', type: 'date' },
+      { name: 'end_date', type: 'date' },
+      { name: 'objective', type: 'text' },
+    ],
+  },
+  {
+    name: 'ad_spend',
+    columns: [
+      { name: 'spend_id', type: 'bigint' },
+      { name: 'campaign_id', type: 'bigint' },
+      { name: 'spend_date', type: 'date' },
+      { name: 'channel', type: 'text' },
+      { name: 'spend_usd', type: 'numeric' },
+      { name: 'impressions', type: 'bigint' },
+      { name: 'clicks', type: 'bigint' },
+    ],
+  },
+  {
+    name: 'touchpoints',
+    columns: [
+      { name: 'touchpoint_id', type: 'bigint' },
+      { name: 'user_id', type: 'bigint' },
+      { name: 'campaign_id', type: 'bigint' },
+      { name: 'channel', type: 'text' },
+      { name: 'touched_at', type: 'timestamptz' },
+      { name: 'event_type', type: 'text' },
+    ],
+  },
+  {
+    name: 'conversions',
+    columns: [
+      { name: 'conversion_id', type: 'bigint' },
+      { name: 'user_id', type: 'bigint' },
+      { name: 'converted_at', type: 'timestamptz' },
+      { name: 'revenue_usd', type: 'numeric' },
+      { name: 'attribution_campaign_id', type: 'bigint' },
+    ],
+  },
+];
+
+const FINANCE_TABLES: SchemaTable[] = [
+  {
+    name: 'accounts',
+    columns: [
+      { name: 'account_id', type: 'bigint' },
+      { name: 'code', type: 'text' },
+      { name: 'name', type: 'text' },
+      { name: 'account_type', type: 'text' },
+      { name: 'parent_account_id', type: 'bigint' },
+    ],
+  },
+  {
+    name: 'cost_centres',
+    columns: [
+      { name: 'cost_centre_id', type: 'bigint' },
+      { name: 'name', type: 'text' },
+      { name: 'department', type: 'text' },
+    ],
+  },
+  {
+    name: 'gl_entries',
+    columns: [
+      { name: 'entry_id', type: 'bigint' },
+      { name: 'account_id', type: 'bigint' },
+      { name: 'cost_centre_id', type: 'bigint' },
+      { name: 'entry_date', type: 'date' },
+      { name: 'amount_usd', type: 'numeric' },
+      { name: 'memo', type: 'text' },
+    ],
+  },
+  {
+    name: 'budgets',
+    columns: [
+      { name: 'budget_id', type: 'bigint' },
+      { name: 'account_id', type: 'bigint' },
+      { name: 'cost_centre_id', type: 'bigint' },
+      { name: 'period_month', type: 'date' },
+      { name: 'budget_usd', type: 'numeric' },
+    ],
+  },
+  {
+    name: 'monthly_revenue',
+    columns: [
+      { name: 'month_id', type: 'bigint' },
+      { name: 'period_month', type: 'date' },
+      { name: 'segment', type: 'text' },
+      { name: 'revenue_usd', type: 'numeric' },
+      { name: 'cogs_usd', type: 'numeric' },
+    ],
+  },
+];
+
 export const DATASET_SCHEMAS: DatasetSchema[] = [
   {
     slug: 'ecommerce',
@@ -188,9 +384,29 @@ export const DATASET_SCHEMAS: DatasetSchema[] = [
     description: 'Installs, sessions, purchases, and A/B assignments.',
     tables: MOBILE_GAME_TABLES,
   },
+  {
+    slug: 'interview',
+    title: 'Interview HR / classic',
+    description: 'Employees, departments, logins, sales, and events.',
+    tables: INTERVIEW_TABLES,
+  },
+  {
+    slug: 'marketing',
+    title: 'Marketing attribution',
+    description: 'Campaigns, spend, touchpoints, and conversions.',
+    tables: MARKETING_TABLES,
+  },
+  {
+    slug: 'finance',
+    title: 'Finance / GL',
+    description: 'Accounts, journal entries, budgets, and monthly revenue.',
+    tables: FINANCE_TABLES,
+  },
 ];
 
 export function findDatasetSchema(slug: string): DatasetSchema | undefined {
-  const base = slug.replace(/_v\d+$/, '');
+  const base = slug
+    .replace(/_v\d+$/, '')
+    .replace(/_incident$/, '');
   return DATASET_SCHEMAS.find((d) => d.slug === base || d.slug === slug);
 }

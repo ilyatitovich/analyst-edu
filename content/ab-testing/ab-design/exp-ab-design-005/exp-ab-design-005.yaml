@@ -1,0 +1,23 @@
+id: exp-ab-design-005
+skill: ab-design
+kind: quiz
+difficulty: 1
+title: "Sticky allocation: next step"
+prompt: ./prompt.md
+roles: []
+competencies:
+  - experimentation
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Use stable user-level assignment.
+    - id: b
+      text: Plan a duration that covers repeat use and full weekly cycles.
+    - id: c
+      text: Define eligible entrants before the treatment is shown.
+  correct:
+    - a
+  explanation: ./explanation.md
+check:
+  mode: choice

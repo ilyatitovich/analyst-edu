@@ -1,0 +1,18 @@
+slug: trial_to_paid
+title: Trial-to-paid rate
+domain: product
+dataset: ecommerce
+roles:
+  - product
+  - marketing
+definition: Fraction of mature trial entrants starting a paid subscription within the conversion window.
+formula: converted trial entrants / eligible trial entrants
+interpretation: Use trial-to-paid rate to compare like periods or populations under the same definition.
+pitfalls:
+  - Define eligibility and observation windows before comparing cohorts.
+tags:
+  - product
+parent: onboarding_completion
+interview_questions:
+  - How would you calculate trial-to-paid rate for a single reporting period?
+  - How would you distinguish a change in user mix from a change in user behavior?

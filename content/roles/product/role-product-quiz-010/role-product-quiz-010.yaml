@@ -1,0 +1,24 @@
+id: role-product-quiz-010
+skill: role-product
+kind: quiz
+difficulty: 2
+title: "Opportunity sizing: next step"
+prompt: ./prompt.md
+roles:
+  - product
+competencies:
+  - product-sense
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Compare respondents with the eligible user population.
+    - id: b
+      text: Reconcile events against server-side completions.
+    - id: c
+      text: Combine affected reach with plausible incremental value.
+  correct:
+    - c
+  explanation: ./explanation.md
+check:
+  mode: choice

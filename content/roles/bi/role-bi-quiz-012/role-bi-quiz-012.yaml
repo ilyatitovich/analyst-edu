@@ -1,0 +1,24 @@
+id: role-bi-quiz-012
+skill: role-bi
+kind: quiz
+difficulty: 4
+title: "Totals reconciliation: next step"
+prompt: ./prompt.md
+roles:
+  - bi
+competencies:
+  - business-intelligence
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Add text or shape labels to state indicators.
+    - id: b
+      text: Invalidate affected aggregates after corrected data arrives.
+    - id: c
+      text: Reconcile by period and source category before changing visuals.
+  correct:
+    - c
+  explanation: ./explanation.md
+check:
+  mode: choice

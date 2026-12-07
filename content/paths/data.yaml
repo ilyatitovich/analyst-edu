@@ -1,0 +1,48 @@
+slug: data
+title: Data analyst
+description: Build the quantitative skills needed to make and defend data decisions.
+order: 3
+competencies:
+  - slug: data-quality
+    title: Data judgment
+    weight: 0.45
+  - slug: python
+    title: Python
+    weight: 0.3
+  - slug: statistics
+    title: Statistics
+    weight: 0.15
+  - slug: visualization
+    title: Visualization
+    weight: 0.1
+items:
+  - kind: skill
+    ref: pandas-groupby
+    title: Grouped summaries
+    competency: python
+    order: 1
+  - kind: skill
+    ref: inference-basics
+    title: Statistical inference
+    competency: statistics
+    order: 2
+  - kind: skill
+    ref: viz-dashboards
+    title: Dashboard design
+    competency: visualization
+    order: 3
+  - kind: skill
+    ref: role-data
+    title: Data analyst decisions
+    competency: data-quality
+    order: 4
+  - kind: task
+    ref: role-data-case-001
+    title: Applied case study
+    competency: data-quality
+    order: 5
+  - kind: task
+    ref: role-data-mock-001
+    title: Data analyst mock interview
+    competency: data-quality
+    order: 6

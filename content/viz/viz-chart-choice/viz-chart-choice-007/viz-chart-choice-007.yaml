@@ -1,0 +1,23 @@
+id: viz-chart-choice-007
+skill: viz-chart-choice
+kind: quiz
+difficulty: 3
+title: "Category comparison: explain the decision"
+prompt: ./prompt.md
+roles: []
+competencies:
+  - visualization
+quiz:
+  type: single
+  options:
+    - id: a
+      text: A fixed total isolates composition rather than total volume.
+    - id: b
+      text: Aligned length makes category magnitudes directly comparable.
+    - id: c
+      text: Paired quantitative observations expose association and outliers.
+  correct:
+    - b
+  explanation: ./explanation.md
+check:
+  mode: choice

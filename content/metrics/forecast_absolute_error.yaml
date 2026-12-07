@@ -1,0 +1,18 @@
+slug: forecast_absolute_error
+title: Mean absolute forecast error
+domain: finance
+dataset: finance
+roles:
+  - financial
+  - bi
+definition: Typical magnitude of a period-level forecasting miss in original units.
+formula: mean(abs(actual − forecast))
+interpretation: Use mean absolute forecast error to compare like periods or populations under the same definition.
+pitfalls:
+  - Match the reporting period, accounting basis and currency before comparing values.
+tags:
+  - finance
+parent: operating_margin
+interview_questions:
+  - How would you calculate mean absolute forecast error for a single reporting period?
+  - Which timing or classification change could move this metric without changing operating performance?

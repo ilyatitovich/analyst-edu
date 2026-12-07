@@ -1,0 +1,23 @@
+id: st-inference-basics-001
+skill: inference-basics
+kind: quiz
+difficulty: 1
+title: "Repeated measures: next step"
+prompt: ./prompt.md
+roles: []
+competencies:
+  - statistics
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Describe how extreme the result is under the null model.
+    - id: b
+      text: Resample users with their sessions kept together.
+    - id: c
+      text: Describe its long-run coverage over repeated samples under its assumptions.
+  correct:
+    - b
+  explanation: ./explanation.md
+check:
+  mode: choice

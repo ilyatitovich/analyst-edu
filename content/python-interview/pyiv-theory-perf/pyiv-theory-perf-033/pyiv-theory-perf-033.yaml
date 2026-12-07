@@ -1,0 +1,24 @@
+id: pyiv-theory-perf-033
+skill: pyiv-theory-perf
+kind: quiz
+difficulty: 1
+title: "Top values: explain the decision"
+prompt: ./prompt.md
+runtime: python
+roles: []
+competencies:
+  - python
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Narrower intermediate rows require less memory and copying.
+    - id: b
+      text: Partial selection can avoid sorting the entire sequence.
+    - id: c
+      text: Repeating a conversion adds work without changing the result.
+  correct:
+    - b
+  explanation: ./explanation.md
+check:
+  mode: choice

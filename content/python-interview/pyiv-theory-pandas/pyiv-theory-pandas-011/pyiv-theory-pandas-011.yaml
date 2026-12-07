@@ -1,0 +1,24 @@
+id: pyiv-theory-pandas-011
+skill: pyiv-theory-pandas
+kind: quiz
+difficulty: 3
+title: "Window order: next step"
+prompt: ./prompt.md
+runtime: python
+roles: []
+competencies:
+  - python
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Add the Series indexed by customer ID.
+    - id: b
+      text: Sort by account and issue time before grouped shift.
+    - id: c
+      text: Concatenate the frames along rows.
+  correct:
+    - b
+  explanation: ./explanation.md
+check:
+  mode: choice

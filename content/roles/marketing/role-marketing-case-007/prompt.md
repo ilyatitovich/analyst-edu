@@ -1,0 +1,1 @@
+In period A, 172 of 400 unique ad clickers reached the landing page. In B, 192 of 400 unique ad clickers reached the landing page. What is the absolute change in arrival rate from A to B, in percentage points?

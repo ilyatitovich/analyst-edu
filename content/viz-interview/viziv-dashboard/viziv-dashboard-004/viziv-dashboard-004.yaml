@@ -1,0 +1,23 @@
+id: viziv-dashboard-004
+skill: viziv-dashboard
+kind: quiz
+difficulty: 4
+title: "Incident ownership: next step"
+prompt: ./prompt.md
+roles: []
+competencies:
+  - visualization
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Publish the activity event, population and time-window contract.
+    - id: b
+      text: Identify a recurring decision and remove tiles that cannot inform it.
+    - id: c
+      text: Name the owner and link the drill-down for triage.
+  correct:
+    - c
+  explanation: ./explanation.md
+check:
+  mode: choice

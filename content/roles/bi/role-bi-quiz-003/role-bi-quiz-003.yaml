@@ -1,0 +1,24 @@
+id: role-bi-quiz-003
+skill: role-bi
+kind: quiz
+difficulty: 3
+title: "Snapshot stock: next step"
+prompt: ./prompt.md
+roles:
+  - bi
+competencies:
+  - business-intelligence
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Join to the dimension version valid on the sale date.
+    - id: b
+      text: Show the last complete source watermark.
+    - id: c
+      text: Use an appropriate point-in-time balance across months.
+  correct:
+    - c
+  explanation: ./explanation.md
+check:
+  mode: choice

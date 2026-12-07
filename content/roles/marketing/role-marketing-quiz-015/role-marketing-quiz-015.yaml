@@ -1,0 +1,24 @@
+id: role-marketing-quiz-015
+skill: role-marketing
+kind: quiz
+difficulty: 3
+title: "Incrementality: when to use it"
+prompt: ./prompt.md
+roles:
+  - marketing
+competencies:
+  - marketing-analytics
+quiz:
+  type: single
+  options:
+    - id: a
+      text: A channel mix shift raises average acquisition cost.
+    - id: b
+      text: Two sources credit the same conversion under different windows.
+    - id: c
+      text: A retargeting campaign claims credit for almost every returning buyer.
+  correct:
+    - c
+  explanation: ./explanation.md
+check:
+  mode: choice

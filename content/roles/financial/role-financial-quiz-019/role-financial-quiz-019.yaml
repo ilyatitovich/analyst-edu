@@ -1,0 +1,24 @@
+id: role-financial-quiz-019
+skill: role-financial
+kind: quiz
+difficulty: 3
+title: "Working capital: when to use it"
+prompt: ./prompt.md
+roles:
+  - financial
+competencies:
+  - financial-analysis
+quiz:
+  type: single
+  options:
+    - id: a
+      text: A large exceptional cost obscures the ongoing expense base.
+    - id: b
+      text: Sales rise but customers take longer to pay.
+    - id: c
+      text: Revenue is reported in a different currency from customer contracts.
+  correct:
+    - b
+  explanation: ./explanation.md
+check:
+  mode: choice

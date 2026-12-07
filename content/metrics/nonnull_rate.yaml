@@ -1,0 +1,18 @@
+slug: nonnull_rate
+title: Required-field completeness
+domain: data_quality
+dataset: ecommerce
+roles:
+  - data
+  - bi
+definition: Fraction of evaluated rows with a nonmissing required value.
+formula: rows with a required value / evaluated rows
+interpretation: Use required-field completeness to compare like periods or populations under the same definition.
+pitfalls:
+  - State the evaluation grain and coverage; unchecked records cannot be assumed valid.
+tags:
+  - data_quality
+parent: quality_rule_pass_rate
+interview_questions:
+  - How would you calculate required-field completeness for a single reporting period?
+  - Could one missing partition make this measure look better? How would you detect that?

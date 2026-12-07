@@ -1,0 +1,23 @@
+id: viz-storytelling-003
+skill: viz-storytelling
+kind: quiz
+difficulty: 3
+title: "Unequal exposure: next step"
+prompt: ./prompt.md
+roles: []
+competencies:
+  - visualization
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Annotate the release and describe the observed association.
+    - id: b
+      text: Lead with the observed change in returns and the affected segment.
+    - id: c
+      text: Show per-customer visits beside total visits.
+  correct:
+    - c
+  explanation: ./explanation.md
+check:
+  mode: choice

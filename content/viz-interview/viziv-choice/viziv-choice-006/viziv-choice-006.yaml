@@ -1,0 +1,23 @@
+id: viziv-choice-006
+skill: viziv-choice
+kind: quiz
+difficulty: 2
+title: "Many series: when to use it"
+prompt: ./prompt.md
+roles: []
+competencies:
+  - visualization
+quiz:
+  type: single
+  options:
+    - id: a
+      text: A product leader wants to see precision around estimated lift.
+    - id: b
+      text: Support wants the share of requests resolved within any chosen time.
+    - id: c
+      text: Twenty regional trends obscure each other in one plot.
+  correct:
+    - c
+  explanation: ./explanation.md
+check:
+  mode: choice

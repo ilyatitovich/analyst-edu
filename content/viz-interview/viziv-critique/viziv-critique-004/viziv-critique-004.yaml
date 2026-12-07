@@ -1,0 +1,23 @@
+id: viziv-critique-004
+skill: viziv-critique
+kind: quiz
+difficulty: 4
+title: "Hidden missingness: next step"
+prompt: ./prompt.md
+roles: []
+competencies:
+  - visualization
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Restore a zero baseline or use labeled points for a zoomed comparison.
+    - id: b
+      text: Rebuild both with common bin edges.
+    - id: c
+      text: Show the missing interval explicitly.
+  correct:
+    - c
+  explanation: ./explanation.md
+check:
+  mode: choice

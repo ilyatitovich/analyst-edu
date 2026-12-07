@@ -1,0 +1,29 @@
+id: role-bi-case-001
+skill: role-bi
+kind: quiz
+difficulty: 1
+title: "Report adoption case: measure the rate"
+prompt: ./prompt.md
+roles:
+  - bi
+competencies:
+  - business-intelligence
+  - statistics
+tags:
+  - case
+quiz:
+  type: single
+  options:
+    - id: a
+      text: 83%
+    - id: b
+      text: 17%
+    - id: c
+      text: 12%
+    - id: d
+      text: 5%
+  correct:
+    - b
+  explanation: ./explanation.md
+check:
+  mode: choice

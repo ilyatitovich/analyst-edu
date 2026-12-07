@@ -1,0 +1,23 @@
+id: st-probability-fundamentals-024
+skill: probability-fundamentals
+kind: quiz
+difficulty: 4
+title: "At least one: explain the decision"
+prompt: ./prompt.md
+roles: []
+competencies:
+  - statistics
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Positive predictive value depends on how frequent fraud is before testing.
+    - id: b
+      text: No failures is the complement of at least one failure.
+    - id: c
+      text: Expectation is an average over the outcome distribution.
+  correct:
+    - b
+  explanation: ./explanation.md
+check:
+  mode: choice

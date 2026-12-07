@@ -1,0 +1,24 @@
+id: role-data-quiz-023
+skill: role-data
+kind: quiz
+difficulty: 3
+title: "Backfill: when to use it"
+prompt: ./prompt.md
+roles:
+  - data
+competencies:
+  - data-quality
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Local timestamps repeat during daylight-saving transitions.
+    - id: b
+      text: A correction applies to an entire historical quarter.
+    - id: c
+      text: A random event sample overrepresents power users.
+  correct:
+    - b
+  explanation: ./explanation.md
+check:
+  mode: choice

@@ -1,0 +1,24 @@
+id: role-marketing-quiz-027
+skill: role-marketing
+kind: quiz
+difficulty: 3
+title: "Seasonal campaign: when to use it"
+prompt: ./prompt.md
+roles:
+  - marketing
+competencies:
+  - marketing-analytics
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Click volume is healthy but landing-page sessions collapse.
+    - id: b
+      text: A retargeting campaign claims credit for almost every returning buyer.
+    - id: c
+      text: Sales rose during a promotion held over a holiday.
+  correct:
+    - c
+  explanation: ./explanation.md
+check:
+  mode: choice

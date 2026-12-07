@@ -1,0 +1,24 @@
+id: role-product-quiz-008
+skill: role-product
+kind: quiz
+difficulty: 4
+title: "Adoption breadth: next step"
+prompt: ./prompt.md
+roles:
+  - product
+competencies:
+  - product-sense
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Measure distinct eligible users adopting the feature.
+    - id: b
+      text: Define the effective churn event and measurement date.
+    - id: c
+      text: Combine affected reach with plausible incremental value.
+  correct:
+    - a
+  explanation: ./explanation.md
+check:
+  mode: choice

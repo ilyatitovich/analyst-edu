@@ -1,0 +1,23 @@
+id: exp-ab-analysis-001
+skill: ab-analysis
+kind: quiz
+difficulty: 1
+title: "Sample ratio mismatch: next step"
+prompt: ./prompt.md
+roles: []
+competencies:
+  - experimentation
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Adjust using a prespecified pretreatment covariate such as CUPED.
+    - id: b
+      text: Compare groups according to original assignment.
+    - id: c
+      text: Investigate assignment and logging before trusting the lift estimate.
+  correct:
+    - c
+  explanation: ./explanation.md
+check:
+  mode: choice

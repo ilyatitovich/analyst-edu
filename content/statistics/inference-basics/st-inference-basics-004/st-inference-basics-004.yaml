@@ -1,0 +1,23 @@
+id: st-inference-basics-004
+skill: inference-basics
+kind: quiz
+difficulty: 4
+title: "Power: next step"
+prompt: ./prompt.md
+roles: []
+competencies:
+  - statistics
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Analyze the within-account differences.
+    - id: b
+      text: Report that the data cannot yet rule out meaningful effects.
+    - id: c
+      text: Account for the family of comparisons.
+  correct:
+    - b
+  explanation: ./explanation.md
+check:
+  mode: choice

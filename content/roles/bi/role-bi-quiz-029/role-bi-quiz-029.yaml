@@ -1,0 +1,24 @@
+id: role-bi-quiz-029
+skill: role-bi
+kind: quiz
+difficulty: 1
+title: "Metric contract: explain the decision"
+prompt: ./prompt.md
+roles:
+  - bi
+competencies:
+  - business-intelligence
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Adding stock balances over time is not a valid flow.
+    - id: b
+      text: Shared definitions make calculated metrics comparable.
+    - id: c
+      text: Repeated order totals inflate sums after line-level expansion.
+  correct:
+    - b
+  explanation: ./explanation.md
+check:
+  mode: choice

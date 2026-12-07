@@ -1,0 +1,23 @@
+id: st-probability-fundamentals-018
+skill: probability-fundamentals
+kind: quiz
+difficulty: 2
+title: "Sample unit: when to use it"
+prompt: ./prompt.md
+roles: []
+competencies:
+  - statistics
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Two independent random costs are added together.
+    - id: b
+      text: A survey samples sessions yet its conclusion concerns users.
+    - id: c
+      text: Country-level rates need to become one overall rate.
+  correct:
+    - b
+  explanation: ./explanation.md
+check:
+  mode: choice

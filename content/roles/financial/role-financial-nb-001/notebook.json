@@ -1,0 +1,17 @@
+[
+  {
+    "id": "brief",
+    "type": "markdown",
+    "source": "## Payroll concentration\nWhat share of total salary belongs to the ten highest paid employees?"
+  },
+  {
+    "id": "analysis",
+    "type": "python",
+    "source": "import pandas as pd\nd = pd.read_csv(\"/data/employees.csv\")\n# Assign your calculation to result."
+  },
+  {
+    "id": "readout",
+    "type": "markdown",
+    "source": "## Decision memo\nPopulation:\n\nFinding:\n\nLimitation and follow-up:"
+  }
+]

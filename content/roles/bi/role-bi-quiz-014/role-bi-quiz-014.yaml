@@ -1,0 +1,24 @@
+id: role-bi-quiz-014
+skill: role-bi
+kind: quiz
+difficulty: 2
+title: "Cache validity: next step"
+prompt: ./prompt.md
+roles:
+  - bi
+competencies:
+  - business-intelligence
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Document the row grain and aggregate each measure at its native grain.
+    - id: b
+      text: Invalidate affected aggregates after corrected data arrives.
+    - id: c
+      text: Write the inclusion, timing and currency rules once.
+  correct:
+    - b
+  explanation: ./explanation.md
+check:
+  mode: choice

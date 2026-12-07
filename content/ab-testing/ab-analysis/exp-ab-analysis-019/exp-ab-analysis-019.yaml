@@ -1,0 +1,23 @@
+id: exp-ab-analysis-019
+skill: ab-analysis
+kind: quiz
+difficulty: 3
+title: "Intention to treat: explain the decision"
+prompt: ./prompt.md
+roles: []
+competencies:
+  - experimentation
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Individual sessions are not independent randomization units.
+    - id: b
+      text: A difference in proportions gives extra successes per eligible unit.
+    - id: c
+      text: Conditioning on engagement can break randomized comparability.
+  correct:
+    - c
+  explanation: ./explanation.md
+check:
+  mode: choice

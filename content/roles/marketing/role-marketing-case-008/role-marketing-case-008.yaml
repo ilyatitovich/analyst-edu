@@ -1,0 +1,29 @@
+id: role-marketing-case-008
+skill: role-marketing
+kind: quiz
+difficulty: 4
+title: "Incrementality case: compare periods"
+prompt: ./prompt.md
+roles:
+  - marketing
+competencies:
+  - marketing-analytics
+  - statistics
+tags:
+  - case
+quiz:
+  type: single
+  options:
+    - id: a
+      text: −5 points
+    - id: b
+      text: +52 points
+    - id: c
+      text: +10.6 points
+    - id: d
+      text: +5 points
+  correct:
+    - d
+  explanation: ./explanation.md
+check:
+  mode: choice

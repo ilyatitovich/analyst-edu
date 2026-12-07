@@ -1,0 +1,22 @@
+id: pyiv-classic-medium-010
+skill: pyiv-classic-medium
+kind: kata
+difficulty: 3
+title: "Extreme ranges: products"
+prompt: ./prompt.md
+runtime: python
+dataset: interview
+roles: []
+competencies:
+  - python
+hints:
+  - Separate the group statistic from the final reduction.
+check:
+  mode: variable
+  expected_variable: result
+  float_epsilon: 0.01
+  hidden_variants:
+    - interview_v2
+solution:
+  python: ./solution.py
+answer: ./answers.json

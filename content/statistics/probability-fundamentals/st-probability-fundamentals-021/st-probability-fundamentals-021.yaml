@@ -1,0 +1,23 @@
+id: st-probability-fundamentals-021
+skill: probability-fundamentals
+kind: quiz
+difficulty: 1
+title: "Conditional probability: explain the decision"
+prompt: ./prompt.md
+roles: []
+competencies:
+  - statistics
+quiz:
+  type: single
+  options:
+    - id: a
+      text: The overlap would otherwise be counted twice.
+    - id: b
+      text: Conditional probability changes the reference population.
+    - id: c
+      text: Independence lets the joint probability factorize.
+  correct:
+    - b
+  explanation: ./explanation.md
+check:
+  mode: choice

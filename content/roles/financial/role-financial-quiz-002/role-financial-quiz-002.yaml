@@ -1,0 +1,24 @@
+id: role-financial-quiz-002
+skill: role-financial
+kind: quiz
+difficulty: 2
+title: "Gross margin: next step"
+prompt: ./prompt.md
+roles:
+  - financial
+competencies:
+  - financial-analysis
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Separate volume effects from rate and efficiency effects.
+    - id: b
+      text: Divide available unrestricted cash by expected monthly net burn.
+    - id: c
+      text: Compare gross profit as a fraction of revenue.
+  correct:
+    - c
+  explanation: ./explanation.md
+check:
+  mode: choice

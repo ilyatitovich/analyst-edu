@@ -1,0 +1,23 @@
+id: st-probability-fundamentals-001
+skill: probability-fundamentals
+kind: quiz
+difficulty: 1
+title: "Conditional probability: next step"
+prompt: ./prompt.md
+roles: []
+competencies:
+  - statistics
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Multiply the marginal probabilities.
+    - id: b
+      text: Add both marginal probabilities and subtract their intersection.
+    - id: c
+      text: Restrict the denominator to purchasers.
+  correct:
+    - c
+  explanation: ./explanation.md
+check:
+  mode: choice

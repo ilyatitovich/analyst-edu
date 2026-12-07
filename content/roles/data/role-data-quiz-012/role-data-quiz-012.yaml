@@ -1,0 +1,24 @@
+id: role-data-quiz-012
+skill: role-data
+kind: quiz
+difficulty: 4
+title: "Distribution shift: next step"
+prompt: ./prompt.md
+roles:
+  - data
+competencies:
+  - data-quality
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Publish aggregated data without the unused identifiers.
+    - id: b
+      text: Pin the input snapshot and transformation version.
+    - id: c
+      text: Monitor quantiles against a comparable baseline.
+  correct:
+    - c
+  explanation: ./explanation.md
+check:
+  mode: choice

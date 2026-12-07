@@ -1,0 +1,1 @@
+In period A, 70 of 200 licensed analysts opened the new dashboard. In B, 80 of 200 licensed analysts opened the new dashboard. What is the absolute change in adoption rate from A to B, in percentage points?

@@ -1,0 +1,24 @@
+id: role-bi-quiz-036
+skill: role-bi
+kind: quiz
+difficulty: 4
+title: "Row access: explain the decision"
+prompt: ./prompt.md
+roles:
+  - bi
+competencies:
+  - business-intelligence
+quiz:
+  type: single
+  options:
+    - id: a
+      text: The reporting design should support a repeatable action.
+    - id: b
+      text: Mismatched period lengths distort year-over-year totals.
+    - id: c
+      text: Hidden tabs or visual filters do not enforce permissions.
+  correct:
+    - c
+  explanation: ./explanation.md
+check:
+  mode: choice

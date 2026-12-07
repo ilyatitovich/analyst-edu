@@ -1,0 +1,24 @@
+id: role-data-quiz-032
+skill: role-data
+kind: quiz
+difficulty: 4
+title: "Null policy: explain the decision"
+prompt: ./prompt.md
+roles:
+  - data
+competencies:
+  - data-quality
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Lineage reveals which derived products depend on the field.
+    - id: b
+      text: Zero is an observed amount, not the absence of one.
+    - id: c
+      text: A compatible physical type can conceal a breaking semantic change.
+  correct:
+    - b
+  explanation: ./explanation.md
+check:
+  mode: choice

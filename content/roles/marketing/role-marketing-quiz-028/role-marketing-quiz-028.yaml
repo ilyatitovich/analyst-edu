@@ -1,0 +1,24 @@
+id: role-marketing-quiz-028
+skill: role-marketing
+kind: quiz
+difficulty: 4
+title: "Delivery funnel: when to use it"
+prompt: ./prompt.md
+roles:
+  - marketing
+competencies:
+  - marketing-analytics
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Click volume is healthy but landing-page sessions collapse.
+    - id: b
+      text: A retargeting campaign claims credit for almost every returning buyer.
+    - id: c
+      text: A channel mix shift raises average acquisition cost.
+  correct:
+    - a
+  explanation: ./explanation.md
+check:
+  mode: choice

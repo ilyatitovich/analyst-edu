@@ -1,0 +1,29 @@
+id: role-marketing-case-007
+skill: role-marketing
+kind: quiz
+difficulty: 3
+title: "Landing page case: compare periods"
+prompt: ./prompt.md
+roles:
+  - marketing
+competencies:
+  - marketing-analytics
+  - statistics
+tags:
+  - case
+quiz:
+  type: single
+  options:
+    - id: a
+      text: +48 points
+    - id: b
+      text: +11.6 points
+    - id: c
+      text: +5 points
+    - id: d
+      text: −5 points
+  correct:
+    - c
+  explanation: ./explanation.md
+check:
+  mode: choice

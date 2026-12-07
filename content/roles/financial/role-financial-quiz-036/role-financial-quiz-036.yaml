@@ -1,0 +1,24 @@
+id: role-financial-quiz-036
+skill: role-financial
+kind: quiz
+difficulty: 4
+title: "Balance check: explain the decision"
+prompt: ./prompt.md
+roles:
+  - financial
+competencies:
+  - financial-analysis
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Balanced postings are a structural ledger invariant.
+    - id: b
+      text: Solvency does not guarantee ability to meet imminent payments.
+    - id: c
+      text: Earlier and later cash flows have different present values.
+  correct:
+    - a
+  explanation: ./explanation.md
+check:
+  mode: choice

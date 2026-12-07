@@ -1,0 +1,29 @@
+id: role-financial-case-008
+skill: role-financial
+kind: quiz
+difficulty: 4
+title: "Close cycle case: compare periods"
+prompt: ./prompt.md
+roles:
+  - financial
+competencies:
+  - financial-analysis
+  - statistics
+tags:
+  - case
+quiz:
+  type: single
+  options:
+    - id: a
+      text: +52 points
+    - id: b
+      text: +10.6 points
+    - id: c
+      text: +5 points
+    - id: d
+      text: −5 points
+  correct:
+    - c
+  explanation: ./explanation.md
+check:
+  mode: choice

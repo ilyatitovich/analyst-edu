@@ -1,0 +1,18 @@
+slug: recovery_time
+title: Mean time to recovery
+domain: data_quality
+dataset: saas
+roles:
+  - data
+  - bi
+definition: Average elapsed time to restore service after confirmed pipeline incidents.
+formula: sum(restoration time − incident start) / restored incidents
+interpretation: Use mean time to recovery to compare like periods or populations under the same definition.
+pitfalls:
+  - State the evaluation grain and coverage; unchecked records cannot be assumed valid.
+tags:
+  - data_quality
+parent: pipeline_reliability
+interview_questions:
+  - How would you calculate mean time to recovery for a single reporting period?
+  - Could one missing partition make this measure look better? How would you detect that?

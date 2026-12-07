@@ -1,0 +1,24 @@
+id: role-product-quiz-003
+skill: role-product
+kind: quiz
+difficulty: 3
+title: "Funnel ordering: next step"
+prompt: ./prompt.md
+roles:
+  - product
+competencies:
+  - product-sense
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Choose a measure tied to delivered user value.
+    - id: b
+      text: Require the events to occur in the defined order per user.
+    - id: c
+      text: Compare engagement within stable acquisition cohorts.
+  correct:
+    - b
+  explanation: ./explanation.md
+check:
+  mode: choice

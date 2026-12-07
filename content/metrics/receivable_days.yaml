@@ -1,0 +1,17 @@
+slug: receivable_days
+title: Days sales outstanding
+domain: finance
+dataset: finance
+roles:
+  - financial
+definition: Average receivables expressed as days of net credit sales.
+formula: average accounts receivable / net credit sales × period days
+interpretation: Use days sales outstanding to compare like periods or populations under the same definition.
+pitfalls:
+  - Match the reporting period, accounting basis and currency before comparing values.
+tags:
+  - finance
+parent: cash_conversion_cycle
+interview_questions:
+  - How would you calculate days sales outstanding for a single reporting period?
+  - Which timing or classification change could move this metric without changing operating performance?

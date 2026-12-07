@@ -1,0 +1,23 @@
+id: exp-ab-analysis-007
+skill: ab-analysis
+kind: quiz
+difficulty: 3
+title: "Exploratory subgroup: next step"
+prompt: ./prompt.md
+roles: []
+competencies:
+  - experimentation
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Describe the uncertainty and assess whether collecting more data is justified.
+    - id: b
+      text: Investigate assignment and logging before trusting the lift estimate.
+    - id: c
+      text: Treat it as exploratory and validate in fresh data.
+  correct:
+    - c
+  explanation: ./explanation.md
+check:
+  mode: choice

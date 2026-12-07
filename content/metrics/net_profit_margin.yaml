@@ -1,0 +1,18 @@
+slug: net_profit_margin
+title: Net profit margin
+domain: finance
+dataset: finance
+roles:
+  - financial
+  - bi
+definition: Share of net revenue remaining after interest, taxes and other expenses.
+formula: net income / net revenue
+interpretation: Use net profit margin to compare like periods or populations under the same definition.
+pitfalls:
+  - Match the reporting period, accounting basis and currency before comparing values.
+tags:
+  - finance
+parent: operating_margin
+interview_questions:
+  - How would you calculate net profit margin for a single reporting period?
+  - Which timing or classification change could move this metric without changing operating performance?

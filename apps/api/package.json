@@ -25,7 +25,8 @@
     "prisma:migrate": "prisma migrate dev",
     "prisma:deploy": "prisma migrate deploy",
     "content:sync": "prisma generate && nest build && node dist/content/content-sync.cli.js",
-    "validate:solutions": "prisma generate && nest build && node dist/checker/validate-solutions.cli.js"
+    "validate:solutions": "prisma generate && nest build && node dist/checker/validate-solutions.cli.js",
+    "build-answers": "prisma generate && nest build && node dist/checker/build-answers.cli.js"
   },
   "dependencies": {
     "@analyst-edu/shared": "workspace:*",

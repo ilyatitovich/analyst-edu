@@ -1,0 +1,24 @@
+id: role-financial-quiz-034
+skill: role-financial
+kind: quiz
+difficulty: 2
+title: "FX impact: explain the decision"
+prompt: ./prompt.md
+roles:
+  - financial
+competencies:
+  - financial-analysis
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Balanced postings are a structural ledger invariant.
+    - id: b
+      text: Exchange-rate changes can alter reported growth without changed local sales.
+    - id: c
+      text: Transparent adjustments preserve comparability without hiding actual costs.
+  correct:
+    - b
+  explanation: ./explanation.md
+check:
+  mode: choice

@@ -1,0 +1,24 @@
+id: role-product-quiz-018
+skill: role-product
+kind: quiz
+difficulty: 2
+title: "Engagement intensity: when to use it"
+prompt: ./prompt.md
+roles:
+  - product
+competencies:
+  - product-sense
+quiz:
+  type: single
+  options:
+    - id: a
+      text: A streak feature increases opens but generates complaints.
+    - id: b
+      text: Daily actives grew when paid acquisition doubled.
+    - id: c
+      text: Leadership proposes maximizing notifications sent.
+  correct:
+    - b
+  explanation: ./explanation.md
+check:
+  mode: choice

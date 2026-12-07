@@ -1,0 +1,39 @@
+id: proj-ab-readout-s5
+skill: ab-test-sql
+kind: kata
+difficulty: 3
+dataset: mobile_game
+dialects: [postgres]
+title: "A/B readout chart: conversion by variant"
+prompt: |
+  Query conversion (or assignment counts) by experiment variant, then build a **bar** chart
+  with variant on X and the metric on Y. Submit via ChartBuilder.
+theory_refs: [ab-test-sql/readout]
+hints:
+  - Aggregate per variant before charting
+  - Prefer a shared baseline (zero) for bar comparisons
+roles: [product]
+competencies: [viz, ab, sql]
+tags: [ab, chart]
+solution:
+  postgres: |
+    SELECT variant, COUNT(*) AS n
+    FROM ab_assignments
+    GROUP BY 1
+    ORDER BY 1;
+chart:
+  mark: bar
+  mark_allowlist: [bar]
+  encodings:
+    x:
+      field: variant
+      type: nominal
+    y:
+      field: n
+      type: quantitative
+  check_data: false
+check:
+  mode: chart
+  order_sensitive: false
+  float_epsilon: 0.01
+  hidden_variants: []

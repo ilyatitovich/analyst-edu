@@ -1,0 +1,24 @@
+id: role-bi-quiz-008
+skill: role-bi
+kind: quiz
+difficulty: 4
+title: "Row access: next step"
+prompt: ./prompt.md
+roles:
+  - bi
+competencies:
+  - business-intelligence
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Align the comparison to like fiscal periods.
+    - id: b
+      text: Apply source-enforced row-level access rules.
+    - id: c
+      text: Identify the decision owner and decision cadence.
+  correct:
+    - b
+  explanation: ./explanation.md
+check:
+  mode: choice

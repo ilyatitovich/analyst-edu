@@ -1,0 +1,24 @@
+id: role-bi-quiz-034
+skill: role-bi
+kind: quiz
+difficulty: 2
+title: "Drill-through: explain the decision"
+prompt: ./prompt.md
+roles:
+  - bi
+competencies:
+  - business-intelligence
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Consistent filters preserve the meaning of the anomaly.
+    - id: b
+      text: Small exposure produces unstable rates.
+    - id: c
+      text: Hidden tabs or visual filters do not enforce permissions.
+  correct:
+    - a
+  explanation: ./explanation.md
+check:
+  mode: choice

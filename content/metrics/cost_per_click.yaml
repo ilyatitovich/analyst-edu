@@ -1,0 +1,18 @@
+slug: cost_per_click
+title: Cost per click
+domain: marketing
+dataset: marketing
+roles:
+  - marketing
+  - product
+definition: Media cost for each measured ad click.
+formula: media spend / ad clicks
+interpretation: Use cost per click to compare like periods or populations under the same definition.
+pitfalls:
+  - Align attribution windows and deduplicate people across channels.
+tags:
+  - marketing
+parent: marketing_efficiency
+interview_questions:
+  - How would you calculate cost per click for a single reporting period?
+  - How would selection into a campaign affect this measure?

@@ -1,0 +1,17 @@
+slug: email_delivery_rate
+title: Email delivery rate
+domain: marketing
+dataset: marketing
+roles:
+  - marketing
+definition: Fraction of sent messages accepted by recipient servers.
+formula: delivered messages / sent messages
+interpretation: Use email delivery rate to compare like periods or populations under the same definition.
+pitfalls:
+  - Align attribution windows and deduplicate people across channels.
+tags:
+  - marketing
+parent: campaign_reach
+interview_questions:
+  - How would you calculate email delivery rate for a single reporting period?
+  - How would selection into a campaign affect this measure?

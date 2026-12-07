@@ -1,0 +1,24 @@
+id: pyiv-theory-pandas-033
+skill: pyiv-theory-pandas
+kind: quiz
+difficulty: 1
+title: "Missing group keys: explain the decision"
+prompt: ./prompt.md
+runtime: python
+roles: []
+competencies:
+  - python
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Normalization puts all offsets on a common timeline.
+    - id: b
+      text: Shift uses the existing row order inside each group.
+    - id: c
+      text: The missing label is retained as a grouping key.
+  correct:
+    - c
+  explanation: ./explanation.md
+check:
+  mode: choice

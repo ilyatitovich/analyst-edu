@@ -1,0 +1,24 @@
+id: pyiv-theory-perf-012
+skill: pyiv-theory-perf
+kind: quiz
+difficulty: 4
+title: "Benchmark design: next step"
+prompt: ./prompt.md
+runtime: python
+roles: []
+competencies:
+  - python
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Consider categorical representation.
+    - id: b
+      text: Time both on identical representative input and check equal output.
+    - id: c
+      text: Pass usecols to read_csv.
+  correct:
+    - b
+  explanation: ./explanation.md
+check:
+  mode: choice

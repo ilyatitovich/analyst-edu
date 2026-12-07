@@ -1,0 +1,23 @@
+id: viziv-dashboard-010
+skill: viziv-dashboard
+kind: quiz
+difficulty: 2
+title: "Decision scope: explain the decision"
+prompt: ./prompt.md
+roles: []
+competencies:
+  - visualization
+quiz:
+  type: single
+  options:
+    - id: a
+      text: A target defined for a different population can mislead.
+    - id: b
+      text: An alert is useful when someone can verify and respond.
+    - id: c
+      text: Relevance depends on the action the audience can take.
+  correct:
+    - c
+  explanation: ./explanation.md
+check:
+  mode: choice

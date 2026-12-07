@@ -4,15 +4,35 @@ export type PyodideRequest =
   | { id: number; type: 'init' }
   | {
       id: number;
+      type: 'setInterruptBuffer';
+      interruptBuffer: Uint8Array;
+    }
+  | {
+      id: number;
       type: 'run';
       code: string;
-      expectedVariable: string;
-      tables: { name: string; csv: string }[];
-    };
+      expectedVariable?: string;
+      expectedFunction?: string;
+      functionInputs?: unknown[];
+      tables?: { name: string; csv: string }[];
+      /** When false, wipe globals before run (kata mode). Default true for notebooks. */
+      persistGlobals?: boolean;
+      packages?: string[];
+    }
+  | { id: number; type: 'restart' };
 
 export type PyodideResponse =
   | { id: number; type: 'ready' }
-  | { id: number; type: 'result'; answer: unknown; stdout: string }
+  | {
+      id: number;
+      type: 'result';
+      answer: unknown;
+      stdout: string;
+      displays?: unknown[];
+      charts?: unknown[];
+      images?: string[];
+      functionResults?: unknown[];
+    }
   | { id: number; type: 'error'; message: string };
 
 declare const loadPyodide: (opts: {
@@ -21,21 +41,149 @@ declare const loadPyodide: (opts: {
 
 interface PyodideInterface {
   loadPackage: (names: string | string[]) => Promise<void>;
-  runPythonAsync: (code: string) => Promise<unknown>;
+  loadPackagesFromImports: (code: string) => Promise<void>;
+  runPythonAsync: (code: string, opts?: { globals?: unknown }) => Promise<unknown>;
+  setInterruptBuffer: (buffer: Uint8Array) => void;
   globals: {
-    get: (name: string) => { toJs: (opts?: { dict_converter?: typeof Object.fromEntries }) => unknown } | unknown;
+    get: (name: string) => unknown;
+    set: (name: string, value: unknown) => void;
   };
   FS: {
     mkdirTree: (path: string) => void;
-    writeFile: (path: string, data: string) => void;
+    writeFile: (path: string, data: string | Uint8Array) => void;
+    analyzePath: (path: string) => { exists: boolean };
   };
   setStdout: (opts: { batched: (text: string) => void }) => void;
+  setStderr: (opts: { batched: (text: string) => void }) => void;
+  pyimport: (name: string) => { install: (pkg: string | string[]) => Promise<void> };
 }
 
-const PYODIDE_INDEX = 'https://cdn.jsdelivr.net/pyodide/v0.27.4/full/';
+/** Current stable CDN release (pyodide npm dist-tag stable-0.29). */
+const PYODIDE_INDEX = 'https://cdn.jsdelivr.net/pyodide/v0.29.5/full/';
+
+const EDU_MODULE = `
+import json
+import io
+import base64
+from typing import Any
+
+_tables = {}
+_displays = []
+_charts = []
+_images = []
+
+def _reset_outputs():
+    global _displays, _charts, _images
+    _displays = []
+    _charts = []
+    _images = []
+
+def register_tables(mapping):
+    global _tables
+    _tables = dict(mapping)
+
+def load(name: str):
+    """Load a registered CSV table as a pandas DataFrame."""
+    import pandas as pd
+    if name not in _tables:
+        raise KeyError(f"Table {name!r} is not available. Available: {sorted(_tables)}")
+    return pd.read_csv(io.StringIO(_tables[name]))
+
+def display(obj: Any):
+    """Capture a DataFrame / list / dict for the notebook UI."""
+    import pandas as pd
+    if isinstance(obj, pd.DataFrame):
+        _displays.append({"type": "dataframe", "data": obj.head(200).to_dict(orient="records"), "columns": list(obj.columns)})
+    else:
+        _displays.append({"type": "json", "data": obj})
+    return obj
+
+def chart(obj: Any):
+    """Normalize a matplotlib Figure or Altair chart into a gradable description."""
+    desc = _normalize_chart(obj)
+    _charts.append(desc)
+    return desc
+
+def _normalize_chart(obj: Any) -> dict:
+    # Altair / Vega-Lite
+    if hasattr(obj, "to_dict"):
+        try:
+            spec = obj.to_dict()
+            mark = spec.get("mark", "point")
+            if isinstance(mark, dict):
+                mark = mark.get("type", "point")
+            enc = spec.get("encoding", {})
+            encodings = {}
+            for channel in ("x", "y", "color", "facet"):
+                if channel in enc:
+                    ch = enc[channel]
+                    encodings[channel] = {
+                        "field": ch.get("field"),
+                        "aggregate": ch.get("aggregate"),
+                        "type": ch.get("type"),
+                        "sort": ch.get("sort") if isinstance(ch.get("sort"), str) else None,
+                    }
+            return {
+                "mark": str(mark),
+                "encodings": encodings,
+                "title": (spec.get("title") if isinstance(spec.get("title"), str) else None),
+                "vegaLite": spec,
+            }
+        except Exception:
+            pass
+
+    # Matplotlib Figure
+    try:
+        import matplotlib.pyplot as plt
+        from matplotlib.figure import Figure
+        fig = obj if isinstance(obj, Figure) else plt.gcf()
+        ax = fig.axes[0] if fig.axes else None
+        mark = "line"
+        encodings = {}
+        if ax is not None:
+            xlabel = ax.get_xlabel() or None
+            ylabel = ax.get_ylabel() or None
+            title = ax.get_title() or None
+            if ax.containers:
+                mark = "bar"
+            encodings = {
+                "x": {"field": xlabel} if xlabel else {},
+                "y": {"field": ylabel} if ylabel else {},
+            }
+            buf = io.BytesIO()
+            fig.savefig(buf, format="png", bbox_inches="tight")
+            _images.append("data:image/png;base64," + base64.b64encode(buf.getvalue()).decode("ascii"))
+            return {"mark": mark, "encodings": encodings, "title": title}
+    except Exception:
+        pass
+
+    return {"mark": "unknown", "encodings": {}, "title": None}
+
+def capture_figures():
+    try:
+        import matplotlib.pyplot as plt
+        for num in plt.get_fignums():
+            fig = plt.figure(num)
+            chart(fig)
+        plt.close("all")
+    except Exception:
+        pass
+
+def pop_outputs():
+    global _displays, _charts, _images
+    out = {
+        "displays": list(_displays),
+        "charts": list(_charts),
+        "images": list(_images),
+    }
+    _reset_outputs()
+    return out
+`;
 
 let pyodide: PyodideInterface | null = null;
 let initPromise: Promise<void> | null = null;
+let kataGlobals: unknown = null;
+let pendingInterruptBuffer: Uint8Array | null = null;
 
 async function ensurePyodide(onStdout: (text: string) => void): Promise<PyodideInterface> {
   if (pyodide) {
@@ -47,11 +195,85 @@ async function ensurePyodide(onStdout: (text: string) => void): Promise<PyodideI
       const instance = await loadPyodide({ indexURL: PYODIDE_INDEX });
       await instance.loadPackage(['pandas', 'numpy', 'scipy', 'micropip']);
       instance.setStdout({ batched: onStdout });
+      instance.setStderr({ batched: onStdout });
+      instance.FS.mkdirTree('/data');
+      instance.FS.mkdirTree('/home/pyodide/edu_pkg/edu');
+      instance.FS.writeFile(
+        '/home/pyodide/edu_pkg/edu/__init__.py',
+        EDU_MODULE,
+      );
+      await instance.runPythonAsync(`
+import sys
+sys.path.insert(0, "/home/pyodide/edu_pkg")
+try:
+    import matplotlib
+    matplotlib.use("agg")
+except Exception:
+    pass
+`);
+      if (pendingInterruptBuffer) {
+        instance.setInterruptBuffer(pendingInterruptBuffer);
+      }
       pyodide = instance;
     })();
   }
   await initPromise;
   return pyodide!;
+}
+
+async function ensurePackages(
+  runtime: PyodideInterface,
+  code: string,
+  extra: string[] = [],
+): Promise<void> {
+  try {
+    await runtime.loadPackagesFromImports(code);
+  } catch {
+    // Some pure-python packages need micropip.
+  }
+  const needed = new Set(extra);
+  if (/\bimport\s+altair\b|\bfrom\s+altair\b/.test(code)) {
+    needed.add('altair');
+  }
+  if (/\bimport\s+seaborn\b|\bfrom\s+seaborn\b/.test(code)) {
+    needed.add('seaborn');
+  }
+  if (/\bimport\s+statsmodels\b|\bfrom\s+statsmodels\b/.test(code)) {
+    needed.add('statsmodels');
+  }
+  if (/\bimport\s+sklearn\b|\bfrom\s+sklearn\b/.test(code)) {
+    needed.add('scikit-learn');
+  }
+  if (/\bimport\s+matplotlib\b|\bfrom\s+matplotlib\b/.test(code)) {
+    try {
+      await runtime.loadPackage('matplotlib');
+    } catch {
+      // already loaded or unavailable
+    }
+  }
+  if (needed.size > 0) {
+    try {
+      const micropip = runtime.pyimport('micropip');
+      await micropip.install([...needed]);
+    } catch (error) {
+      // Fall through — user code may still work if package is built-in.
+      console.warn('micropip install failed', error);
+    }
+  }
+}
+
+function toJsValue(handle: unknown): unknown {
+  if (
+    handle &&
+    typeof handle === 'object' &&
+    'toJs' in handle &&
+    typeof (handle as { toJs: unknown }).toJs === 'function'
+  ) {
+    return (handle as { toJs: (o?: object) => unknown }).toJs({
+      dict_converter: Object.fromEntries,
+    });
+  }
+  return handle;
 }
 
 self.onmessage = async (event: MessageEvent<PyodideRequest>) => {
@@ -67,36 +289,132 @@ self.onmessage = async (event: MessageEvent<PyodideRequest>) => {
       return;
     }
 
+    if (msg.type === 'setInterruptBuffer') {
+      pendingInterruptBuffer = msg.interruptBuffer;
+      if (pyodide) {
+        pyodide.setInterruptBuffer(msg.interruptBuffer);
+      }
+      const response: PyodideResponse = { id: msg.id, type: 'ready' };
+      self.postMessage(response);
+      return;
+    }
+
+    if (msg.type === 'restart') {
+      pyodide = null;
+      initPromise = null;
+      kataGlobals = null;
+      const chunks: string[] = [];
+      await ensurePyodide((text) => {
+        chunks.push(text);
+      });
+      const response: PyodideResponse = { id: msg.id, type: 'ready' };
+      self.postMessage(response);
+      return;
+    }
+
     if (msg.type === 'run') {
       const stdout: string[] = [];
       const runtime = await ensurePyodide((text) => {
         stdout.push(text);
       });
+      await ensurePackages(runtime, msg.code, msg.packages ?? []);
+
       runtime.FS.mkdirTree('/data');
-      for (const table of msg.tables) {
+      const tableMap: Record<string, string> = {};
+      for (const table of msg.tables ?? []) {
         runtime.FS.writeFile(`/data/${table.name}.csv`, table.csv);
+        tableMap[table.name] = table.csv;
       }
-      await runtime.runPythonAsync(msg.code);
-      const handle = runtime.globals.get(msg.expectedVariable);
-      if (handle === undefined || handle === null) {
-        throw new Error(
-          `Variable "${msg.expectedVariable}" was not defined after running the code`,
+
+      const persist = msg.persistGlobals !== false;
+      const dictCtor = runtime.globals.get('dict') as
+        | ((entries?: unknown) => unknown)
+        | undefined;
+
+      let globals: unknown;
+      if (persist) {
+        if (!kataGlobals && dictCtor) {
+          kataGlobals = dictCtor();
+        }
+        globals = kataGlobals ?? undefined;
+      } else if (dictCtor) {
+        globals = dictCtor();
+      }
+
+      // Register edu tables into the namespace.
+      await runtime.runPythonAsync(
+        `
+import edu
+edu._reset_outputs()
+edu.register_tables(${JSON.stringify(tableMap)})
+`,
+        globals ? { globals } : undefined,
+      );
+
+      await runtime.runPythonAsync(msg.code, globals ? { globals } : undefined);
+
+      // Capture open matplotlib figures.
+      await runtime.runPythonAsync(
+        'import edu; edu.capture_figures()',
+        globals ? { globals } : undefined,
+      );
+
+      const outputsHandle = await runtime.runPythonAsync(
+        'import edu; edu.pop_outputs()',
+        globals ? { globals } : undefined,
+      );
+      const outputs = toJsValue(outputsHandle) as {
+        displays?: unknown[];
+        charts?: unknown[];
+        images?: string[];
+      };
+
+      let answer: unknown = null;
+      if (msg.expectedVariable) {
+        const getCode = `globals().get(${JSON.stringify(msg.expectedVariable)})`;
+        const handle = await runtime.runPythonAsync(
+          getCode,
+          globals ? { globals } : undefined,
         );
+        if (handle === undefined || handle === null) {
+          throw new Error(
+            `Variable "${msg.expectedVariable}" was not defined after running the code`,
+          );
+        }
+        answer = toJsValue(handle);
       }
-      const answer =
-        typeof handle === 'object' &&
-        handle !== null &&
-        'toJs' in handle &&
-        typeof (handle as { toJs: unknown }).toJs === 'function'
-          ? (handle as { toJs: (o?: object) => unknown }).toJs({
-              dict_converter: Object.fromEntries,
-            })
-          : handle;
+
+      let functionResults: unknown[] | undefined;
+      if (msg.expectedFunction && msg.functionInputs) {
+        functionResults = [];
+        for (const input of msg.functionInputs) {
+          const call = await runtime.runPythonAsync(
+            `${msg.expectedFunction}(${JSON.stringify(input)})`,
+            globals ? { globals } : undefined,
+          );
+          functionResults.push(toJsValue(call));
+        }
+      }
+
+      // Prefer last chart as the answer for chart-mode tasks.
+      if (
+        !msg.expectedVariable &&
+        !msg.expectedFunction &&
+        outputs.charts &&
+        outputs.charts.length > 0
+      ) {
+        answer = outputs.charts[outputs.charts.length - 1];
+      }
+
       const response: PyodideResponse = {
         id: msg.id,
         type: 'result',
         answer,
         stdout: stdout.join(''),
+        displays: outputs.displays,
+        charts: outputs.charts,
+        images: outputs.images,
+        functionResults,
       };
       self.postMessage(response);
     }

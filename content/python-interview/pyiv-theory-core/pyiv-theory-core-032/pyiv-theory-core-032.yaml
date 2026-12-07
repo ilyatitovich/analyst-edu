@@ -1,0 +1,24 @@
+id: pyiv-theory-core-032
+skill: pyiv-theory-core
+kind: quiz
+difficulty: 4
+title: "Streaming input: explain the decision"
+prompt: ./prompt.md
+runtime: python
+roles: []
+competencies:
+  - python
+quiz:
+  type: single
+  options:
+    - id: a
+      text: The counter advances alongside the original iterator.
+    - id: b
+      text: Default argument expressions are evaluated at definition time.
+    - id: c
+      text: A generator yields one item at a time without storing all prior items.
+  correct:
+    - c
+  explanation: ./explanation.md
+check:
+  mode: choice

@@ -1,0 +1,44 @@
+id: pyiv-function-013
+skill: pyiv-function
+kind: kata
+difficulty: 1
+title: bottom two
+prompt: ./prompt.md
+runtime: python
+roles: []
+competencies:
+  - python
+check:
+  mode: function
+  expected_function: bottom_two
+solution:
+  python: ./solution.py
+tests:
+  cases:
+    - id: input-1
+      input: []
+      expected: []
+    - id: input-2
+      input:
+        - 0
+      expected:
+        - 0
+    - id: input-3
+      input:
+        - 3
+        - 3
+        - -2
+        - 0
+        - 8
+      expected:
+        - -2
+        - 0
+    - id: input-4
+      input:
+        - 6
+        - 2
+        - 2
+        - -1
+      expected:
+        - -1
+        - 2

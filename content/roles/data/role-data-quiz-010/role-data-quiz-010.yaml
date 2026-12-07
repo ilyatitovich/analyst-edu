@@ -1,0 +1,24 @@
+id: role-data-quiz-010
+skill: role-data
+kind: quiz
+difficulty: 2
+title: "Sampling grain: next step"
+prompt: ./prompt.md
+roles:
+  - data
+competencies:
+  - data-quality
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Sample at the user level for a user-level question.
+    - id: b
+      text: Retain offsets and normalize event instants.
+    - id: c
+      text: Monitor quantiles against a comparable baseline.
+  correct:
+    - a
+  explanation: ./explanation.md
+check:
+  mode: choice

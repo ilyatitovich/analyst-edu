@@ -1,0 +1,24 @@
+id: role-data-quiz-011
+skill: role-data
+kind: quiz
+difficulty: 3
+title: "Timestamp semantics: next step"
+prompt: ./prompt.md
+roles:
+  - data
+competencies:
+  - data-quality
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Publish aggregated data without the unused identifiers.
+    - id: b
+      text: Retain offsets and normalize event instants.
+    - id: c
+      text: Monitor quantiles against a comparable baseline.
+  correct:
+    - b
+  explanation: ./explanation.md
+check:
+  mode: choice

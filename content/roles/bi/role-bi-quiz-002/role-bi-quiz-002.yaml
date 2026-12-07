@@ -1,0 +1,24 @@
+id: role-bi-quiz-002
+skill: role-bi
+kind: quiz
+difficulty: 2
+title: "Dimensional grain: next step"
+prompt: ./prompt.md
+roles:
+  - bi
+competencies:
+  - business-intelligence
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Join to the dimension version valid on the sale date.
+    - id: b
+      text: Document the row grain and aggregate each measure at its native grain.
+    - id: c
+      text: Use an appropriate point-in-time balance across months.
+  correct:
+    - b
+  explanation: ./explanation.md
+check:
+  mode: choice

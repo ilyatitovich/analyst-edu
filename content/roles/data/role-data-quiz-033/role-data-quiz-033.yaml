@@ -1,0 +1,24 @@
+id: role-data-quiz-033
+skill: role-data
+kind: quiz
+difficulty: 1
+title: "Schema drift: explain the decision"
+prompt: ./prompt.md
+roles:
+  - data
+competencies:
+  - data-quality
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Lineage reveals which derived products depend on the field.
+    - id: b
+      text: A busy partition can mask a missing one in totals.
+    - id: c
+      text: A compatible physical type can conceal a breaking semantic change.
+  correct:
+    - c
+  explanation: ./explanation.md
+check:
+  mode: choice

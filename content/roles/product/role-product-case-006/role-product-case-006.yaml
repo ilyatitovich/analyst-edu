@@ -1,0 +1,29 @@
+id: role-product-case-006
+skill: role-product
+kind: quiz
+difficulty: 2
+title: "Retention case: compare periods"
+prompt: ./prompt.md
+roles:
+  - product
+competencies:
+  - product-sense
+  - statistics
+tags:
+  - case
+quiz:
+  type: single
+  options:
+    - id: a
+      text: +5 points
+    - id: b
+      text: −5 points
+    - id: c
+      text: +44 points
+    - id: d
+      text: +12.8 points
+  correct:
+    - a
+  explanation: ./explanation.md
+check:
+  mode: choice

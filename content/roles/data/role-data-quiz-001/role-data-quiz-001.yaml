@@ -1,0 +1,24 @@
+id: role-data-quiz-001
+skill: role-data
+kind: quiz
+difficulty: 1
+title: "Primary key: next step"
+prompt: ./prompt.md
+roles:
+  - data
+competencies:
+  - data-quality
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Test account-key uniqueness before publishing.
+    - id: b
+      text: Reprocess a bounded lookback keyed by event identity.
+    - id: c
+      text: Upsert or deduplicate by a stable event identifier.
+  correct:
+    - a
+  explanation: ./explanation.md
+check:
+  mode: choice

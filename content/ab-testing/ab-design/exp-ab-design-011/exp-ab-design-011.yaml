@@ -1,0 +1,23 @@
+id: exp-ab-design-011
+skill: ab-design
+kind: quiz
+difficulty: 3
+title: "Minimum effect: when to use it"
+prompt: ./prompt.md
+roles: []
+competencies:
+  - experimentation
+quiz:
+  type: single
+  options:
+    - id: a
+      text: A one-cent lift would not justify rollout costs.
+    - id: b
+      text: A faster checkout might increase errors.
+    - id: c
+      text: Returning users might see different experiences on each visit.
+  correct:
+    - a
+  explanation: ./explanation.md
+check:
+  mode: choice

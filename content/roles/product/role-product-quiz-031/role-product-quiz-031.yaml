@@ -1,0 +1,24 @@
+id: role-product-quiz-031
+skill: role-product
+kind: quiz
+difficulty: 3
+title: "Funnel ordering: explain the decision"
+prompt: ./prompt.md
+roles:
+  - product
+competencies:
+  - product-sense
+quiz:
+  type: single
+  options:
+    - id: a
+      text: A change in the population mix can move headline engagement.
+    - id: b
+      text: Message volume can rise while the user experience worsens.
+    - id: c
+      text: Unordered events do not describe progression through a journey.
+  correct:
+    - c
+  explanation: ./explanation.md
+check:
+  mode: choice

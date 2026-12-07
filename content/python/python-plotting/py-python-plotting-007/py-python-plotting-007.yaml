@@ -1,0 +1,22 @@
+id: py-python-plotting-007
+skill: python-plotting
+kind: kata
+difficulty: 3
+title: "Plot group counts: employees"
+prompt: ./prompt.md
+runtime: python
+dataset: interview
+roles: []
+competencies:
+  - python
+hints:
+  - Choose an aggregation before choosing a mark. A category bar chart needs a single quantity per category; verify the plotted values separately from their styling.
+check:
+  mode: variable
+  expected_variable: result
+  float_epsilon: 0.01
+  hidden_variants:
+    - interview_v2
+solution:
+  python: ./solution.py
+answer: ./answers.json

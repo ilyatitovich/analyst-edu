@@ -1,0 +1,24 @@
+id: role-product-quiz-004
+skill: role-product
+kind: quiz
+difficulty: 4
+title: "Engagement intensity: next step"
+prompt: ./prompt.md
+roles:
+  - product
+competencies:
+  - product-sense
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Choose a measure tied to delivered user value.
+    - id: b
+      text: Track complaints or opt-outs as guardrails.
+    - id: c
+      text: Compare engagement within stable acquisition cohorts.
+  correct:
+    - c
+  explanation: ./explanation.md
+check:
+  mode: choice

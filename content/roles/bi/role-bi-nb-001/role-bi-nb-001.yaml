@@ -1,0 +1,27 @@
+id: role-bi-nb-001
+skill: role-bi
+kind: notebook
+difficulty: 4
+title: "Assessment coverage: notebook take-home"
+prompt: ./prompt.md
+runtime: python
+dataset: interview
+roles:
+  - bi
+competencies:
+  - business-intelligence
+  - python
+tags:
+  - take-home
+hints:
+  - Write down your denominator before calculating the metric.
+check:
+  mode: variable
+  expected_variable: result
+  float_epsilon: 0.01
+  hidden_variants:
+    - interview_v2
+solution:
+  python: ./solution.py
+answer: ./answers.json
+notebook: ./notebook.json

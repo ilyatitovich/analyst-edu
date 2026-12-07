@@ -1,0 +1,24 @@
+id: pyiv-theory-core-024
+skill: pyiv-theory-core
+kind: quiz
+difficulty: 4
+title: "Strict sequence lengths: when to use it"
+prompt: ./prompt.md
+runtime: python
+roles: []
+competencies:
+  - python
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Paired columns must fail loudly when their lengths differ.
+    - id: b
+      text: An export contains repeated user IDs; only membership matters.
+    - id: c
+      text: Keep only the first occurrence of each channel without changing the order.
+  correct:
+    - a
+  explanation: ./explanation.md
+check:
+  mode: choice

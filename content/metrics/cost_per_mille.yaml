@@ -1,0 +1,18 @@
+slug: cost_per_mille
+title: Cost per thousand impressions
+domain: marketing
+dataset: marketing
+roles:
+  - marketing
+  - product
+definition: Cost to serve a thousand recorded ad impressions.
+formula: 1000 × media spend / impressions
+interpretation: Use cost per thousand impressions to compare like periods or populations under the same definition.
+pitfalls:
+  - Align attribution windows and deduplicate people across channels.
+tags:
+  - marketing
+parent: marketing_efficiency
+interview_questions:
+  - How would you calculate cost per thousand impressions for a single reporting period?
+  - How would selection into a campaign affect this measure?

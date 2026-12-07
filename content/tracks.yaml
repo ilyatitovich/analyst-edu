@@ -247,87 +247,382 @@ tracks:
 
   - slug: python
     title: Learn Python
-    description: Pandas, numpy, and scipy in the browser via Pyodide — same edu datasets as SQL.
+    description: Analyze real tables with Python, pandas, NumPy and plotting.
     order: 3
     unlocked: true
     skills:
+      - slug: python-core
+        title: Python for analysts
+        description: Use a list when order matters and a set for distinct values. Filtering before reducing makes the population of a statistic explicit.
+        theory: ./python/python-core/theory.md
+        order: 1
+        mastery_kata_count: 5
+        hard_difficulty_min: 4
+        prerequisites: []
       - slug: pandas-basics
         title: Pandas basics
-        description: Load tables, filter, group, and join with pandas.
+        description: Inspect the grain and column types before applying a mask. Use nunique for entities and count for nonmissing observations.
         theory: ./python/pandas-basics/theory.md
-        order: 1
-        mastery_kata_count: 2
+        order: 2
+        mastery_kata_count: 5
+        hard_difficulty_min: 4
+        prerequisites:
+          - python-core
+      - slug: pandas-groupby
+        title: Grouped summaries
+        description: A grouped reduction yields one row per key. A transform broadcasts each group statistic to the rows that contributed to it.
+        theory: ./python/pandas-groupby/theory.md
+        order: 3
+        mastery_kata_count: 5
+        hard_difficulty_min: 4
+        prerequisites:
+          - pandas-basics
+      - slug: pandas-merge-reshape
+        title: Merge and reshape
+        description: Check key uniqueness before joining. Joining a one-row-per-group lookup to many detail rows should not multiply the details.
+        theory: ./python/pandas-merge-reshape/theory.md
+        order: 4
+        mastery_kata_count: 5
+        hard_difficulty_min: 4
+        prerequisites:
+          - pandas-groupby
+      - slug: pandas-windows
+        title: Ordered windows
+        description: A rolling window measures neighboring observations, so sort by a stable key first. Set the minimum observations explicitly when partial windows are meaningful.
+        theory: ./python/pandas-windows/theory.md
+        order: 5
+        mastery_kata_count: 5
+        hard_difficulty_min: 4
+        prerequisites:
+          - pandas-merge-reshape
+      - slug: pandas-dates
+        title: Dates and calendars
+        description: Parse timestamps before extracting month or weekday. Keep the calendar year in monthly groups to avoid combining different years.
+        theory: ./python/pandas-dates/theory.md
+        order: 6
+        mastery_kata_count: 5
+        hard_difficulty_min: 4
+        prerequisites: []
+      - slug: pandas-cleaning
+        title: Cleaning messy tables
+        description: Distinguish missing fields from duplicate records. Choose a business key and define how missing keys participate in deduplication.
+        theory: ./python/pandas-cleaning/theory.md
+        order: 7
+        mastery_kata_count: 5
+        hard_difficulty_min: 4
+        prerequisites: []
+      - slug: numpy-vectorization
+        title: NumPy vectorization
+        description: A Boolean array represents a row-wise predicate. Reduce the mask to a count or share without iterating over rows.
+        theory: ./python/numpy-vectorization/theory.md
+        order: 8
+        mastery_kata_count: 5
+        hard_difficulty_min: 4
+        prerequisites: []
+      - slug: python-stats
+        title: Statistical summaries
+        description: Report a statistic together with the unit of observation. Sample dispersion uses n−1; the standard error of a mean scales with the square root of the sample size.
+        theory: ./python/python-stats/theory.md
+        order: 9
+        mastery_kata_count: 5
+        hard_difficulty_min: 4
+        prerequisites: []
+      - slug: python-plotting
+        title: Plotting with Python
+        description: Choose an aggregation before choosing a mark. A category bar chart needs a single quantity per category; verify the plotted values separately from their styling.
+        theory: ./python/python-plotting/theory.md
+        order: 10
+        mastery_kata_count: 5
         hard_difficulty_min: 4
         prerequisites: []
 
-      - slug: python-stats
-        title: Stats with scipy
-        description: t-tests, proportions, and confidence intervals in Python.
-        theory: ./python/python-stats/theory.md
-        order: 2
-        mastery_kata_count: 2
-        hard_difficulty_min: 4
-        prerequisites: [pandas-basics]
-
   - slug: statistics
     title: Statistics
-    description: Probability, inference, and experiment design — quiz-first theory track.
+    description: Reason about probability, inference and statistical uncertainty.
     order: 4
     unlocked: true
     skills:
       - slug: probability-fundamentals
         title: Probability fundamentals
-        description: Distributions, expectation, and sampling intuition.
+        description: Distinguish a population parameter from a sample statistic. Condition on the right denominator and count outcomes at the unit of analysis.
         theory: ./statistics/probability-fundamentals/theory.md
         order: 1
-        mastery_kata_count: 2
+        mastery_kata_count: 5
         hard_difficulty_min: 4
         prerequisites: []
-
       - slug: inference-basics
         title: Inference basics
-        description: Confidence intervals, p-values, and hypothesis tests.
+        description: Uncertainty depends on design and independence, not just row count. Specify the estimator and distinguish statistical evidence from practical importance.
         theory: ./statistics/inference-basics/theory.md
         order: 2
-        mastery_kata_count: 2
+        mastery_kata_count: 5
         hard_difficulty_min: 4
-        prerequisites: [probability-fundamentals]
+        prerequisites:
+          - probability-fundamentals
 
   - slug: ab-testing
     title: A/B testing
-    description: Power, SRM, CUPED, peeking, and deciding from experiment readouts.
+    description: Design experiments, assess their validity and interpret the decision.
     order: 5
     unlocked: true
     skills:
       - slug: ab-design
         title: Experiment design
-        description: Metrics, assignment, power, and peeking risks.
+        description: Define assignment, eligibility, primary metric and a decision rule before exposure. Size the test for an effect important enough to act on.
         theory: ./ab-testing/ab-design/theory.md
         order: 1
-        mastery_kata_count: 2
+        mastery_kata_count: 5
         hard_difficulty_min: 4
         prerequisites: []
-
       - slug: ab-analysis
         title: Experiment analysis
-        description: SRM, CUPED, and interpreting lifts.
+        description: Verify allocation and logging before evaluating lift. Report an interval, the absolute baseline and the guardrails alongside the decision.
         theory: ./ab-testing/ab-analysis/theory.md
         order: 2
-        mastery_kata_count: 2
+        mastery_kata_count: 5
         hard_difficulty_min: 4
-        prerequisites: [ab-design]
+        prerequisites:
+          - ab-design
 
   - slug: excel
     title: Excel / Sheets
-    description: Spreadsheet formulas for analyst workflows (HyperFormula in the browser).
+    description: Build and evaluate spreadsheet formulas for analyst workflows.
     order: 6
     unlocked: true
     skills:
       - slug: excel-basics
         title: Spreadsheet basics
-        description: References, SUMIFS, and lookup-style formulas.
+        description: A formula should reference the inputs, not copy the displayed answer. Check whether a rate calls for a difference, a ratio or a percentage-point change.
         theory: ./excel/excel-basics/theory.md
         order: 1
+        mastery_kata_count: 5
+        hard_difficulty_min: 4
+        prerequisites: []
+
+  - slug: python-interview
+    title: Python Interview
+    description: Theory, code tracing, blind pandas problems, function tests and timed interviews.
+    order: 7
+    unlocked: true
+    skills:
+      - slug: pyiv-theory-core
+        title: Core Python interview questions
+        description: "Choose a collection by its contract: order, mutability, uniqueness and lookup semantics."
+        theory: ./python-interview/pyiv-theory-core/theory.md
+        order: 1
+        mastery_kata_count: 5
+        hard_difficulty_min: 4
+        prerequisites: []
+      - slug: pyiv-theory-pandas
+        title: Pandas reasoning interview questions
+        description: Reason about the grain, index and null semantics before choosing an operation.
+        theory: ./python-interview/pyiv-theory-pandas/theory.md
+        order: 2
+        mastery_kata_count: 5
+        hard_difficulty_min: 4
+        prerequisites: []
+      - slug: pyiv-theory-perf
+        title: Performance tradeoffs interview questions
+        description: Measure the bottleneck, reduce the data early, and preserve the original result grain when optimizing.
+        theory: ./python-interview/pyiv-theory-perf/theory.md
+        order: 3
+        mastery_kata_count: 5
+        hard_difficulty_min: 4
+        prerequisites: []
+      - slug: pyiv-predict-output
+        title: Predict the output
+        description: Trace the index, evaluation order and collection identity. Write out intermediate values before running the snippet.
+        theory: ./python-interview/pyiv-predict-output/theory.md
+        order: 4
+        mastery_kata_count: 5
+        hard_difficulty_min: 4
+        prerequisites: []
+      - slug: pyiv-classic-easy
+        title: Classic filters and counts
+        description: Identify the requested grain and handling of ties before reducing. Check a tiny group by hand, then generalize.
+        theory: ./python-interview/pyiv-classic-easy/theory.md
+        order: 5
+        mastery_kata_count: 5
+        hard_difficulty_min: 1
+        prerequisites: []
+      - slug: pyiv-classic-medium
+        title: Classic group problems
+        description: Identify the requested grain and handling of ties before reducing. Check a tiny group by hand, then generalize.
+        theory: ./python-interview/pyiv-classic-medium/theory.md
+        order: 6
+        mastery_kata_count: 5
+        hard_difficulty_min: 3
+        prerequisites: []
+      - slug: pyiv-classic-hard
+        title: Classic ranks and peer comparisons
+        description: Identify the requested grain and handling of ties before reducing. Check a tiny group by hand, then generalize.
+        theory: ./python-interview/pyiv-classic-hard/theory.md
+        order: 7
+        mastery_kata_count: 5
+        hard_difficulty_min: 4
+        prerequisites: []
+      - slug: pyiv-function
+        title: Testable Python functions
+        description: Treat examples as contracts. Include empty inputs, repeated values and signed values to distinguish implementations that agree on a happy path.
+        theory: ./python-interview/pyiv-function/theory.md
+        order: 8
+        mastery_kata_count: 5
+        hard_difficulty_min: 4
+        prerequisites: []
+      - slug: pyiv-cases
+        title: Applied interview cases
+        description: Translate a business decision into a reproducible metric. Specify the population, time basis, treatment of nulls and comparison group.
+        theory: ./python-interview/pyiv-cases/theory.md
+        order: 9
+        mastery_kata_count: 5
+        hard_difficulty_min: 4
+        prerequisites: []
+      - slug: pyiv-mock
+        title: Timed Python interviews
+        description: Budget time for reasoning, coding and testing. State the expected shape and edge cases before implementing a solution.
+        theory: ./python-interview/pyiv-mock/theory.md
+        order: 10
+        mastery_kata_count: 5
+        hard_difficulty_min: 4
+        prerequisites: []
+
+  - slug: viz
+    title: Visualization
+    description: Choose and build charts that support an explicit decision.
+    order: 8
+    unlocked: true
+    skills:
+      - slug: viz-chart-choice
+        title: Choose a chart
+        description: "Start with the comparison: categories, trends, composition or association."
+        theory: ./viz/viz-chart-choice/theory.md
+        order: 1
+        mastery_kata_count: 5
+        hard_difficulty_min: 4
+        prerequisites: []
+      - slug: viz-encodings
+        title: Encode quantities
+        description: Position and length generally communicate quantities more precisely than area. Reserve categorical hues for labels without natural order.
+        theory: ./viz/viz-encodings/theory.md
+        order: 2
+        mastery_kata_count: 5
+        hard_difficulty_min: 4
+        prerequisites: []
+      - slug: viz-timeseries
+        title: Time series
+        description: Define the time bucket and whether it is complete. Sort by date and keep missing observations distinct from measured zeros.
+        theory: ./viz/viz-timeseries/theory.md
+        order: 3
+        mastery_kata_count: 5
+        hard_difficulty_min: 4
+        prerequisites: []
+      - slug: viz-distributions
+        title: Distributions
+        description: A central estimate alone hides skew, multiple modes and tail risk. Choose comparable bins and sample units.
+        theory: ./viz/viz-distributions/theory.md
+        order: 4
+        mastery_kata_count: 5
+        hard_difficulty_min: 4
+        prerequisites: []
+      - slug: viz-dashboards
+        title: Dashboard design
+        description: Design the first screen around a concrete decision, its owner and the frequency at which action is possible.
+        theory: ./viz/viz-dashboards/theory.md
+        order: 5
+        mastery_kata_count: 5
+        hard_difficulty_min: 4
+        prerequisites: []
+      - slug: viz-storytelling
+        title: Data storytelling
+        description: State the finding, its uncertainty and the decision it supports. Distinguish an observed association from a causal claim.
+        theory: ./viz/viz-storytelling/theory.md
+        order: 6
+        mastery_kata_count: 5
+        hard_difficulty_min: 4
+        prerequisites: []
+
+  - slug: viz-interview
+    title: Visualization Interview
+    description: Critique charts, defend encodings and design dashboards under time pressure.
+    order: 9
+    unlocked: true
+    skills:
+      - slug: viziv-critique
+        title: Critique a graphic
+        description: Identify the decision and the interpretation a viewer could reasonably take away. Recommend a specific change and explain what it fixes.
+        theory: ./viz-interview/viziv-critique/theory.md
+        order: 1
+        mastery_kata_count: 5
+        hard_difficulty_min: 4
+        prerequisites: []
+      - slug: viziv-choice
+        title: Defend a chart choice
+        description: Identify the decision and the interpretation a viewer could reasonably take away. Recommend a specific change and explain what it fixes.
+        theory: ./viz-interview/viziv-choice/theory.md
+        order: 2
+        mastery_kata_count: 5
+        hard_difficulty_min: 4
+        prerequisites: []
+      - slug: viziv-dashboard
+        title: Dashboard interviews
+        description: Identify the decision and the interpretation a viewer could reasonably take away. Recommend a specific change and explain what it fixes.
+        theory: ./viz-interview/viziv-dashboard/theory.md
+        order: 3
+        mastery_kata_count: 5
+        hard_difficulty_min: 4
+        prerequisites: []
+      - slug: viziv-mock
+        title: Visualization mocks
+        description: Use the timebox to defend each chart choice, critique its risks and explain the decision it informs.
+        theory: ./viz-interview/viziv-mock/theory.md
+        order: 4
         mastery_kata_count: 2
+        hard_difficulty_min: 2
+        prerequisites: []
+
+  - slug: career-roles
+    title: Analyst career modules
+    description: Practice role-specific decisions, cases and mixed mock interviews.
+    order: 10
+    unlocked: true
+    skills:
+      - slug: role-product
+        title: Product analyst
+        description: "Signup volume is stable but fewer people see product value. Measure completion of a first value-delivering action. Registration alone does not demonstrate that a user experienced value. Apply the same discipline to the other decisions in this role: identify the business unit, choose a comparable denominator and name the decision owner."
+        theory: ./roles/product/theory.md
+        order: 1
+        mastery_kata_count: 5
+        hard_difficulty_min: 4
+        prerequisites: []
+      - slug: role-bi
+        title: Business intelligence analyst
+        description: "Two boards disagree on the meaning of revenue. Write the inclusion, timing and currency rules once. Shared definitions make calculated metrics comparable. Apply the same discipline to the other decisions in this role: identify the business unit, choose a comparable denominator and name the decision owner."
+        theory: ./roles/bi/theory.md
+        order: 2
+        mastery_kata_count: 5
+        hard_difficulty_min: 4
+        prerequisites: []
+      - slug: role-data
+        title: Data analyst
+        description: "A dimension advertised as one row per account starts duplicating joins. Test account-key uniqueness before publishing. A key contract protects downstream join cardinality. Apply the same discipline to the other decisions in this role: identify the business unit, choose a comparable denominator and name the decision owner."
+        theory: ./roles/data/theory.md
+        order: 3
+        mastery_kata_count: 5
+        hard_difficulty_min: 4
+        prerequisites: []
+      - slug: role-marketing
+        title: Marketing analyst
+        description: "A retargeting campaign claims credit for almost every returning buyer. Estimate incremental conversions with a credible holdout. Attributed conversions include purchases that would have happened anyway. Apply the same discipline to the other decisions in this role: identify the business unit, choose a comparable denominator and name the decision owner."
+        theory: ./roles/marketing/theory.md
+        order: 4
+        mastery_kata_count: 5
+        hard_difficulty_min: 4
+        prerequisites: []
+      - slug: role-financial
+        title: Financial analyst
+        description: "Customers pay annually for a service delivered monthly. Recognize revenue over the service period when appropriate. Cash receipt and delivery of earned service occur on different schedules. Apply the same discipline to the other decisions in this role: identify the business unit, choose a comparable denominator and name the decision owner."
+        theory: ./roles/financial/theory.md
+        order: 5
+        mastery_kata_count: 5
         hard_difficulty_min: 4
         prerequisites: []

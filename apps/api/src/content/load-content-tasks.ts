@@ -31,11 +31,66 @@ const MockYamlSchema = z.object({
   tasks: z.array(z.string().min(1)).min(1),
 });
 
+const ChartYamlSchema = z.object({
+  mark: z.string().min(1),
+  mark_allowlist: z.array(z.string().min(1)).optional(),
+  encodings: z
+    .object({
+      x: z
+        .object({
+          field: z.string().optional(),
+          aggregate: z.string().optional(),
+          type: z.string().optional(),
+          sort: z.string().optional(),
+        })
+        .optional(),
+      y: z
+        .object({
+          field: z.string().optional(),
+          aggregate: z.string().optional(),
+          type: z.string().optional(),
+          sort: z.string().optional(),
+        })
+        .optional(),
+      color: z
+        .object({
+          field: z.string().optional(),
+          aggregate: z.string().optional(),
+          type: z.string().optional(),
+        })
+        .optional(),
+      facet: z
+        .object({
+          field: z.string().optional(),
+          type: z.string().optional(),
+        })
+        .optional(),
+    })
+    .default({}),
+  title: z.string().optional(),
+  require_title: z.boolean().default(false),
+  check_data: z.boolean().default(false),
+});
+
+const FunctionTestsYamlSchema = z.object({
+  cases: z
+    .array(
+      z.object({
+        id: z.string().min(1),
+        input: z.unknown(),
+        expected: z.unknown().optional(),
+      }),
+    )
+    .min(1),
+});
+
 /** On-disk YAML shape: prompt/solution/explanation/answer may be relative paths. */
 const ContentTaskYamlSchema = z.object({
   id: z.string().min(1),
   skill: z.string().min(1),
-  kind: z.enum(['kata', 'project', 'quiz', 'mock']).default('kata'),
+  kind: z
+    .enum(['kata', 'project', 'quiz', 'mock', 'notebook'])
+    .default('kata'),
   runtime: TaskRuntimeSchema.default('sql'),
   difficulty: z.number().int().min(1).max(5),
   dataset: z.string().min(1).optional(),
@@ -45,17 +100,31 @@ const ContentTaskYamlSchema = z.object({
   theory_refs: z.array(z.string()).default([]),
   hints: z.array(z.string()).default([]),
   tags: z.array(z.string()).default([]),
+  roles: z.array(z.string()).default([]),
+  competencies: z.array(z.string()).default([]),
   solution: ContentSolutionSchema.optional(),
   answer: z.unknown().optional(),
   quiz: QuizYamlSchema.optional(),
   mock: MockYamlSchema.optional(),
+  chart: ChartYamlSchema.optional(),
+  tests: FunctionTestsYamlSchema.optional(),
+  notebook: z.unknown().optional(),
   check: z.object({
-    mode: z.enum(['resultset', 'scalar', 'rubric', 'choice', 'variable']),
+    mode: z.enum([
+      'resultset',
+      'scalar',
+      'rubric',
+      'choice',
+      'variable',
+      'function',
+      'chart',
+    ]),
     order_sensitive: z.boolean().default(false),
     float_epsilon: z.number().positive().default(0.01),
     match_column_names: z.boolean().default(true),
     hidden_variants: z.array(z.string()).default([]),
     expected_variable: z.string().min(1).optional(),
+    expected_function: z.string().min(1).optional(),
   }),
 });
 
@@ -68,9 +137,13 @@ const CONTENT_TASK_DIRS = [
   'sql',
   'sql-interview',
   'python',
+  'python-interview',
   'statistics',
   'ab-testing',
   'excel',
+  'viz',
+  'viz-interview',
+  'roles',
 ] as const;
 
 /** Load and resolve every kata/project/quiz/mock YAML under content/. */
@@ -122,11 +195,27 @@ async function loadTaskFile(filePath: string): Promise<LoadedContentTask> {
     quiz = { ...quiz, explanation };
   }
 
+  let notebook = parsed.notebook;
+  if (typeof notebook === 'string' && /\.json$/i.test(notebook)) {
+    const notebookText = await resolveMaybePath(baseDir, notebook);
+    notebook = JSON.parse(notebookText);
+  }
+
+  let tests = parsed.tests;
+  if (typeof tests === 'string' && /\.(json|ya?ml)$/i.test(tests)) {
+    const testsText = await resolveMaybePath(baseDir, tests);
+    tests = /\.ya?ml$/i.test(tests)
+      ? (parseYaml(testsText) as typeof tests)
+      : (JSON.parse(testsText) as typeof tests);
+  }
+
   const task = TaskSchema.parse({
     ...parsed,
     prompt,
     quiz,
     answer,
+    notebook,
+    tests,
     solution: Object.keys(solution).length > 0 ? solution : undefined,
   });
 
@@ -148,16 +237,15 @@ export async function collectYamlFiles(dir: string): Promise<string[]> {
     }
     throw error;
   }
-
   for (const entry of entries) {
     const full = join(dir, entry.name);
     if (entry.isDirectory()) {
       out.push(...(await collectYamlFiles(full)));
     } else if (entry.isFile() && /\.ya?ml$/i.test(entry.name)) {
+      // Skip theory-only / track metadata YAML that are not task folders.
+      if (entry.name === 'tracks.yaml') continue;
       out.push(full);
     }
   }
   return out;
 }
-
-export { resolveContentRoot };

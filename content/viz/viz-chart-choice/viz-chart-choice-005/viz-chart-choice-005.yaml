@@ -1,0 +1,23 @@
+id: viz-chart-choice-005
+skill: viz-chart-choice
+kind: quiz
+difficulty: 1
+title: "Price relationship: when to use it"
+prompt: ./prompt.md
+roles: []
+competencies:
+  - visualization
+quiz:
+  type: single
+  options:
+    - id: a
+      text: A report tracks each of three channels as a share of a fixed monthly total.
+    - id: b
+      text: A buyer wants to compare totals across six unrelated categories.
+    - id: c
+      text: What relationship exists between list price and unit sales for individual products?
+  correct:
+    - c
+  explanation: ./explanation.md
+check:
+  mode: choice

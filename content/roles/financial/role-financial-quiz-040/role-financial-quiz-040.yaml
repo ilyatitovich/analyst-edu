@@ -1,0 +1,24 @@
+id: role-financial-quiz-040
+skill: role-financial
+kind: quiz
+difficulty: 4
+title: "Contribution: explain the decision"
+prompt: ./prompt.md
+roles:
+  - financial
+competencies:
+  - financial-analysis
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Offsetting errors can hide large misses in individual periods.
+    - id: b
+      text: Allocation rules can mask the incremental economics of one more sale.
+    - id: c
+      text: Timing items can explain a cash difference without a posting error.
+  correct:
+    - b
+  explanation: ./explanation.md
+check:
+  mode: choice

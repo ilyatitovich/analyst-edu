@@ -1,0 +1,24 @@
+id: role-product-quiz-022
+skill: role-product
+kind: quiz
+difficulty: 2
+title: "Adoption breadth: when to use it"
+prompt: ./prompt.md
+roles:
+  - product
+competencies:
+  - product-sense
+quiz:
+  type: single
+  options:
+    - id: a
+      text: A monthly subscription can be paused or cancelled.
+    - id: b
+      text: A friction point affects a small but high-value segment.
+    - id: c
+      text: Ten power users generate most feature events.
+  correct:
+    - c
+  explanation: ./explanation.md
+check:
+  mode: choice

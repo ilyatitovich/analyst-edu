@@ -1,0 +1,17 @@
+slug: lead_to_customer
+title: Lead-to-customer rate
+domain: marketing
+dataset: marketing
+roles:
+  - marketing
+definition: Fraction of a mature lead cohort becoming customers within the conversion window.
+formula: converted leads / eligible leads
+interpretation: Use lead-to-customer rate to compare like periods or populations under the same definition.
+pitfalls:
+  - Align attribution windows and deduplicate people across channels.
+tags:
+  - marketing
+parent: campaign_reach
+interview_questions:
+  - How would you calculate lead-to-customer rate for a single reporting period?
+  - How would selection into a campaign affect this measure?

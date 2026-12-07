@@ -168,7 +168,11 @@ export class ContentSyncService {
           interpretation: metric.interpretation,
           pitfalls: metric.pitfalls,
           tags: metric.tags,
+          roles: metric.roles,
           relatedSlugs: metric.related,
+          parentSlug: metric.parent ?? null,
+          childrenSlugs: metric.children,
+          interviewQuestions: metric.interview_questions,
           sqlByDialect: metric.sql,
           dataset: metric.dataset,
           domainId,
@@ -180,7 +184,11 @@ export class ContentSyncService {
           interpretation: metric.interpretation,
           pitfalls: metric.pitfalls,
           tags: metric.tags,
+          roles: metric.roles,
           relatedSlugs: metric.related,
+          parentSlug: metric.parent ?? null,
+          childrenSlugs: metric.children,
+          interviewQuestions: metric.interview_questions,
           sqlByDialect: metric.sql,
           dataset: metric.dataset,
           domainId,
@@ -294,12 +302,20 @@ export class ContentSyncService {
       for (const step of stepTasks) {
         sortOrder += 1;
         const stepSlug = step.slug.slice(`${projectSlug}-`.length);
+        const stepKind =
+          step.checkMode === 'chart'
+            ? 'chart'
+            : step.checkMode === 'variable' || step.checkMode === 'function'
+              ? 'python'
+              : step.checkMode === 'choice'
+                ? 'quiz'
+                : 'query';
         await this.prisma.projectStep.create({
           data: {
             taskId: project.id,
             slug: stepSlug,
             title: step.title,
-            kind: 'query',
+            kind: stepKind,
             promptMd: step.promptMd,
             sortOrder,
             checkMode: step.checkMode,
@@ -356,9 +372,11 @@ export class ContentSyncService {
             slug: true,
             title: true,
             kind: true,
+            runtime: true,
             promptMd: true,
             checkMode: true,
             quizJson: true,
+            chartJson: true,
           },
         });
         if (!source) {
@@ -372,7 +390,11 @@ export class ContentSyncService {
         const stepKind =
           source.kind === 'quiz'
             ? ('quiz' as const)
-            : ('query' as const);
+            : source.runtime === 'python'
+              ? ('python' as const)
+              : source.checkMode === 'chart'
+                ? ('chart' as const)
+                : ('query' as const);
         await this.prisma.projectStep.create({
           data: {
             taskId: project.id,
@@ -385,6 +407,8 @@ export class ContentSyncService {
             checkJson: {
               source_task: source.slug,
               quiz: source.quizJson,
+              runtime: source.runtime,
+              chart: source.chartJson,
             },
           },
         });
@@ -414,8 +438,34 @@ export class ContentSyncService {
       }
     }
 
-    const quizJson = task.quiz ?? undefined;
-    const mockJson = task.mock ?? undefined;
+    const quizJson = task.quiz
+      ? (JSON.parse(JSON.stringify(task.quiz)) as object)
+      : undefined;
+    const mockJson = task.mock
+      ? (JSON.parse(JSON.stringify(task.mock)) as object)
+      : undefined;
+    const chartJson = task.chart
+      ? (JSON.parse(JSON.stringify(task.chart)) as object)
+      : undefined;
+    const testsJson = task.tests
+      ? (JSON.parse(JSON.stringify(task.tests)) as object)
+      : undefined;
+    const notebookJson = task.notebook
+      ? (JSON.parse(JSON.stringify(task.notebook)) as object)
+      : undefined;
+    const answerPayload =
+      task.answer === undefined
+        ? undefined
+        : (JSON.parse(JSON.stringify(task.answer)) as object);
+    const answersJson =
+      answerPayload &&
+      typeof answerPayload === 'object' &&
+      answerPayload !== null &&
+      'default' in answerPayload
+        ? answerPayload
+        : answerPayload
+          ? { default: answerPayload }
+          : undefined;
 
     await this.prisma.task.upsert({
       where: { slug: task.id },
@@ -429,15 +479,19 @@ export class ContentSyncService {
         hints: task.hints,
         theoryRefs: task.theory_refs,
         tags: task.tags,
+        roles: task.roles,
+        competencies: task.competencies,
         dialects: task.dialects as PrismaDialect[],
         solutions: task.solution ?? {},
-        answerJson:
-          task.answer === undefined
-            ? undefined
-            : (JSON.parse(JSON.stringify(task.answer)) as object),
+        answerJson: answerPayload,
+        answersJson,
         expectedVariable: task.check.expected_variable,
+        expectedFunction: task.check.expected_function,
         quizJson,
         mockJson,
+        chartJson,
+        testsJson,
+        notebookJson,
         checkMode: task.check.mode as CheckMode,
         orderSensitive: task.check.order_sensitive,
         floatEpsilon: task.check.float_epsilon,
@@ -455,15 +509,19 @@ export class ContentSyncService {
         hints: task.hints,
         theoryRefs: task.theory_refs,
         tags: task.tags,
+        roles: task.roles,
+        competencies: task.competencies,
         dialects: task.dialects as PrismaDialect[],
         solutions: task.solution ?? {},
-        answerJson:
-          task.answer === undefined
-            ? undefined
-            : (JSON.parse(JSON.stringify(task.answer)) as object),
+        answerJson: answerPayload,
+        answersJson,
         expectedVariable: task.check.expected_variable ?? null,
+        expectedFunction: task.check.expected_function ?? null,
         quizJson,
         mockJson,
+        chartJson,
+        testsJson,
+        notebookJson,
         checkMode: task.check.mode as CheckMode,
         orderSensitive: task.check.order_sensitive,
         floatEpsilon: task.check.float_epsilon,
@@ -504,6 +562,21 @@ const DOMAIN_META: Record<
     title: 'A/B testing',
     description: 'Experiment sanity checks and readout metrics.',
     sortOrder: 5,
+  },
+  marketing: {
+    title: 'Marketing / Growth',
+    description: 'Acquisition, attribution, CAC, and ROAS.',
+    sortOrder: 6,
+  },
+  finance: {
+    title: 'Finance',
+    description: 'Margins, burn, runway, and variance.',
+    sortOrder: 7,
+  },
+  data_quality: {
+    title: 'Data quality',
+    description: 'Freshness, completeness, and duplicate rates.',
+    sortOrder: 8,
   },
 };
 

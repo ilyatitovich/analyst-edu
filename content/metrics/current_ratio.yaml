@@ -1,0 +1,17 @@
+slug: current_ratio
+title: Current ratio
+domain: finance
+dataset: finance
+roles:
+  - financial
+definition: Current assets available for each unit of current liabilities.
+formula: current assets / current liabilities
+interpretation: Use current ratio to compare like periods or populations under the same definition.
+pitfalls:
+  - Match the reporting period, accounting basis and currency before comparing values.
+tags:
+  - finance
+parent: cash_conversion_cycle
+interview_questions:
+  - How would you calculate current ratio for a single reporting period?
+  - Which timing or classification change could move this metric without changing operating performance?

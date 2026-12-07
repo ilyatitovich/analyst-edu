@@ -1,0 +1,18 @@
+slug: incremental_roas
+title: Incremental ROAS
+domain: marketing
+dataset: marketing
+roles:
+  - marketing
+  - product
+definition: Causal incremental revenue per additional unit of advertising spend.
+formula: estimated incremental revenue / incremental advertising spend
+interpretation: Use incremental roas to compare like periods or populations under the same definition.
+pitfalls:
+  - Align attribution windows and deduplicate people across channels.
+tags:
+  - marketing
+parent: marketing_efficiency
+interview_questions:
+  - How would you calculate incremental roas for a single reporting period?
+  - How would selection into a campaign affect this measure?

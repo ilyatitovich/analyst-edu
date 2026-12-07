@@ -1,0 +1,24 @@
+id: role-bi-quiz-022
+skill: role-bi
+kind: quiz
+difficulty: 2
+title: "Row access: when to use it"
+prompt: ./prompt.md
+roles:
+  - bi
+competencies:
+  - business-intelligence
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Regional managers should only see their own transactions.
+    - id: b
+      text: Stakeholders request twenty unrelated visualizations.
+    - id: c
+      text: Finance compares a 53-week year with a 52-week year.
+  correct:
+    - a
+  explanation: ./explanation.md
+check:
+  mode: choice

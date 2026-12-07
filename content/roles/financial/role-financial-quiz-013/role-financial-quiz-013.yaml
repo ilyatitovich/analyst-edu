@@ -1,0 +1,24 @@
+id: role-financial-quiz-013
+skill: role-financial
+kind: quiz
+difficulty: 1
+title: "Reconciliation: next step"
+prompt: ./prompt.md
+roles:
+  - financial
+competencies:
+  - financial-analysis
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Recognize revenue over the service period when appropriate.
+    - id: b
+      text: Identify deposits in transit and outstanding payments.
+    - id: c
+      text: Track absolute error as well as signed bias.
+  correct:
+    - b
+  explanation: ./explanation.md
+check:
+  mode: choice

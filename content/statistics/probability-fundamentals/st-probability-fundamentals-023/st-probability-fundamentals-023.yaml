@@ -1,0 +1,23 @@
+id: st-probability-fundamentals-023
+skill: probability-fundamentals
+kind: quiz
+difficulty: 3
+title: "Union of events: explain the decision"
+prompt: ./prompt.md
+roles: []
+competencies:
+  - statistics
+quiz:
+  type: single
+  options:
+    - id: a
+      text: The overlap would otherwise be counted twice.
+    - id: b
+      text: No failures is the complement of at least one failure.
+    - id: c
+      text: Expectation is an average over the outcome distribution.
+  correct:
+    - a
+  explanation: ./explanation.md
+check:
+  mode: choice

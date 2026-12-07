@@ -1,0 +1,29 @@
+id: role-product-case-007
+skill: role-product
+kind: quiz
+difficulty: 3
+title: "Funnel case: compare periods"
+prompt: ./prompt.md
+roles:
+  - product
+competencies:
+  - product-sense
+  - statistics
+tags:
+  - case
+quiz:
+  type: single
+  options:
+    - id: a
+      text: +11.6 points
+    - id: b
+      text: +5 points
+    - id: c
+      text: −5 points
+    - id: d
+      text: +48 points
+  correct:
+    - b
+  explanation: ./explanation.md
+check:
+  mode: choice

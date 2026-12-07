@@ -1,0 +1,1 @@
+In period A, 172 of 400 forecast periods finished inside the cash band. In B, 192 of 400 forecast periods finished inside the cash band. What is the absolute change in forecast coverage rate from A to B, in percentage points?

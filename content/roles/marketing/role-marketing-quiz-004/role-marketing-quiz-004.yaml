@@ -1,0 +1,24 @@
+id: role-marketing-quiz-004
+skill: role-marketing
+kind: quiz
+difficulty: 4
+title: "Reach: next step"
+prompt: ./prompt.md
+roles:
+  - marketing
+competencies:
+  - marketing-analytics
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Track deduplicated reach and frequency.
+    - id: b
+      text: Estimate marginal return on the next budget increment.
+    - id: c
+      text: Compare incremental contribution after variable costs to spend.
+  correct:
+    - a
+  explanation: ./explanation.md
+check:
+  mode: choice

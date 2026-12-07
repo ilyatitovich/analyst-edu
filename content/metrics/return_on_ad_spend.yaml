@@ -1,0 +1,18 @@
+slug: return_on_ad_spend
+title: Return on ad spend
+domain: marketing
+dataset: marketing
+roles:
+  - marketing
+  - product
+definition: Revenue attributed to advertising per unit of media spend.
+formula: attributed ad revenue / media spend
+interpretation: Use return on ad spend to compare like periods or populations under the same definition.
+pitfalls:
+  - Align attribution windows and deduplicate people across channels.
+tags:
+  - marketing
+parent: marketing_efficiency
+interview_questions:
+  - How would you calculate return on ad spend for a single reporting period?
+  - How would selection into a campaign affect this measure?

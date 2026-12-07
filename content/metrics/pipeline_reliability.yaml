@@ -1,0 +1,25 @@
+slug: pipeline_reliability
+title: Pipeline reliability
+domain: data_quality
+dataset: saas
+roles:
+  - data
+  - bi
+definition: Share of scheduled pipeline runs that deliver a valid output on time.
+formula: valid on-time runs / scheduled runs
+interpretation: Use pipeline reliability to compare like periods or populations under the same definition.
+pitfalls:
+  - State the evaluation grain and coverage; unchecked records cannot be assumed valid.
+tags:
+  - data_quality
+children:
+  - freshness_lag
+  - late_arrival_share
+  - partition_coverage
+  - job_failure_rate
+  - recovery_time
+  - contract_coverage
+  - lineage_coverage
+interview_questions:
+  - How would you calculate pipeline reliability for a single reporting period?
+  - Could one missing partition make this measure look better? How would you detect that?

@@ -1,0 +1,24 @@
+id: role-data-quiz-034
+skill: role-data
+kind: quiz
+difficulty: 2
+title: "Lineage: explain the decision"
+prompt: ./prompt.md
+roles:
+  - data
+competencies:
+  - data-quality
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Lineage reveals which derived products depend on the field.
+    - id: b
+      text: A busy partition can mask a missing one in totals.
+    - id: c
+      text: An inner join silently drops orphaned facts.
+  correct:
+    - a
+  explanation: ./explanation.md
+check:
+  mode: choice

@@ -1,0 +1,17 @@
+slug: qualified_lead_rate
+title: Qualified lead rate
+domain: marketing
+dataset: marketing
+roles:
+  - marketing
+definition: Share of assessed leads meeting the qualification criteria.
+formula: qualified leads / assessed leads
+interpretation: Use qualified lead rate to compare like periods or populations under the same definition.
+pitfalls:
+  - Align attribution windows and deduplicate people across channels.
+tags:
+  - marketing
+parent: campaign_reach
+interview_questions:
+  - How would you calculate qualified lead rate for a single reporting period?
+  - How would selection into a campaign affect this measure?

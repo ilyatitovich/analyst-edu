@@ -1,0 +1,24 @@
+id: role-marketing-quiz-008
+skill: role-marketing
+kind: quiz
+difficulty: 4
+title: "Cross-device identity: next step"
+prompt: ./prompt.md
+roles:
+  - marketing
+competencies:
+  - marketing-analytics
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Wait for or model the usual conversion delay.
+    - id: b
+      text: State the identity and deduplication assumptions.
+    - id: c
+      text: Test refreshed creative against the existing version.
+  correct:
+    - b
+  explanation: ./explanation.md
+check:
+  mode: choice

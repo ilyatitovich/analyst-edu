@@ -1,0 +1,29 @@
+id: role-bi-case-002
+skill: role-bi
+kind: quiz
+difficulty: 2
+title: "Freshness case: measure the rate"
+prompt: ./prompt.md
+roles:
+  - bi
+competencies:
+  - business-intelligence
+  - statistics
+tags:
+  - case
+quiz:
+  type: single
+  options:
+    - id: a
+      text: 5%
+    - id: b
+      text: 79%
+    - id: c
+      text: 21%
+    - id: d
+      text: 16%
+  correct:
+    - c
+  explanation: ./explanation.md
+check:
+  mode: choice

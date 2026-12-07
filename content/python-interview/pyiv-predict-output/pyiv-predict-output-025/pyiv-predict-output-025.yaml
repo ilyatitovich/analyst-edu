@@ -1,0 +1,26 @@
+id: pyiv-predict-output-025
+skill: pyiv-predict-output
+kind: quiz
+difficulty: 1
+title: "Aliased list: trace 5"
+prompt: ./prompt.md
+runtime: python
+roles: []
+competencies:
+  - python
+quiz:
+  type: single
+  options:
+    - id: a
+      text: "14"
+    - id: b
+      text: "18"
+    - id: c
+      text: "15"
+    - id: d
+      text: "16"
+  correct:
+    - c
+  explanation: ./explanation.md
+check:
+  mode: choice

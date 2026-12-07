@@ -1,0 +1,24 @@
+id: role-marketing-quiz-022
+skill: role-marketing
+kind: quiz
+difficulty: 2
+title: "Cross-device identity: when to use it"
+prompt: ./prompt.md
+roles:
+  - marketing
+competencies:
+  - marketing-analytics
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Some purchasers discover on mobile and complete on desktop.
+    - id: b
+      text: Frequency rises while click-through rate falls for a stable audience.
+    - id: c
+      text: Yesterday’s ad cohorts show exceptionally low purchases.
+  correct:
+    - a
+  explanation: ./explanation.md
+check:
+  mode: choice

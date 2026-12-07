@@ -1,0 +1,17 @@
+slug: cash_runway_months
+title: Cash runway
+domain: finance
+dataset: finance
+roles:
+  - financial
+definition: Months of operation supported at the current positive monthly cash burn.
+formula: available unrestricted cash / average monthly net cash burn
+interpretation: Use cash runway to compare like periods or populations under the same definition.
+pitfalls:
+  - Match the reporting period, accounting basis and currency before comparing values.
+tags:
+  - finance
+parent: cash_conversion_cycle
+interview_questions:
+  - How would you calculate cash runway for a single reporting period?
+  - Which timing or classification change could move this metric without changing operating performance?

@@ -1,0 +1,24 @@
+id: role-bi-quiz-015
+skill: role-bi
+kind: quiz
+difficulty: 3
+title: "Metric contract: when to use it"
+prompt: ./prompt.md
+roles:
+  - bi
+competencies:
+  - business-intelligence
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Order lines and order totals coexist in one report.
+    - id: b
+      text: A balance is stored at each month end.
+    - id: c
+      text: Two boards disagree on the meaning of revenue.
+  correct:
+    - c
+  explanation: ./explanation.md
+check:
+  mode: choice

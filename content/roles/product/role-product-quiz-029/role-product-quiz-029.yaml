@@ -1,0 +1,24 @@
+id: role-product-quiz-029
+skill: role-product
+kind: quiz
+difficulty: 1
+title: "Activation event: explain the decision"
+prompt: ./prompt.md
+roles:
+  - product
+competencies:
+  - product-sense
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Registration alone does not demonstrate that a user experienced value.
+    - id: b
+      text: Immature cohorts cannot yet qualify as retained.
+    - id: c
+      text: Unordered events do not describe progression through a journey.
+  correct:
+    - a
+  explanation: ./explanation.md
+check:
+  mode: choice

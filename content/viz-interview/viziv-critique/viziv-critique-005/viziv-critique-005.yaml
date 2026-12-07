@@ -1,0 +1,23 @@
+id: viziv-critique-005
+skill: viziv-critique
+kind: quiz
+difficulty: 1
+title: "Truncated bars: when to use it"
+prompt: ./prompt.md
+roles: []
+competencies:
+  - visualization
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Two bars look three times different although the values differ by five percent.
+    - id: b
+      text: A slide compares price histograms created with different bin widths.
+    - id: c
+      text: A map highlights one district with 100% conversion from one visitor.
+  correct:
+    - a
+  explanation: ./explanation.md
+check:
+  mode: choice

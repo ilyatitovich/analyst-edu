@@ -1,0 +1,17 @@
+[
+  {
+    "id": "brief",
+    "type": "markdown",
+    "source": "## Assessment coverage\nHow many distinct students have scores for more than one subject?"
+  },
+  {
+    "id": "analysis",
+    "type": "python",
+    "source": "import pandas as pd\nd = pd.read_csv(\"/data/scores.csv\")\n# Assign your calculation to result."
+  },
+  {
+    "id": "readout",
+    "type": "markdown",
+    "source": "## Decision memo\nPopulation:\n\nFinding:\n\nLimitation and follow-up:"
+  }
+]

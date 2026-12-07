@@ -1,0 +1,29 @@
+id: role-marketing-case-005
+skill: role-marketing
+kind: quiz
+difficulty: 1
+title: "Campaign response case: compare periods"
+prompt: ./prompt.md
+roles:
+  - marketing
+competencies:
+  - marketing-analytics
+  - statistics
+tags:
+  - case
+quiz:
+  type: single
+  options:
+    - id: a
+      text: +5 points
+    - id: b
+      text: −5 points
+    - id: c
+      text: +40 points
+    - id: d
+      text: +14.3 points
+  correct:
+    - a
+  explanation: ./explanation.md
+check:
+  mode: choice

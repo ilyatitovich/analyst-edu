@@ -1,0 +1,23 @@
+id: st-inference-basics-010
+skill: inference-basics
+kind: quiz
+difficulty: 2
+title: "Bootstrap interval: next step"
+prompt: ./prompt.md
+roles: []
+competencies:
+  - statistics
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Describe its long-run coverage over repeated samples under its assumptions.
+    - id: b
+      text: Resample observational units and recompute the full statistic.
+    - id: c
+      text: Resample users with their sessions kept together.
+  correct:
+    - b
+  explanation: ./explanation.md
+check:
+  mode: choice

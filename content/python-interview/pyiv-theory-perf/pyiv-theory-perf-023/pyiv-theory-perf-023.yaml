@@ -1,0 +1,24 @@
+id: pyiv-theory-perf-023
+skill: pyiv-theory-perf
+kind: quiz
+difficulty: 3
+title: "Projection before joins: when to use it"
+prompt: ./prompt.md
+runtime: python
+roles: []
+competencies:
+  - python
+quiz:
+  type: single
+  options:
+    - id: a
+      text: A lookup contains hundreds of unused feature columns.
+    - id: b
+      text: Two candidate implementations run on different random inputs.
+    - id: c
+      text: A wide CSV query needs only the account and amount fields.
+  correct:
+    - a
+  explanation: ./explanation.md
+check:
+  mode: choice

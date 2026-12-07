@@ -1,0 +1,23 @@
+id: st-probability-fundamentals-012
+skill: probability-fundamentals
+kind: quiz
+difficulty: 4
+title: "Independent events: when to use it"
+prompt: ./prompt.md
+roles: []
+competencies:
+  - statistics
+quiz:
+  type: single
+  options:
+    - id: a
+      text: A team wants the probability of at least one failure in independent trials.
+    - id: b
+      text: Two independent actions have known marginal probabilities; both must occur.
+    - id: c
+      text: A user may appear in both of two segments; estimate membership in either.
+  correct:
+    - b
+  explanation: ./explanation.md
+check:
+  mode: choice

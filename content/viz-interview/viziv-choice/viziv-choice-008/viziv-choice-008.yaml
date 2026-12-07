@@ -1,0 +1,23 @@
+id: viziv-choice-008
+skill: viziv-choice
+kind: quiz
+difficulty: 4
+title: "Cumulative threshold: when to use it"
+prompt: ./prompt.md
+roles: []
+competencies:
+  - visualization
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Twenty regional trends obscure each other in one plot.
+    - id: b
+      text: Support wants the share of requests resolved within any chosen time.
+    - id: c
+      text: Compare the same stores before and after a merchandising change.
+  correct:
+    - b
+  explanation: ./explanation.md
+check:
+  mode: choice

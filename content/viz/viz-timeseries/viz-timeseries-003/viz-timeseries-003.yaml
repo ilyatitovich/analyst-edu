@@ -1,0 +1,23 @@
+id: viz-timeseries-003
+skill: viz-timeseries
+kind: quiz
+difficulty: 3
+title: "Seasonal signal: next step"
+prompt: ./prompt.md
+roles: []
+competencies:
+  - visualization
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Compare matching elapsed-day windows or label the month incomplete.
+    - id: b
+      text: Show a gap for the missing readings.
+    - id: c
+      text: Compare like weekdays or add a seven-day smooth alongside raw data.
+  correct:
+    - c
+  explanation: ./explanation.md
+check:
+  mode: choice

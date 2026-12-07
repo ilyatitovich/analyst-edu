@@ -1,0 +1,24 @@
+id: role-product-quiz-027
+skill: role-product
+kind: quiz
+difficulty: 3
+title: "Frequency choice: when to use it"
+prompt: ./prompt.md
+roles:
+  - product
+competencies:
+  - product-sense
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Signup volume is stable but fewer people see product value.
+    - id: b
+      text: A travel product is naturally used once a quarter.
+    - id: c
+      text: A feature lifts conversion but the interval includes meaningful harm.
+  correct:
+    - b
+  explanation: ./explanation.md
+check:
+  mode: choice

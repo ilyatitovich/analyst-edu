@@ -10,7 +10,7 @@ hints:
   - "Put =SUM(B2:B5) in the answer cell"
 solution:
   excel: ./solution.txt
-answer: ./answer.json
+answer: ./answers.json
 check:
   mode: variable
   expected_variable: B6

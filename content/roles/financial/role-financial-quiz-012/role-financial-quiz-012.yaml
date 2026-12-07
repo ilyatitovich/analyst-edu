@@ -1,0 +1,24 @@
+id: role-financial-quiz-012
+skill: role-financial
+kind: quiz
+difficulty: 4
+title: "Contribution: next step"
+prompt: ./prompt.md
+roles:
+  - financial
+competencies:
+  - financial-analysis
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Calculate contribution margin separately from fully allocated profit.
+    - id: b
+      text: Identify deposits in transit and outstanding payments.
+    - id: c
+      text: Track absolute error as well as signed bias.
+  correct:
+    - a
+  explanation: ./explanation.md
+check:
+  mode: choice

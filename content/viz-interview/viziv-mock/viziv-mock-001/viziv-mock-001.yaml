@@ -1,0 +1,18 @@
+id: viziv-mock-001
+skill: viziv-mock
+kind: mock
+difficulty: 1
+title: Visualization interview 1
+prompt: ./prompt.md
+roles: []
+competencies:
+  - visualization
+mock:
+  duration_min: 35
+  tasks:
+    - viziv-critique-001
+    - viziv-choice-002
+    - viziv-dashboard-003
+    - viziv-dashboard-011
+check:
+  mode: rubric

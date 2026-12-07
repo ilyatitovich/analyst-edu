@@ -1,0 +1,23 @@
+id: exp-ab-design-022
+skill: ab-design
+kind: quiz
+difficulty: 2
+title: "Novelty: explain the decision"
+prompt: ./prompt.md
+roles: []
+competencies:
+  - experimentation
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Pretreatment eligibility avoids conditioning on behavior changed by the intervention.
+    - id: b
+      text: A sequential boundary accounts for repeated opportunities to stop.
+    - id: c
+      text: Sustained behavior can differ from first exposure.
+  correct:
+    - c
+  explanation: ./explanation.md
+check:
+  mode: choice

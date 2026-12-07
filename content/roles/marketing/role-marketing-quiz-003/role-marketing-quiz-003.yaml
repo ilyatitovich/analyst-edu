@@ -1,0 +1,24 @@
+id: role-marketing-quiz-003
+skill: role-marketing
+kind: quiz
+difficulty: 3
+title: "Attribution window: next step"
+prompt: ./prompt.md
+roles:
+  - marketing
+competencies:
+  - marketing-analytics
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Track deduplicated reach and frequency.
+    - id: b
+      text: Estimate marginal return on the next budget increment.
+    - id: c
+      text: Align attribution windows before comparing claims.
+  correct:
+    - c
+  explanation: ./explanation.md
+check:
+  mode: choice

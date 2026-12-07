@@ -1,0 +1,23 @@
+id: st-inference-basics-012
+skill: inference-basics
+kind: quiz
+difficulty: 4
+title: "Confidence coverage: when to use it"
+prompt: ./prompt.md
+roles: []
+competencies:
+  - statistics
+quiz:
+  type: single
+  options:
+    - id: a
+      text: An analyst explains what a nominal 95% confidence procedure promises.
+    - id: b
+      text: An analyst needs to interpret a small p-value from a prespecified test.
+    - id: c
+      text: A null result has a very wide interval spanning meaningful effect sizes.
+  correct:
+    - a
+  explanation: ./explanation.md
+check:
+  mode: choice

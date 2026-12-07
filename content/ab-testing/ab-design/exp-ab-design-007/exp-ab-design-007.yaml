@@ -1,0 +1,23 @@
+id: exp-ab-design-007
+skill: ab-design
+kind: quiz
+difficulty: 3
+title: "Eligibility: next step"
+prompt: ./prompt.md
+roles: []
+competencies:
+  - experimentation
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Choose a valid sequential design before monitoring begins.
+    - id: b
+      text: Randomize whole accounts and analyze at the assignment level.
+    - id: c
+      text: Define eligible entrants before the treatment is shown.
+  correct:
+    - c
+  explanation: ./explanation.md
+check:
+  mode: choice

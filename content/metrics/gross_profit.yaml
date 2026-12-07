@@ -1,0 +1,18 @@
+slug: gross_profit
+title: Gross profit
+domain: finance
+dataset: finance
+roles:
+  - financial
+  - bi
+definition: Recognized net revenue left after cost of goods sold.
+formula: net revenue − cost of goods sold
+interpretation: Use gross profit to compare like periods or populations under the same definition.
+pitfalls:
+  - Match the reporting period, accounting basis and currency before comparing values.
+tags:
+  - finance
+parent: operating_margin
+interview_questions:
+  - How would you calculate gross profit for a single reporting period?
+  - Which timing or classification change could move this metric without changing operating performance?

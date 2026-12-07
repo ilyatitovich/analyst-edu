@@ -78,16 +78,32 @@ export function MetricDetailPage() {
           </h1>
           <p className="mt-2 text-slate-600">{data.definition}</p>
         </div>
-        <Link
-          to={playgroundTo}
-          className="shrink-0 rounded-md bg-teal-700 px-4 py-2 text-sm font-medium text-white hover:bg-teal-800"
-        >
-          Open in editor
-        </Link>
+        <div className="flex shrink-0 flex-wrap gap-2">
+          <Link
+            to={playgroundTo}
+            className="rounded-md bg-teal-700 px-4 py-2 text-sm font-medium text-white hover:bg-teal-800"
+          >
+            Open in editor
+          </Link>
+          <Link
+            to="/notebooks"
+            className="rounded-md border border-slate-300 px-4 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50"
+          >
+            Open in notebook
+          </Link>
+        </div>
       </div>
 
-      {data.tags.length > 0 ? (
+      {data.tags.length > 0 || (data.roles?.length ?? 0) > 0 ? (
         <p className="mt-4 flex flex-wrap gap-1.5">
+          {(data.roles ?? []).map((value) => (
+            <span
+              key={`role-${value}`}
+              className="rounded bg-teal-50 px-2 py-0.5 text-xs text-teal-800"
+            >
+              {value}
+            </span>
+          ))}
           {data.tags.map((value) => (
             <span
               key={value}
@@ -97,6 +113,44 @@ export function MetricDetailPage() {
             </span>
           ))}
         </p>
+      ) : null}
+
+      {(data.parentSlug || (data.childrenSlugs?.length ?? 0) > 0) ? (
+        <section className="mt-6 rounded-xl border border-slate-200 bg-white p-4">
+          <h2 className="text-sm font-semibold text-slate-900">Metric tree</h2>
+          <div className="mt-2 flex flex-wrap gap-3 text-sm">
+            {data.parentSlug ? (
+              <Link
+                to={`/metrics/${data.parentSlug}`}
+                className="text-teal-700 hover:underline"
+              >
+                Parent: {data.parentSlug}
+              </Link>
+            ) : null}
+            {(data.childrenSlugs ?? []).map((child) => (
+              <Link
+                key={child}
+                to={`/metrics/${child}`}
+                className="text-teal-700 hover:underline"
+              >
+                Child: {child}
+              </Link>
+            ))}
+          </div>
+        </section>
+      ) : null}
+
+      {(data.interviewQuestions?.length ?? 0) > 0 ? (
+        <section className="mt-6">
+          <h2 className="text-lg font-semibold text-slate-900">
+            Interview questions
+          </h2>
+          <ul className="mt-3 list-disc space-y-2 ps-5 text-sm text-slate-700">
+            {data.interviewQuestions.map((q) => (
+              <li key={q}>{q}</li>
+            ))}
+          </ul>
+        </section>
       ) : null}
 
       <section className="mt-8">

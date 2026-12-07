@@ -1,0 +1,23 @@
+id: st-inference-basics-028
+skill: inference-basics
+kind: quiz
+difficulty: 4
+title: "Practical relevance: explain the decision"
+prompt: ./prompt.md
+roles: []
+competencies:
+  - statistics
+quiz:
+  type: single
+  options:
+    - id: a
+      text: The empirical sampling distribution can approximate uncertainty without a closed-form variance.
+    - id: b
+      text: Statistical detectability and business importance are different criteria.
+    - id: c
+      text: More observations reduce random error but do not fix systematic exclusion.
+  correct:
+    - b
+  explanation: ./explanation.md
+check:
+  mode: choice

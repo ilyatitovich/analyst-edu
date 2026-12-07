@@ -1,0 +1,24 @@
+id: role-marketing-quiz-018
+skill: role-marketing
+kind: quiz
+difficulty: 2
+title: "Reach: when to use it"
+prompt: ./prompt.md
+roles:
+  - marketing
+competencies:
+  - marketing-analytics
+quiz:
+  type: single
+  options:
+    - id: a
+      text: An established channel has a strong historical average return.
+    - id: b
+      text: Campaign revenue exceeds ad spend but returns are frequent.
+    - id: c
+      text: Impressions rise without reaching new people.
+  correct:
+    - c
+  explanation: ./explanation.md
+check:
+  mode: choice

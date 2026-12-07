@@ -1,0 +1,24 @@
+id: pyiv-theory-core-003
+skill: pyiv-theory-core
+kind: quiz
+difficulty: 3
+title: "Immutable keys: next step"
+prompt: ./prompt.md
+runtime: python
+roles: []
+competencies:
+  - python
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Use a tuple of the two integers.
+    - id: b
+      text: Read counts.get(product, 0).
+    - id: c
+      text: Create a new outer list with list(original).
+  correct:
+    - a
+  explanation: ./explanation.md
+check:
+  mode: choice

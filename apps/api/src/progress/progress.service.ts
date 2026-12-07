@@ -137,6 +137,14 @@ export class ProgressService {
       return this.submitQuiz(user, task, input);
     }
 
+    if (input.kind === 'function') {
+      return this.submitFunction(user, task, input);
+    }
+
+    if (input.kind === 'chart') {
+      return this.submitChart(user, task, input);
+    }
+
     if (input.kind === 'python' || input.kind === 'excel') {
       return this.submitVariable(user, task, input);
     }
@@ -268,6 +276,7 @@ export class ProgressService {
       runtime: string;
       difficulty: number;
       answerJson: unknown;
+      answersJson: unknown;
       expectedVariable: string | null;
       floatEpsilon: number;
       skillId: string;
@@ -279,7 +288,8 @@ export class ProgressService {
     },
     input: {
       kind: 'python' | 'excel';
-      answer: unknown;
+      answer?: unknown;
+      answers?: Record<string, unknown>;
       code?: string;
       attemptId?: string;
     },
@@ -289,28 +299,175 @@ export class ProgressService {
         `Task ${task.slug} expects runtime ${task.runtime}`,
       );
     }
-    if (task.answerJson === null || task.answerJson === undefined) {
+    const expectedMap = normalizeExpectedAnswers(
+      task.answersJson ?? task.answerJson,
+    );
+    if (!expectedMap) {
       throw new BadRequestException(`Task ${task.slug} has no expected answer`);
     }
 
-    const passed = answersEqual(
-      input.answer,
-      task.answerJson,
-      task.floatEpsilon,
-    );
+    const actualMap: Record<string, unknown> = {
+      ...(input.answers ?? {}),
+    };
+    if (input.answer !== undefined && actualMap.default === undefined) {
+      actualMap.default = input.answer;
+    }
+
+    const failedKeys: string[] = [];
+    for (const [key, expected] of Object.entries(expectedMap)) {
+      const actual = actualMap[key];
+      if (!answersEqual(actual, expected, task.floatEpsilon)) {
+        failedKeys.push(key);
+      }
+    }
+    const passed = failedKeys.length === 0;
     const message = passed
       ? 'Correct'
-      : `Expected value of ${task.expectedVariable ?? 'answer'} did not match`;
+      : `Expected value of ${task.expectedVariable ?? 'answer'} did not match for: ${failedKeys.join(', ')}`;
 
+    return this.finishCheckedSubmission({
+      user,
+      task,
+      passed,
+      message,
+      code: input.code,
+      answerPayload: { answers: actualMap },
+      attemptId: input.attemptId,
+    });
+  }
+
+  private async submitFunction(
+    user: AuthUser,
+    task: {
+      id: string;
+      slug: string;
+      kind: string;
+      runtime: string;
+      difficulty: number;
+      testsJson: unknown;
+      floatEpsilon: number;
+      skillId: string;
+      skill: {
+        id: string;
+        masteryKataCount: number;
+        hardDifficultyMin: number;
+      };
+    },
+    input: {
+      kind: 'function';
+      results: Record<string, unknown>;
+      code?: string;
+      attemptId?: string;
+    },
+  ): Promise<SubmitTaskResponse> {
+    const tests = task.testsJson as
+      | { cases?: { id: string; expected?: unknown }[] }
+      | null;
+    if (!tests?.cases?.length) {
+      throw new BadRequestException(`Task ${task.slug} has no function tests`);
+    }
+    const failed: string[] = [];
+    for (const testCase of tests.cases) {
+      if (
+        !answersEqual(
+          input.results[testCase.id],
+          testCase.expected,
+          task.floatEpsilon,
+        )
+      ) {
+        failed.push(testCase.id);
+      }
+    }
+    const passed = failed.length === 0;
+    const message = passed
+      ? 'Correct'
+      : `Failed test cases: ${failed.join(', ')}`;
+    return this.finishCheckedSubmission({
+      user,
+      task,
+      passed,
+      message,
+      code: input.code,
+      answerPayload: { results: input.results },
+      attemptId: input.attemptId,
+    });
+  }
+
+  private async submitChart(
+    user: AuthUser,
+    task: {
+      id: string;
+      slug: string;
+      kind: string;
+      runtime: string;
+      difficulty: number;
+      chartJson: unknown;
+      floatEpsilon: number;
+      skillId: string;
+      skill: {
+        id: string;
+        masteryKataCount: number;
+        hardDifficultyMin: number;
+      };
+    },
+    input: {
+      kind: 'chart';
+      chart: unknown;
+      code?: string;
+      sql?: string;
+      attemptId?: string;
+    },
+  ): Promise<SubmitTaskResponse> {
+    if (!task.chartJson) {
+      throw new BadRequestException(`Task ${task.slug} has no chart reference`);
+    }
+    const { compareCharts } = await import('../checker/compare-charts.js');
+    const result = compareCharts(
+      task.chartJson as Parameters<typeof compareCharts>[0],
+      input.chart,
+    );
+    return this.finishCheckedSubmission({
+      user,
+      task,
+      passed: result.passed,
+      message: result.message ?? (result.passed ? 'Correct' : 'Chart mismatch'),
+      code: input.code ?? input.sql,
+      answerPayload: { chart: input.chart },
+      attemptId: input.attemptId,
+    });
+  }
+
+  private async finishCheckedSubmission(opts: {
+    user: AuthUser;
+    task: {
+      id: string;
+      slug: string;
+      kind: string;
+      difficulty: number;
+      skillId: string;
+      skill: {
+        id: string;
+        masteryKataCount: number;
+        hardDifficultyMin: number;
+      };
+    };
+    passed: boolean;
+    message: string;
+    code?: string;
+    answerPayload: object;
+    attemptId?: string;
+  }): Promise<SubmitTaskResponse> {
+    const { user, task, passed, message, code, answerPayload, attemptId } =
+      opts;
     const submission = await this.prisma.submission.create({
       data: {
         userId: user.id,
         taskId: task.id,
-        sql: input.code ?? '',
-        answerJson: JSON.parse(JSON.stringify({ answer: input.answer })) as object,
+        sql: code ?? '',
+        answerJson: JSON.parse(JSON.stringify(answerPayload)) as object,
         status: passed ? 'passed' : 'failed',
         message,
-        attemptId: input.attemptId,
+        attemptId,
         checkedAt: new Date(),
       },
     });
@@ -661,6 +818,21 @@ export class ProgressService {
       data: { lastActiveOn: today, streakDays },
     });
   }
+}
+
+function normalizeExpectedAnswers(
+  raw: unknown,
+): Record<string, unknown> | null {
+  if (raw === null || raw === undefined) return null;
+  if (
+    raw &&
+    typeof raw === 'object' &&
+    !Array.isArray(raw) &&
+    'default' in (raw as object)
+  ) {
+    return raw as Record<string, unknown>;
+  }
+  return { default: raw };
 }
 
 function answersEqual(

@@ -1,0 +1,24 @@
+id: role-product-quiz-001
+skill: role-product
+kind: quiz
+difficulty: 1
+title: "Activation event: next step"
+prompt: ./prompt.md
+roles:
+  - product
+competencies:
+  - product-sense
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Exclude users without four full weeks of observation.
+    - id: b
+      text: Require the events to occur in the defined order per user.
+    - id: c
+      text: Measure completion of a first value-delivering action.
+  correct:
+    - c
+  explanation: ./explanation.md
+check:
+  mode: choice

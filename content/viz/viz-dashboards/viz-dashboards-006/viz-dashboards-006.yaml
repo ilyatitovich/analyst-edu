@@ -1,0 +1,23 @@
+id: viz-dashboards-006
+skill: viz-dashboards
+kind: quiz
+difficulty: 2
+title: "Summary to detail: when to use it"
+prompt: ./prompt.md
+roles: []
+competencies:
+  - visualization
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Operators need to decide which backlog to handle first.
+    - id: b
+      text: Executives want a concise headline and analysts need context for anomalies.
+    - id: c
+      text: Yesterday’s import failed but a KPI still looks plausible.
+  correct:
+    - b
+  explanation: ./explanation.md
+check:
+  mode: choice

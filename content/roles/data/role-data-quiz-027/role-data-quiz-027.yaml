@@ -1,0 +1,24 @@
+id: role-data-quiz-027
+skill: role-data
+kind: quiz
+difficulty: 3
+title: "Privacy minimization: when to use it"
+prompt: ./prompt.md
+roles:
+  - data
+competencies:
+  - data-quality
+quiz:
+  type: single
+  options:
+    - id: a
+      text: A past report changes every time it is rebuilt.
+    - id: b
+      text: A dimension advertised as one row per account starts duplicating joins.
+    - id: c
+      text: A report needs counts, not customer addresses.
+  correct:
+    - c
+  explanation: ./explanation.md
+check:
+  mode: choice

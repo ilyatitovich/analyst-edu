@@ -1,0 +1,23 @@
+id: st-inference-basics-014
+skill: inference-basics
+kind: quiz
+difficulty: 2
+title: "Power: when to use it"
+prompt: ./prompt.md
+roles: []
+competencies:
+  - statistics
+quiz:
+  type: single
+  options:
+    - id: a
+      text: A report highlights the smallest p-value among dozens of endpoints.
+    - id: b
+      text: The same accounts provide before and after measures.
+    - id: c
+      text: A null result has a very wide interval spanning meaningful effect sizes.
+  correct:
+    - c
+  explanation: ./explanation.md
+check:
+  mode: choice

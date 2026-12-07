@@ -1,0 +1,18 @@
+slug: feature_adoption
+title: Feature adoption rate
+domain: product
+dataset: ecommerce
+roles:
+  - product
+  - marketing
+definition: Share of eligible accounts using a target feature during the window.
+formula: eligible accounts using feature / eligible accounts
+interpretation: Use feature adoption rate to compare like periods or populations under the same definition.
+pitfalls:
+  - Define eligibility and observation windows before comparing cohorts.
+tags:
+  - product
+parent: onboarding_completion
+interview_questions:
+  - How would you calculate feature adoption rate for a single reporting period?
+  - How would you distinguish a change in user mix from a change in user behavior?

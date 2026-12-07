@@ -1,0 +1,24 @@
+id: role-marketing-quiz-025
+skill: role-marketing
+kind: quiz
+difficulty: 1
+title: "Lead quality: when to use it"
+prompt: ./prompt.md
+roles:
+  - marketing
+competencies:
+  - marketing-analytics
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Cost per lead falls while qualified pipeline shrinks.
+    - id: b
+      text: Multiple platforms report the same last purchase.
+    - id: c
+      text: Sales rose during a promotion held over a holiday.
+  correct:
+    - a
+  explanation: ./explanation.md
+check:
+  mode: choice

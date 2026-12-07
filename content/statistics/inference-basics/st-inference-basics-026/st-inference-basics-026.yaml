@@ -1,0 +1,23 @@
+id: st-inference-basics-026
+skill: inference-basics
+kind: quiz
+difficulty: 2
+title: "Paired design: explain the decision"
+prompt: ./prompt.md
+roles: []
+competencies:
+  - statistics
+quiz:
+  type: single
+  options:
+    - id: a
+      text: A sample mean varies less than an individual observation.
+    - id: b
+      text: Statistical detectability and business importance are different criteria.
+    - id: c
+      text: Pairing removes stable between-account variation from the contrast.
+  correct:
+    - c
+  explanation: ./explanation.md
+check:
+  mode: choice

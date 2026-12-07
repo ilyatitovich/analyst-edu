@@ -1,0 +1,23 @@
+id: exp-ab-design-015
+skill: ab-design
+kind: quiz
+difficulty: 3
+title: "Eligibility: when to use it"
+prompt: ./prompt.md
+roles: []
+competencies:
+  - experimentation
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Teammates share one account and can influence each other.
+    - id: b
+      text: A checkout intervention can only affect users who reach checkout.
+    - id: c
+      text: Stakeholders insist on checking evidence every day and stopping early.
+  correct:
+    - b
+  explanation: ./explanation.md
+check:
+  mode: choice

@@ -1,0 +1,23 @@
+id: st-probability-fundamentals-011
+skill: probability-fundamentals
+kind: quiz
+difficulty: 3
+title: "Conditional probability: when to use it"
+prompt: ./prompt.md
+roles: []
+competencies:
+  - statistics
+quiz:
+  type: single
+  options:
+    - id: a
+      text: A question asks how often a purchaser returned, given that they purchased.
+    - id: b
+      text: Two independent actions have known marginal probabilities; both must occur.
+    - id: c
+      text: A user may appear in both of two segments; estimate membership in either.
+  correct:
+    - a
+  explanation: ./explanation.md
+check:
+  mode: choice

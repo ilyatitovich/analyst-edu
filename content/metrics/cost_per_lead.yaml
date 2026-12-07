@@ -1,0 +1,18 @@
+slug: cost_per_lead
+title: Cost per lead
+domain: marketing
+dataset: marketing
+roles:
+  - marketing
+  - product
+definition: Spend per distinct lead meeting the stated lead definition.
+formula: campaign spend / distinct new leads
+interpretation: Use cost per lead to compare like periods or populations under the same definition.
+pitfalls:
+  - Align attribution windows and deduplicate people across channels.
+tags:
+  - marketing
+parent: marketing_efficiency
+interview_questions:
+  - How would you calculate cost per lead for a single reporting period?
+  - How would selection into a campaign affect this measure?

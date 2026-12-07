@@ -12,7 +12,11 @@ export const MetricContentSchema = z.object({
   interpretation: z.string().default(''),
   pitfalls: z.array(z.string()).default([]),
   tags: z.array(z.string()).default([]),
+  roles: z.array(z.string()).default([]),
   related: z.array(z.string()).default([]),
+  parent: z.string().min(1).optional(),
+  children: z.array(z.string().min(1)).default([]),
+  interview_questions: z.array(z.string()).default([]),
   sql: z.record(z.string(), z.string()).default({}),
   tasks: z.array(z.string().min(1)).default([]),
 });
@@ -33,6 +37,7 @@ export const MetricSummarySchema = z.object({
   definition: z.string(),
   formula: z.string(),
   tags: z.array(z.string()),
+  roles: z.array(z.string()),
   dataset: z.string().min(1),
   domain: z.object({
     slug: z.string().min(1),
@@ -62,6 +67,9 @@ export const MetricDetailSchema = MetricSummarySchema.extend({
   pitfalls: z.array(z.string()),
   relatedSlugs: z.array(z.string()),
   related: z.array(MetricRelatedRefSchema),
+  parentSlug: z.string().nullable(),
+  childrenSlugs: z.array(z.string()),
+  interviewQuestions: z.array(z.string()),
   sqlByDialect: z.record(z.string(), z.string()),
   tasks: z.array(MetricTaskRefSchema),
 });

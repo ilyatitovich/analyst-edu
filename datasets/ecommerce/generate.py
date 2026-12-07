@@ -45,8 +45,26 @@ def generate(out_dir: Path, variant: dict[str, Any], scale: EcommerceScale) -> d
         float(effects["q4_order_uplift"]),
         float(effects["cancel_rate"]),
         float(effects["refund_rate"]),
+        price_change_day=effects.get("price_change_day"),
+        price_change_pct=(
+            float(effects["price_change_pct"])
+            if effects.get("price_change_pct") is not None
+            else None
+        ),
     )
-    sessions = _sessions(rng, users, scale["sessions"], start, end)
+    sessions = _sessions(
+        rng,
+        users,
+        scale["sessions"],
+        start,
+        end,
+        android_bug_week=effects.get("android_tracking_bug_week"),
+        android_session_drop=(
+            float(effects["android_session_drop"])
+            if effects.get("android_session_drop") is not None
+            else None
+        ),
+    )
 
     write_csv(
         out_dir / "users.csv",
@@ -142,12 +160,16 @@ def _orders(
     q4_uplift: float,
     cancel_rate: float,
     refund_rate: float,
+    price_change_day: str | None = None,
+    price_change_pct: float | None = None,
 ) -> tuple[list[dict[str, Any]], list[dict[str, Any]], dict[str, Any]]:
     user_ids = np.array([u["user_id"] for u in users], dtype=np.int64)
     active_items = [it for it in items if it["is_active"]] or items
     item_ids = np.array([it["item_id"] for it in active_items], dtype=np.int64)
     item_price = {it["item_id"]: float(it["price"]) for it in items}
     item_category = {it["item_id"]: it["category"] for it in items}
+    price_cut_at = parse_iso(price_change_day) if price_change_day else None
+    price_factor = 1.0 + float(price_change_pct) if price_change_pct is not None else 1.0
 
     # Oversample candidate times, then keep with Q4 uplift probability.
     candidates = int(n_orders * (1.0 + q4_uplift) * 1.35)
@@ -203,6 +225,8 @@ def _orders(
         for item_id in chosen:
             qty = int(rng.integers(1, 4))
             unit = item_price[int(item_id)]
+            if price_cut_at is not None and ordered_at >= price_cut_at:
+                unit = round(unit * price_factor, 2)
             order_items.append(
                 {
                     "order_id": order_id,
@@ -232,6 +256,8 @@ def _orders(
         "status_mix": {
             status: sum(1 for o in orders if o["status"] == status) for status in STATUSES
         },
+        "injected_price_change_day": price_change_day,
+        "injected_price_change_pct": price_change_pct,
     }
     return orders, order_items, truth
 
@@ -242,24 +268,41 @@ def _sessions(
     n: int,
     start,
     end,
+    android_bug_week: str | None = None,
+    android_session_drop: float | None = None,
 ) -> list[dict[str, Any]]:
     user_ids = np.array([u["user_id"] for u in users], dtype=np.int64)
     started = random_timestamps(rng, n, start, end)
     devices = rng.choice(DEVICES, size=n, p=[0.42, 0.5, 0.08])
     landings = rng.choice(LANDING, size=n)
+    bug_start = parse_iso(android_bug_week) if android_bug_week else None
+    bug_end = bug_start + timedelta(days=7) if bug_start else None
+    drop = float(android_session_drop) if android_session_drop is not None else 0.0
     rows = []
+    sid = 0
     for i in range(n):
+        device = devices[i]
+        # Injected Android tracking bug: drop a share of mobile sessions in one week.
+        if (
+            bug_start
+            and bug_end
+            and device == "mobile"
+            and bug_start <= started[i] < bug_end
+            and rng.random() < drop
+        ):
+            continue
+        sid += 1
         duration = int(rng.integers(30, 1800))
         ended = started[i] + timedelta(seconds=duration)
         # ~3% abandoned sessions with null end
         ended_at = None if rng.random() < 0.03 else fmt_ts(ended)
         rows.append(
             {
-                "session_id": i + 1,
+                "session_id": sid,
                 "user_id": int(rng.choice(user_ids)),
                 "started_at": fmt_ts(started[i]),
                 "ended_at": ended_at,
-                "device": devices[i],
+                "device": device,
                 "landing_page": landings[i],
             }
         )

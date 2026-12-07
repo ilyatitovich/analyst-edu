@@ -1,0 +1,23 @@
+id: st-probability-fundamentals-016
+skill: probability-fundamentals
+kind: quiz
+difficulty: 4
+title: "Base rates: when to use it"
+prompt: ./prompt.md
+roles: []
+competencies:
+  - statistics
+quiz:
+  type: single
+  options:
+    - id: a
+      text: A handful of sessions are much longer than the rest.
+    - id: b
+      text: A survey samples sessions yet its conclusion concerns users.
+    - id: c
+      text: A fraud flag is sensitive but fraud itself is rare.
+  correct:
+    - c
+  explanation: ./explanation.md
+check:
+  mode: choice

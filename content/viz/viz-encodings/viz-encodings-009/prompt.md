@@ -1,0 +1,1 @@
+Build a bar chart titled **Users by channel**. From `users`, group by `acquisition_channel` as `acquisition_channel`; compute `count(*)` as `users`, casting the measure to double precision. Place the grouped key on x and the numeric measure on y, without a second aggregation.

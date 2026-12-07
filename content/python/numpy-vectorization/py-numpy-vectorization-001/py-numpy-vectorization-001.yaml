@@ -1,0 +1,22 @@
+id: py-numpy-vectorization-001
+skill: numpy-vectorization
+kind: kata
+difficulty: 1
+title: "Clip outliers: items"
+prompt: ./prompt.md
+runtime: python
+dataset: ecommerce
+roles: []
+competencies:
+  - python
+hints:
+  - A Boolean array represents a row-wise predicate. Reduce the mask to a count or share without iterating over rows.
+check:
+  mode: variable
+  expected_variable: result
+  float_epsilon: 0.01
+  hidden_variants:
+    - ecommerce_v2
+solution:
+  python: ./solution.py
+answer: ./answers.json

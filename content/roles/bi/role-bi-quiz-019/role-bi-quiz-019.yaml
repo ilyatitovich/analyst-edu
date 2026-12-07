@@ -1,0 +1,24 @@
+id: role-bi-quiz-019
+skill: role-bi
+kind: quiz
+difficulty: 3
+title: "Freshness: when to use it"
+prompt: ./prompt.md
+roles:
+  - bi
+competencies:
+  - business-intelligence
+quiz:
+  type: single
+  options:
+    - id: a
+      text: A dashboard appears unchanged after a missed load.
+    - id: b
+      text: A summary shows an unexpected decline in one district.
+    - id: c
+      text: A district with two visits shows perfect conversion.
+  correct:
+    - a
+  explanation: ./explanation.md
+check:
+  mode: choice

@@ -17,6 +17,8 @@ import { ExecutionModule } from './execution/execution.module.js';
 import { FeedbackModule } from './feedback/feedback.module.js';
 import { MetricsModule } from './metrics/metrics.module.js';
 import { MocksModule } from './mocks/mocks.module.js';
+import { NotebooksModule } from './notebooks/notebooks.module.js';
+import { PathsModule } from './paths/paths.module.js';
 import { PrismaModule } from './prisma/prisma.module.js';
 import { ProgressModule } from './progress/progress.module.js';
 import { UploadsModule } from './uploads/uploads.module.js';
@@ -55,6 +57,8 @@ const cwdEnv = join(process.cwd(), '.env');
     CheckerModule,
     MetricsModule,
     MocksModule,
+    NotebooksModule,
+    PathsModule,
     UploadsModule,
     FeedbackModule,
     DiscussionsModule,

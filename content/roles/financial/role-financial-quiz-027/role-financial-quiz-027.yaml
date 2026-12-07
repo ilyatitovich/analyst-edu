@@ -1,0 +1,24 @@
+id: role-financial-quiz-027
+skill: role-financial
+kind: quiz
+difficulty: 3
+title: "Reconciliation: when to use it"
+prompt: ./prompt.md
+roles:
+  - financial
+competencies:
+  - financial-analysis
+quiz:
+  type: single
+  options:
+    - id: a
+      text: The bank statement and ledger disagree at month end.
+    - id: b
+      text: Positive and negative forecast errors cancel in the total.
+    - id: c
+      text: Customers pay annually for a service delivered monthly.
+  correct:
+    - a
+  explanation: ./explanation.md
+check:
+  mode: choice

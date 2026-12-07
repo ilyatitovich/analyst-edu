@@ -1,0 +1,26 @@
+id: pyiv-predict-output-027
+skill: pyiv-predict-output
+kind: quiz
+difficulty: 3
+title: "Slice stop: trace 5"
+prompt: ./prompt.md
+runtime: python
+roles: []
+competencies:
+  - python
+quiz:
+  type: single
+  options:
+    - id: a
+      text: "15"
+    - id: b
+      text: "16"
+    - id: c
+      text: "14"
+    - id: d
+      text: "18"
+  correct:
+    - a
+  explanation: ./explanation.md
+check:
+  mode: choice

@@ -1,0 +1,23 @@
+id: st-inference-basics-009
+skill: inference-basics
+kind: quiz
+difficulty: 1
+title: "Selection bias: next step"
+prompt: ./prompt.md
+roles: []
+competencies:
+  - statistics
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Assess the nonresponse mechanism and who is absent.
+    - id: b
+      text: Resample observational units and recompute the full statistic.
+    - id: c
+      text: Resample users with their sessions kept together.
+  correct:
+    - a
+  explanation: ./explanation.md
+check:
+  mode: choice

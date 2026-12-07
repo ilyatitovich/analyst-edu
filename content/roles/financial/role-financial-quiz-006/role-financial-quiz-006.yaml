@@ -1,0 +1,24 @@
+id: role-financial-quiz-006
+skill: role-financial
+kind: quiz
+difficulty: 2
+title: "FX impact: next step"
+prompt: ./prompt.md
+roles:
+  - financial
+competencies:
+  - financial-analysis
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Provide a constant-currency bridge.
+    - id: b
+      text: Reconcile reported profit to a clearly labeled adjusted measure.
+    - id: c
+      text: Reconcile debits and credits by posting batch.
+  correct:
+    - a
+  explanation: ./explanation.md
+check:
+  mode: choice

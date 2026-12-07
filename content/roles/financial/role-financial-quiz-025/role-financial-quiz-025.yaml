@@ -1,0 +1,24 @@
+id: role-financial-quiz-025
+skill: role-financial
+kind: quiz
+difficulty: 1
+title: "Sensitivity: when to use it"
+prompt: ./prompt.md
+roles:
+  - financial
+competencies:
+  - financial-analysis
+quiz:
+  type: single
+  options:
+    - id: a
+      text: The bank statement and ledger disagree at month end.
+    - id: b
+      text: A forecast depends on uncertain gross margin and demand.
+    - id: c
+      text: A product covers direct variable costs but not allocated overhead.
+  correct:
+    - b
+  explanation: ./explanation.md
+check:
+  mode: choice

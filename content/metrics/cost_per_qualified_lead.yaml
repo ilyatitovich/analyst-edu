@@ -1,0 +1,18 @@
+slug: cost_per_qualified_lead
+title: Cost per qualified lead
+domain: marketing
+dataset: marketing
+roles:
+  - marketing
+  - product
+definition: Acquisition expense per lead accepted under the qualification rules.
+formula: lead acquisition spend / qualified leads
+interpretation: Use cost per qualified lead to compare like periods or populations under the same definition.
+pitfalls:
+  - Align attribution windows and deduplicate people across channels.
+tags:
+  - marketing
+parent: marketing_efficiency
+interview_questions:
+  - How would you calculate cost per qualified lead for a single reporting period?
+  - How would selection into a campaign affect this measure?

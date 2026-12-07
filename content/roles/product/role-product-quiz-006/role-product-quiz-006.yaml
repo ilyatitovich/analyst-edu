@@ -1,0 +1,24 @@
+id: role-product-quiz-006
+skill: role-product
+kind: quiz
+difficulty: 2
+title: "Countermetric: next step"
+prompt: ./prompt.md
+roles:
+  - product
+competencies:
+  - product-sense
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Measure distinct eligible users adopting the feature.
+    - id: b
+      text: Track complaints or opt-outs as guardrails.
+    - id: c
+      text: Assign and analyze at the workspace level.
+  correct:
+    - b
+  explanation: ./explanation.md
+check:
+  mode: choice

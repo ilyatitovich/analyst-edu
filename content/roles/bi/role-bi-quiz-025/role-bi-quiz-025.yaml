@@ -1,0 +1,24 @@
+id: role-bi-quiz-025
+skill: role-bi
+kind: quiz
+difficulty: 1
+title: "Blend rates: when to use it"
+prompt: ./prompt.md
+roles:
+  - bi
+competencies:
+  - business-intelligence
+quiz:
+  type: single
+  options:
+    - id: a
+      text: An executive needs total conversion across stores.
+    - id: b
+      text: A migrated report differs from the ledger.
+    - id: c
+      text: Red and green are the only status cues.
+  correct:
+    - a
+  explanation: ./explanation.md
+check:
+  mode: choice

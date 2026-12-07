@@ -1,0 +1,24 @@
+id: role-product-quiz-021
+skill: role-product
+kind: quiz
+difficulty: 1
+title: "Experiment unit: when to use it"
+prompt: ./prompt.md
+roles:
+  - product
+competencies:
+  - product-sense
+quiz:
+  type: single
+  options:
+    - id: a
+      text: A monthly subscription can be paused or cancelled.
+    - id: b
+      text: A shared workspace exposes colleagues to one another’s settings.
+    - id: c
+      text: Ten power users generate most feature events.
+  correct:
+    - b
+  explanation: ./explanation.md
+check:
+  mode: choice

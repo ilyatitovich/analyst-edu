@@ -1,0 +1,24 @@
+id: role-marketing-quiz-001
+skill: role-marketing
+kind: quiz
+difficulty: 1
+title: "Incrementality: next step"
+prompt: ./prompt.md
+roles:
+  - marketing
+competencies:
+  - marketing-analytics
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Estimate incremental conversions with a credible holdout.
+    - id: b
+      text: Separate channel efficiency from the mix of new customers.
+    - id: c
+      text: Align attribution windows before comparing claims.
+  correct:
+    - a
+  explanation: ./explanation.md
+check:
+  mode: choice

@@ -1,0 +1,23 @@
+id: st-probability-fundamentals-009
+skill: probability-fundamentals
+kind: quiz
+difficulty: 1
+title: "Mixture weights: next step"
+prompt: ./prompt.md
+roles: []
+competencies:
+  - statistics
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Restrict the denominator to purchasers.
+    - id: b
+      text: Weight each rate by its eligible population.
+    - id: c
+      text: Add the component variances when computing variance of the total.
+  correct:
+    - b
+  explanation: ./explanation.md
+check:
+  mode: choice

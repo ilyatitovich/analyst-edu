@@ -1,0 +1,18 @@
+slug: late_arrival_share
+title: Late arrival share
+domain: data_quality
+dataset: saas
+roles:
+  - data
+  - bi
+definition: Fraction of events received after their event-time lateness threshold.
+formula: late events / received events
+interpretation: Use late arrival share to compare like periods or populations under the same definition.
+pitfalls:
+  - State the evaluation grain and coverage; unchecked records cannot be assumed valid.
+tags:
+  - data_quality
+parent: pipeline_reliability
+interview_questions:
+  - How would you calculate late arrival share for a single reporting period?
+  - Could one missing partition make this measure look better? How would you detect that?

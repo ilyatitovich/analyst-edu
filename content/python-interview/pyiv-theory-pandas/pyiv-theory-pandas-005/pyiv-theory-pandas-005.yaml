@@ -1,0 +1,24 @@
+id: pyiv-theory-pandas-005
+skill: pyiv-theory-pandas
+kind: quiz
+difficulty: 1
+title: "Peer benchmark: next step"
+prompt: ./prompt.md
+runtime: python
+roles: []
+competencies:
+  - python
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Use melt with the account identifier as id_vars.
+    - id: b
+      text: Use groupby(...).transform("mean").
+    - id: c
+      text: Sort by event time and use drop_duplicates on customer ID.
+  correct:
+    - b
+  explanation: ./explanation.md
+check:
+  mode: choice

@@ -1,0 +1,24 @@
+id: role-marketing-quiz-026
+skill: role-marketing
+kind: quiz
+difficulty: 2
+title: "Channel overlap: when to use it"
+prompt: ./prompt.md
+roles:
+  - marketing
+competencies:
+  - marketing-analytics
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Click volume is healthy but landing-page sessions collapse.
+    - id: b
+      text: Multiple platforms report the same last purchase.
+    - id: c
+      text: Sales rose during a promotion held over a holiday.
+  correct:
+    - b
+  explanation: ./explanation.md
+check:
+  mode: choice

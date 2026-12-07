@@ -1,0 +1,16 @@
+{
+  "name": "ecommerce_incident",
+  "seed": 99001,
+  "start": "2024-01-01T00:00:00+00:00",
+  "end": "2026-01-01T00:00:00+00:00",
+  "effects": {
+    "q4_order_uplift": 0.45,
+    "electronics_price_bias": 1.15,
+    "cancel_rate": 0.08,
+    "refund_rate": 0.03,
+    "android_tracking_bug_week": "2025-03-10",
+    "android_session_drop": 0.45,
+    "price_change_day": "2025-04-01",
+    "price_change_pct": -0.12
+  }
+}

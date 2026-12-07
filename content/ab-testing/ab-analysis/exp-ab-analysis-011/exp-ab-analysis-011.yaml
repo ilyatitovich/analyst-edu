@@ -1,0 +1,23 @@
+id: exp-ab-analysis-011
+skill: ab-analysis
+kind: quiz
+difficulty: 3
+title: "Intention to treat: when to use it"
+prompt: ./prompt.md
+roles: []
+competencies:
+  - experimentation
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Some assigned users never clicked the treatment feature.
+    - id: b
+      text: Revenue per session is computed on a user-randomized experiment.
+    - id: c
+      text: Conversion rises from 4% to 5%; stakeholders want the extra successes per 100 users.
+  correct:
+    - a
+  explanation: ./explanation.md
+check:
+  mode: choice

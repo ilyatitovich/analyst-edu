@@ -1,0 +1,24 @@
+id: role-financial-quiz-016
+skill: role-financial
+kind: quiz
+difficulty: 4
+title: "Gross margin: when to use it"
+prompt: ./prompt.md
+roles:
+  - financial
+competencies:
+  - financial-analysis
+quiz:
+  type: single
+  options:
+    - id: a
+      text: A loss-making business expects to continue spending cash monthly.
+    - id: b
+      text: Revenue increases while fulfillment costs increase faster.
+    - id: c
+      text: Actual expenses exceed plan during higher-than-planned production.
+  correct:
+    - b
+  explanation: ./explanation.md
+check:
+  mode: choice

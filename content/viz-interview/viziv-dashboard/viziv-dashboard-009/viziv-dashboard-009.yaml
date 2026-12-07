@@ -1,0 +1,23 @@
+id: viziv-dashboard-009
+skill: viziv-dashboard
+kind: quiz
+difficulty: 1
+title: "Ambiguous KPI: explain the decision"
+prompt: ./prompt.md
+roles: []
+competencies:
+  - visualization
+quiz:
+  type: single
+  options:
+    - id: a
+      text: A target defined for a different population can mislead.
+    - id: b
+      text: A stable metric definition makes the figure reproducible.
+    - id: c
+      text: Relevance depends on the action the audience can take.
+  correct:
+    - b
+  explanation: ./explanation.md
+check:
+  mode: choice

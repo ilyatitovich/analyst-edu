@@ -1,0 +1,1 @@
+In period A, 172 of 400 reviewed summary rows reconciled to detail. In B, 192 of 400 reviewed summary rows reconciled to detail. What is the absolute change in reconciliation rate from A to B, in percentage points?

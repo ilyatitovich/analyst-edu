@@ -1,0 +1,1 @@
+In period A, 117 of 300 eligible prior-week users returned this week. In B, 132 of 300 eligible prior-week users returned this week. What is the absolute change in retention rate from A to B, in percentage points?

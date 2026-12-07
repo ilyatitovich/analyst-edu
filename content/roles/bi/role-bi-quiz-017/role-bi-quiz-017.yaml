@@ -1,0 +1,24 @@
+id: role-bi-quiz-017
+skill: role-bi
+kind: quiz
+difficulty: 1
+title: "Snapshot stock: when to use it"
+prompt: ./prompt.md
+roles:
+  - bi
+competencies:
+  - business-intelligence
+quiz:
+  type: single
+  options:
+    - id: a
+      text: A dashboard appears unchanged after a missed load.
+    - id: b
+      text: A balance is stored at each month end.
+    - id: c
+      text: Historical regional sales must reflect the region at sale time.
+  correct:
+    - b
+  explanation: ./explanation.md
+check:
+  mode: choice

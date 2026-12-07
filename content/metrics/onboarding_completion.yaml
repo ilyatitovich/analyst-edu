@@ -1,0 +1,25 @@
+slug: onboarding_completion
+title: Onboarding completion rate
+domain: product
+dataset: ecommerce
+roles:
+  - product
+  - marketing
+definition: Share of onboarding starters finishing the required sequence within the allowed time.
+formula: eligible finishers / onboarding starters
+interpretation: Use onboarding completion rate to compare like periods or populations under the same definition.
+pitfalls:
+  - Define eligibility and observation windows before comparing cohorts.
+tags:
+  - product
+children:
+  - time_to_value
+  - first_session_activation
+  - step_conversion
+  - checkout_abandonment
+  - feature_adoption
+  - adoption_depth
+  - trial_to_paid
+interview_questions:
+  - How would you calculate onboarding completion rate for a single reporting period?
+  - How would you distinguish a change in user mix from a change in user behavior?

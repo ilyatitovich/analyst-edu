@@ -1,0 +1,24 @@
+id: role-financial-quiz-039
+skill: role-financial
+kind: quiz
+difficulty: 3
+title: "Sensitivity: explain the decision"
+prompt: ./prompt.md
+roles:
+  - financial
+competencies:
+  - financial-analysis
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Scenario analysis reveals which assumptions drive financial exposure.
+    - id: b
+      text: Allocation rules can mask the incremental economics of one more sale.
+    - id: c
+      text: Timing items can explain a cash difference without a posting error.
+  correct:
+    - a
+  explanation: ./explanation.md
+check:
+  mode: choice

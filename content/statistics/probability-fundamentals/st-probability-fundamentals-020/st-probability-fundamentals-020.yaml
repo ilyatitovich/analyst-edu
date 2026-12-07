@@ -1,0 +1,23 @@
+id: st-probability-fundamentals-020
+skill: probability-fundamentals
+kind: quiz
+difficulty: 4
+title: "Variance addition: when to use it"
+prompt: ./prompt.md
+roles: []
+competencies:
+  - statistics
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Two independent random costs are added together.
+    - id: b
+      text: A question asks how often a purchaser returned, given that they purchased.
+    - id: c
+      text: Two independent actions have known marginal probabilities; both must occur.
+  correct:
+    - a
+  explanation: ./explanation.md
+check:
+  mode: choice

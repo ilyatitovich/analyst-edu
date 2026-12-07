@@ -1,0 +1,24 @@
+id: role-marketing-quiz-005
+skill: role-marketing
+kind: quiz
+difficulty: 1
+title: "Budget allocation: next step"
+prompt: ./prompt.md
+roles:
+  - marketing
+competencies:
+  - marketing-analytics
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Compare campaigns within comparable intent segments.
+    - id: b
+      text: Estimate marginal return on the next budget increment.
+    - id: c
+      text: Compare incremental contribution after variable costs to spend.
+  correct:
+    - b
+  explanation: ./explanation.md
+check:
+  mode: choice

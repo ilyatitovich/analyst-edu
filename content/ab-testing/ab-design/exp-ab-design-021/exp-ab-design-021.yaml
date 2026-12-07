@@ -1,0 +1,23 @@
+id: exp-ab-design-021
+skill: ab-design
+kind: quiz
+difficulty: 1
+title: "Sticky allocation: explain the decision"
+prompt: ./prompt.md
+roles: []
+competencies:
+  - experimentation
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Pretreatment eligibility avoids conditioning on behavior changed by the intervention.
+    - id: b
+      text: Consistent exposure preserves the intended treatment contrast.
+    - id: c
+      text: Sustained behavior can differ from first exposure.
+  correct:
+    - b
+  explanation: ./explanation.md
+check:
+  mode: choice

@@ -1,0 +1,24 @@
+id: role-bi-quiz-030
+skill: role-bi
+kind: quiz
+difficulty: 2
+title: "Dimensional grain: explain the decision"
+prompt: ./prompt.md
+roles:
+  - bi
+competencies:
+  - business-intelligence
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Adding stock balances over time is not a valid flow.
+    - id: b
+      text: Current attributes can rewrite historical group membership.
+    - id: c
+      text: Repeated order totals inflate sums after line-level expansion.
+  correct:
+    - c
+  explanation: ./explanation.md
+check:
+  mode: choice

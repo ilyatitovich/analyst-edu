@@ -1,0 +1,24 @@
+id: role-financial-quiz-003
+skill: role-financial
+kind: quiz
+difficulty: 3
+title: "Budget variance: next step"
+prompt: ./prompt.md
+roles:
+  - financial
+competencies:
+  - financial-analysis
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Separate volume effects from rate and efficiency effects.
+    - id: b
+      text: Divide available unrestricted cash by expected monthly net burn.
+    - id: c
+      text: Review receivables aging and collection periods.
+  correct:
+    - a
+  explanation: ./explanation.md
+check:
+  mode: choice

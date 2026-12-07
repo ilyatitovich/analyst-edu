@@ -1,0 +1,18 @@
+slug: acquisition_cost
+title: Customer acquisition cost
+domain: marketing
+dataset: marketing
+roles:
+  - marketing
+  - product
+definition: Acquisition expense per new customer acquired within the defined scope.
+formula: acquisition expense / new customers
+interpretation: Use customer acquisition cost to compare like periods or populations under the same definition.
+pitfalls:
+  - Align attribution windows and deduplicate people across channels.
+tags:
+  - marketing
+parent: marketing_efficiency
+interview_questions:
+  - How would you calculate customer acquisition cost for a single reporting period?
+  - How would selection into a campaign affect this measure?

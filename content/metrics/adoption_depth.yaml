@@ -1,0 +1,18 @@
+slug: adoption_depth
+title: Feature adoption depth
+domain: product
+dataset: ecommerce
+roles:
+  - product
+  - marketing
+definition: Mean distinct core features used by active accounts in the window.
+formula: sum(distinct features per active account) / active accounts
+interpretation: Use feature adoption depth to compare like periods or populations under the same definition.
+pitfalls:
+  - Define eligibility and observation windows before comparing cohorts.
+tags:
+  - product
+parent: onboarding_completion
+interview_questions:
+  - How would you calculate feature adoption depth for a single reporting period?
+  - How would you distinguish a change in user mix from a change in user behavior?

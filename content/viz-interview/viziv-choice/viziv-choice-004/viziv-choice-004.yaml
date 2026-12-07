@@ -1,0 +1,23 @@
+id: viziv-choice-004
+skill: viziv-choice
+kind: quiz
+difficulty: 4
+title: "Cumulative threshold: next step"
+prompt: ./prompt.md
+roles: []
+competencies:
+  - visualization
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Plot an empirical cumulative distribution.
+    - id: b
+      text: Connect paired store values or plot each store’s change.
+    - id: c
+      text: Use small multiples with comparable scales.
+  correct:
+    - a
+  explanation: ./explanation.md
+check:
+  mode: choice

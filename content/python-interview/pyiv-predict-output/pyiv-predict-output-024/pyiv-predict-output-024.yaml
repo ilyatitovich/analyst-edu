@@ -1,0 +1,26 @@
+id: pyiv-predict-output-024
+skill: pyiv-predict-output
+kind: quiz
+difficulty: 4
+title: "Grouped count: trace 4"
+prompt: ./prompt.md
+runtime: python
+roles: []
+competencies:
+  - python
+quiz:
+  type: single
+  options:
+    - id: a
+      text: "7"
+    - id: b
+      text: "4"
+    - id: c
+      text: "5"
+    - id: d
+      text: "3"
+  correct:
+    - b
+  explanation: ./explanation.md
+check:
+  mode: choice

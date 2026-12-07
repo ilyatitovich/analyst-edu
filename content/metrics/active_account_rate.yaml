@@ -1,0 +1,18 @@
+slug: active_account_rate
+title: Active account rate
+domain: product
+dataset: saas
+roles:
+  - product
+  - bi
+definition: Share of eligible customer accounts with qualifying activity in the period.
+formula: active eligible accounts / eligible accounts
+interpretation: Use active account rate to compare like periods or populations under the same definition.
+pitfalls:
+  - Define eligibility and observation windows before comparing cohorts.
+tags:
+  - product
+parent: user_retention
+interview_questions:
+  - How would you calculate active account rate for a single reporting period?
+  - How would you distinguish a change in user mix from a change in user behavior?

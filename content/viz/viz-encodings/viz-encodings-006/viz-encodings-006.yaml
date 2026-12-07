@@ -1,0 +1,23 @@
+id: viz-encodings-006
+skill: viz-encodings
+kind: quiz
+difficulty: 2
+title: "Redundant labels: when to use it"
+prompt: ./prompt.md
+roles: []
+competencies:
+  - visualization
+quiz:
+  type: single
+  options:
+    - id: a
+      text: A status chart is unreadable for people who cannot distinguish its colors.
+    - id: b
+      text: A heatmap encodes a nonnegative rate from low to high.
+    - id: c
+      text: Map budget deviations above and below zero.
+  correct:
+    - a
+  explanation: ./explanation.md
+check:
+  mode: choice

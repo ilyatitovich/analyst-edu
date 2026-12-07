@@ -1,0 +1,625 @@
+{
+  "fingerprint": "8da28f3ecdc3ab72df450d1588bddad41e7bb8c0db7db3d9899aa9605223862c",
+  "answers": {
+    "py-numpy-vectorization-001": {
+      "default": 29.079919999999998,
+      "v2": 27.31764
+    },
+    "py-numpy-vectorization-002": {
+      "default": 7.292123020610468,
+      "v2": 5.989048248188094
+    },
+    "py-numpy-vectorization-003": {
+      "default": 124,
+      "v2": 124
+    },
+    "py-numpy-vectorization-004": {
+      "default": 849.9182036000001,
+      "v2": 664.7897545999999
+    },
+    "py-numpy-vectorization-005": {
+      "default": 99040.35400516796,
+      "v2": 99996.8492063492
+    },
+    "py-numpy-vectorization-006": {
+      "default": 3.15899332726482,
+      "v2": 2.8783836878367373
+    },
+    "py-numpy-vectorization-007": {
+      "default": 193,
+      "v2": 188
+    },
+    "py-numpy-vectorization-008": {
+      "default": 1205337400.5710595,
+      "v2": 1255141239.7116401
+    },
+    "py-pandas-basics-001": {
+      "default": 250,
+      "v2": 250
+    },
+    "py-pandas-basics-002": {
+      "default": 125,
+      "v2": 125
+    },
+    "py-pandas-basics-003": {
+      "default": 6,
+      "v2": 6
+    },
+    "py-pandas-basics-004": {
+      "default": 130.934,
+      "v2": 114.724
+    },
+    "py-pandas-basics-005": {
+      "default": 387,
+      "v2": 378
+    },
+    "py-pandas-basics-006": {
+      "default": 193,
+      "v2": 189
+    },
+    "py-pandas-basics-007": {
+      "default": 8,
+      "v2": 8
+    },
+    "py-pandas-basics-008": {
+      "default": 171608.6,
+      "v2": 174728.9
+    },
+    "py-pandas-cleaning-001": {
+      "default": 4,
+      "v2": 4
+    },
+    "py-pandas-cleaning-002": {
+      "default": 177,
+      "v2": 172
+    },
+    "py-pandas-cleaning-003": {
+      "default": 178,
+      "v2": 174
+    },
+    "py-pandas-cleaning-004": {
+      "default": 3,
+      "v2": 6
+    },
+    "py-pandas-cleaning-005": {
+      "default": 386,
+      "v2": 377
+    },
+    "py-pandas-cleaning-006": {
+      "default": 255,
+      "v2": 261
+    },
+    "py-pandas-cleaning-007": {
+      "default": 399,
+      "v2": 399
+    },
+    "py-pandas-cleaning-008": {
+      "default": 125,
+      "v2": 130
+    },
+    "py-pandas-dates-001": {
+      "default": 0.28,
+      "v2": 0.2625
+    },
+    "py-pandas-dates-002": {
+      "default": 41,
+      "v2": 41
+    },
+    "py-pandas-dates-003": {
+      "default": 397,
+      "v2": 398
+    },
+    "py-pandas-dates-004": {
+      "default": 250,
+      "v2": 263
+    },
+    "py-pandas-dates-005": {
+      "default": 0.2782608695652174,
+      "v2": 0.29637526652452023
+    },
+    "py-pandas-dates-006": {
+      "default": 142,
+      "v2": 146
+    },
+    "py-pandas-dates-007": {
+      "default": 546,
+      "v2": 546
+    },
+    "py-pandas-dates-008": {
+      "default": 399,
+      "v2": 399
+    },
+    "py-pandas-groupby-001": {
+      "default": 53,
+      "v2": 51
+    },
+    "py-pandas-groupby-002": {
+      "default": 31.481042682926827,
+      "v2": 31.685955882352943
+    },
+    "py-pandas-groupby-003": {
+      "default": 89,
+      "v2": 91
+    },
+    "py-pandas-groupby-004": {
+      "default": 231.66,
+      "v2": 170.48
+    },
+    "py-pandas-groupby-005": {
+      "default": 58,
+      "v2": 67
+    },
+    "py-pandas-groupby-006": {
+      "default": 100487.28841607565,
+      "v2": 101440.88521634616
+    },
+    "py-pandas-groupby-007": {
+      "default": 182,
+      "v2": 179
+    },
+    "py-pandas-groupby-008": {
+      "default": 167562,
+      "v2": 161568
+    },
+    "py-pandas-merge-reshape-001": {
+      "default": 124,
+      "v2": 124
+    },
+    "py-pandas-merge-reshape-002": {
+      "default": 16.89908,
+      "v2": 15.474680000000001
+    },
+    "py-pandas-merge-reshape-003": {
+      "default": 1851.8600000000001,
+      "v2": 1557.12
+    },
+    "py-pandas-merge-reshape-004": {
+      "default": 34,
+      "v2": 31
+    },
+    "py-pandas-merge-reshape-005": {
+      "default": 191,
+      "v2": 188
+    },
+    "py-pandas-merge-reshape-006": {
+      "default": 28838.49354005168,
+      "v2": 29652.539682539682
+    },
+    "py-pandas-merge-reshape-007": {
+      "default": 5784291,
+      "v2": 6458565
+    },
+    "py-pandas-merge-reshape-008": {
+      "default": 36,
+      "v2": 41
+    },
+    "py-pandas-windows-001": {
+      "default": 82.10799999999999,
+      "v2": 89.97200000000001
+    },
+    "py-pandas-windows-002": {
+      "default": -188.27,
+      "v2": -119.39
+    },
+    "py-pandas-windows-003": {
+      "default": 9,
+      "v2": 9
+    },
+    "py-pandas-windows-004": {
+      "default": 65.9021575182145,
+      "v2": 52.89668924737478
+    },
+    "py-pandas-windows-005": {
+      "default": 179523,
+      "v2": 172344.8
+    },
+    "py-pandas-windows-006": {
+      "default": -116950,
+      "v2": -130421
+    },
+    "py-pandas-windows-007": {
+      "default": 3,
+      "v2": 3
+    },
+    "py-pandas-windows-008": {
+      "default": 50133.219183823945,
+      "v2": 51007.32003676858
+    },
+    "py-python-core-001": {
+      "default": 6,
+      "v2": 6
+    },
+    "py-python-core-002": {
+      "default": 86,
+      "v2": 84
+    },
+    "py-python-core-003": {
+      "default": 199.81,
+      "v2": 153.53
+    },
+    "py-python-core-004": {
+      "default": 233.9,
+      "v2": 173.79
+    },
+    "py-python-core-005": {
+      "default": 8,
+      "v2": 8
+    },
+    "py-python-core-006": {
+      "default": 182,
+      "v2": 180
+    },
+    "py-python-core-007": {
+      "default": 193094,
+      "v2": 201077
+    },
+    "py-python-core-008": {
+      "default": 168485,
+      "v2": 162141
+    },
+    "py-python-plotting-001": {
+      "default": 32.54,
+      "v2": 26.564999999999998
+    },
+    "py-python-plotting-002": {
+      "default": 1851.8600000000001,
+      "v2": 1557.12
+    },
+    "py-python-plotting-003": {
+      "default": 53,
+      "v2": 51
+    },
+    "py-python-plotting-004": {
+      "default": 42.27323529411765,
+      "v2": 35.3890909090909
+    },
+    "py-python-plotting-005": {
+      "default": 111723,
+      "v2": 107627
+    },
+    "py-python-plotting-006": {
+      "default": 5784291,
+      "v2": 6458565
+    },
+    "py-python-plotting-007": {
+      "default": 57,
+      "v2": 64
+    },
+    "py-python-plotting-008": {
+      "default": 105168.92727272728,
+      "v2": 105393.95238095238
+    },
+    "py-python-stats-001": {
+      "default": 26.117499999999996,
+      "v2": 22.257499999999997
+    },
+    "py-python-stats-002": {
+      "default": 1.780343332694985,
+      "v2": 1.5603801236888442
+    },
+    "py-python-stats-003": {
+      "default": 0.8707022649652691,
+      "v2": 0.816801257543695
+    },
+    "py-python-stats-004": {
+      "default": 28.840407067917834,
+      "v2": 27.147014957569866
+    },
+    "py-python-stats-005": {
+      "default": 58859.5,
+      "v2": 57238
+    },
+    "py-python-stats-006": {
+      "default": 1765.151955988492,
+      "v2": 1818.275107634437
+    },
+    "py-python-stats-007": {
+      "default": 0.3472707335960022,
+      "v2": 0.3502763367786532
+    },
+    "py-python-stats-008": {
+      "default": 96533.25565463465,
+      "v2": 97360.23634459206
+    },
+    "pyiv-cases-001": {
+      "default": 113,
+      "v2": 117
+    },
+    "pyiv-cases-002": {
+      "default": 2,
+      "v2": 1
+    },
+    "pyiv-cases-003": {
+      "default": 0.14947541652353644,
+      "v2": 0.169297108599103
+    },
+    "pyiv-cases-004": {
+      "default": 41,
+      "v2": 41
+    },
+    "pyiv-cases-005": {
+      "default": 0.3,
+      "v2": 0.2875
+    },
+    "pyiv-cases-006": {
+      "default": 8,
+      "v2": 7
+    },
+    "pyiv-cases-007": {
+      "default": 0.338,
+      "v2": 0.332
+    },
+    "pyiv-cases-008": {
+      "default": 164,
+      "v2": 164
+    },
+    "pyiv-cases-009": {
+      "default": 2.1747474747474627,
+      "v2": 1.3217110573042845
+    },
+    "pyiv-cases-010": {
+      "default": 0.7286821705426356,
+      "v2": 0.7566137566137566
+    },
+    "pyiv-classic-easy-001": {
+      "default": 387,
+      "v2": 378
+    },
+    "pyiv-classic-easy-002": {
+      "default": 8,
+      "v2": 8
+    },
+    "pyiv-classic-easy-003": {
+      "default": 209546,
+      "v2": 202544
+    },
+    "pyiv-classic-easy-004": {
+      "default": 193,
+      "v2": 189
+    },
+    "pyiv-classic-easy-005": {
+      "default": 385,
+      "v2": 376
+    },
+    "pyiv-classic-easy-006": {
+      "default": 80,
+      "v2": 80
+    },
+    "pyiv-classic-easy-007": {
+      "default": 5,
+      "v2": 5
+    },
+    "pyiv-classic-easy-008": {
+      "default": 393.32,
+      "v2": 388.95
+    },
+    "pyiv-classic-easy-009": {
+      "default": 40,
+      "v2": 40
+    },
+    "pyiv-classic-easy-010": {
+      "default": 80,
+      "v2": 80
+    },
+    "pyiv-classic-easy-011": {
+      "default": 841,
+      "v2": 864
+    },
+    "pyiv-classic-easy-012": {
+      "default": 5,
+      "v2": 5
+    },
+    "pyiv-classic-easy-013": {
+      "default": 100,
+      "v2": 100
+    },
+    "pyiv-classic-easy-014": {
+      "default": 410,
+      "v2": 427
+    },
+    "pyiv-classic-hard-001": {
+      "default": 16,
+      "v2": 16
+    },
+    "pyiv-classic-hard-002": {
+      "default": 29076.412357563207,
+      "v2": 29864.569100364693
+    },
+    "pyiv-classic-hard-003": {
+      "default": 0.052258412048686996,
+      "v2": 0.0489680265941372
+    },
+    "pyiv-classic-hard-004": {
+      "default": 182,
+      "v2": 179
+    },
+    "pyiv-classic-hard-005": {
+      "default": 10,
+      "v2": 10
+    },
+    "pyiv-classic-hard-006": {
+      "default": 92.44197975708502,
+      "v2": 98.93093043771637
+    },
+    "pyiv-classic-hard-007": {
+      "default": 0.17735571698479047,
+      "v2": 0.21118616091304962
+    },
+    "pyiv-classic-hard-008": {
+      "default": 37,
+      "v2": 43
+    },
+    "pyiv-classic-hard-009": {
+      "default": 29,
+      "v2": 28
+    },
+    "pyiv-classic-hard-010": {
+      "default": 15.320473283773056,
+      "v2": 15.838455269739475
+    },
+    "pyiv-classic-hard-011": {
+      "default": 0.008982304859426929,
+      "v2": 0.008514261387824606
+    },
+    "pyiv-classic-hard-012": {
+      "default": 434,
+      "v2": 443
+    },
+    "pyiv-classic-medium-001": {
+      "default": 8,
+      "v2": 8
+    },
+    "pyiv-classic-medium-002": {
+      "default": 193094,
+      "v2": 201077
+    },
+    "pyiv-classic-medium-003": {
+      "default": 100487.28841607565,
+      "v2": 101440.88521634616
+    },
+    "pyiv-classic-medium-004": {
+      "default": 22,
+      "v2": 24
+    },
+    "pyiv-classic-medium-005": {
+      "default": 167562,
+      "v2": 161568
+    },
+    "pyiv-classic-medium-006": {
+      "default": 5,
+      "v2": 5
+    },
+    "pyiv-classic-medium-007": {
+      "default": 391.05,
+      "v2": 388.7
+    },
+    "pyiv-classic-medium-008": {
+      "default": 189.00375,
+      "v2": 184.174
+    },
+    "pyiv-classic-medium-009": {
+      "default": 12,
+      "v2": 13
+    },
+    "pyiv-classic-medium-010": {
+      "default": 366.23,
+      "v2": 378.59
+    },
+    "pyiv-classic-medium-011": {
+      "default": 15,
+      "v2": 12
+    },
+    "pyiv-classic-medium-012": {
+      "default": 99,
+      "v2": 99
+    },
+    "pyiv-classic-medium-013": {
+      "default": 69.89887640449439,
+      "v2": 70.23837209302326
+    },
+    "pyiv-classic-medium-014": {
+      "default": 16,
+      "v2": 10
+    },
+    "role-bi-nb-001": {
+      "default": 200,
+      "v2": 200
+    },
+    "role-data-nb-001": {
+      "default": 0.01,
+      "v2": 0.01
+    },
+    "role-financial-nb-001": {
+      "default": 0.04434643237005357,
+      "v2": 0.04580134682967781
+    },
+    "role-marketing-nb-001": {
+      "default": 0.228,
+      "v2": 0.224
+    },
+    "role-product-nb-001": {
+      "default": 0.952,
+      "v2": 0.936
+    },
+    "st-inference-basics-029": {
+      "default": 1.780343332694985,
+      "v2": 1.5603801236888442
+    },
+    "st-inference-basics-030": {
+      "default": 28.840407067917834,
+      "v2": 27.147014957569866
+    },
+    "st-inference-basics-031": {
+      "default": 6.9789458641643405,
+      "v2": 6.116690084860269
+    },
+    "st-inference-basics-032": {
+      "default": 2.92866478228325,
+      "v2": 2.5668253034681485
+    },
+    "st-inference-basics-033": {
+      "default": 7.277524161081588,
+      "v2": 5.977058149578969
+    },
+    "st-inference-basics-034": {
+      "default": 1765.151955988492,
+      "v2": 1818.275107634437
+    },
+    "st-inference-basics-035": {
+      "default": 96533.25565463465,
+      "v2": 97360.23634459206
+    },
+    "st-inference-basics-036": {
+      "default": 6919.395667474889,
+      "v2": 7127.638421926993
+    },
+    "st-inference-basics-037": {
+      "default": 2903.6749676010695,
+      "v2": 2991.062552058649
+    },
+    "st-inference-basics-038": {
+      "default": 3.154909300570441,
+      "v2": 2.87457378055759
+    },
+    "st-probability-fundamentals-029": {
+      "default": 24.54,
+      "v2": 22.555
+    },
+    "st-probability-fundamentals-030": {
+      "default": 789.2359731856,
+      "v2": 606.2617464703999
+    },
+    "st-probability-fundamentals-031": {
+      "default": 0.344,
+      "v2": 0.336
+    },
+    "st-probability-fundamentals-032": {
+      "default": 26.117499999999996,
+      "v2": 22.257499999999997
+    },
+    "st-probability-fundamentals-033": {
+      "default": 18.57600256,
+      "v2": 17.05239808
+    },
+    "st-probability-fundamentals-034": {
+      "default": 98364,
+      "v2": 97969
+    },
+    "st-probability-fundamentals-035": {
+      "default": 1202683911.1037798,
+      "v2": 1246408886.3752203
+    },
+    "st-probability-fundamentals-036": {
+      "default": 0.4702842377260982,
+      "v2": 0.47619047619047616
+    },
+    "st-probability-fundamentals-037": {
+      "default": 58859.5,
+      "v2": 57238
+    },
+    "st-probability-fundamentals-038": {
+      "default": 29377.408088456225,
+      "v2": 30068.693121693123
+    }
+  }
+}

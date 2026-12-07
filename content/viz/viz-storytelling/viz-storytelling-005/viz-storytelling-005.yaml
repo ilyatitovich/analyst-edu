@@ -1,0 +1,23 @@
+id: viz-storytelling-005
+skill: viz-storytelling
+kind: quiz
+difficulty: 1
+title: "Deciding headline: when to use it"
+prompt: ./prompt.md
+roles: []
+competencies:
+  - visualization
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Conversion changed on the release date but no experiment was run.
+    - id: b
+      text: A presentation must help a manager choose whether to investigate returns.
+    - id: c
+      text: Visits increased after a region expanded its customer base.
+  correct:
+    - b
+  explanation: ./explanation.md
+check:
+  mode: choice

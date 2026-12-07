@@ -1,0 +1,24 @@
+id: role-product-quiz-015
+skill: role-product
+kind: quiz
+difficulty: 3
+title: "Activation event: when to use it"
+prompt: ./prompt.md
+roles:
+  - product
+competencies:
+  - product-sense
+quiz:
+  type: single
+  options:
+    - id: a
+      text: A checkout report counts purchases before cart creation.
+    - id: b
+      text: Signup volume is stable but fewer people see product value.
+    - id: c
+      text: The latest weekly cohort has zero week-four returns.
+  correct:
+    - b
+  explanation: ./explanation.md
+check:
+  mode: choice

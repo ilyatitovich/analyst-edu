@@ -1,0 +1,23 @@
+id: viz-chart-choice-001
+skill: viz-chart-choice
+kind: quiz
+difficulty: 1
+title: "Category comparison: next step"
+prompt: ./prompt.md
+roles: []
+competencies:
+  - visualization
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Use a 100% stacked display with the same category order each month.
+    - id: b
+      text: Use bars with a common zero baseline.
+    - id: c
+      text: Plot each product as a point in price-quantity space.
+  correct:
+    - b
+  explanation: ./explanation.md
+check:
+  mode: choice

@@ -1,0 +1,24 @@
+id: role-data-quiz-025
+skill: role-data
+kind: quiz
+difficulty: 1
+title: "Timestamp semantics: when to use it"
+prompt: ./prompt.md
+roles:
+  - data
+competencies:
+  - data-quality
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Local timestamps repeat during daylight-saving transitions.
+    - id: b
+      text: A numeric field passes type checks but its scale changes abruptly.
+    - id: c
+      text: A report needs counts, not customer addresses.
+  correct:
+    - a
+  explanation: ./explanation.md
+check:
+  mode: choice

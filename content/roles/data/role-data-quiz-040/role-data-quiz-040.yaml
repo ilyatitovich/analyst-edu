@@ -1,0 +1,24 @@
+id: role-data-quiz-040
+skill: role-data
+kind: quiz
+difficulty: 4
+title: "Distribution shift: explain the decision"
+prompt: ./prompt.md
+roles:
+  - data
+competencies:
+  - data-quality
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Valid types do not guarantee stable statistical meaning.
+    - id: b
+      text: Removing unnecessary personal fields reduces exposure.
+    - id: c
+      text: Both data and code revisions can change the result.
+  correct:
+    - a
+  explanation: ./explanation.md
+check:
+  mode: choice

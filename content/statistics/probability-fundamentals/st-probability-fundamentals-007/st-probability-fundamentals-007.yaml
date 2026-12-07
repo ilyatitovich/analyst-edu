@@ -1,0 +1,23 @@
+id: st-probability-fundamentals-007
+skill: probability-fundamentals
+kind: quiz
+difficulty: 3
+title: "Skewed duration: next step"
+prompt: ./prompt.md
+roles: []
+competencies:
+  - statistics
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Account for unequal numbers of sessions per user.
+    - id: b
+      text: Weight each rate by its eligible population.
+    - id: c
+      text: Describe typical duration with a median and report the upper tail separately.
+  correct:
+    - c
+  explanation: ./explanation.md
+check:
+  mode: choice

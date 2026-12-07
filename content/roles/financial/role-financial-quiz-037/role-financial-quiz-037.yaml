@@ -1,0 +1,24 @@
+id: role-financial-quiz-037
+skill: role-financial
+kind: quiz
+difficulty: 1
+title: "Liquidity: explain the decision"
+prompt: ./prompt.md
+roles:
+  - financial
+competencies:
+  - financial-analysis
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Scenario analysis reveals which assumptions drive financial exposure.
+    - id: b
+      text: Solvency does not guarantee ability to meet imminent payments.
+    - id: c
+      text: Earlier and later cash flows have different present values.
+  correct:
+    - b
+  explanation: ./explanation.md
+check:
+  mode: choice

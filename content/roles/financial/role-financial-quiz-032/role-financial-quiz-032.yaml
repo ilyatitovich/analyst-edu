@@ -1,0 +1,24 @@
+id: role-financial-quiz-032
+skill: role-financial
+kind: quiz
+difficulty: 4
+title: "Cash runway: explain the decision"
+prompt: ./prompt.md
+roles:
+  - financial
+competencies:
+  - financial-analysis
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Longer collections can absorb cash while recognized sales rise.
+    - id: b
+      text: Exchange-rate changes can alter reported growth without changed local sales.
+    - id: c
+      text: Runway concerns cash depletion, not accounting loss alone.
+  correct:
+    - c
+  explanation: ./explanation.md
+check:
+  mode: choice

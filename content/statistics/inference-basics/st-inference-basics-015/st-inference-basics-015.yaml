@@ -1,0 +1,23 @@
+id: st-inference-basics-015
+skill: inference-basics
+kind: quiz
+difficulty: 3
+title: "Multiple outcomes: when to use it"
+prompt: ./prompt.md
+roles: []
+competencies:
+  - statistics
+quiz:
+  type: single
+  options:
+    - id: a
+      text: A report highlights the smallest p-value among dozens of endpoints.
+    - id: b
+      text: The same accounts provide before and after measures.
+    - id: c
+      text: An estimate uses the mean of independent observations.
+  correct:
+    - a
+  explanation: ./explanation.md
+check:
+  mode: choice

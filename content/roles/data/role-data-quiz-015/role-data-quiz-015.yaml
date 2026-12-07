@@ -1,0 +1,24 @@
+id: role-data-quiz-015
+skill: role-data
+kind: quiz
+difficulty: 3
+title: "Primary key: when to use it"
+prompt: ./prompt.md
+roles:
+  - data
+competencies:
+  - data-quality
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Events routinely arrive two days late.
+    - id: b
+      text: Retrying an import doubles event counts.
+    - id: c
+      text: A dimension advertised as one row per account starts duplicating joins.
+  correct:
+    - c
+  explanation: ./explanation.md
+check:
+  mode: choice

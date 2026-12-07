@@ -1,0 +1,20 @@
+id: role-data-mock-002
+skill: role-data
+kind: mock
+difficulty: 2
+title: Data analyst mock 2
+prompt: ./prompt.md
+roles:
+  - data
+competencies:
+  - data-quality
+mock:
+  duration_min: 40
+  tasks:
+    - role-data-quiz-004
+    - role-data-quiz-018
+    - role-data-quiz-032
+    - role-data-case-003
+    - role-data-case-008
+check:
+  mode: rubric

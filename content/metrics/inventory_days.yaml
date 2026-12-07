@@ -1,0 +1,17 @@
+slug: inventory_days
+title: Days inventory outstanding
+domain: finance
+dataset: finance
+roles:
+  - financial
+definition: Average inventory expressed as days of cost of goods sold.
+formula: average inventory / cost of goods sold × period days
+interpretation: Use days inventory outstanding to compare like periods or populations under the same definition.
+pitfalls:
+  - Match the reporting period, accounting basis and currency before comparing values.
+tags:
+  - finance
+parent: cash_conversion_cycle
+interview_questions:
+  - How would you calculate days inventory outstanding for a single reporting period?
+  - Which timing or classification change could move this metric without changing operating performance?

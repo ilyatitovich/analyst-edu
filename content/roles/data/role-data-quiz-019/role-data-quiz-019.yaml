@@ -1,0 +1,24 @@
+id: role-data-quiz-019
+skill: role-data
+kind: quiz
+difficulty: 3
+title: "Schema drift: when to use it"
+prompt: ./prompt.md
+roles:
+  - data
+competencies:
+  - data-quality
+quiz:
+  type: single
+  options:
+    - id: a
+      text: A producer changes an amount from cents to dollars.
+    - id: b
+      text: A source attribute will be deprecated.
+    - id: c
+      text: Raw row count is healthy but one partition is absent.
+  correct:
+    - a
+  explanation: ./explanation.md
+check:
+  mode: choice

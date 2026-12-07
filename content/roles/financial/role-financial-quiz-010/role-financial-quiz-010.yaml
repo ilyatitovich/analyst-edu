@@ -1,0 +1,24 @@
+id: role-financial-quiz-010
+skill: role-financial
+kind: quiz
+difficulty: 2
+title: "Discounting: next step"
+prompt: ./prompt.md
+roles:
+  - financial
+competencies:
+  - financial-analysis
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Calculate contribution margin separately from fully allocated profit.
+    - id: b
+      text: Compare discounted cash flows using consistent assumptions.
+    - id: c
+      text: Vary both assumptions across plausible ranges.
+  correct:
+    - b
+  explanation: ./explanation.md
+check:
+  mode: choice

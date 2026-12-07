@@ -2,6 +2,7 @@ import { useMemo, useRef, useState } from 'react';
 import { Link, useSearchParams } from 'react-router';
 import { useMutation, useQuery } from '@tanstack/react-query';
 import type { DatasetSlug, QueryResult } from '@analyst-edu/shared';
+import { ChartBuilder } from '../components/ChartBuilder';
 import { DialectDatasetPicker } from '../components/DialectDatasetPicker';
 import { Kbd } from '../components/Kbd';
 import { useAriaKeyshortcuts } from '../hooks/useAriaKeyshortcuts';
@@ -17,18 +18,25 @@ FROM users
 LIMIT 20;
 `;
 
+const DATASET_SLUGS = new Set<DatasetSlug>([
+  'ecommerce',
+  'ecommerce_v2',
+  'saas',
+  'saas_v2',
+  'mobile_game',
+  'mobile_game_v2',
+  'interview',
+  'interview_v2',
+  'marketing',
+  'marketing_v2',
+  'finance',
+  'finance_v2',
+  'ecommerce_incident',
+]);
+
 function asDataset(value: string | null): DatasetSlug {
-  if (
-    value === 'ecommerce' ||
-    value === 'saas' ||
-    value === 'mobile_game' ||
-    value === 'interview' ||
-    value === 'ecommerce_v2' ||
-    value === 'saas_v2' ||
-    value === 'mobile_game_v2' ||
-    value === 'interview_v2'
-  ) {
-    return value;
+  if (value && DATASET_SLUGS.has(value as DatasetSlug)) {
+    return value as DatasetSlug;
   }
   return 'ecommerce';
 }
@@ -132,8 +140,24 @@ function PlaygroundEditor({
         { value: 'ecommerce' as const, label: 'E-commerce' },
         { value: 'saas' as const, label: 'SaaS' },
         { value: 'mobile_game' as const, label: 'Mobile game' },
+        { value: 'interview' as const, label: 'Interview' },
+        { value: 'marketing' as const, label: 'Marketing' },
+        { value: 'finance' as const, label: 'Finance' },
+        { value: 'ecommerce_incident' as const, label: 'E-com incident' },
       ],
     [],
+  );
+
+  const chartRows = useMemo(() => {
+    if (!result) return [];
+    const cols = result.columns.map((c) => c.name);
+    return result.rows.map((row) =>
+      Object.fromEntries(cols.map((name, i) => [name, row[i]])),
+    );
+  }, [result]);
+  const chartColumns = useMemo(
+    () => result?.columns.map((c) => c.name) ?? [],
+    [result],
   );
 
   const runMutation = useMutation({
@@ -236,13 +260,21 @@ function PlaygroundEditor({
             <p className="mb-2 text-sm font-semibold text-slate-800">Results</p>
             <ResultsGrid result={result} />
           </div>
+          {chartColumns.length > 0 ? (
+            <div className="rounded-xl border border-slate-200 bg-white/90 p-3">
+              <p className="mb-2 text-sm font-semibold text-slate-800">
+                Chart builder
+              </p>
+              <ChartBuilder columns={chartColumns} rows={chartRows} />
+            </div>
+          ) : null}
         </div>
         <aside className="rounded-xl border border-slate-200 bg-white/90 p-3">
           <p className="mb-3 text-sm font-semibold text-slate-800">
             Schema explorer
           </p>
           <SchemaExplorer
-            dataset={dataset.replace(/_v2$/, '')}
+            dataset={dataset.replace(/_v2$/, '').replace(/_incident$/, '')}
             dialect={dialect}
             onInsert={(snippet) => editorRef.current?.insertAtCursor(snippet)}
           />

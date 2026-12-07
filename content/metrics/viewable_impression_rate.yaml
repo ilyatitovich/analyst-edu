@@ -1,0 +1,17 @@
+slug: viewable_impression_rate
+title: Viewable impression rate
+domain: marketing
+dataset: marketing
+roles:
+  - marketing
+definition: Share of measurable impressions meeting the stated viewability standard.
+formula: viewable impressions / measurable impressions
+interpretation: Use viewable impression rate to compare like periods or populations under the same definition.
+pitfalls:
+  - Align attribution windows and deduplicate people across channels.
+tags:
+  - marketing
+parent: campaign_reach
+interview_questions:
+  - How would you calculate viewable impression rate for a single reporting period?
+  - How would selection into a campaign affect this measure?

@@ -27,11 +27,15 @@ export const CreateQuizSubmissionSchema = z.object({
 });
 export type CreateQuizSubmission = z.infer<typeof CreateQuizSubmissionSchema>;
 
-/** Browser-evaluated Python / Excel answer (value of expected_variable). */
+/**
+ * Browser-evaluated Python / Excel answer.
+ * Prefer `answers` with per-variant values; bare `answer` is treated as default.
+ */
 export const CreateVariableSubmissionSchema = z.object({
   kind: z.enum(['python', 'excel']),
   taskId: z.string().min(1),
-  answer: z.unknown(),
+  answer: z.unknown().optional(),
+  answers: z.record(z.string(), z.unknown()).optional(),
   code: z.string().max(100_000).optional(),
   attemptId: z.string().min(1).optional(),
 });
@@ -39,12 +43,41 @@ export type CreateVariableSubmission = z.infer<
   typeof CreateVariableSubmissionSchema
 >;
 
+export const CreateFunctionSubmissionSchema = z.object({
+  kind: z.literal('function'),
+  taskId: z.string().min(1),
+  /** Map of test case id -> returned value. */
+  results: z.record(z.string(), z.unknown()),
+  code: z.string().max(100_000).optional(),
+  attemptId: z.string().min(1).optional(),
+});
+export type CreateFunctionSubmission = z.infer<
+  typeof CreateFunctionSubmissionSchema
+>;
+
+export const CreateChartSubmissionSchema = z.object({
+  kind: z.literal('chart'),
+  taskId: z.string().min(1),
+  /** Normalized chart description from ChartBuilder or edu.chart(). */
+  chart: z.unknown(),
+  /** Optional SQL result rows when check_data is true. */
+  data: z.unknown().optional(),
+  dialect: DialectSchema.optional(),
+  sql: z.string().max(50_000).optional(),
+  code: z.string().max(100_000).optional(),
+  attemptId: z.string().min(1).optional(),
+});
+export type CreateChartSubmission = z.infer<typeof CreateChartSubmissionSchema>;
+
 /**
  * Accepts a SQL submission (default when `kind` is omitted), a quiz answer,
- * or a browser-checked Python/Excel variable answer.
+ * a browser-checked Python/Excel variable answer, a function test result,
+ * or a chart submission.
  */
 export const CreateSubmissionSchema = z.union([
   CreateQuizSubmissionSchema,
+  CreateFunctionSubmissionSchema,
+  CreateChartSubmissionSchema,
   CreateVariableSubmissionSchema,
   CreateSqlSubmissionSchema,
 ]);

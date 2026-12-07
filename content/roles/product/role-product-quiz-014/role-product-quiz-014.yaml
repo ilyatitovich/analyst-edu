@@ -1,0 +1,24 @@
+id: role-product-quiz-014
+skill: role-product
+kind: quiz
+difficulty: 2
+title: "Rollout decision: next step"
+prompt: ./prompt.md
+roles:
+  - product
+competencies:
+  - product-sense
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Evaluate the interval against the decision threshold.
+    - id: b
+      text: Measure completion of a first value-delivering action.
+    - id: c
+      text: Exclude users without four full weeks of observation.
+  correct:
+    - a
+  explanation: ./explanation.md
+check:
+  mode: choice

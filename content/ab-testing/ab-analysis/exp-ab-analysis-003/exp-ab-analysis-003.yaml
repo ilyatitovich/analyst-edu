@@ -1,0 +1,23 @@
+id: exp-ab-analysis-003
+skill: ab-analysis
+kind: quiz
+difficulty: 3
+title: "Intention to treat: next step"
+prompt: ./prompt.md
+roles: []
+competencies:
+  - experimentation
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Report one percentage point of absolute lift.
+    - id: b
+      text: Compare groups according to original assignment.
+    - id: c
+      text: Estimate uncertainty allowing sessions from the same user to correlate.
+  correct:
+    - b
+  explanation: ./explanation.md
+check:
+  mode: choice

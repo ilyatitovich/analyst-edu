@@ -1,0 +1,23 @@
+id: exp-ab-design-010
+skill: ab-design
+kind: quiz
+difficulty: 2
+title: "Primary outcome: when to use it"
+prompt: ./prompt.md
+roles: []
+competencies:
+  - experimentation
+quiz:
+  type: single
+  options:
+    - id: a
+      text: A one-cent lift would not justify rollout costs.
+    - id: b
+      text: A faster checkout might increase errors.
+    - id: c
+      text: Several correlated conversion metrics could be used to declare success.
+  correct:
+    - c
+  explanation: ./explanation.md
+check:
+  mode: choice

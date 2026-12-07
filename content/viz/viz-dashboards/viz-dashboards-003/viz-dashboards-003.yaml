@@ -1,0 +1,23 @@
+id: viz-dashboards-003
+skill: viz-dashboards
+kind: quiz
+difficulty: 3
+title: "Summary to detail: next step"
+prompt: ./prompt.md
+roles: []
+competencies:
+  - visualization
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Rank actionable queues with both volume and age indicators.
+    - id: b
+      text: Link summary metrics to filtered detail views.
+    - id: c
+      text: Display the last successful observation time near the KPI.
+  correct:
+    - b
+  explanation: ./explanation.md
+check:
+  mode: choice

@@ -1,0 +1,24 @@
+id: role-bi-quiz-018
+skill: role-bi
+kind: quiz
+difficulty: 2
+title: "Slow dimension: when to use it"
+prompt: ./prompt.md
+roles:
+  - bi
+competencies:
+  - business-intelligence
+quiz:
+  type: single
+  options:
+    - id: a
+      text: A dashboard appears unchanged after a missed load.
+    - id: b
+      text: A summary shows an unexpected decline in one district.
+    - id: c
+      text: Historical regional sales must reflect the region at sale time.
+  correct:
+    - c
+  explanation: ./explanation.md
+check:
+  mode: choice

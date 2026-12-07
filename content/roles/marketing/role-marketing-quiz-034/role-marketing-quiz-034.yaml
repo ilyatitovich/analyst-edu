@@ -1,0 +1,24 @@
+id: role-marketing-quiz-034
+skill: role-marketing
+kind: quiz
+difficulty: 2
+title: "ROAS versus profit: explain the decision"
+prompt: ./prompt.md
+roles:
+  - marketing
+competencies:
+  - marketing-analytics
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Revenue return ignores the costs of fulfilling and reversing sales.
+    - id: b
+      text: Existing brand demand can explain apparent efficiency.
+    - id: c
+      text: Device IDs do not necessarily represent distinct people.
+  correct:
+    - a
+  explanation: ./explanation.md
+check:
+  mode: choice

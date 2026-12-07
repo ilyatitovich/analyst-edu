@@ -1,0 +1,24 @@
+id: role-data-quiz-022
+skill: role-data
+kind: quiz
+difficulty: 2
+title: "Referential integrity: when to use it"
+prompt: ./prompt.md
+roles:
+  - data
+competencies:
+  - data-quality
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Events refer to accounts outside the account dimension.
+    - id: b
+      text: A correction applies to an entire historical quarter.
+    - id: c
+      text: A random event sample overrepresents power users.
+  correct:
+    - a
+  explanation: ./explanation.md
+check:
+  mode: choice

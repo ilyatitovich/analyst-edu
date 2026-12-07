@@ -1,0 +1,23 @@
+id: exp-ab-analysis-013
+skill: ab-analysis
+kind: quiz
+difficulty: 1
+title: "Absolute effect: when to use it"
+prompt: ./prompt.md
+roles: []
+competencies:
+  - experimentation
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Control conversion is 4% and treatment is 5%; report lift relative to control.
+    - id: b
+      text: Only one unplanned segment appears significant among many examined.
+    - id: c
+      text: Conversion rises from 4% to 5%; stakeholders want the extra successes per 100 users.
+  correct:
+    - c
+  explanation: ./explanation.md
+check:
+  mode: choice

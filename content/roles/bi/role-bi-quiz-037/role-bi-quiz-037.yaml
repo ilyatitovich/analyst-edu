@@ -1,0 +1,24 @@
+id: role-bi-quiz-037
+skill: role-bi
+kind: quiz
+difficulty: 1
+title: "Dashboard purpose: explain the decision"
+prompt: ./prompt.md
+roles:
+  - bi
+competencies:
+  - business-intelligence
+quiz:
+  type: single
+  options:
+    - id: a
+      text: The reporting design should support a repeatable action.
+    - id: b
+      text: Mismatched period lengths distort year-over-year totals.
+    - id: c
+      text: An unweighted average of store rates ignores store size.
+  correct:
+    - a
+  explanation: ./explanation.md
+check:
+  mode: choice

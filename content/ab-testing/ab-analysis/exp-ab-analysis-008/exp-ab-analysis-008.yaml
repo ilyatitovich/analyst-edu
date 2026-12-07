@@ -1,0 +1,23 @@
+id: exp-ab-analysis-008
+skill: ab-analysis
+kind: quiz
+difficulty: 4
+title: "Inconclusive rollout: next step"
+prompt: ./prompt.md
+roles: []
+competencies:
+  - experimentation
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Describe the uncertainty and assess whether collecting more data is justified.
+    - id: b
+      text: Investigate assignment and logging before trusting the lift estimate.
+    - id: c
+      text: Adjust using a prespecified pretreatment covariate such as CUPED.
+  correct:
+    - a
+  explanation: ./explanation.md
+check:
+  mode: choice

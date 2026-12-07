@@ -1,0 +1,36 @@
+import { lesson, numbered } from './fs-utils.mjs';
+// The workspace seed for new tasks exposes B2:B5 and editable B6.
+const rows=[
+  ['Daily average','the mean of all four days','AVERAGE(B2:B5)',25],
+  ['Median day','the median daily value','MEDIAN(B2:B5)',25],
+  ['Largest day','the largest value','MAX(B2:B5)',40],
+  ['Daily spread','the difference between maximum and minimum','MAX(B2:B5)-MIN(B2:B5)',30],
+  ['Days above target','the count of days strictly above 20','COUNTIF(B2:B5,">20")',2],
+  ['Large-day total','the sum for days at or above 30','SUMIF(B2:B5,">=30",B2:B5)',70],
+  ['Fraction above target','the fraction of days above 25','COUNTIF(B2:B5,">25")/COUNT(B2:B5)',.5],
+  ['Absolute increase','the increase from first to last day','B5-B2',30],
+  ['Relative growth','the change from first to last divided by the first value','(B5-B2)/B2',3],
+  ['Contribution share','the fraction of total volume on the last day','B5/SUM(B2:B5)',.4],
+  ['Weighted recent average','the average of the last two days weighted 1:3 in time order','(B4+3*B5)/4',37.5],
+  ['Top-two total','the sum of the two largest observations','LARGE(B2:B5,1)+LARGE(B2:B5,2)',70],
+  ['Second-smallest day','the second-smallest value','SMALL(B2:B5,2)',20],
+  ['Budget variance','the total minus a budget of 90','SUM(B2:B5)-90',10],
+  ['Budget attainment','the total as a fraction of a budget of 125','SUM(B2:B5)/125',.8],
+  ['Two-day run rate','the mean of the last two observations','AVERAGE(B4:B5)',35],
+  ['Conditional mean','the mean of the days strictly greater than 10','AVERAGEIF(B2:B5,">10")',30],
+  ['Remaining quota','the nonnegative amount still needed to reach 120','MAX(0,120-SUM(B2:B5))',20],
+  ['Target flag','1 if the period total is at least 95, otherwise 0','IF(SUM(B2:B5)>=95,1,0)',1],
+  ['Forecast volume','a 15% uplift on the last observation','B5*(1+15%)',46],
+  ['Compounded target','the first value grown by 10% twice','B2*(1+10%)^2',12.1],
+  ['Rounded share','the second day divided by the total, rounded to two decimals','ROUND(B3/SUM(B2:B5),2)',.2],
+  ['First half share','the fraction of volume on the first two days','SUM(B2:B3)/SUM(B2:B5)',.3],
+  ['Median gap','the largest value minus the median','MAX(B2:B5)-MEDIAN(B2:B5)',15],
+  ['Squared errors','the sum of squared deviations from a fixed target of 25','(B2-25)^2+(B3-25)^2+(B4-25)^2+(B5-25)^2',500],
+  ['Population variation','the population variance of the four observed days','VARP(B2:B5)',125],
+  ['Net after fee','total less a fee of 2.5%','SUM(B2:B5)*(1-2.5%)',97.5],
+  ['Target position','the one-based position of the value 30 within the daily values','MATCH(30,B2:B5,0)',3],
+];
+export const excel=[lesson('excel-basics','Spreadsheet basics','A formula should reference the inputs, not copy the displayed answer. Check whether a rate calls for a difference, a ratio or a percentage-point change.',rows.map(([title,ask,expr,n],i)=>({
+  id:numbered('sheet-formula',i),title,runtime:'excel',prompt:`B2:B5 contain four daily values (10, 20, 30, 40). In B6, enter a formula for ${ask}. Reference the input cells.`,
+  code:`=${expr}`,answers:{default:n},hints:['Calculate from B2:B5; leave the input cells unchanged.'],check:{mode:'variable',expected_variable:'B6',float_epsilon:.01,hidden_variants:[]},
+})))];

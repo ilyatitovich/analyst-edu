@@ -1,0 +1,24 @@
+id: role-bi-quiz-004
+skill: role-bi
+kind: quiz
+difficulty: 4
+title: "Slow dimension: next step"
+prompt: ./prompt.md
+roles:
+  - bi
+competencies:
+  - business-intelligence
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Join to the dimension version valid on the sale date.
+    - id: b
+      text: Show the last complete source watermark.
+    - id: c
+      text: Pass the selected district and date context to detail.
+  correct:
+    - a
+  explanation: ./explanation.md
+check:
+  mode: choice

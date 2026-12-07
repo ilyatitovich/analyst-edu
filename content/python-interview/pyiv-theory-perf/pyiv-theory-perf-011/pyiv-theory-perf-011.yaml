@@ -1,0 +1,24 @@
+id: pyiv-theory-perf-011
+skill: pyiv-theory-perf
+kind: quiz
+difficulty: 3
+title: "Projection before joins: next step"
+prompt: ./prompt.md
+runtime: python
+roles: []
+competencies:
+  - python
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Retain only the join key and requested attributes before merging.
+    - id: b
+      text: Time both on identical representative input and check equal output.
+    - id: c
+      text: Pass usecols to read_csv.
+  correct:
+    - a
+  explanation: ./explanation.md
+check:
+  mode: choice

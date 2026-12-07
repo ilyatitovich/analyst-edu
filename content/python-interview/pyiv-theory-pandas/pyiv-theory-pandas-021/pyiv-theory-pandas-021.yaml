@@ -1,0 +1,24 @@
+id: pyiv-theory-pandas-021
+skill: pyiv-theory-pandas
+kind: quiz
+difficulty: 1
+title: "Missing group keys: when to use it"
+prompt: ./prompt.md
+runtime: python
+roles: []
+competencies:
+  - python
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Timestamp strings use explicit offsets from several time zones.
+    - id: b
+      text: Find the previous invoice amount within each account.
+    - id: c
+      text: Revenue from unknown channels must appear as its own group.
+  correct:
+    - c
+  explanation: ./explanation.md
+check:
+  mode: choice

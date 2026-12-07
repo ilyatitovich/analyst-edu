@@ -1,0 +1,29 @@
+id: role-product-case-001
+skill: role-product
+kind: quiz
+difficulty: 1
+title: "Activation case: measure the rate"
+prompt: ./prompt.md
+roles:
+  - product
+competencies:
+  - product-sense
+  - statistics
+tags:
+  - case
+quiz:
+  type: single
+  options:
+    - id: a
+      text: 12%
+    - id: b
+      text: 5%
+    - id: c
+      text: 83%
+    - id: d
+      text: 17%
+  correct:
+    - d
+  explanation: ./explanation.md
+check:
+  mode: choice

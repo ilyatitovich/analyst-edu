@@ -1,0 +1,24 @@
+id: role-product-quiz-009
+skill: role-product
+kind: quiz
+difficulty: 1
+title: "Churn definition: next step"
+prompt: ./prompt.md
+roles:
+  - product
+competencies:
+  - product-sense
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Compare respondents with the eligible user population.
+    - id: b
+      text: Define the effective churn event and measurement date.
+    - id: c
+      text: Combine affected reach with plausible incremental value.
+  correct:
+    - b
+  explanation: ./explanation.md
+check:
+  mode: choice

@@ -1,0 +1,23 @@
+id: viz-distributions-001
+skill: viz-distributions
+kind: quiz
+difficulty: 1
+title: "Tail delay: next step"
+prompt: ./prompt.md
+roles: []
+competencies:
+  - visualization
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Show a high percentile and its time trend.
+    - id: b
+      text: Use identical bins and normalize area within cohort.
+    - id: c
+      text: Show a histogram with enough resolution to see both peaks.
+  correct:
+    - a
+  explanation: ./explanation.md
+check:
+  mode: choice

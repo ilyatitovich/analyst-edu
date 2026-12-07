@@ -1,0 +1,24 @@
+id: role-marketing-quiz-037
+skill: role-marketing
+kind: quiz
+difficulty: 1
+title: "Creative fatigue: explain the decision"
+prompt: ./prompt.md
+roles:
+  - marketing
+competencies:
+  - marketing-analytics
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Repeated exposure can erode response even at fixed audience composition.
+    - id: b
+      text: Recent cohorts have had less time to convert.
+    - id: c
+      text: Cheaper raw leads need not create more saleable opportunities.
+  correct:
+    - a
+  explanation: ./explanation.md
+check:
+  mode: choice

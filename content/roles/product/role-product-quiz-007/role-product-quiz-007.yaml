@@ -1,0 +1,24 @@
+id: role-product-quiz-007
+skill: role-product
+kind: quiz
+difficulty: 3
+title: "Experiment unit: next step"
+prompt: ./prompt.md
+roles:
+  - product
+competencies:
+  - product-sense
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Measure distinct eligible users adopting the feature.
+    - id: b
+      text: Define the effective churn event and measurement date.
+    - id: c
+      text: Assign and analyze at the workspace level.
+  correct:
+    - c
+  explanation: ./explanation.md
+check:
+  mode: choice

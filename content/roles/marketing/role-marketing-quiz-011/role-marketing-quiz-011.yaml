@@ -1,0 +1,24 @@
+id: role-marketing-quiz-011
+skill: role-marketing
+kind: quiz
+difficulty: 3
+title: "Lead quality: next step"
+prompt: ./prompt.md
+roles:
+  - marketing
+competencies:
+  - marketing-analytics
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Compare with a credible contemporaneous counterfactual.
+    - id: b
+      text: Track qualified opportunities per marketing dollar.
+    - id: c
+      text: Reconcile claims against distinct first-party purchases.
+  correct:
+    - b
+  explanation: ./explanation.md
+check:
+  mode: choice

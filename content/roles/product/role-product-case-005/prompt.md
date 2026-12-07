@@ -1,0 +1,1 @@
+In period A, 70 of 200 new signups completed their first project. In B, 80 of 200 new signups completed their first project. What is the absolute change in activation rate from A to B, in percentage points?

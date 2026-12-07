@@ -1,0 +1,24 @@
+id: role-marketing-quiz-035
+skill: role-marketing
+kind: quiz
+difficulty: 3
+title: "Keyword intent: explain the decision"
+prompt: ./prompt.md
+roles:
+  - marketing
+competencies:
+  - marketing-analytics
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Repeated exposure can erode response even at fixed audience composition.
+    - id: b
+      text: Existing brand demand can explain apparent efficiency.
+    - id: c
+      text: Device IDs do not necessarily represent distinct people.
+  correct:
+    - b
+  explanation: ./explanation.md
+check:
+  mode: choice

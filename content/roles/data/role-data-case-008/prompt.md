@@ -1,0 +1,1 @@
+In period A, 235 of 500 critical fields have documented lineage. In B, 260 of 500 critical fields have documented lineage. What is the absolute change in lineage coverage from A to B, in percentage points?

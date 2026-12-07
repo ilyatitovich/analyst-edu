@@ -1,0 +1,23 @@
+id: viziv-critique-006
+skill: viziv-critique
+kind: quiz
+difficulty: 2
+title: "Changing bins: when to use it"
+prompt: ./prompt.md
+roles: []
+competencies:
+  - visualization
+quiz:
+  type: single
+  options:
+    - id: a
+      text: A report quietly joins consecutive weeks across an outage.
+    - id: b
+      text: A slide compares price histograms created with different bin widths.
+    - id: c
+      text: A map highlights one district with 100% conversion from one visitor.
+  correct:
+    - b
+  explanation: ./explanation.md
+check:
+  mode: choice

@@ -1,0 +1,23 @@
+id: st-probability-fundamentals-022
+skill: probability-fundamentals
+kind: quiz
+difficulty: 2
+title: "Independent events: explain the decision"
+prompt: ./prompt.md
+roles: []
+competencies:
+  - statistics
+quiz:
+  type: single
+  options:
+    - id: a
+      text: The overlap would otherwise be counted twice.
+    - id: b
+      text: No failures is the complement of at least one failure.
+    - id: c
+      text: Independence lets the joint probability factorize.
+  correct:
+    - c
+  explanation: ./explanation.md
+check:
+  mode: choice

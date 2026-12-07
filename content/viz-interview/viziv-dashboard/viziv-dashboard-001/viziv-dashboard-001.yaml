@@ -1,0 +1,23 @@
+id: viziv-dashboard-001
+skill: viziv-dashboard
+kind: quiz
+difficulty: 1
+title: "Ambiguous KPI: next step"
+prompt: ./prompt.md
+roles: []
+competencies:
+  - visualization
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Identify a recurring decision and remove tiles that cannot inform it.
+    - id: b
+      text: Display the active scope and apply a comparable target.
+    - id: c
+      text: Publish the activity event, population and time-window contract.
+  correct:
+    - c
+  explanation: ./explanation.md
+check:
+  mode: choice

@@ -1,0 +1,24 @@
+id: role-marketing-quiz-014
+skill: role-marketing
+kind: quiz
+difficulty: 2
+title: "Delivery funnel: next step"
+prompt: ./prompt.md
+roles:
+  - marketing
+competencies:
+  - marketing-analytics
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Separate channel efficiency from the mix of new customers.
+    - id: b
+      text: Check click-to-load rate and redirects.
+    - id: c
+      text: Estimate incremental conversions with a credible holdout.
+  correct:
+    - b
+  explanation: ./explanation.md
+check:
+  mode: choice

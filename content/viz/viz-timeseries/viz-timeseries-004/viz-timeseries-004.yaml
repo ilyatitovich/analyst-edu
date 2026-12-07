@@ -1,0 +1,23 @@
+id: viz-timeseries-004
+skill: viz-timeseries
+kind: quiz
+difficulty: 4
+title: "Incomplete month: when to use it"
+prompt: ./prompt.md
+roles: []
+competencies:
+  - visualization
+quiz:
+  type: single
+  options:
+    - id: a
+      text: It is the second day of the current month; monthly totals appear to collapse.
+    - id: b
+      text: A sensor was offline for two days.
+    - id: c
+      text: A daily order series swings predictably by weekday.
+  correct:
+    - a
+  explanation: ./explanation.md
+check:
+  mode: choice

@@ -9,6 +9,11 @@ import { PlaygroundPage } from './pages/PlaygroundPage';
 import { SkillDetailPage } from './pages/SkillDetailPage';
 import { SkillTreePage } from './pages/SkillTreePage';
 import { MockAttemptPage } from './pages/MockAttemptPage';
+import {
+  NotebookPage,
+  NotebooksListPage,
+} from './pages/NotebookPage';
+import { PathDetailPage } from './pages/PathDetailPage';
 import { TaskWorkspacePage } from './pages/TaskWorkspacePage';
 import { UploadsPage } from './pages/UploadsPage';
 
@@ -40,6 +45,9 @@ const router = createBrowserRouter([
       { path: 'metrics', Component: MetricsListPage },
       { path: 'metrics/:slug', Component: MetricDetailPage },
       { path: 'playground', Component: PlaygroundPage },
+      { path: 'notebooks', Component: NotebooksListPage },
+      { path: 'notebooks/:id', Component: NotebookPage },
+      { path: 'paths/:slug', Component: PathDetailPage },
       { path: 'uploads', Component: UploadsPage },
       // Flat multi-segment path — more reliable under Vite HMR than a
       // path-only parent without its own Outlet.

@@ -1,0 +1,23 @@
+id: viziv-dashboard-006
+skill: viziv-dashboard
+kind: quiz
+difficulty: 2
+title: "Decision scope: when to use it"
+prompt: ./prompt.md
+roles: []
+competencies:
+  - visualization
+quiz:
+  type: single
+  options:
+    - id: a
+      text: A breached metric is visible but nobody acts.
+    - id: b
+      text: A dashboard has dozens of unrelated tiles but no regular users.
+    - id: c
+      text: A filtered regional KPI is being compared to a global target without notice.
+  correct:
+    - b
+  explanation: ./explanation.md
+check:
+  mode: choice

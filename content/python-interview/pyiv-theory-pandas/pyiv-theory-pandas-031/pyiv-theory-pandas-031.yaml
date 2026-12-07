@@ -1,0 +1,24 @@
+id: pyiv-theory-pandas-031
+skill: pyiv-theory-pandas
+kind: quiz
+difficulty: 3
+title: "Long format: explain the decision"
+prompt: ./prompt.md
+runtime: python
+roles: []
+competencies:
+  - python
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Unpivoting turns column labels into values of a new variable.
+    - id: b
+      text: Pivot tables aggregate repeated index-column pairs.
+    - id: c
+      text: The missing label is retained as a grouping key.
+  correct:
+    - a
+  explanation: ./explanation.md
+check:
+  mode: choice

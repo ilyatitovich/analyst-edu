@@ -1,0 +1,24 @@
+id: role-product-quiz-013
+skill: role-product
+kind: quiz
+difficulty: 1
+title: "Frequency choice: next step"
+prompt: ./prompt.md
+roles:
+  - product
+competencies:
+  - product-sense
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Evaluate the interval against the decision threshold.
+    - id: b
+      text: Measure completion of a first value-delivering action.
+    - id: c
+      text: Measure return over a window matched to the usage cycle.
+  correct:
+    - c
+  explanation: ./explanation.md
+check:
+  mode: choice

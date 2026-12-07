@@ -1,0 +1,29 @@
+id: role-marketing-case-001
+skill: role-marketing
+kind: quiz
+difficulty: 1
+title: "Campaign response case: measure the rate"
+prompt: ./prompt.md
+roles:
+  - marketing
+competencies:
+  - marketing-analytics
+  - statistics
+tags:
+  - case
+quiz:
+  type: single
+  options:
+    - id: a
+      text: 17%
+    - id: b
+      text: 12%
+    - id: c
+      text: 5%
+    - id: d
+      text: 83%
+  correct:
+    - a
+  explanation: ./explanation.md
+check:
+  mode: choice

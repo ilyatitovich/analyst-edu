@@ -1,0 +1,48 @@
+slug: bi
+title: Business intelligence analyst
+description: Build the quantitative skills needed to make and defend business intelligence decisions.
+order: 2
+competencies:
+  - slug: business-intelligence
+    title: Business intelligence judgment
+    weight: 0.45
+  - slug: visualization
+    title: Visualization
+    weight: 0.25
+  - slug: spreadsheets
+    title: Spreadsheets
+    weight: 0.15
+  - slug: python
+    title: Python
+    weight: 0.15
+items:
+  - kind: skill
+    ref: viz-dashboards
+    title: Dashboard design
+    competency: visualization
+    order: 1
+  - kind: skill
+    ref: excel-basics
+    title: Spreadsheet formulas
+    competency: spreadsheets
+    order: 2
+  - kind: skill
+    ref: pandas-groupby
+    title: Grouped summaries
+    competency: python
+    order: 3
+  - kind: skill
+    ref: role-bi
+    title: Business intelligence analyst decisions
+    competency: business-intelligence
+    order: 4
+  - kind: task
+    ref: role-bi-case-001
+    title: Applied case study
+    competency: business-intelligence
+    order: 5
+  - kind: task
+    ref: role-bi-mock-001
+    title: Business intelligence analyst mock interview
+    competency: business-intelligence
+    order: 6

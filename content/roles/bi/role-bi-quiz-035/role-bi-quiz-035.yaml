@@ -1,0 +1,24 @@
+id: role-bi-quiz-035
+skill: role-bi
+kind: quiz
+difficulty: 3
+title: "Metric denominator: explain the decision"
+prompt: ./prompt.md
+roles:
+  - bi
+competencies:
+  - business-intelligence
+quiz:
+  type: single
+  options:
+    - id: a
+      text: The reporting design should support a repeatable action.
+    - id: b
+      text: Small exposure produces unstable rates.
+    - id: c
+      text: Hidden tabs or visual filters do not enforce permissions.
+  correct:
+    - b
+  explanation: ./explanation.md
+check:
+  mode: choice

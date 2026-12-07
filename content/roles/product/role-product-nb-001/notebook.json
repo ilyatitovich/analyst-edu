@@ -1,0 +1,17 @@
+[
+  {
+    "id": "brief",
+    "type": "markdown",
+    "source": "## Catalog reach\nWhat fraction of distinct catalog items are active?"
+  },
+  {
+    "id": "analysis",
+    "type": "python",
+    "source": "import pandas as pd\nd = pd.read_csv(\"/data/items.csv\")\n# Assign your calculation to result."
+  },
+  {
+    "id": "readout",
+    "type": "markdown",
+    "source": "## Decision memo\nPopulation:\n\nFinding:\n\nLimitation and follow-up:"
+  }
+]

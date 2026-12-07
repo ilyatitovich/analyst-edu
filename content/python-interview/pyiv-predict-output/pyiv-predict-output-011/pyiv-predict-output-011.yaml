@@ -1,0 +1,26 @@
+id: pyiv-predict-output-011
+skill: pyiv-predict-output
+kind: quiz
+difficulty: 3
+title: "Difference: trace 2"
+prompt: ./prompt.md
+runtime: python
+roles: []
+competencies:
+  - python
+quiz:
+  type: single
+  options:
+    - id: a
+      text: "9"
+    - id: b
+      text: "6"
+    - id: c
+      text: "7"
+    - id: d
+      text: "5"
+  correct:
+    - b
+  explanation: ./explanation.md
+check:
+  mode: choice

@@ -1,0 +1,18 @@
+slug: repeat_feature_use
+title: Repeat feature use rate
+domain: product
+dataset: saas
+roles:
+  - product
+  - bi
+definition: Share of mature feature adopters using it again within a fixed window.
+formula: adopters with repeat use / eligible first-time adopters
+interpretation: Use repeat feature use rate to compare like periods or populations under the same definition.
+pitfalls:
+  - Define eligibility and observation windows before comparing cohorts.
+tags:
+  - product
+parent: user_retention
+interview_questions:
+  - How would you calculate repeat feature use rate for a single reporting period?
+  - How would you distinguish a change in user mix from a change in user behavior?

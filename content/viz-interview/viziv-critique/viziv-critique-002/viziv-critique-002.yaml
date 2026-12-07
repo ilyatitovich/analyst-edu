@@ -1,0 +1,23 @@
+id: viziv-critique-002
+skill: viziv-critique
+kind: quiz
+difficulty: 2
+title: "Changing bins: next step"
+prompt: ./prompt.md
+roles: []
+competencies:
+  - visualization
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Rebuild both with common bin edges.
+    - id: b
+      text: Surface the exposure counts and uncertainty.
+    - id: c
+      text: Show the missing interval explicitly.
+  correct:
+    - a
+  explanation: ./explanation.md
+check:
+  mode: choice

@@ -15,7 +15,9 @@
     "datasets:test": "datasets/with-python.sh datasets/tests/test_determinism.py",
     "datasets:load": "docker compose run --rm dataset-loader",
     "content:validate-solutions": "pnpm --filter @analyst-edu/shared build && pnpm --filter @analyst-edu/api validate:solutions",
+    "content:build-answers": "pnpm --filter @analyst-edu/shared build && pnpm --filter @analyst-edu/api build-answers",
     "content:sync": "pnpm --filter @analyst-edu/shared build && pnpm --filter @analyst-edu/api content:sync",
+    "content:generate-platform": "node scripts/platform-content/generate.mjs",
     "db:migrate": "pnpm --filter @analyst-edu/api prisma:migrate",
     "db:deploy": "pnpm --filter @analyst-edu/api prisma:deploy"
   },

@@ -1,0 +1,23 @@
+id: exp-ab-design-004
+skill: ab-design
+kind: quiz
+difficulty: 4
+title: "Guardrail: next step"
+prompt: ./prompt.md
+roles: []
+competencies:
+  - experimentation
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Use stable user-level assignment.
+    - id: b
+      text: Plan a duration that covers repeat use and full weekly cycles.
+    - id: c
+      text: Set a maximum tolerable error-rate degradation before launch.
+  correct:
+    - c
+  explanation: ./explanation.md
+check:
+  mode: choice

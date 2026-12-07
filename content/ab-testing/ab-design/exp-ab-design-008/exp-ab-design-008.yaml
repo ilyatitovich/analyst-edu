@@ -1,0 +1,23 @@
+id: exp-ab-design-008
+skill: ab-design
+kind: quiz
+difficulty: 4
+title: "Sequential monitoring: next step"
+prompt: ./prompt.md
+roles: []
+competencies:
+  - experimentation
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Choose a valid sequential design before monitoring begins.
+    - id: b
+      text: Randomize whole accounts and analyze at the assignment level.
+    - id: c
+      text: Prespecify a single primary decision metric or a multiplicity plan.
+  correct:
+    - a
+  explanation: ./explanation.md
+check:
+  mode: choice

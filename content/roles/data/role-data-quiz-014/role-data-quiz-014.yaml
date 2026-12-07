@@ -1,0 +1,24 @@
+id: role-data-quiz-014
+skill: role-data
+kind: quiz
+difficulty: 2
+title: "Reproducibility: next step"
+prompt: ./prompt.md
+roles:
+  - data
+competencies:
+  - data-quality
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Reprocess a bounded lookback keyed by event identity.
+    - id: b
+      text: Pin the input snapshot and transformation version.
+    - id: c
+      text: Test account-key uniqueness before publishing.
+  correct:
+    - b
+  explanation: ./explanation.md
+check:
+  mode: choice

@@ -1,0 +1,18 @@
+slug: gross_margin
+title: Gross margin
+domain: finance
+dataset: finance
+roles:
+  - financial
+  - bi
+definition: Share of net revenue remaining after cost of goods sold.
+formula: gross profit / net revenue
+interpretation: Use gross margin to compare like periods or populations under the same definition.
+pitfalls:
+  - Match the reporting period, accounting basis and currency before comparing values.
+tags:
+  - finance
+parent: operating_margin
+interview_questions:
+  - How would you calculate gross margin for a single reporting period?
+  - Which timing or classification change could move this metric without changing operating performance?

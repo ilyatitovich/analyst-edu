@@ -1,9 +1,16 @@
 import type {
+  CareerPathDetail,
+  CareerPathReadiness,
+  CareerPathSummary,
   CommunitySolution,
   MetricDetail,
   MetricDomainSummary,
   MetricSummary,
   MockAttempt,
+  NotebookCreate,
+  NotebookDetail,
+  NotebookSummary,
+  NotebookUpdate,
   PublicUser,
   QueryResult,
   RunQueryRequest,
@@ -145,7 +152,14 @@ export interface PublicTaskDetail {
     match_column_names?: boolean;
     hidden_variants: string[];
     expected_variable?: string;
+    expected_function?: string;
   };
+  chart?: Record<string, unknown>;
+  tests?: {
+    cases: { id: string; input: unknown }[];
+  };
+  roles?: string[];
+  competencies?: string[];
 }
 
 export interface UserDatasetSummary {
@@ -333,4 +347,37 @@ export const api = {
   },
   getMetric: (slug: string) =>
     request<MetricDetail>(`/metrics/${encodeURIComponent(slug)}`),
+
+  listNotebooks: () => request<NotebookSummary[]>('/notebooks'),
+  getNotebook: (id: string) =>
+    request<NotebookDetail>(`/notebooks/${encodeURIComponent(id)}`),
+  createNotebook: (body: NotebookCreate) =>
+    request<NotebookDetail>('/notebooks', {
+      method: 'POST',
+      body: JSON.stringify(body),
+    }),
+  updateNotebook: (id: string, body: NotebookUpdate) =>
+    request<NotebookDetail>(`/notebooks/${encodeURIComponent(id)}`, {
+      method: 'PATCH',
+      body: JSON.stringify(body),
+    }),
+  deleteNotebook: (id: string) =>
+    request<{ ok: true }>(`/notebooks/${encodeURIComponent(id)}`, {
+      method: 'DELETE',
+    }),
+  exportNotebook: (id: string) =>
+    request<object>(`/notebooks/${encodeURIComponent(id)}/export.ipynb`),
+  importNotebook: (body: { title?: string; notebook: object }) =>
+    request<NotebookDetail>('/notebooks/import', {
+      method: 'POST',
+      body: JSON.stringify(body),
+    }),
+
+  listPaths: () => request<CareerPathSummary[]>('/paths'),
+  getPath: (slug: string) =>
+    request<CareerPathDetail>(`/paths/${encodeURIComponent(slug)}`),
+  getPathReadiness: (slug: string) =>
+    request<CareerPathReadiness>(
+      `/paths/${encodeURIComponent(slug)}/readiness`,
+    ),
 };

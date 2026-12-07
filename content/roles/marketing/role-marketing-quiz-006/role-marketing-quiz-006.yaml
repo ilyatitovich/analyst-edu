@@ -1,0 +1,24 @@
+id: role-marketing-quiz-006
+skill: role-marketing
+kind: quiz
+difficulty: 2
+title: "ROAS versus profit: next step"
+prompt: ./prompt.md
+roles:
+  - marketing
+competencies:
+  - marketing-analytics
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Compare campaigns within comparable intent segments.
+    - id: b
+      text: State the identity and deduplication assumptions.
+    - id: c
+      text: Compare incremental contribution after variable costs to spend.
+  correct:
+    - c
+  explanation: ./explanation.md
+check:
+  mode: choice

@@ -1,0 +1,24 @@
+id: role-marketing-quiz-038
+skill: role-marketing
+kind: quiz
+difficulty: 2
+title: "Lagged conversion: explain the decision"
+prompt: ./prompt.md
+roles:
+  - marketing
+competencies:
+  - marketing-analytics
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Platform-level attribution totals are not additive.
+    - id: b
+      text: Recent cohorts have had less time to convert.
+    - id: c
+      text: Cheaper raw leads need not create more saleable opportunities.
+  correct:
+    - b
+  explanation: ./explanation.md
+check:
+  mode: choice

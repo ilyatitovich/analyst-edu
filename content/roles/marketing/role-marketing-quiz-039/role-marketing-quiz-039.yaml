@@ -1,0 +1,24 @@
+id: role-marketing-quiz-039
+skill: role-marketing
+kind: quiz
+difficulty: 3
+title: "Lead quality: explain the decision"
+prompt: ./prompt.md
+roles:
+  - marketing
+competencies:
+  - marketing-analytics
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Platform-level attribution totals are not additive.
+    - id: b
+      text: Seasonal demand can increase sales even without the promotion.
+    - id: c
+      text: Cheaper raw leads need not create more saleable opportunities.
+  correct:
+    - c
+  explanation: ./explanation.md
+check:
+  mode: choice

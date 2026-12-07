@@ -1,0 +1,24 @@
+id: role-marketing-quiz-021
+skill: role-marketing
+kind: quiz
+difficulty: 1
+title: "Keyword intent: when to use it"
+prompt: ./prompt.md
+roles:
+  - marketing
+competencies:
+  - marketing-analytics
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Some purchasers discover on mobile and complete on desktop.
+    - id: b
+      text: Frequency rises while click-through rate falls for a stable audience.
+    - id: c
+      text: Branded search converts better than generic prospecting.
+  correct:
+    - c
+  explanation: ./explanation.md
+check:
+  mode: choice

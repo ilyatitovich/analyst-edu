@@ -1,0 +1,18 @@
+slug: domain_validity_rate
+title: Domain validity rate
+domain: data_quality
+dataset: ecommerce
+roles:
+  - data
+  - bi
+definition: Share of checked values in the declared allowed domain.
+formula: values in allowed domain / checked values
+interpretation: Use domain validity rate to compare like periods or populations under the same definition.
+pitfalls:
+  - State the evaluation grain and coverage; unchecked records cannot be assumed valid.
+tags:
+  - data_quality
+parent: quality_rule_pass_rate
+interview_questions:
+  - How would you calculate domain validity rate for a single reporting period?
+  - Could one missing partition make this measure look better? How would you detect that?

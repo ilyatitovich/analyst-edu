@@ -1,0 +1,29 @@
+id: role-bi-case-007
+skill: role-bi
+kind: quiz
+difficulty: 3
+title: "Drill-down case: compare periods"
+prompt: ./prompt.md
+roles:
+  - bi
+competencies:
+  - business-intelligence
+  - statistics
+tags:
+  - case
+quiz:
+  type: single
+  options:
+    - id: a
+      text: −5 points
+    - id: b
+      text: +48 points
+    - id: c
+      text: +11.6 points
+    - id: d
+      text: +5 points
+  correct:
+    - d
+  explanation: ./explanation.md
+check:
+  mode: choice

@@ -1,0 +1,28 @@
+id: viziv-dashboard-011
+skill: viziv-dashboard
+kind: project
+difficulty: 4
+title: Order health dashboard
+prompt: ./prompt.md
+runtime: sql
+dataset: ecommerce
+dialects:
+  - postgres
+roles: []
+competencies:
+  - visualization
+check:
+  mode: chart
+solution:
+  postgres: ./solution.pg.sql
+chart:
+  mark: bar
+  encodings:
+    x:
+      field: status
+    y:
+      field: orders
+      type: quantitative
+  title: Order health dashboard
+  require_title: true
+  check_data: true

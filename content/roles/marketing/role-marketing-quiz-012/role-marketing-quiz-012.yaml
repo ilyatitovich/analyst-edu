@@ -1,0 +1,24 @@
+id: role-marketing-quiz-012
+skill: role-marketing
+kind: quiz
+difficulty: 4
+title: "Channel overlap: next step"
+prompt: ./prompt.md
+roles:
+  - marketing
+competencies:
+  - marketing-analytics
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Compare with a credible contemporaneous counterfactual.
+    - id: b
+      text: Check click-to-load rate and redirects.
+    - id: c
+      text: Reconcile claims against distinct first-party purchases.
+  correct:
+    - c
+  explanation: ./explanation.md
+check:
+  mode: choice

@@ -1,0 +1,24 @@
+id: role-financial-quiz-005
+skill: role-financial
+kind: quiz
+difficulty: 1
+title: "Working capital: next step"
+prompt: ./prompt.md
+roles:
+  - financial
+competencies:
+  - financial-analysis
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Provide a constant-currency bridge.
+    - id: b
+      text: Reconcile reported profit to a clearly labeled adjusted measure.
+    - id: c
+      text: Review receivables aging and collection periods.
+  correct:
+    - c
+  explanation: ./explanation.md
+check:
+  mode: choice

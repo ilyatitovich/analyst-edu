@@ -1,0 +1,22 @@
+id: py-pandas-merge-reshape-007
+skill: pandas-merge-reshape
+kind: kata
+difficulty: 3
+title: "Pivot totals: employees"
+prompt: ./prompt.md
+runtime: python
+dataset: interview
+roles: []
+competencies:
+  - python
+hints:
+  - Check key uniqueness before joining. Joining a one-row-per-group lookup to many detail rows should not multiply the details.
+check:
+  mode: variable
+  expected_variable: result
+  float_epsilon: 0.01
+  hidden_variants:
+    - interview_v2
+solution:
+  python: ./solution.py
+answer: ./answers.json

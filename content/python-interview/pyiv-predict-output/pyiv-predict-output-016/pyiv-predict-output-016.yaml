@@ -1,0 +1,26 @@
+id: pyiv-predict-output-016
+skill: pyiv-predict-output
+kind: quiz
+difficulty: 4
+title: "Index alignment: trace 3"
+prompt: ./prompt.md
+runtime: python
+roles: []
+competencies:
+  - python
+quiz:
+  type: single
+  options:
+    - id: a
+      text: "11"
+    - id: b
+      text: "15"
+    - id: c
+      text: "12"
+    - id: d
+      text: "13"
+  correct:
+    - c
+  explanation: ./explanation.md
+check:
+  mode: choice

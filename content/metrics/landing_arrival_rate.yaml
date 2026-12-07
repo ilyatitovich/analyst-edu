@@ -1,0 +1,17 @@
+slug: landing_arrival_rate
+title: Landing arrival rate
+domain: marketing
+dataset: marketing
+roles:
+  - marketing
+definition: Share of distinct clickers whose landing page loaded successfully.
+formula: unique clickers with a loaded landing / unique clickers
+interpretation: Use landing arrival rate to compare like periods or populations under the same definition.
+pitfalls:
+  - Align attribution windows and deduplicate people across channels.
+tags:
+  - marketing
+parent: campaign_reach
+interview_questions:
+  - How would you calculate landing arrival rate for a single reporting period?
+  - How would selection into a campaign affect this measure?

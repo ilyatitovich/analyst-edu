@@ -1,0 +1,24 @@
+id: role-product-quiz-002
+skill: role-product
+kind: quiz
+difficulty: 2
+title: "Retention maturity: next step"
+prompt: ./prompt.md
+roles:
+  - product
+competencies:
+  - product-sense
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Exclude users without four full weeks of observation.
+    - id: b
+      text: Require the events to occur in the defined order per user.
+    - id: c
+      text: Compare engagement within stable acquisition cohorts.
+  correct:
+    - a
+  explanation: ./explanation.md
+check:
+  mode: choice

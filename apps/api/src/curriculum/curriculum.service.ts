@@ -60,6 +60,12 @@ export interface PublicTaskDetail {
     duration_min: number;
     tasks: string[];
   };
+  chart?: Record<string, unknown>;
+  tests?: {
+    cases: { id: string; input: unknown }[];
+  };
+  roles?: string[];
+  competencies?: string[];
   check: {
     mode: string;
     order_sensitive: boolean;
@@ -67,6 +73,7 @@ export interface PublicTaskDetail {
     match_column_names: boolean;
     hidden_variants: string[];
     expected_variable?: string;
+    expected_function?: string;
   };
 }
 
@@ -254,6 +261,10 @@ export class CurriculumService {
               tasks: mockJson.tasks,
             }
           : undefined,
+      chart: (task.chartJson as Record<string, unknown> | null) ?? undefined,
+      tests: publicTests(task.testsJson),
+      roles: task.roles,
+      competencies: task.competencies,
       check: {
         mode: task.checkMode,
         order_sensitive: task.orderSensitive,
@@ -261,9 +272,24 @@ export class CurriculumService {
         match_column_names: task.matchColumnNames,
         hidden_variants: task.hiddenVariants,
         expected_variable: task.expectedVariable ?? undefined,
+        expected_function: task.expectedFunction ?? undefined,
       },
     };
   }
+}
+
+function publicTests(raw: unknown):
+  | { cases: { id: string; input: unknown }[] }
+  | undefined {
+  if (!raw || typeof raw !== 'object') return undefined;
+  const cases = (raw as { cases?: unknown }).cases;
+  if (!Array.isArray(cases)) return undefined;
+  return {
+    cases: cases.map((c) => {
+      const row = c as { id: string; input: unknown };
+      return { id: row.id, input: row.input };
+    }),
+  };
 }
 
 /** Prefer an explicit `# starter` section; otherwise omit the solution body. */

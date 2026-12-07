@@ -1,0 +1,25 @@
+slug: campaign_reach
+title: Campaign reach
+domain: marketing
+dataset: marketing
+roles:
+  - marketing
+definition: Distinct people receiving at least one impression in the campaign window.
+formula: count distinct exposed people
+interpretation: Use campaign reach to compare like periods or populations under the same definition.
+pitfalls:
+  - Align attribution windows and deduplicate people across channels.
+tags:
+  - marketing
+children:
+  - impression_frequency
+  - ad_click_rate
+  - landing_arrival_rate
+  - lead_to_customer
+  - email_delivery_rate
+  - email_unsubscribe_rate
+  - viewable_impression_rate
+  - qualified_lead_rate
+interview_questions:
+  - How would you calculate campaign reach for a single reporting period?
+  - How would selection into a campaign affect this measure?

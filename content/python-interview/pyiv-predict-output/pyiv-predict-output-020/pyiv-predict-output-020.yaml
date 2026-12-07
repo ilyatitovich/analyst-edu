@@ -1,0 +1,26 @@
+id: pyiv-predict-output-020
+skill: pyiv-predict-output
+kind: quiz
+difficulty: 4
+title: "Dictionary replacement: trace 4"
+prompt: ./prompt.md
+runtime: python
+roles: []
+competencies:
+  - python
+quiz:
+  type: single
+  options:
+    - id: a
+      text: "11"
+    - id: b
+      text: "8"
+    - id: c
+      text: "9"
+    - id: d
+      text: "7"
+  correct:
+    - b
+  explanation: ./explanation.md
+check:
+  mode: choice

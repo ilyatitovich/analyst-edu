@@ -1,0 +1,24 @@
+id: role-product-quiz-035
+skill: role-product
+kind: quiz
+difficulty: 3
+title: "Experiment unit: explain the decision"
+prompt: ./prompt.md
+roles:
+  - product
+competencies:
+  - product-sense
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Individual assignment can spill treatment into control.
+    - id: b
+      text: Event volume conflates reach with intensity.
+    - id: c
+      text: A pause and a terminated contract need not imply the same loss.
+  correct:
+    - a
+  explanation: ./explanation.md
+check:
+  mode: choice

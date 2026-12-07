@@ -1,0 +1,48 @@
+slug: product
+title: Product analyst
+description: Build the quantitative skills needed to make and defend product decisions.
+order: 1
+competencies:
+  - slug: product-sense
+    title: Product judgment
+    weight: 0.45
+  - slug: experimentation
+    title: Experimentation
+    weight: 0.25
+  - slug: statistics
+    title: Statistics
+    weight: 0.15
+  - slug: python
+    title: Python
+    weight: 0.15
+items:
+  - kind: skill
+    ref: ab-analysis
+    title: Experiment analysis
+    competency: experimentation
+    order: 1
+  - kind: skill
+    ref: inference-basics
+    title: Statistical inference
+    competency: statistics
+    order: 2
+  - kind: skill
+    ref: pandas-groupby
+    title: Grouped summaries
+    competency: python
+    order: 3
+  - kind: skill
+    ref: role-product
+    title: Product analyst decisions
+    competency: product-sense
+    order: 4
+  - kind: task
+    ref: role-product-case-001
+    title: Applied case study
+    competency: product-sense
+    order: 5
+  - kind: task
+    ref: role-product-mock-001
+    title: Product analyst mock interview
+    competency: product-sense
+    order: 6

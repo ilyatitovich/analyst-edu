@@ -1,0 +1,23 @@
+id: st-probability-fundamentals-008
+skill: probability-fundamentals
+kind: quiz
+difficulty: 4
+title: "Sample unit: next step"
+prompt: ./prompt.md
+roles: []
+competencies:
+  - statistics
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Account for unequal numbers of sessions per user.
+    - id: b
+      text: Weight each rate by its eligible population.
+    - id: c
+      text: Add the component variances when computing variance of the total.
+  correct:
+    - a
+  explanation: ./explanation.md
+check:
+  mode: choice

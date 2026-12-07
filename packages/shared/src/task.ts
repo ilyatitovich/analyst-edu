@@ -9,6 +9,8 @@ export const CheckModeSchema = z.enum([
   'rubric',
   'choice',
   'variable',
+  'function',
+  'chart',
 ]);
 export type CheckMode = z.infer<typeof CheckModeSchema>;
 
@@ -33,10 +35,18 @@ export const TaskCheckSchema = z.object({
   hidden_variants: z.array(z.string()).default([]),
   /** Python/Excel: name of the variable or cell range that holds the answer. */
   expected_variable: z.string().min(1).optional(),
+  /** Pure-Python function mode: name of the function under test. */
+  expected_function: z.string().min(1).optional(),
 });
 export type TaskCheck = z.infer<typeof TaskCheckSchema>;
 
-export const TaskKindSchema = z.enum(['kata', 'project', 'quiz', 'mock']);
+export const TaskKindSchema = z.enum([
+  'kata',
+  'project',
+  'quiz',
+  'mock',
+  'notebook',
+]);
 export type TaskKind = z.infer<typeof TaskKindSchema>;
 
 export const QuizOptionSchema = z.object({
@@ -66,6 +76,68 @@ export const MockConfigSchema = z.object({
 });
 export type MockConfig = z.infer<typeof MockConfigSchema>;
 
+/** Normalized chart description used for grading. */
+export const ChartSpecSchema = z.object({
+  mark: z.string().min(1),
+  /** Acceptable marks if the learner picks an equivalent (e.g. bar vs column). */
+  mark_allowlist: z.array(z.string().min(1)).optional(),
+  encodings: z
+    .object({
+      x: z
+        .object({
+          field: z.string().optional(),
+          aggregate: z.string().optional(),
+          type: z.string().optional(),
+          sort: z.string().optional(),
+        })
+        .optional(),
+      y: z
+        .object({
+          field: z.string().optional(),
+          aggregate: z.string().optional(),
+          type: z.string().optional(),
+          sort: z.string().optional(),
+        })
+        .optional(),
+      color: z
+        .object({
+          field: z.string().optional(),
+          aggregate: z.string().optional(),
+          type: z.string().optional(),
+        })
+        .optional(),
+      facet: z
+        .object({
+          field: z.string().optional(),
+          type: z.string().optional(),
+        })
+        .optional(),
+    })
+    .default({}),
+  title: z.string().optional(),
+  require_title: z.boolean().default(false),
+  /** When true, also compare the underlying data rows (SQL chart tasks). */
+  check_data: z.boolean().default(false),
+});
+export type ChartSpec = z.infer<typeof ChartSpecSchema>;
+
+export const FunctionTestCaseSchema = z.object({
+  id: z.string().min(1),
+  input: z.unknown(),
+  /** Expected output is server-only; omitted from public payloads. */
+  expected: z.unknown().optional(),
+});
+export type FunctionTestCase = z.infer<typeof FunctionTestCaseSchema>;
+
+export const FunctionTestsSchema = z.object({
+  cases: z.array(FunctionTestCaseSchema).min(1),
+});
+export type FunctionTests = z.infer<typeof FunctionTestsSchema>;
+
+/** Per-variant expected answers for Python/Excel variable checks. */
+export const AnswersByVariantSchema = z.record(z.string(), z.unknown());
+export type AnswersByVariant = z.infer<typeof AnswersByVariantSchema>;
+
 const TaskObjectSchema = z.object({
   id: z.string().min(1),
   skill: z.string().min(1),
@@ -79,11 +151,21 @@ const TaskObjectSchema = z.object({
   theory_refs: z.array(z.string()).default([]),
   hints: z.array(z.string()).default([]),
   tags: z.array(z.string()).default([]),
+  roles: z.array(z.string()).default([]),
+  competencies: z.array(z.string()).default([]),
   solution: z.partialRecord(SolutionKeySchema, z.string()).optional(),
-  /** Expected answer for variable/excel checks (JSON). */
+  /**
+   * Expected answer for variable/excel checks.
+   * Prefer `{ default, <variant> }` for cheat-resistant grading; a bare value
+   * is treated as `{ default: value }`.
+   */
   answer: z.unknown().optional(),
   quiz: QuizSchema.optional(),
   mock: MockConfigSchema.optional(),
+  chart: ChartSpecSchema.optional(),
+  tests: FunctionTestsSchema.optional(),
+  /** Starter notebook cells JSON for kind=notebook. */
+  notebook: z.unknown().optional(),
   check: TaskCheckSchema,
 });
 
@@ -115,6 +197,46 @@ function refineTask(
         code: 'custom',
         message: 'mock tasks require a mock block',
         path: ['mock'],
+      });
+    }
+    return;
+  }
+
+  if (task.kind === 'notebook') {
+    if (task.check.mode !== 'variable' && task.check.mode !== 'rubric') {
+      ctx.addIssue({
+        code: 'custom',
+        message: 'notebook tasks must use check.mode = variable or rubric',
+        path: ['check', 'mode'],
+      });
+    }
+    return;
+  }
+
+  if (task.check.mode === 'function') {
+    if (!task.tests) {
+      ctx.addIssue({
+        code: 'custom',
+        message: 'function checks require a tests block',
+        path: ['tests'],
+      });
+    }
+    if (!task.check.expected_function) {
+      ctx.addIssue({
+        code: 'custom',
+        message: 'function checks require check.expected_function',
+        path: ['check', 'expected_function'],
+      });
+    }
+    return;
+  }
+
+  if (task.check.mode === 'chart') {
+    if (!task.chart) {
+      ctx.addIssue({
+        code: 'custom',
+        message: 'chart checks require a chart block',
+        path: ['chart'],
       });
     }
     return;
@@ -171,9 +293,20 @@ export const PublicTaskSchema = TaskObjectSchema.omit({
 })
   .extend({
     quiz: PublicQuizSchema.optional(),
+    tests: z
+      .object({
+        cases: z
+          .array(
+            z.object({
+              id: z.string().min(1),
+              input: z.unknown(),
+            }),
+          )
+          .min(1),
+      })
+      .optional(),
   })
   .superRefine((task, ctx) => {
-    // Re-run structural rules without requiring quiz.correct / answer on public shape.
     if (task.kind === 'quiz') {
       if (!task.quiz) {
         ctx.addIssue({
@@ -201,6 +334,26 @@ export const PublicTaskSchema = TaskObjectSchema.omit({
       }
       return;
     }
+    if (task.check.mode === 'function') {
+      if (!task.tests) {
+        ctx.addIssue({
+          code: 'custom',
+          message: 'function checks require a tests block',
+          path: ['tests'],
+        });
+      }
+      return;
+    }
+    if (task.check.mode === 'chart') {
+      if (!task.chart) {
+        ctx.addIssue({
+          code: 'custom',
+          message: 'chart checks require a chart block',
+          path: ['chart'],
+        });
+      }
+      return;
+    }
     if (task.runtime === 'python' || task.runtime === 'excel') {
       if (task.check.mode !== 'variable' && task.check.mode !== 'rubric') {
         ctx.addIssue({
@@ -209,6 +362,9 @@ export const PublicTaskSchema = TaskObjectSchema.omit({
           path: ['check', 'mode'],
         });
       }
+      return;
+    }
+    if (task.kind === 'notebook') {
       return;
     }
     if (!task.dataset) {
@@ -230,9 +386,33 @@ export type PublicTask = z.infer<typeof PublicTaskSchema>;
 
 /** Strip answer fields from a full task for API responses. */
 export function toPublicTask(task: Task): PublicTask {
-  const { solution: _solution, answer: _answer, quiz, ...rest } = task;
+  const { solution: _solution, answer: _answer, quiz, tests, ...rest } = task;
   const publicQuiz = quiz
     ? { type: quiz.type, options: quiz.options }
     : undefined;
-  return PublicTaskSchema.parse({ ...rest, quiz: publicQuiz });
+  const publicTests = tests
+    ? {
+        cases: tests.cases.map(({ id, input }) => ({ id, input })),
+      }
+    : undefined;
+  return PublicTaskSchema.parse({
+    ...rest,
+    quiz: publicQuiz,
+    tests: publicTests,
+  });
+}
+
+/** Normalize a bare answer or per-variant map into `{ default, ... }`. */
+export function normalizeAnswersByVariant(
+  answer: unknown,
+): Record<string, unknown> {
+  if (
+    answer &&
+    typeof answer === 'object' &&
+    !Array.isArray(answer) &&
+    'default' in (answer as object)
+  ) {
+    return answer as Record<string, unknown>;
+  }
+  return { default: answer };
 }

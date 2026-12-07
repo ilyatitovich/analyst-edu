@@ -1,0 +1,23 @@
+id: st-probability-fundamentals-015
+skill: probability-fundamentals
+kind: quiz
+difficulty: 3
+title: "Expected revenue: when to use it"
+prompt: ./prompt.md
+roles: []
+competencies:
+  - statistics
+quiz:
+  type: single
+  options:
+    - id: a
+      text: A handful of sessions are much longer than the rest.
+    - id: b
+      text: Several mutually exclusive outcomes have different revenues and probabilities.
+    - id: c
+      text: A fraud flag is sensitive but fraud itself is rare.
+  correct:
+    - b
+  explanation: ./explanation.md
+check:
+  mode: choice

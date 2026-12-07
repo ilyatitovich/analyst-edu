@@ -1,0 +1,24 @@
+id: role-financial-quiz-021
+skill: role-financial
+kind: quiz
+difficulty: 1
+title: "One-time charges: when to use it"
+prompt: ./prompt.md
+roles:
+  - financial
+competencies:
+  - financial-analysis
+quiz:
+  type: single
+  options:
+    - id: a
+      text: A large exceptional cost obscures the ongoing expense base.
+    - id: b
+      text: A journal import passes row counts but its trial balance is wrong.
+    - id: c
+      text: Assets exceed liabilities but many assets cannot be sold quickly.
+  correct:
+    - a
+  explanation: ./explanation.md
+check:
+  mode: choice

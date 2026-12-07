@@ -1,0 +1,24 @@
+id: role-bi-quiz-027
+skill: role-bi
+kind: quiz
+difficulty: 3
+title: "Accessibility: when to use it"
+prompt: ./prompt.md
+roles:
+  - bi
+competencies:
+  - business-intelligence
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Cached results can outlive a revised source partition.
+    - id: b
+      text: Two boards disagree on the meaning of revenue.
+    - id: c
+      text: Red and green are the only status cues.
+  correct:
+    - c
+  explanation: ./explanation.md
+check:
+  mode: choice

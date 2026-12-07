@@ -1,0 +1,29 @@
+id: role-bi-case-003
+skill: role-bi
+kind: quiz
+difficulty: 3
+title: "Drill-down case: measure the rate"
+prompt: ./prompt.md
+roles:
+  - bi
+competencies:
+  - business-intelligence
+  - statistics
+tags:
+  - case
+quiz:
+  type: single
+  options:
+    - id: a
+      text: 20%
+    - id: b
+      text: 5%
+    - id: c
+      text: 75%
+    - id: d
+      text: 25%
+  correct:
+    - d
+  explanation: ./explanation.md
+check:
+  mode: choice

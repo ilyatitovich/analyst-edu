@@ -1,0 +1,23 @@
+id: st-probability-fundamentals-004
+skill: probability-fundamentals
+kind: quiz
+difficulty: 4
+title: "At least one: next step"
+prompt: ./prompt.md
+roles: []
+competencies:
+  - statistics
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Sum each revenue weighted by its probability.
+    - id: b
+      text: Combine sensitivity, false-positive rate and prevalence.
+    - id: c
+      text: Calculate one minus the probability of no failures.
+  correct:
+    - c
+  explanation: ./explanation.md
+check:
+  mode: choice

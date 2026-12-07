@@ -1,0 +1,29 @@
+id: role-bi-case-008
+skill: role-bi
+kind: quiz
+difficulty: 4
+title: "Quality gate case: compare periods"
+prompt: ./prompt.md
+roles:
+  - bi
+competencies:
+  - business-intelligence
+  - statistics
+tags:
+  - case
+quiz:
+  type: single
+  options:
+    - id: a
+      text: +5 points
+    - id: b
+      text: −5 points
+    - id: c
+      text: +52 points
+    - id: d
+      text: +10.6 points
+  correct:
+    - a
+  explanation: ./explanation.md
+check:
+  mode: choice

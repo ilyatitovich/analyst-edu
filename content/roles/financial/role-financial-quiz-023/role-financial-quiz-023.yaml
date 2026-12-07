@@ -1,0 +1,24 @@
+id: role-financial-quiz-023
+skill: role-financial
+kind: quiz
+difficulty: 3
+title: "Liquidity: when to use it"
+prompt: ./prompt.md
+roles:
+  - financial
+competencies:
+  - financial-analysis
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Two projects have equal undiscounted receipts on different dates.
+    - id: b
+      text: A forecast depends on uncertain gross margin and demand.
+    - id: c
+      text: Assets exceed liabilities but many assets cannot be sold quickly.
+  correct:
+    - c
+  explanation: ./explanation.md
+check:
+  mode: choice

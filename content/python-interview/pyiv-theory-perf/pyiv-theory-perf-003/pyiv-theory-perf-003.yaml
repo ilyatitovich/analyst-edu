@@ -1,0 +1,24 @@
+id: pyiv-theory-perf-003
+skill: pyiv-theory-perf
+kind: quiz
+difficulty: 3
+title: "Chunk aggregation: next step"
+prompt: ./prompt.md
+runtime: python
+roles: []
+competencies:
+  - python
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Multiply the two numeric Series directly.
+    - id: b
+      text: Aggregate each chunk, then sum the partial totals by key.
+    - id: c
+      text: Combine sums and nonmissing counts before dividing.
+  correct:
+    - b
+  explanation: ./explanation.md
+check:
+  mode: choice

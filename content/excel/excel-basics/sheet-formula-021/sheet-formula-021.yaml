@@ -1,0 +1,20 @@
+id: sheet-formula-021
+skill: excel-basics
+kind: kata
+difficulty: 1
+title: Compounded target
+prompt: ./prompt.md
+runtime: excel
+roles: []
+competencies:
+  - spreadsheets
+hints:
+  - Calculate from B2:B5; leave the input cells unchanged.
+check:
+  mode: variable
+  expected_variable: B6
+  float_epsilon: 0.01
+  hidden_variants: []
+solution:
+  excel: ./solution.txt
+answer: ./answers.json

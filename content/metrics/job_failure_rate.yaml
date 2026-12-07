@@ -1,0 +1,18 @@
+slug: job_failure_rate
+title: Job failure rate
+domain: data_quality
+dataset: saas
+roles:
+  - data
+  - bi
+definition: Fraction of attempted logical jobs ending in failure after retries.
+formula: failed jobs / attempted jobs
+interpretation: Use job failure rate to compare like periods or populations under the same definition.
+pitfalls:
+  - State the evaluation grain and coverage; unchecked records cannot be assumed valid.
+tags:
+  - data_quality
+parent: pipeline_reliability
+interview_questions:
+  - How would you calculate job failure rate for a single reporting period?
+  - Could one missing partition make this measure look better? How would you detect that?

@@ -1,0 +1,24 @@
+id: role-financial-quiz-014
+skill: role-financial
+kind: quiz
+difficulty: 2
+title: "Forecast accuracy: next step"
+prompt: ./prompt.md
+roles:
+  - financial
+competencies:
+  - financial-analysis
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Recognize revenue over the service period when appropriate.
+    - id: b
+      text: Compare gross profit as a fraction of revenue.
+    - id: c
+      text: Track absolute error as well as signed bias.
+  correct:
+    - c
+  explanation: ./explanation.md
+check:
+  mode: choice

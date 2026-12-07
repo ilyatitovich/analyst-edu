@@ -1,0 +1,24 @@
+id: role-marketing-quiz-007
+skill: role-marketing
+kind: quiz
+difficulty: 3
+title: "Keyword intent: next step"
+prompt: ./prompt.md
+roles:
+  - marketing
+competencies:
+  - marketing-analytics
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Compare campaigns within comparable intent segments.
+    - id: b
+      text: State the identity and deduplication assumptions.
+    - id: c
+      text: Test refreshed creative against the existing version.
+  correct:
+    - a
+  explanation: ./explanation.md
+check:
+  mode: choice

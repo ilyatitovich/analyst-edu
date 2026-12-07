@@ -16,8 +16,12 @@ if str(ROOT) not in sys.path:
 from lib.io_util import load_json, write_json  # noqa: E402
 from lib.scale import get_scale  # noqa: E402
 
-DOMAINS = ("ecommerce", "saas", "mobile_game", "interview")
+DOMAINS = ("ecommerce", "saas", "mobile_game", "interview", "marketing", "finance")
 VARIANTS = ("default", "v2")
+# Extra anomaly variants keyed by domain.
+EXTRA_VARIANTS: dict[str, tuple[str, ...]] = {
+    "ecommerce": ("incident",),
+}
 
 
 def _load_generate(domain: str) -> Callable[..., dict[str, Any]]:
@@ -38,7 +42,8 @@ def generate_all(out_dir: Path, scale_name: str) -> list[dict[str, Any]]:
     for domain in DOMAINS:
         generate = _load_generate(domain)
         domain_scale = scale[domain]  # type: ignore[literal-required]
-        for variant_name in VARIANTS:
+        variant_names = list(VARIANTS) + list(EXTRA_VARIANTS.get(domain, ()))
+        for variant_name in variant_names:
             variant = load_json(ROOT / domain / "variants" / f"{variant_name}.json")
             target = out_dir / variant["name"]
             print(f"Generating {variant['name']} (scale={scale_name})...")

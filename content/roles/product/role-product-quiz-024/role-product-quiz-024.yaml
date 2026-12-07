@@ -1,0 +1,24 @@
+id: role-product-quiz-024
+skill: role-product
+kind: quiz
+difficulty: 4
+title: "Opportunity sizing: when to use it"
+prompt: ./prompt.md
+roles:
+  - product
+competencies:
+  - product-sense
+quiz:
+  type: single
+  options:
+    - id: a
+      text: A conversion drop starts exactly with a tracking release.
+    - id: b
+      text: A friction point affects a small but high-value segment.
+    - id: c
+      text: Only highly engaged users answered the redesign survey.
+  correct:
+    - b
+  explanation: ./explanation.md
+check:
+  mode: choice

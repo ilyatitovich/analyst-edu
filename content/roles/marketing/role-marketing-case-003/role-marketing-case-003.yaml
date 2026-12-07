@@ -1,0 +1,29 @@
+id: role-marketing-case-003
+skill: role-marketing
+kind: quiz
+difficulty: 3
+title: "Landing page case: measure the rate"
+prompt: ./prompt.md
+roles:
+  - marketing
+competencies:
+  - marketing-analytics
+  - statistics
+tags:
+  - case
+quiz:
+  type: single
+  options:
+    - id: a
+      text: 5%
+    - id: b
+      text: 75%
+    - id: c
+      text: 25%
+    - id: d
+      text: 20%
+  correct:
+    - c
+  explanation: ./explanation.md
+check:
+  mode: choice

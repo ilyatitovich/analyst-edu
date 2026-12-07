@@ -1,0 +1,29 @@
+id: role-marketing-case-004
+skill: role-marketing
+kind: quiz
+difficulty: 4
+title: "Incrementality case: measure the rate"
+prompt: ./prompt.md
+roles:
+  - marketing
+competencies:
+  - marketing-analytics
+  - statistics
+tags:
+  - case
+quiz:
+  type: single
+  options:
+    - id: a
+      text: 24%
+    - id: b
+      text: 5%
+    - id: c
+      text: 71%
+    - id: d
+      text: 29%
+  correct:
+    - d
+  explanation: ./explanation.md
+check:
+  mode: choice

@@ -1,0 +1,23 @@
+id: exp-ab-design-016
+skill: ab-design
+kind: quiz
+difficulty: 4
+title: "Sequential monitoring: when to use it"
+prompt: ./prompt.md
+roles: []
+competencies:
+  - experimentation
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Teammates share one account and can influence each other.
+    - id: b
+      text: Several correlated conversion metrics could be used to declare success.
+    - id: c
+      text: Stakeholders insist on checking evidence every day and stopping early.
+  correct:
+    - c
+  explanation: ./explanation.md
+check:
+  mode: choice

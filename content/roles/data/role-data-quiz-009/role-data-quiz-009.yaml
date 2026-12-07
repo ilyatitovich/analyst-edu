@@ -1,0 +1,24 @@
+id: role-data-quiz-009
+skill: role-data
+kind: quiz
+difficulty: 1
+title: "Backfill: next step"
+prompt: ./prompt.md
+roles:
+  - data
+competencies:
+  - data-quality
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Sample at the user level for a user-level question.
+    - id: b
+      text: Retain offsets and normalize event instants.
+    - id: c
+      text: Replay affected partitions and reconcile resulting totals.
+  correct:
+    - c
+  explanation: ./explanation.md
+check:
+  mode: choice

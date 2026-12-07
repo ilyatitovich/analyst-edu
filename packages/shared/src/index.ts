@@ -8,3 +8,5 @@ export * from './auth.js';
 export * from './progress.js';
 export * from './uploads.js';
 export * from './feedback.js';
+export * from './paths.js';
+export * from './notebooks.js';

@@ -1,0 +1,23 @@
+id: st-inference-basics-008
+skill: inference-basics
+kind: quiz
+difficulty: 4
+title: "Practical relevance: next step"
+prompt: ./prompt.md
+roles: []
+competencies:
+  - statistics
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Assess the nonresponse mechanism and who is absent.
+    - id: b
+      text: Resample observational units and recompute the full statistic.
+    - id: c
+      text: Compare its interval against a meaningful decision threshold.
+  correct:
+    - c
+  explanation: ./explanation.md
+check:
+  mode: choice

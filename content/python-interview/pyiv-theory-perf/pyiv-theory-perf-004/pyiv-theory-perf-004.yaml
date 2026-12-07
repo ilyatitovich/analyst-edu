@@ -1,0 +1,24 @@
+id: pyiv-theory-perf-004
+skill: pyiv-theory-perf
+kind: quiz
+difficulty: 4
+title: "Mean of chunks: next step"
+prompt: ./prompt.md
+runtime: python
+roles: []
+competencies:
+  - python
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Multiply the two numeric Series directly.
+    - id: b
+      text: Collect frames and concatenate once.
+    - id: c
+      text: Combine sums and nonmissing counts before dividing.
+  correct:
+    - c
+  explanation: ./explanation.md
+check:
+  mode: choice

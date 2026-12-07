@@ -1,0 +1,23 @@
+id: viziv-critique-009
+skill: viziv-critique
+kind: quiz
+difficulty: 1
+title: "Truncated bars: explain the decision"
+prompt: ./prompt.md
+roles: []
+competencies:
+  - visualization
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Unstable estimates can look compelling in a color encoding.
+    - id: b
+      text: Bars encode magnitude by length from their baseline.
+    - id: c
+      text: Different bins can create apparent distribution changes.
+  correct:
+    - b
+  explanation: ./explanation.md
+check:
+  mode: choice

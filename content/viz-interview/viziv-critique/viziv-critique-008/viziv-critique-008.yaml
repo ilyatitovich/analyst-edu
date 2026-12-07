@@ -1,0 +1,23 @@
+id: viziv-critique-008
+skill: viziv-critique
+kind: quiz
+difficulty: 4
+title: "Hidden missingness: when to use it"
+prompt: ./prompt.md
+roles: []
+competencies:
+  - visualization
+quiz:
+  type: single
+  options:
+    - id: a
+      text: A report quietly joins consecutive weeks across an outage.
+    - id: b
+      text: Two bars look three times different although the values differ by five percent.
+    - id: c
+      text: A slide compares price histograms created with different bin widths.
+  correct:
+    - a
+  explanation: ./explanation.md
+check:
+  mode: choice

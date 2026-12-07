@@ -1,0 +1,1 @@
+In period A, 117 of 300 scheduled loads finished by the deadline. In B, 132 of 300 scheduled loads finished by the deadline. What is the absolute change in on-time rate from A to B, in percentage points?

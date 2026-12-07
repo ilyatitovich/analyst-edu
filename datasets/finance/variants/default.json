@@ -1,0 +1,11 @@
+{
+  "name": "finance",
+  "seed": 51001,
+  "start": "2024-01-01T00:00:00Z",
+  "end": "2025-12-31T00:00:00Z",
+  "effects": {
+    "budget_overrun_pct": 0.18,
+    "seasonality_q4": 1.35,
+    "gross_margin": 0.62
+  }
+}

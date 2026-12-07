@@ -1,0 +1,24 @@
+id: role-financial-quiz-028
+skill: role-financial
+kind: quiz
+difficulty: 4
+title: "Forecast accuracy: when to use it"
+prompt: ./prompt.md
+roles:
+  - financial
+competencies:
+  - financial-analysis
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Revenue increases while fulfillment costs increase faster.
+    - id: b
+      text: Positive and negative forecast errors cancel in the total.
+    - id: c
+      text: Customers pay annually for a service delivered monthly.
+  correct:
+    - b
+  explanation: ./explanation.md
+check:
+  mode: choice

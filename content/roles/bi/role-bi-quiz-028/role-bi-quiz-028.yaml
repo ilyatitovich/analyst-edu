@@ -1,0 +1,24 @@
+id: role-bi-quiz-028
+skill: role-bi
+kind: quiz
+difficulty: 4
+title: "Cache validity: when to use it"
+prompt: ./prompt.md
+roles:
+  - bi
+competencies:
+  - business-intelligence
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Cached results can outlive a revised source partition.
+    - id: b
+      text: Two boards disagree on the meaning of revenue.
+    - id: c
+      text: Order lines and order totals coexist in one report.
+  correct:
+    - a
+  explanation: ./explanation.md
+check:
+  mode: choice

@@ -1,0 +1,23 @@
+id: st-inference-basics-003
+skill: inference-basics
+kind: quiz
+difficulty: 3
+title: "P-value: next step"
+prompt: ./prompt.md
+roles: []
+competencies:
+  - statistics
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Describe how extreme the result is under the null model.
+    - id: b
+      text: Report that the data cannot yet rule out meaningful effects.
+    - id: c
+      text: Account for the family of comparisons.
+  correct:
+    - a
+  explanation: ./explanation.md
+check:
+  mode: choice

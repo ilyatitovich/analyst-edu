@@ -1,0 +1,29 @@
+id: role-data-case-004
+skill: role-data
+kind: quiz
+difficulty: 4
+title: "Lineage case: measure the rate"
+prompt: ./prompt.md
+roles:
+  - data
+competencies:
+  - data-quality
+  - statistics
+tags:
+  - case
+quiz:
+  type: single
+  options:
+    - id: a
+      text: 24%
+    - id: b
+      text: 5%
+    - id: c
+      text: 71%
+    - id: d
+      text: 29%
+  correct:
+    - d
+  explanation: ./explanation.md
+check:
+  mode: choice

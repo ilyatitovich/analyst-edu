@@ -1,0 +1,18 @@
+slug: time_to_value
+title: Time to first value
+domain: product
+dataset: ecommerce
+roles:
+  - product
+  - marketing
+definition: Median elapsed time to first value among users who reach it in the chosen window.
+formula: median(first value time − signup time)
+interpretation: Use time to first value to compare like periods or populations under the same definition.
+pitfalls:
+  - Define eligibility and observation windows before comparing cohorts.
+tags:
+  - product
+parent: onboarding_completion
+interview_questions:
+  - How would you calculate time to first value for a single reporting period?
+  - How would you distinguish a change in user mix from a change in user behavior?

@@ -1,0 +1,24 @@
+id: role-data-quiz-002
+skill: role-data
+kind: quiz
+difficulty: 2
+title: "Late facts: next step"
+prompt: ./prompt.md
+roles:
+  - data
+competencies:
+  - data-quality
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Preserve unknown values unless a zero is semantically justified.
+    - id: b
+      text: Reprocess a bounded lookback keyed by event identity.
+    - id: c
+      text: Upsert or deduplicate by a stable event identifier.
+  correct:
+    - b
+  explanation: ./explanation.md
+check:
+  mode: choice

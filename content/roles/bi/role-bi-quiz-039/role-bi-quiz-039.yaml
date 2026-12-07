@@ -1,0 +1,24 @@
+id: role-bi-quiz-039
+skill: role-bi
+kind: quiz
+difficulty: 3
+title: "Blend rates: explain the decision"
+prompt: ./prompt.md
+roles:
+  - bi
+competencies:
+  - business-intelligence
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Breaking a discrepancy into comparable slices locates the difference.
+    - id: b
+      text: Redundant cues retain meaning independent of color vision.
+    - id: c
+      text: An unweighted average of store rates ignores store size.
+  correct:
+    - c
+  explanation: ./explanation.md
+check:
+  mode: choice

@@ -1,0 +1,29 @@
+id: role-financial-case-004
+skill: role-financial
+kind: quiz
+difficulty: 4
+title: "Close cycle case: measure the rate"
+prompt: ./prompt.md
+roles:
+  - financial
+competencies:
+  - financial-analysis
+  - statistics
+tags:
+  - case
+quiz:
+  type: single
+  options:
+    - id: a
+      text: 5%
+    - id: b
+      text: 71%
+    - id: c
+      text: 29%
+    - id: d
+      text: 24%
+  correct:
+    - c
+  explanation: ./explanation.md
+check:
+  mode: choice

@@ -1,0 +1,25 @@
+slug: marketing_efficiency
+title: Marketing efficiency ratio
+domain: marketing
+dataset: marketing
+roles:
+  - marketing
+  - product
+definition: Recognized revenue per unit of marketing spend over the same period.
+formula: recognized revenue / marketing spend
+interpretation: Use marketing efficiency ratio to compare like periods or populations under the same definition.
+pitfalls:
+  - Align attribution windows and deduplicate people across channels.
+tags:
+  - marketing
+children:
+  - return_on_ad_spend
+  - incremental_roas
+  - acquisition_cost
+  - cost_per_lead
+  - cost_per_click
+  - cost_per_mille
+  - cost_per_qualified_lead
+interview_questions:
+  - How would you calculate marketing efficiency ratio for a single reporting period?
+  - How would selection into a campaign affect this measure?

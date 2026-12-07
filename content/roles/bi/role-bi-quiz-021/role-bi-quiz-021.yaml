@@ -1,0 +1,24 @@
+id: role-bi-quiz-021
+skill: role-bi
+kind: quiz
+difficulty: 1
+title: "Metric denominator: when to use it"
+prompt: ./prompt.md
+roles:
+  - bi
+competencies:
+  - business-intelligence
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Regional managers should only see their own transactions.
+    - id: b
+      text: Stakeholders request twenty unrelated visualizations.
+    - id: c
+      text: A district with two visits shows perfect conversion.
+  correct:
+    - c
+  explanation: ./explanation.md
+check:
+  mode: choice

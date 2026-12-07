@@ -1,0 +1,24 @@
+id: role-product-quiz-023
+skill: role-product
+kind: quiz
+difficulty: 3
+title: "Churn definition: when to use it"
+prompt: ./prompt.md
+roles:
+  - product
+competencies:
+  - product-sense
+quiz:
+  type: single
+  options:
+    - id: a
+      text: A monthly subscription can be paused or cancelled.
+    - id: b
+      text: A friction point affects a small but high-value segment.
+    - id: c
+      text: Only highly engaged users answered the redesign survey.
+  correct:
+    - a
+  explanation: ./explanation.md
+check:
+  mode: choice

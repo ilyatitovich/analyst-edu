@@ -1,0 +1,24 @@
+id: pyiv-theory-pandas-028
+skill: pyiv-theory-pandas
+kind: quiz
+difficulty: 4
+title: "Known amounts: explain the decision"
+prompt: ./prompt.md
+runtime: python
+roles: []
+competencies:
+  - python
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Count excludes missing measurements.
+    - id: b
+      text: Transform broadcasts a group statistic to the original rows.
+    - id: c
+      text: Keeping a whole row cannot splice values from different records.
+  correct:
+    - a
+  explanation: ./explanation.md
+check:
+  mode: choice

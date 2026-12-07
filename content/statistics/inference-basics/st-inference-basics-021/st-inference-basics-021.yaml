@@ -1,0 +1,23 @@
+id: st-inference-basics-021
+skill: inference-basics
+kind: quiz
+difficulty: 1
+title: "Repeated measures: explain the decision"
+prompt: ./prompt.md
+roles: []
+competencies:
+  - statistics
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Cluster resampling preserves within-user dependence.
+    - id: b
+      text: The method varies across samples while a fixed population parameter does not.
+    - id: c
+      text: A p-value conditions on the null rather than giving its posterior probability.
+  correct:
+    - a
+  explanation: ./explanation.md
+check:
+  mode: choice

@@ -1,0 +1,17 @@
+slug: impression_frequency
+title: Average impression frequency
+domain: marketing
+dataset: marketing
+roles:
+  - marketing
+definition: Mean number of impressions per person reached.
+formula: impressions / campaign reach
+interpretation: Use average impression frequency to compare like periods or populations under the same definition.
+pitfalls:
+  - Align attribution windows and deduplicate people across channels.
+tags:
+  - marketing
+parent: campaign_reach
+interview_questions:
+  - How would you calculate average impression frequency for a single reporting period?
+  - How would selection into a campaign affect this measure?

@@ -1,0 +1,24 @@
+id: role-marketing-quiz-030
+skill: role-marketing
+kind: quiz
+difficulty: 2
+title: "Blended CAC: explain the decision"
+prompt: ./prompt.md
+roles:
+  - marketing
+competencies:
+  - marketing-analytics
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Longer windows create more opportunities to claim a conversion.
+    - id: b
+      text: Impressions combine audience size with repeated delivery.
+    - id: c
+      text: The blended average can change with constant channel-level performance.
+  correct:
+    - c
+  explanation: ./explanation.md
+check:
+  mode: choice

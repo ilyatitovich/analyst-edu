@@ -1,0 +1,29 @@
+id: role-data-case-007
+skill: role-data
+kind: quiz
+difficulty: 3
+title: "Reliability case: compare periods"
+prompt: ./prompt.md
+roles:
+  - data
+competencies:
+  - data-quality
+  - statistics
+tags:
+  - case
+quiz:
+  type: single
+  options:
+    - id: a
+      text: +48 points
+    - id: b
+      text: +11.6 points
+    - id: c
+      text: +5 points
+    - id: d
+      text: −5 points
+  correct:
+    - c
+  explanation: ./explanation.md
+check:
+  mode: choice

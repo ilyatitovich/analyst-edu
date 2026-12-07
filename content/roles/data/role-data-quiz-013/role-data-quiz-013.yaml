@@ -1,0 +1,24 @@
+id: role-data-quiz-013
+skill: role-data
+kind: quiz
+difficulty: 1
+title: "Privacy minimization: next step"
+prompt: ./prompt.md
+roles:
+  - data
+competencies:
+  - data-quality
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Publish aggregated data without the unused identifiers.
+    - id: b
+      text: Pin the input snapshot and transformation version.
+    - id: c
+      text: Test account-key uniqueness before publishing.
+  correct:
+    - a
+  explanation: ./explanation.md
+check:
+  mode: choice

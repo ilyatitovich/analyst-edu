@@ -1,0 +1,23 @@
+id: viziv-choice-001
+skill: viziv-choice
+kind: quiz
+difficulty: 1
+title: "Before and after: next step"
+prompt: ./prompt.md
+roles: []
+competencies:
+  - visualization
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Connect paired store values or plot each store’s change.
+    - id: b
+      text: Use small multiples with comparable scales.
+    - id: c
+      text: Show point estimates with interval whiskers.
+  correct:
+    - a
+  explanation: ./explanation.md
+check:
+  mode: choice

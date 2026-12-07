@@ -1,0 +1,24 @@
+id: role-data-quiz-006
+skill: role-data
+kind: quiz
+difficulty: 2
+title: "Lineage: next step"
+prompt: ./prompt.md
+roles:
+  - data
+competencies:
+  - data-quality
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Check expected partitions individually.
+    - id: b
+      text: Count unmatched keys using a left join or anti-join.
+    - id: c
+      text: Identify its downstream consumers and transformations.
+  correct:
+    - c
+  explanation: ./explanation.md
+check:
+  mode: choice

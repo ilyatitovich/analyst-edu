@@ -1,0 +1,23 @@
+id: st-inference-basics-011
+skill: inference-basics
+kind: quiz
+difficulty: 3
+title: "Repeated measures: when to use it"
+prompt: ./prompt.md
+roles: []
+competencies:
+  - statistics
+quiz:
+  type: single
+  options:
+    - id: a
+      text: An analyst explains what a nominal 95% confidence procedure promises.
+    - id: b
+      text: An analyst needs to interpret a small p-value from a prespecified test.
+    - id: c
+      text: Each sampled user contributes many correlated sessions.
+  correct:
+    - c
+  explanation: ./explanation.md
+check:
+  mode: choice

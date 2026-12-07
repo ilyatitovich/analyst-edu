@@ -1,0 +1,24 @@
+id: role-financial-quiz-018
+skill: role-financial
+kind: quiz
+difficulty: 2
+title: "Cash runway: when to use it"
+prompt: ./prompt.md
+roles:
+  - financial
+competencies:
+  - financial-analysis
+quiz:
+  type: single
+  options:
+    - id: a
+      text: A loss-making business expects to continue spending cash monthly.
+    - id: b
+      text: Sales rise but customers take longer to pay.
+    - id: c
+      text: Revenue is reported in a different currency from customer contracts.
+  correct:
+    - a
+  explanation: ./explanation.md
+check:
+  mode: choice

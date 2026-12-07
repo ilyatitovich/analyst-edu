@@ -1,0 +1,24 @@
+id: pyiv-theory-pandas-002
+skill: pyiv-theory-pandas
+kind: quiz
+difficulty: 2
+title: "Validated lookup: next step"
+prompt: ./prompt.md
+runtime: python
+roles: []
+competencies:
+  - python
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Count the amount Series within each group.
+    - id: b
+      text: Merge on product_id with validate="many_to_one".
+    - id: c
+      text: Use groupby(...).size().
+  correct:
+    - b
+  explanation: ./explanation.md
+check:
+  mode: choice

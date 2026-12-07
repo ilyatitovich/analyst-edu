@@ -44,7 +44,10 @@ export function ExcelWorkspace({ task }: { task: PublicTaskDetail }) {
   const queryClient = useQueryClient();
   const expected = (task.check.expected_variable ?? 'B6').toUpperCase();
   const seed = useMemo(() => seedForTask(task.id), [task.id]);
-  const [cells, setCells] = useState<SheetSeed>(seed);
+  const [cells, setCells] = useState<SheetSeed>(() => ({
+    ...seed,
+    [expected]: seed[expected] ?? '',
+  }));
   const [check, setCheck] = useState<CheckResult | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [computed, setComputed] = useState<unknown>(null);
@@ -65,6 +68,7 @@ export function ExcelWorkspace({ task }: { task: PublicTaskDetail }) {
       const { row, col } = parseA1(addr);
       grid[row]![col] = value === '' ? null : value;
     }
+    // HyperFormula 3.x is GPL-3.0; v4+ requires a commercial key.
     const built = HyperFormula.buildFromArray(grid, { licenseKey: 'gpl-v3' });
     const { row, col } = parseA1(expected);
     return built.getCellValue({ sheet: 0, col, row });

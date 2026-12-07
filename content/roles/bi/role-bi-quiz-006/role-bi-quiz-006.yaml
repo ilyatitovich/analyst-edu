@@ -1,0 +1,24 @@
+id: role-bi-quiz-006
+skill: role-bi
+kind: quiz
+difficulty: 2
+title: "Drill-through: next step"
+prompt: ./prompt.md
+roles:
+  - bi
+competencies:
+  - business-intelligence
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Show numerator and denominator alongside the rate.
+    - id: b
+      text: Apply source-enforced row-level access rules.
+    - id: c
+      text: Pass the selected district and date context to detail.
+  correct:
+    - c
+  explanation: ./explanation.md
+check:
+  mode: choice

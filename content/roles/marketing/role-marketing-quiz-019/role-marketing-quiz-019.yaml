@@ -1,0 +1,24 @@
+id: role-marketing-quiz-019
+skill: role-marketing
+kind: quiz
+difficulty: 3
+title: "Budget allocation: when to use it"
+prompt: ./prompt.md
+roles:
+  - marketing
+competencies:
+  - marketing-analytics
+quiz:
+  type: single
+  options:
+    - id: a
+      text: An established channel has a strong historical average return.
+    - id: b
+      text: Campaign revenue exceeds ad spend but returns are frequent.
+    - id: c
+      text: Branded search converts better than generic prospecting.
+  correct:
+    - a
+  explanation: ./explanation.md
+check:
+  mode: choice

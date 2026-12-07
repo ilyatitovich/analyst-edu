@@ -1,0 +1,18 @@
+slug: first_session_activation
+title: First-session activation rate
+domain: product
+dataset: ecommerce
+roles:
+  - product
+  - marketing
+definition: Share of new users reaching a value event in their first session.
+formula: users activated in first session / new users with a session
+interpretation: Use first-session activation rate to compare like periods or populations under the same definition.
+pitfalls:
+  - Define eligibility and observation windows before comparing cohorts.
+tags:
+  - product
+parent: onboarding_completion
+interview_questions:
+  - How would you calculate first-session activation rate for a single reporting period?
+  - How would you distinguish a change in user mix from a change in user behavior?

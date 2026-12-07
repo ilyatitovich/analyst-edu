@@ -1,0 +1,24 @@
+id: role-financial-quiz-031
+skill: role-financial
+kind: quiz
+difficulty: 3
+title: "Budget variance: explain the decision"
+prompt: ./prompt.md
+roles:
+  - financial
+competencies:
+  - financial-analysis
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Longer collections can absorb cash while recognized sales rise.
+    - id: b
+      text: A static budget mixes activity changes with operating performance.
+    - id: c
+      text: Runway concerns cash depletion, not accounting loss alone.
+  correct:
+    - b
+  explanation: ./explanation.md
+check:
+  mode: choice

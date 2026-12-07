@@ -1,0 +1,24 @@
+id: role-marketing-quiz-013
+skill: role-marketing
+kind: quiz
+difficulty: 1
+title: "Seasonal campaign: next step"
+prompt: ./prompt.md
+roles:
+  - marketing
+competencies:
+  - marketing-analytics
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Compare with a credible contemporaneous counterfactual.
+    - id: b
+      text: Check click-to-load rate and redirects.
+    - id: c
+      text: Estimate incremental conversions with a credible holdout.
+  correct:
+    - a
+  explanation: ./explanation.md
+check:
+  mode: choice

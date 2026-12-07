@@ -1,0 +1,23 @@
+id: viziv-critique-010
+skill: viziv-critique
+kind: quiz
+difficulty: 2
+title: "Changing bins: explain the decision"
+prompt: ./prompt.md
+roles: []
+competencies:
+  - visualization
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Unstable estimates can look compelling in a color encoding.
+    - id: b
+      text: A continuous line implies support for measurements in the gap.
+    - id: c
+      text: Different bins can create apparent distribution changes.
+  correct:
+    - c
+  explanation: ./explanation.md
+check:
+  mode: choice

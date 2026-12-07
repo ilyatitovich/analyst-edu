@@ -1,0 +1,24 @@
+id: role-financial-quiz-035
+skill: role-financial
+kind: quiz
+difficulty: 3
+title: "One-time charges: explain the decision"
+prompt: ./prompt.md
+roles:
+  - financial
+competencies:
+  - financial-analysis
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Balanced postings are a structural ledger invariant.
+    - id: b
+      text: Solvency does not guarantee ability to meet imminent payments.
+    - id: c
+      text: Transparent adjustments preserve comparability without hiding actual costs.
+  correct:
+    - c
+  explanation: ./explanation.md
+check:
+  mode: choice

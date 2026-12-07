@@ -1,0 +1,24 @@
+id: role-bi-quiz-033
+skill: role-bi
+kind: quiz
+difficulty: 1
+title: "Freshness: explain the decision"
+prompt: ./prompt.md
+roles:
+  - bi
+competencies:
+  - business-intelligence
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Consistent filters preserve the meaning of the anomaly.
+    - id: b
+      text: Small exposure produces unstable rates.
+    - id: c
+      text: A successful render is not evidence that current data arrived.
+  correct:
+    - c
+  explanation: ./explanation.md
+check:
+  mode: choice

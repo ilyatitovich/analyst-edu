@@ -1,0 +1,23 @@
+id: viziv-dashboard-007
+skill: viziv-dashboard
+kind: quiz
+difficulty: 3
+title: "Filter context: when to use it"
+prompt: ./prompt.md
+roles: []
+competencies:
+  - visualization
+quiz:
+  type: single
+  options:
+    - id: a
+      text: A breached metric is visible but nobody acts.
+    - id: b
+      text: Two teams disagree on what the active-user tile measures.
+    - id: c
+      text: A filtered regional KPI is being compared to a global target without notice.
+  correct:
+    - c
+  explanation: ./explanation.md
+check:
+  mode: choice

@@ -1,0 +1,20 @@
+id: role-product-mock-001
+skill: role-product
+kind: mock
+difficulty: 1
+title: Product analyst mock 1
+prompt: ./prompt.md
+roles:
+  - product
+competencies:
+  - product-sense
+mock:
+  duration_min: 40
+  tasks:
+    - role-product-quiz-001
+    - role-product-quiz-015
+    - role-product-quiz-029
+    - role-product-case-004
+    - role-product-case-005
+check:
+  mode: rubric

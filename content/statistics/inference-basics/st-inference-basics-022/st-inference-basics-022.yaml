@@ -1,0 +1,23 @@
+id: st-inference-basics-022
+skill: inference-basics
+kind: quiz
+difficulty: 2
+title: "Confidence coverage: explain the decision"
+prompt: ./prompt.md
+roles: []
+competencies:
+  - statistics
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Inadequate precision is not evidence that the effect is zero.
+    - id: b
+      text: The method varies across samples while a fixed population parameter does not.
+    - id: c
+      text: A p-value conditions on the null rather than giving its posterior probability.
+  correct:
+    - b
+  explanation: ./explanation.md
+check:
+  mode: choice

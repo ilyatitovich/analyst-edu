@@ -1,0 +1,27 @@
+id: role-product-nb-001
+skill: role-product
+kind: notebook
+difficulty: 4
+title: "Catalog reach: notebook take-home"
+prompt: ./prompt.md
+runtime: python
+dataset: ecommerce
+roles:
+  - product
+competencies:
+  - product-sense
+  - python
+tags:
+  - take-home
+hints:
+  - Write down your denominator before calculating the metric.
+check:
+  mode: variable
+  expected_variable: result
+  float_epsilon: 0.01
+  hidden_variants:
+    - ecommerce_v2
+solution:
+  python: ./solution.py
+answer: ./answers.json
+notebook: ./notebook.json

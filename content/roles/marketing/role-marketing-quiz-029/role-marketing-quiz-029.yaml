@@ -1,0 +1,24 @@
+id: role-marketing-quiz-029
+skill: role-marketing
+kind: quiz
+difficulty: 1
+title: "Incrementality: explain the decision"
+prompt: ./prompt.md
+roles:
+  - marketing
+competencies:
+  - marketing-analytics
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Longer windows create more opportunities to claim a conversion.
+    - id: b
+      text: Attributed conversions include purchases that would have happened anyway.
+    - id: c
+      text: The blended average can change with constant channel-level performance.
+  correct:
+    - b
+  explanation: ./explanation.md
+check:
+  mode: choice

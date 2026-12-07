@@ -2,11 +2,14 @@ import { useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import type { CheckResult, DatasetSlug, QueryResult } from '@analyst-edu/shared';
+import { ChartWorkspace } from '../components/ChartWorkspace';
 import { CheckDiff } from '../components/CheckDiff';
 import { DialectDatasetPicker } from '../components/DialectDatasetPicker';
+import { PythonWorkspace } from '../components/PythonWorkspace';
 import { QuizPanel } from '../components/QuizPanel';
 import { ResultsGrid } from '../components/ResultsGrid';
 import { SqlEditor } from '../components/SqlEditor';
+import { WrittenFeedbackPanel } from '../components/WrittenFeedbackPanel';
 import { ApiError, api } from '../lib/api';
 
 function formatRemaining(ms: number): string {
@@ -312,13 +315,61 @@ function MockStep({
 
   const data = task.data;
   const isQuiz = data.kind === 'quiz';
+  const isPython =
+    data.runtime === 'python' ||
+    data.check.mode === 'function' ||
+    (data.check.mode === 'chart' && data.runtime === 'python');
+  const isChart =
+    data.check.mode === 'chart' && data.runtime !== 'python';
+  const isWritten = data.check.mode === 'rubric' && data.kind === 'project';
+
+  if (isPython) {
+    return (
+      <section className="mt-6 space-y-4">
+        <article className="rounded-xl border border-slate-200 bg-white p-5">
+          <h2 className="text-lg font-semibold text-slate-900">{data.title}</h2>
+          <pre className="mt-3 whitespace-pre-wrap font-sans text-sm text-slate-700">
+            {data.prompt}
+          </pre>
+        </article>
+        <PythonWorkspace task={data} attemptId={attemptId} />
+      </section>
+    );
+  }
+
+  if (isChart) {
+    return (
+      <section className="mt-6 space-y-4">
+        <article className="rounded-xl border border-slate-200 bg-white p-5">
+          <h2 className="text-lg font-semibold text-slate-900">{data.title}</h2>
+          <pre className="mt-3 whitespace-pre-wrap font-sans text-sm text-slate-700">
+            {data.prompt}
+          </pre>
+        </article>
+        <ChartWorkspace task={data} attemptId={attemptId} />
+      </section>
+    );
+  }
+
+  if (isWritten) {
+    return (
+      <section className="mt-6 space-y-4">
+        <article className="rounded-xl border border-slate-200 bg-white p-5">
+          <h2 className="text-lg font-semibold text-slate-900">{data.title}</h2>
+          <pre className="mt-3 whitespace-pre-wrap font-sans text-sm text-slate-700">
+            {data.prompt}
+          </pre>
+        </article>
+        <WrittenFeedbackPanel taskId={data.id} />
+      </section>
+    );
+  }
 
   return (
     <section className="mt-6 grid gap-6 lg:grid-cols-2">
       <article className="rounded-xl border border-slate-200 bg-white p-5">
         <h2 className="text-lg font-semibold text-slate-900">{data.title}</h2>
         <div className="prose prose-sm mt-3 max-w-none text-slate-700">
-          {/* prompt is markdown from API */}
           <pre className="whitespace-pre-wrap font-sans text-sm">{data.prompt}</pre>
         </div>
         {isQuiz && data.quiz ? (

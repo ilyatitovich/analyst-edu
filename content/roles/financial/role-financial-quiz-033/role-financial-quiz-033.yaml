@@ -1,0 +1,24 @@
+id: role-financial-quiz-033
+skill: role-financial
+kind: quiz
+difficulty: 1
+title: "Working capital: explain the decision"
+prompt: ./prompt.md
+roles:
+  - financial
+competencies:
+  - financial-analysis
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Longer collections can absorb cash while recognized sales rise.
+    - id: b
+      text: Exchange-rate changes can alter reported growth without changed local sales.
+    - id: c
+      text: Transparent adjustments preserve comparability without hiding actual costs.
+  correct:
+    - a
+  explanation: ./explanation.md
+check:
+  mode: choice

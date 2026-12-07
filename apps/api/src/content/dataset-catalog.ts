@@ -8,6 +8,11 @@ export const DATASET_CATALOG = [
     variants: [
       { slug: 'ecommerce', title: 'E-commerce (visible)', isHidden: false },
       { slug: 'ecommerce_v2', title: 'E-commerce hidden variant', isHidden: true },
+      {
+        slug: 'ecommerce_incident',
+        title: 'E-commerce incident (anomaly)',
+        isHidden: true,
+      },
     ],
   },
   {
@@ -51,6 +56,32 @@ export const DATASET_CATALOG = [
         title: 'Interview hidden variant',
         isHidden: true,
       },
+    ],
+  },
+  {
+    slug: 'marketing',
+    title: 'Marketing attribution',
+    description:
+      'Campaigns, ad spend, touchpoints, and conversions for growth analysts.',
+    domain: 'marketing',
+    variants: [
+      { slug: 'marketing', title: 'Marketing (visible)', isHidden: false },
+      {
+        slug: 'marketing_v2',
+        title: 'Marketing hidden variant',
+        isHidden: true,
+      },
+    ],
+  },
+  {
+    slug: 'finance',
+    title: 'Finance / GL',
+    description:
+      'Accounts, journal entries, budgets, and monthly revenue for financial analysts.',
+    domain: 'finance',
+    variants: [
+      { slug: 'finance', title: 'Finance (visible)', isHidden: false },
+      { slug: 'finance_v2', title: 'Finance hidden variant', isHidden: true },
     ],
   },
 ] as const;

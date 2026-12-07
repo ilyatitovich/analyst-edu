@@ -1,0 +1,1 @@
+In period A, 70 of 200 delivered emails produced a unique click. In B, 80 of 200 delivered emails produced a unique click. What is the absolute change in unique click rate from A to B, in percentage points?

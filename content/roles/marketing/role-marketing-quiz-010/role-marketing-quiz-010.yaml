@@ -1,0 +1,24 @@
+id: role-marketing-quiz-010
+skill: role-marketing
+kind: quiz
+difficulty: 2
+title: "Lagged conversion: next step"
+prompt: ./prompt.md
+roles:
+  - marketing
+competencies:
+  - marketing-analytics
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Wait for or model the usual conversion delay.
+    - id: b
+      text: Track qualified opportunities per marketing dollar.
+    - id: c
+      text: Reconcile claims against distinct first-party purchases.
+  correct:
+    - a
+  explanation: ./explanation.md
+check:
+  mode: choice

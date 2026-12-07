@@ -1,0 +1,1 @@
+In period A, 235 of 500 required journal batches were reconciled by cutoff. In B, 260 of 500 required journal batches were reconciled by cutoff. What is the absolute change in close completion rate from A to B, in percentage points?

@@ -1,0 +1,24 @@
+id: role-product-quiz-034
+skill: role-product
+kind: quiz
+difficulty: 2
+title: "Countermetric: explain the decision"
+prompt: ./prompt.md
+roles:
+  - product
+competencies:
+  - product-sense
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Individual assignment can spill treatment into control.
+    - id: b
+      text: Event volume conflates reach with intensity.
+    - id: c
+      text: Engagement alone misses adverse user outcomes.
+  correct:
+    - c
+  explanation: ./explanation.md
+check:
+  mode: choice

@@ -1,0 +1,7 @@
+{
+  "default": [
+    "cancelled",
+    "completed",
+    "refunded"
+  ]
+}

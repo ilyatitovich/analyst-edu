@@ -1,0 +1,24 @@
+id: role-marketing-quiz-017
+skill: role-marketing
+kind: quiz
+difficulty: 1
+title: "Attribution window: when to use it"
+prompt: ./prompt.md
+roles:
+  - marketing
+competencies:
+  - marketing-analytics
+quiz:
+  type: single
+  options:
+    - id: a
+      text: An established channel has a strong historical average return.
+    - id: b
+      text: Two sources credit the same conversion under different windows.
+    - id: c
+      text: Impressions rise without reaching new people.
+  correct:
+    - b
+  explanation: ./explanation.md
+check:
+  mode: choice

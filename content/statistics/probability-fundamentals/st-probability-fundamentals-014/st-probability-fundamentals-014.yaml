@@ -1,0 +1,23 @@
+id: st-probability-fundamentals-014
+skill: probability-fundamentals
+kind: quiz
+difficulty: 2
+title: "At least one: when to use it"
+prompt: ./prompt.md
+roles: []
+competencies:
+  - statistics
+quiz:
+  type: single
+  options:
+    - id: a
+      text: A team wants the probability of at least one failure in independent trials.
+    - id: b
+      text: Several mutually exclusive outcomes have different revenues and probabilities.
+    - id: c
+      text: A fraud flag is sensitive but fraud itself is rare.
+  correct:
+    - a
+  explanation: ./explanation.md
+check:
+  mode: choice

@@ -1,0 +1,23 @@
+id: exp-ab-design-001
+skill: ab-design
+kind: quiz
+difficulty: 1
+title: "Assignment unit: next step"
+prompt: ./prompt.md
+roles: []
+competencies:
+  - experimentation
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Prespecify a single primary decision metric or a multiplicity plan.
+    - id: b
+      text: Power the design for the smallest commercially worthwhile effect.
+    - id: c
+      text: Randomize whole accounts and analyze at the assignment level.
+  correct:
+    - c
+  explanation: ./explanation.md
+check:
+  mode: choice

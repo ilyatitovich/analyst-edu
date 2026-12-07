@@ -1,0 +1,23 @@
+id: exp-ab-analysis-023
+skill: ab-analysis
+kind: quiz
+difficulty: 3
+title: "Exploratory subgroup: explain the decision"
+prompt: ./prompt.md
+roles: []
+competencies:
+  - experimentation
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Selection after inspection makes the apparent winner optimistic.
+    - id: b
+      text: Failure to reject zero is not proof of equivalence.
+    - id: c
+      text: Missing or misassigned units may systematically bias the comparison.
+  correct:
+    - a
+  explanation: ./explanation.md
+check:
+  mode: choice

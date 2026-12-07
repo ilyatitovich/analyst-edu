@@ -1,0 +1,18 @@
+slug: contract_coverage
+title: Data contract coverage
+domain: data_quality
+dataset: saas
+roles:
+  - data
+  - bi
+definition: Fraction of critical published datasets with a current approved contract.
+formula: contracted critical datasets / critical datasets
+interpretation: Use data contract coverage to compare like periods or populations under the same definition.
+pitfalls:
+  - State the evaluation grain and coverage; unchecked records cannot be assumed valid.
+tags:
+  - data_quality
+parent: pipeline_reliability
+interview_questions:
+  - How would you calculate data contract coverage for a single reporting period?
+  - Could one missing partition make this measure look better? How would you detect that?

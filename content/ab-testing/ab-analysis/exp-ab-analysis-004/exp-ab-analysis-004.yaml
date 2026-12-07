@@ -1,0 +1,23 @@
+id: exp-ab-analysis-004
+skill: ab-analysis
+kind: quiz
+difficulty: 4
+title: "Ratio metric: next step"
+prompt: ./prompt.md
+roles: []
+competencies:
+  - experimentation
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Report one percentage point of absolute lift.
+    - id: b
+      text: Report a 25% relative increase.
+    - id: c
+      text: Estimate uncertainty allowing sessions from the same user to correlate.
+  correct:
+    - c
+  explanation: ./explanation.md
+check:
+  mode: choice

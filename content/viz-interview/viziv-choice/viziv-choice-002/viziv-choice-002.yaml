@@ -1,0 +1,23 @@
+id: viziv-choice-002
+skill: viziv-choice
+kind: quiz
+difficulty: 2
+title: "Many series: next step"
+prompt: ./prompt.md
+roles: []
+competencies:
+  - visualization
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Plot an empirical cumulative distribution.
+    - id: b
+      text: Use small multiples with comparable scales.
+    - id: c
+      text: Show point estimates with interval whiskers.
+  correct:
+    - b
+  explanation: ./explanation.md
+check:
+  mode: choice

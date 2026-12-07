@@ -1,0 +1,24 @@
+id: role-marketing-quiz-036
+skill: role-marketing
+kind: quiz
+difficulty: 4
+title: "Cross-device identity: explain the decision"
+prompt: ./prompt.md
+roles:
+  - marketing
+competencies:
+  - marketing-analytics
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Repeated exposure can erode response even at fixed audience composition.
+    - id: b
+      text: Recent cohorts have had less time to convert.
+    - id: c
+      text: Device IDs do not necessarily represent distinct people.
+  correct:
+    - c
+  explanation: ./explanation.md
+check:
+  mode: choice

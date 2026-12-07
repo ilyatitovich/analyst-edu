@@ -1,0 +1,23 @@
+id: viziv-dashboard-003
+skill: viziv-dashboard
+kind: quiz
+difficulty: 3
+title: "Filter context: next step"
+prompt: ./prompt.md
+roles: []
+competencies:
+  - visualization
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Publish the activity event, population and time-window contract.
+    - id: b
+      text: Display the active scope and apply a comparable target.
+    - id: c
+      text: Name the owner and link the drill-down for triage.
+  correct:
+    - b
+  explanation: ./explanation.md
+check:
+  mode: choice

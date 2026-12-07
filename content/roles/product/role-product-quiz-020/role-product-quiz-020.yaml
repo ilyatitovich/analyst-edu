@@ -1,0 +1,24 @@
+id: role-product-quiz-020
+skill: role-product
+kind: quiz
+difficulty: 4
+title: "Countermetric: when to use it"
+prompt: ./prompt.md
+roles:
+  - product
+competencies:
+  - product-sense
+quiz:
+  type: single
+  options:
+    - id: a
+      text: A streak feature increases opens but generates complaints.
+    - id: b
+      text: A shared workspace exposes colleagues to one another’s settings.
+    - id: c
+      text: Ten power users generate most feature events.
+  correct:
+    - a
+  explanation: ./explanation.md
+check:
+  mode: choice

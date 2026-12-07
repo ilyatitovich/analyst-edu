@@ -1,0 +1,29 @@
+id: role-financial-case-007
+skill: role-financial
+kind: quiz
+difficulty: 3
+title: "Cash forecast case: compare periods"
+prompt: ./prompt.md
+roles:
+  - financial
+competencies:
+  - financial-analysis
+  - statistics
+tags:
+  - case
+quiz:
+  type: single
+  options:
+    - id: a
+      text: +11.6 points
+    - id: b
+      text: +5 points
+    - id: c
+      text: −5 points
+    - id: d
+      text: +48 points
+  correct:
+    - b
+  explanation: ./explanation.md
+check:
+  mode: choice

@@ -1,0 +1,24 @@
+id: role-data-quiz-030
+skill: role-data
+kind: quiz
+difficulty: 2
+title: "Late facts: explain the decision"
+prompt: ./prompt.md
+roles:
+  - data
+competencies:
+  - data-quality
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Retries should reproduce the same logical facts.
+    - id: b
+      text: Zero is an observed amount, not the absence of one.
+    - id: c
+      text: An ingestion-time watermark alone can miss delayed event-time partitions.
+  correct:
+    - c
+  explanation: ./explanation.md
+check:
+  mode: choice

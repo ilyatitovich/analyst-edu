@@ -1,0 +1,24 @@
+id: role-financial-quiz-001
+skill: role-financial
+kind: quiz
+difficulty: 1
+title: "Accrual timing: next step"
+prompt: ./prompt.md
+roles:
+  - financial
+competencies:
+  - financial-analysis
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Separate volume effects from rate and efficiency effects.
+    - id: b
+      text: Recognize revenue over the service period when appropriate.
+    - id: c
+      text: Compare gross profit as a fraction of revenue.
+  correct:
+    - b
+  explanation: ./explanation.md
+check:
+  mode: choice

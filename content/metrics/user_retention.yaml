@@ -1,0 +1,25 @@
+slug: user_retention
+title: Cohort user retention
+domain: product
+dataset: saas
+roles:
+  - product
+  - bi
+definition: Fraction of a mature starting cohort active in a specified return interval.
+formula: returning cohort users / eligible original cohort users
+interpretation: Use cohort user retention to compare like periods or populations under the same definition.
+pitfalls:
+  - Define eligibility and observation windows before comparing cohorts.
+tags:
+  - product
+children:
+  - weekly_return_rate
+  - resurrection_rate
+  - usage_frequency
+  - active_account_rate
+  - seat_activation
+  - support_contact_rate
+  - repeat_feature_use
+interview_questions:
+  - How would you calculate cohort user retention for a single reporting period?
+  - How would you distinguish a change in user mix from a change in user behavior?

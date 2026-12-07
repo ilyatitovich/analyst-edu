@@ -1,0 +1,25 @@
+slug: operating_margin
+title: Operating margin
+domain: finance
+dataset: finance
+roles:
+  - financial
+  - bi
+definition: Operating income earned per unit of recognized net revenue.
+formula: operating income / net revenue
+interpretation: Use operating margin to compare like periods or populations under the same definition.
+pitfalls:
+  - Match the reporting period, accounting basis and currency before comparing values.
+tags:
+  - finance
+children:
+  - gross_profit
+  - gross_margin
+  - contribution_margin
+  - operating_expense_ratio
+  - net_profit_margin
+  - budget_variance
+  - forecast_absolute_error
+interview_questions:
+  - How would you calculate operating margin for a single reporting period?
+  - Which timing or classification change could move this metric without changing operating performance?

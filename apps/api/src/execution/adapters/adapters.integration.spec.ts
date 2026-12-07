@@ -81,7 +81,7 @@ describe.skipIf(!sandboxesUp)('Dialect adapters (integration)', () => {
     }).compile();
 
     mysql = moduleRef.get(MySqlAdapter);
-    const result = await mysql.run(
+    const result = await mysql!.run(
       'SELECT 1 AS n',
       'ecommerce',
       { maxRows: 100, statementTimeoutMs: 5000 },

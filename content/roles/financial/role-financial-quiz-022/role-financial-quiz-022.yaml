@@ -1,0 +1,24 @@
+id: role-financial-quiz-022
+skill: role-financial
+kind: quiz
+difficulty: 2
+title: "Balance check: when to use it"
+prompt: ./prompt.md
+roles:
+  - financial
+competencies:
+  - financial-analysis
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Two projects have equal undiscounted receipts on different dates.
+    - id: b
+      text: A journal import passes row counts but its trial balance is wrong.
+    - id: c
+      text: Assets exceed liabilities but many assets cannot be sold quickly.
+  correct:
+    - b
+  explanation: ./explanation.md
+check:
+  mode: choice

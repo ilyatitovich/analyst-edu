@@ -1,0 +1,24 @@
+id: role-product-quiz-040
+skill: role-product
+kind: quiz
+difficulty: 4
+title: "Launch diagnosis: explain the decision"
+prompt: ./prompt.md
+roles:
+  - product
+competencies:
+  - product-sense
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Daily return penalizes normal infrequent use.
+    - id: b
+      text: A positive point estimate can hide downside risk.
+    - id: c
+      text: A telemetry break can mimic a product regression.
+  correct:
+    - c
+  explanation: ./explanation.md
+check:
+  mode: choice

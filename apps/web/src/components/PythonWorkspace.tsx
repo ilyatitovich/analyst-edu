@@ -3,21 +3,34 @@ import { useMutation, useQueryClient } from '@tanstack/react-query';
 import type { CheckResult } from '@analyst-edu/shared';
 import { CheckDiff } from './CheckDiff';
 import { SqlEditor } from './SqlEditor';
+import { VegaChart } from './VegaChart';
 import { api, type PublicTaskDetail } from '../lib/api';
-import { initPyodide, runPython } from '../lib/pyodide-client';
+import { initPyodide, restartPyodide, runPython } from '../lib/pyodide-client';
 
 const DEFAULT_CODE = `import pandas as pd
+import edu
 
-# Tables are available as /data/<table>.csv after Run loads them.
+# Prefer edu.load("table") — CSVs are also at /data/<table>.csv
 # Assign your answer to the expected variable.
 `;
 
-export function PythonWorkspace({ task }: { task: PublicTaskDetail }) {
+export function PythonWorkspace({
+  task,
+  attemptId,
+}: {
+  task: PublicTaskDetail;
+  attemptId?: string;
+}) {
   const queryClient = useQueryClient();
   const expected = task.check.expected_variable ?? 'result';
+  const expectedFn = task.check.expected_function;
+  const isFunction = task.check.mode === 'function';
+  const isChart = task.check.mode === 'chart';
   const [code, setCode] = useState(task.starterCode || DEFAULT_CODE);
   const [stdout, setStdout] = useState('');
   const [answerPreview, setAnswerPreview] = useState<string | null>(null);
+  const [images, setImages] = useState<string[]>([]);
+  const [charts, setCharts] = useState<Record<string, unknown>[]>([]);
   const [check, setCheck] = useState<CheckResult | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
@@ -29,16 +42,30 @@ export function PythonWorkspace({ task }: { task: PublicTaskDetail }) {
     },
   });
 
-  async function loadTables(): Promise<{ name: string; csv: string }[]> {
-    if (!task.dataset) return [];
-    const schema = await api.getDatasetSchema(task.dataset);
+  async function loadTables(
+    datasetSlug: string,
+  ): Promise<{ name: string; csv: string }[]> {
+    const schema = await api.getDatasetSchema(datasetSlug);
     const tables: { name: string; csv: string }[] = [];
     for (const table of schema.tables) {
-      const exported = await api.exportTableCsv(task.dataset, table.name);
-      // API returns JSON with csv field
+      const exported = await api.exportTableCsv(datasetSlug, table.name);
       tables.push({ name: table.name, csv: exported.csv });
     }
     return tables;
+  }
+
+  async function runAgainstDataset(datasetSlug: string | null) {
+    const tables = datasetSlug ? await loadTables(datasetSlug) : [];
+    return runPython({
+      code,
+      expectedVariable: isFunction || isChart ? undefined : expected,
+      expectedFunction: isFunction ? expectedFn : undefined,
+      functionInputs: isFunction
+        ? (task.tests?.cases.map((c) => c.input) ?? [])
+        : undefined,
+      tables,
+      persistGlobals: false,
+    });
   }
 
   async function onRun() {
@@ -47,14 +74,12 @@ export function PythonWorkspace({ task }: { task: PublicTaskDetail }) {
     setCheck(null);
     try {
       await initPyodide();
-      const tables = await loadTables();
-      const { answer, stdout: out } = await runPython({
-        code,
-        expectedVariable: expected,
-        tables,
-      });
+      const { answer, stdout: out, images: imgs, charts: ch } =
+        await runAgainstDataset(task.dataset);
       setStdout(out);
       setAnswerPreview(JSON.stringify(answer, null, 2));
+      setImages(imgs ?? []);
+      setCharts((ch as Record<string, unknown>[]) ?? []);
     } catch (err) {
       setError(err instanceof Error ? err.message : String(err));
     } finally {
@@ -67,19 +92,79 @@ export function PythonWorkspace({ task }: { task: PublicTaskDetail }) {
     setError(null);
     try {
       await initPyodide();
-      const tables = await loadTables();
-      const { answer, stdout: out } = await runPython({
-        code,
-        expectedVariable: expected,
-        tables,
-      });
+
+      if (isFunction) {
+        const { functionResults, stdout: out } = await runAgainstDataset(
+          task.dataset,
+        );
+        setStdout(out);
+        const results: Record<string, unknown> = {};
+        (task.tests?.cases ?? []).forEach((c, i) => {
+          results[c.id] = functionResults?.[i] ?? null;
+        });
+        const response = await submit.mutateAsync({
+          kind: 'function',
+          taskId: task.id,
+          results,
+          code,
+          attemptId,
+        });
+        setCheck(response.check);
+        return;
+      }
+
+      if (isChart) {
+        const { answer, stdout: out, charts: ch, images: imgs } =
+          await runAgainstDataset(task.dataset);
+        setStdout(out);
+        setImages(imgs ?? []);
+        setCharts((ch as Record<string, unknown>[]) ?? []);
+        const chartPayload =
+          (ch && ch.length > 0 ? ch[ch.length - 1] : answer) ?? null;
+        setAnswerPreview(JSON.stringify(chartPayload, null, 2));
+        const response = await submit.mutateAsync({
+          kind: 'chart',
+          taskId: task.id,
+          chart: chartPayload,
+          code,
+          attemptId,
+        });
+        setCheck(response.check);
+        return;
+      }
+
+      // Variable mode: run default + each hidden variant.
+      const variants = [
+        task.dataset,
+        ...(task.check.hidden_variants ?? []),
+      ].filter(Boolean) as string[];
+      const unique = [...new Set(variants)];
+      const answers: Record<string, unknown> = {};
+      let out = '';
+      for (const variant of unique.length ? unique : [null]) {
+        const result = await runAgainstDataset(variant);
+        out += result.stdout;
+        const key =
+          !variant || variant === task.dataset
+            ? 'default'
+            : variant.endsWith('_v2')
+              ? 'v2'
+              : variant;
+        answers[key] = result.answer;
+        if (key === 'default') {
+          setAnswerPreview(JSON.stringify(result.answer, null, 2));
+          setImages(result.images ?? []);
+          setCharts((result.charts as Record<string, unknown>[]) ?? []);
+        }
+      }
       setStdout(out);
-      setAnswerPreview(JSON.stringify(answer, null, 2));
       const response = await submit.mutateAsync({
         kind: 'python',
         taskId: task.id,
-        answer,
+        answer: answers.default,
+        answers,
         code,
+        attemptId,
       });
       setCheck(response.check);
     } catch (err) {
@@ -92,8 +177,22 @@ export function PythonWorkspace({ task }: { task: PublicTaskDetail }) {
   return (
     <div className="flex min-h-0 flex-1 flex-col gap-3">
       <p className="text-sm text-slate-600">
-        Pyodide runtime · expected variable{' '}
-        <code className="rounded bg-slate-100 px-1">{expected}</code>
+        Pyodide runtime
+        {isFunction ? (
+          <>
+            {' '}
+            · function{' '}
+            <code className="rounded bg-slate-100 px-1">{expectedFn}</code>
+          </>
+        ) : isChart ? (
+          <> · chart mode (call <code className="rounded bg-slate-100 px-1">edu.chart(...)</code>)</>
+        ) : (
+          <>
+            {' '}
+            · expected variable{' '}
+            <code className="rounded bg-slate-100 px-1">{expected}</code>
+          </>
+        )}
         {task.dataset ? (
           <>
             {' '}
@@ -125,6 +224,14 @@ export function PythonWorkspace({ task }: { task: PublicTaskDetail }) {
         >
           Submit
         </button>
+        <button
+          type="button"
+          disabled={busy}
+          onClick={() => void restartPyodide()}
+          className="rounded-md border border-slate-300 px-4 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50 disabled:opacity-60"
+        >
+          Restart kernel
+        </button>
       </div>
       {error ? <p className="text-sm text-rose-700">{error}</p> : null}
       {stdout ? (
@@ -132,10 +239,23 @@ export function PythonWorkspace({ task }: { task: PublicTaskDetail }) {
           {stdout}
         </pre>
       ) : null}
+      {images.map((src, i) => (
+        <img
+          key={i}
+          src={src}
+          alt={`Figure ${i + 1}`}
+          className="max-h-80 rounded-md border border-slate-200 bg-white"
+        />
+      ))}
+      {charts.map((spec, i) =>
+        spec.vegaLite ? (
+          <VegaChart key={i} spec={spec.vegaLite as Record<string, unknown>} />
+        ) : null,
+      )}
       {answerPreview ? (
         <div>
           <p className="text-xs font-medium tracking-wide text-slate-500 uppercase">
-            {expected}
+            {isChart ? 'chart' : expected}
           </p>
           <pre className="mt-1 max-h-48 overflow-auto rounded-md border border-slate-200 bg-white p-3 text-xs text-slate-800">
             {answerPreview}

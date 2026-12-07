@@ -1,0 +1,23 @@
+id: exp-ab-design-002
+skill: ab-design
+kind: quiz
+difficulty: 2
+title: "Primary outcome: next step"
+prompt: ./prompt.md
+roles: []
+competencies:
+  - experimentation
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Prespecify a single primary decision metric or a multiplicity plan.
+    - id: b
+      text: Power the design for the smallest commercially worthwhile effect.
+    - id: c
+      text: Set a maximum tolerable error-rate degradation before launch.
+  correct:
+    - a
+  explanation: ./explanation.md
+check:
+  mode: choice

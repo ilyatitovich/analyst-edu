@@ -1,0 +1,39 @@
+id: proj-ecommerce-funnel-s5
+skill: product-analytics
+kind: kata
+difficulty: 3
+dataset: ecommerce
+dialects: [postgres]
+title: "Funnel step 5: chart conversion by step"
+prompt: |
+  Run a query that returns funnel step labels and user counts, then build a **bar** chart
+  with step on X and users on Y. Submit the chart (ChartBuilder or Vega-Lite encodings).
+theory_refs: [product-analytics/funnels]
+hints:
+  - Aggregate distinct users per funnel step before charting
+  - Use a bar mark with nominal X and quantitative Y
+roles: [product]
+competencies: [viz, sql]
+tags: [funnel, chart]
+solution:
+  postgres: |
+    SELECT 'viewed' AS step, COUNT(DISTINCT user_id) AS users FROM sessions
+    UNION ALL
+    SELECT 'ordered', COUNT(DISTINCT user_id) FROM orders WHERE status = 'completed'
+    ORDER BY 1;
+chart:
+  mark: bar
+  mark_allowlist: [bar]
+  encodings:
+    x:
+      field: step
+      type: nominal
+    y:
+      field: users
+      type: quantitative
+  check_data: false
+check:
+  mode: chart
+  order_sensitive: false
+  float_epsilon: 0.01
+  hidden_variants: []

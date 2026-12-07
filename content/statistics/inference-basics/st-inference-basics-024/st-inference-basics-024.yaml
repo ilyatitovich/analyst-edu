@@ -1,0 +1,23 @@
+id: st-inference-basics-024
+skill: inference-basics
+kind: quiz
+difficulty: 4
+title: "Power: explain the decision"
+prompt: ./prompt.md
+roles: []
+competencies:
+  - statistics
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Inadequate precision is not evidence that the effect is zero.
+    - id: b
+      text: Searching many null results raises the chance of a false positive.
+    - id: c
+      text: Pairing removes stable between-account variation from the contrast.
+  correct:
+    - a
+  explanation: ./explanation.md
+check:
+  mode: choice

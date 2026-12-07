@@ -1,0 +1,24 @@
+id: role-bi-quiz-001
+skill: role-bi
+kind: quiz
+difficulty: 1
+title: "Metric contract: next step"
+prompt: ./prompt.md
+roles:
+  - bi
+competencies:
+  - business-intelligence
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Write the inclusion, timing and currency rules once.
+    - id: b
+      text: Document the row grain and aggregate each measure at its native grain.
+    - id: c
+      text: Use an appropriate point-in-time balance across months.
+  correct:
+    - a
+  explanation: ./explanation.md
+check:
+  mode: choice

@@ -1,0 +1,18 @@
+slug: checkout_abandonment
+title: Checkout abandonment rate
+domain: product
+dataset: ecommerce
+roles:
+  - product
+  - marketing
+definition: Share of mature checkout starts not followed by a purchase inside the window.
+formula: unconverted checkout starts / eligible checkout starts
+interpretation: Use checkout abandonment rate to compare like periods or populations under the same definition.
+pitfalls:
+  - Define eligibility and observation windows before comparing cohorts.
+tags:
+  - product
+parent: onboarding_completion
+interview_questions:
+  - How would you calculate checkout abandonment rate for a single reporting period?
+  - How would you distinguish a change in user mix from a change in user behavior?

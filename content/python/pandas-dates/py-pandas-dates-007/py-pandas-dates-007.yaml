@@ -1,0 +1,22 @@
+id: py-pandas-dates-007
+skill: pandas-dates
+kind: kata
+difficulty: 3
+title: "Calendar coverage: salary_history"
+prompt: ./prompt.md
+runtime: python
+dataset: interview
+roles: []
+competencies:
+  - python
+hints:
+  - Parse dates before extracting calendar fields.
+check:
+  mode: variable
+  expected_variable: result
+  float_epsilon: 0.01
+  hidden_variants:
+    - interview_v2
+solution:
+  python: ./solution.py
+answer: ./answers.json

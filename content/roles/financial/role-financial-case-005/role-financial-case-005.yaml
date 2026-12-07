@@ -1,0 +1,29 @@
+id: role-financial-case-005
+skill: role-financial
+kind: quiz
+difficulty: 1
+title: "Receivables case: compare periods"
+prompt: ./prompt.md
+roles:
+  - financial
+competencies:
+  - financial-analysis
+  - statistics
+tags:
+  - case
+quiz:
+  type: single
+  options:
+    - id: a
+      text: −5 points
+    - id: b
+      text: +40 points
+    - id: c
+      text: +14.3 points
+    - id: d
+      text: +5 points
+  correct:
+    - d
+  explanation: ./explanation.md
+check:
+  mode: choice

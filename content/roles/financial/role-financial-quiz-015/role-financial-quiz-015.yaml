@@ -1,0 +1,24 @@
+id: role-financial-quiz-015
+skill: role-financial
+kind: quiz
+difficulty: 3
+title: "Accrual timing: when to use it"
+prompt: ./prompt.md
+roles:
+  - financial
+competencies:
+  - financial-analysis
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Customers pay annually for a service delivered monthly.
+    - id: b
+      text: Revenue increases while fulfillment costs increase faster.
+    - id: c
+      text: Actual expenses exceed plan during higher-than-planned production.
+  correct:
+    - a
+  explanation: ./explanation.md
+check:
+  mode: choice

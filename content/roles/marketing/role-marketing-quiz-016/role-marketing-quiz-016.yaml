@@ -1,0 +1,24 @@
+id: role-marketing-quiz-016
+skill: role-marketing
+kind: quiz
+difficulty: 4
+title: "Blended CAC: when to use it"
+prompt: ./prompt.md
+roles:
+  - marketing
+competencies:
+  - marketing-analytics
+quiz:
+  type: single
+  options:
+    - id: a
+      text: A channel mix shift raises average acquisition cost.
+    - id: b
+      text: Two sources credit the same conversion under different windows.
+    - id: c
+      text: Impressions rise without reaching new people.
+  correct:
+    - a
+  explanation: ./explanation.md
+check:
+  mode: choice

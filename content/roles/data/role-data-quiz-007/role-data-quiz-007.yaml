@@ -1,0 +1,24 @@
+id: role-data-quiz-007
+skill: role-data
+kind: quiz
+difficulty: 3
+title: "Completeness: next step"
+prompt: ./prompt.md
+roles:
+  - data
+competencies:
+  - data-quality
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Check expected partitions individually.
+    - id: b
+      text: Count unmatched keys using a left join or anti-join.
+    - id: c
+      text: Replay affected partitions and reconcile resulting totals.
+  correct:
+    - a
+  explanation: ./explanation.md
+check:
+  mode: choice

@@ -1,0 +1,28 @@
+id: viz-encodings-008
+skill: viz-encodings
+kind: kata
+difficulty: 4
+title: Products per category
+prompt: ./prompt.md
+runtime: sql
+dataset: ecommerce
+dialects:
+  - postgres
+roles: []
+competencies:
+  - visualization
+check:
+  mode: chart
+solution:
+  postgres: ./solution.pg.sql
+chart:
+  mark: bar
+  encodings:
+    x:
+      field: category
+    y:
+      field: products
+      type: quantitative
+  title: Products per category
+  require_title: true
+  check_data: true

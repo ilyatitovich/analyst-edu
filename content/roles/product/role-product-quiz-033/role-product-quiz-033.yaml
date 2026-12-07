@@ -1,0 +1,24 @@
+id: role-product-quiz-033
+skill: role-product
+kind: quiz
+difficulty: 1
+title: "North star: explain the decision"
+prompt: ./prompt.md
+roles:
+  - product
+competencies:
+  - product-sense
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Individual assignment can spill treatment into control.
+    - id: b
+      text: Message volume can rise while the user experience worsens.
+    - id: c
+      text: Engagement alone misses adverse user outcomes.
+  correct:
+    - b
+  explanation: ./explanation.md
+check:
+  mode: choice

@@ -1,0 +1,18 @@
+slug: weekly_return_rate
+title: Weekly return rate
+domain: product
+dataset: saas
+roles:
+  - product
+  - bi
+definition: Share of last week’s active population also active this week.
+formula: users active both weeks / last week’s active users
+interpretation: Use weekly return rate to compare like periods or populations under the same definition.
+pitfalls:
+  - Define eligibility and observation windows before comparing cohorts.
+tags:
+  - product
+parent: user_retention
+interview_questions:
+  - How would you calculate weekly return rate for a single reporting period?
+  - How would you distinguish a change in user mix from a change in user behavior?

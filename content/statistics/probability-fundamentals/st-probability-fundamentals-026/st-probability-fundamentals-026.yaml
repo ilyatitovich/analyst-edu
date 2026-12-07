@@ -1,0 +1,23 @@
+id: st-probability-fundamentals-026
+skill: probability-fundamentals
+kind: quiz
+difficulty: 2
+title: "Base rates: explain the decision"
+prompt: ./prompt.md
+roles: []
+competencies:
+  - statistics
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Positive predictive value depends on how frequent fraud is before testing.
+    - id: b
+      text: A few extreme durations can pull the mean away from a typical session.
+    - id: c
+      text: Frequent visitors are overrepresented in a session sample.
+  correct:
+    - a
+  explanation: ./explanation.md
+check:
+  mode: choice

@@ -7,6 +7,10 @@ export function DashboardPage() {
     queryKey: ['curriculum', 'tracks'],
     queryFn: api.listTracks,
   });
+  const paths = useQuery({
+    queryKey: ['paths'],
+    queryFn: api.listPaths,
+  });
   const me = useQuery({
     queryKey: ['auth', 'me'],
     queryFn: api.me,
@@ -29,12 +33,12 @@ export function DashboardPage() {
         Analyst Edu
       </p>
       <h1 className="mt-2 max-w-2xl text-4xl font-semibold tracking-tight text-slate-900 sm:text-5xl">
-        Practice analyst SQL on real datasets.
+        Prepare for analyst interviews end to end.
       </h1>
       <p className="mt-3 max-w-2xl text-lg text-slate-600">
-        Codewars-style katas with Kaggle-like data — Postgres and ClickHouse
-        sandboxes, automatic checks, and a skill tree that unlocks as you
-        master patterns.
+        SQL, Python, visualisation, statistics, and role paths — with sandboxed
+        datasets, automatic checks, notebooks, and readiness scores for Product,
+        BI, Data, Marketing, and Finance interviews.
       </p>
 
       {loggedIn && progress.data ? (
@@ -67,6 +71,24 @@ export function DashboardPage() {
       ) : null}
 
       <section className="mt-10">
+        <h2 className="text-xl font-semibold text-slate-900">
+          Choose your role
+        </h2>
+        <div className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {(paths.data ?? []).map((path) => (
+            <TrackCard
+              key={path.slug}
+              title={path.title}
+              description={path.description}
+              unlocked
+              meta={`${path.competencies.length} competencies`}
+              to={`/paths/${path.slug}`}
+            />
+          ))}
+        </div>
+      </section>
+
+      <section className="mt-10">
         <h2 className="text-xl font-semibold text-slate-900">Tracks</h2>
         <div className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {(tracks.data ?? []).map((track) => (
@@ -89,6 +111,13 @@ export function DashboardPage() {
             unlocked
             meta="Browse metrics"
             to="/metrics"
+          />
+          <TrackCard
+            title="Notebooks"
+            description="Kaggle-style notebooks mixing SQL and Python on edu datasets."
+            unlocked
+            meta="Open notebooks"
+            to="/notebooks"
           />
           <TrackCard
             title="Dataset uploads"

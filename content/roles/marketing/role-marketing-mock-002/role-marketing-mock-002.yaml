@@ -1,0 +1,20 @@
+id: role-marketing-mock-002
+skill: role-marketing
+kind: mock
+difficulty: 2
+title: Marketing analyst mock 2
+prompt: ./prompt.md
+roles:
+  - marketing
+competencies:
+  - marketing-analytics
+mock:
+  duration_min: 40
+  tasks:
+    - role-marketing-quiz-004
+    - role-marketing-quiz-018
+    - role-marketing-quiz-032
+    - role-marketing-case-003
+    - role-marketing-case-008
+check:
+  mode: rubric

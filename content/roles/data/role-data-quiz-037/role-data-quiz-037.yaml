@@ -1,0 +1,24 @@
+id: role-data-quiz-037
+skill: role-data
+kind: quiz
+difficulty: 1
+title: "Backfill: explain the decision"
+prompt: ./prompt.md
+roles:
+  - data
+competencies:
+  - data-quality
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Fixing only new arrivals leaves historical outputs inconsistent.
+    - id: b
+      text: High-frequency users contribute more event rows.
+    - id: c
+      text: Wall-clock strings alone cannot disambiguate repeated times.
+  correct:
+    - a
+  explanation: ./explanation.md
+check:
+  mode: choice

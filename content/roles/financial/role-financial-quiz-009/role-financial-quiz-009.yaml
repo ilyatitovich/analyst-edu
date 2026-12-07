@@ -1,0 +1,24 @@
+id: role-financial-quiz-009
+skill: role-financial
+kind: quiz
+difficulty: 1
+title: "Liquidity: next step"
+prompt: ./prompt.md
+roles:
+  - financial
+competencies:
+  - financial-analysis
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Review near-term cash and obligations by maturity.
+    - id: b
+      text: Compare discounted cash flows using consistent assumptions.
+    - id: c
+      text: Vary both assumptions across plausible ranges.
+  correct:
+    - a
+  explanation: ./explanation.md
+check:
+  mode: choice

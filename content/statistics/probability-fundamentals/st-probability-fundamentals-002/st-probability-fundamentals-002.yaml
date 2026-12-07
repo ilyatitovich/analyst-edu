@@ -1,0 +1,23 @@
+id: st-probability-fundamentals-002
+skill: probability-fundamentals
+kind: quiz
+difficulty: 2
+title: "Independent events: next step"
+prompt: ./prompt.md
+roles: []
+competencies:
+  - statistics
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Multiply the marginal probabilities.
+    - id: b
+      text: Add both marginal probabilities and subtract their intersection.
+    - id: c
+      text: Calculate one minus the probability of no failures.
+  correct:
+    - a
+  explanation: ./explanation.md
+check:
+  mode: choice

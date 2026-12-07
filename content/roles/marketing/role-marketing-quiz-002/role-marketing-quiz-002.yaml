@@ -1,0 +1,24 @@
+id: role-marketing-quiz-002
+skill: role-marketing
+kind: quiz
+difficulty: 2
+title: "Blended CAC: next step"
+prompt: ./prompt.md
+roles:
+  - marketing
+competencies:
+  - marketing-analytics
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Track deduplicated reach and frequency.
+    - id: b
+      text: Separate channel efficiency from the mix of new customers.
+    - id: c
+      text: Align attribution windows before comparing claims.
+  correct:
+    - b
+  explanation: ./explanation.md
+check:
+  mode: choice

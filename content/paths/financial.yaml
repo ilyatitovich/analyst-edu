@@ -1,0 +1,48 @@
+slug: financial
+title: Financial analyst
+description: Build the quantitative skills needed to make and defend financial decisions.
+order: 5
+competencies:
+  - slug: financial-analysis
+    title: Financial judgment
+    weight: 0.45
+  - slug: spreadsheets
+    title: Spreadsheets
+    weight: 0.25
+  - slug: statistics
+    title: Statistics
+    weight: 0.15
+  - slug: visualization
+    title: Visualization
+    weight: 0.15
+items:
+  - kind: skill
+    ref: excel-basics
+    title: Spreadsheet formulas
+    competency: spreadsheets
+    order: 1
+  - kind: skill
+    ref: inference-basics
+    title: Statistical inference
+    competency: statistics
+    order: 2
+  - kind: skill
+    ref: viz-dashboards
+    title: Dashboard design
+    competency: visualization
+    order: 3
+  - kind: skill
+    ref: role-financial
+    title: Financial analyst decisions
+    competency: financial-analysis
+    order: 4
+  - kind: task
+    ref: role-financial-case-001
+    title: Applied case study
+    competency: financial-analysis
+    order: 5
+  - kind: task
+    ref: role-financial-mock-001
+    title: Financial analyst mock interview
+    competency: financial-analysis
+    order: 6

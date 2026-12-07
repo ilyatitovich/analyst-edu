@@ -1,0 +1,24 @@
+id: role-data-quiz-003
+skill: role-data
+kind: quiz
+difficulty: 3
+title: "Idempotency: next step"
+prompt: ./prompt.md
+roles:
+  - data
+competencies:
+  - data-quality
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Preserve unknown values unless a zero is semantically justified.
+    - id: b
+      text: Validate units and version the data contract.
+    - id: c
+      text: Upsert or deduplicate by a stable event identifier.
+  correct:
+    - c
+  explanation: ./explanation.md
+check:
+  mode: choice

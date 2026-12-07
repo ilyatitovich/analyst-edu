@@ -1,0 +1,11 @@
+{
+  "name": "marketing",
+  "seed": 42001,
+  "start": "2024-01-01T00:00:00Z",
+  "end": "2025-06-30T00:00:00Z",
+  "effects": {
+    "paid_search_saturation": 0.35,
+    "incrementality_lift": 0.12,
+    "organic_share": 0.28
+  }
+}

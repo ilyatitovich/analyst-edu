@@ -1,0 +1,24 @@
+id: pyiv-theory-pandas-032
+skill: pyiv-theory-pandas
+kind: quiz
+difficulty: 4
+title: "Repeated pairs: explain the decision"
+prompt: ./prompt.md
+runtime: python
+roles: []
+competencies:
+  - python
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Normalization puts all offsets on a common timeline.
+    - id: b
+      text: Pivot tables aggregate repeated index-column pairs.
+    - id: c
+      text: The missing label is retained as a grouping key.
+  correct:
+    - b
+  explanation: ./explanation.md
+check:
+  mode: choice

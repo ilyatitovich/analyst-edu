@@ -1,0 +1,20 @@
+id: role-financial-mock-001
+skill: role-financial
+kind: mock
+difficulty: 1
+title: Financial analyst mock 1
+prompt: ./prompt.md
+roles:
+  - financial
+competencies:
+  - financial-analysis
+mock:
+  duration_min: 40
+  tasks:
+    - role-financial-quiz-001
+    - role-financial-quiz-015
+    - role-financial-quiz-029
+    - role-financial-case-004
+    - role-financial-case-005
+check:
+  mode: rubric

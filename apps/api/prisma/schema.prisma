@@ -13,6 +13,7 @@ enum TaskKind {
   project
   quiz
   mock
+  notebook
 }
 
 enum CheckMode {
@@ -21,6 +22,8 @@ enum CheckMode {
   rubric
   choice
   variable
+  function
+  chart
 }
 
 enum TaskRuntime {
@@ -48,6 +51,7 @@ enum ProjectStepKind {
   chart
   written
   quiz
+  python
 }
 
 model User {
@@ -69,6 +73,7 @@ model User {
   mockAttempts  MockAttempt[]
   datasets      UserDataset[]
   discussions   DiscussionPost[]
+  notebooks     Notebook[]
 }
 
 model Track {
@@ -151,12 +156,19 @@ model Task {
   hints          String[]  @default([])
   theoryRefs     String[]  @default([])
   tags           String[]  @default([])
+  roles          String[]  @default([])
+  competencies   String[]  @default([])
   dialects       Dialect[]
   solutions      Json      @default("{}")
   answerJson     Json?
+  answersJson    Json?
   expectedVariable String?
+  expectedFunction String?
   quizJson       Json?
   mockJson       Json?
+  chartJson      Json?
+  testsJson      Json?
+  notebookJson   Json?
   checkMode         CheckMode @default(resultset)
   orderSensitive    Boolean   @default(false)
   floatEpsilon      Float     @default(0.01)
@@ -175,6 +187,8 @@ model Task {
   metricLinks      MetricTaskLink[]
   mockAttempts     MockAttempt[]
   discussions      DiscussionPost[]
+  notebooks        Notebook[]
+  pathItems        CareerPathItem[]
 
   @@index([skillId])
   @@index([datasetId])
@@ -313,7 +327,11 @@ model Metric {
   interpretation  String   @default("")
   pitfalls        String[] @default([])
   tags            String[] @default([])
+  roles           String[] @default([])
   relatedSlugs    String[] @default([])
+  parentSlug      String?
+  childrenSlugs   String[] @default([])
+  interviewQuestions String[] @default([])
   sqlByDialect    Json     @default("{}")
   dataset         String   @default("ecommerce")
   domainId        String
@@ -325,6 +343,7 @@ model Metric {
 
   @@index([domainId])
   @@index([dataset])
+  @@index([parentSlug])
 }
 
 model MetricTaskLink {
@@ -334,5 +353,51 @@ model MetricTaskLink {
   task     Task   @relation(fields: [taskId], references: [id], onDelete: Cascade)
 
   @@id([metricId, taskId])
+  @@index([taskId])
+}
+
+model Notebook {
+  id        String   @id @default(cuid())
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  title     String
+  dataset   String?
+  cellsJson Json     @default("[]")
+  taskId    String?
+  task      Task?    @relation(fields: [taskId], references: [id], onDelete: SetNull)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([userId, updatedAt])
+  @@index([taskId])
+}
+
+model CareerPath {
+  id          String   @id @default(cuid())
+  slug        String   @unique
+  title       String
+  description String   @default("")
+  sortOrder   Int      @default(0)
+  competenciesJson Json @default("[]")
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  items CareerPathItem[]
+}
+
+model CareerPathItem {
+  id           String     @id @default(cuid())
+  pathId       String
+  path         CareerPath @relation(fields: [pathId], references: [id], onDelete: Cascade)
+  kind         String
+  ref          String
+  title        String
+  competency   String?
+  sortOrder    Int        @default(0)
+  taskId       String?
+  task         Task?      @relation(fields: [taskId], references: [id], onDelete: SetNull)
+  skillSlug    String?
+
+  @@index([pathId, sortOrder])
   @@index([taskId])
 }

@@ -1,0 +1,29 @@
+id: role-product-case-004
+skill: role-product
+kind: quiz
+difficulty: 4
+title: "Feature reach case: measure the rate"
+prompt: ./prompt.md
+roles:
+  - product
+competencies:
+  - product-sense
+  - statistics
+tags:
+  - case
+quiz:
+  type: single
+  options:
+    - id: a
+      text: 5%
+    - id: b
+      text: 71%
+    - id: c
+      text: 29%
+    - id: d
+      text: 24%
+  correct:
+    - c
+  explanation: ./explanation.md
+check:
+  mode: choice

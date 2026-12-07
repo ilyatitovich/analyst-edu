@@ -1,0 +1,20 @@
+id: role-bi-mock-002
+skill: role-bi
+kind: mock
+difficulty: 2
+title: Business intelligence analyst mock 2
+prompt: ./prompt.md
+roles:
+  - bi
+competencies:
+  - business-intelligence
+mock:
+  duration_min: 40
+  tasks:
+    - role-bi-quiz-004
+    - role-bi-quiz-018
+    - role-bi-quiz-032
+    - role-bi-case-003
+    - role-bi-case-008
+check:
+  mode: rubric

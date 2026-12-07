@@ -1,0 +1,23 @@
+id: st-probability-fundamentals-006
+skill: probability-fundamentals
+kind: quiz
+difficulty: 2
+title: "Base rates: next step"
+prompt: ./prompt.md
+roles: []
+competencies:
+  - statistics
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Account for unequal numbers of sessions per user.
+    - id: b
+      text: Combine sensitivity, false-positive rate and prevalence.
+    - id: c
+      text: Describe typical duration with a median and report the upper tail separately.
+  correct:
+    - b
+  explanation: ./explanation.md
+check:
+  mode: choice

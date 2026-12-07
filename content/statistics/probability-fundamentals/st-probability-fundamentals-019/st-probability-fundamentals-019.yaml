@@ -1,0 +1,23 @@
+id: st-probability-fundamentals-019
+skill: probability-fundamentals
+kind: quiz
+difficulty: 3
+title: "Mixture weights: when to use it"
+prompt: ./prompt.md
+roles: []
+competencies:
+  - statistics
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Two independent random costs are added together.
+    - id: b
+      text: A question asks how often a purchaser returned, given that they purchased.
+    - id: c
+      text: Country-level rates need to become one overall rate.
+  correct:
+    - c
+  explanation: ./explanation.md
+check:
+  mode: choice

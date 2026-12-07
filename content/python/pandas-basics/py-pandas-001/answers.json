@@ -1,0 +1,9 @@
+{
+  "default": [
+    "acquisition_channel",
+    "country",
+    "email",
+    "signup_at",
+    "user_id"
+  ]
+}

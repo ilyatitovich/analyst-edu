@@ -1,0 +1,23 @@
+id: st-inference-basics-013
+skill: inference-basics
+kind: quiz
+difficulty: 1
+title: "P-value: when to use it"
+prompt: ./prompt.md
+roles: []
+competencies:
+  - statistics
+quiz:
+  type: single
+  options:
+    - id: a
+      text: A report highlights the smallest p-value among dozens of endpoints.
+    - id: b
+      text: An analyst needs to interpret a small p-value from a prespecified test.
+    - id: c
+      text: A null result has a very wide interval spanning meaningful effect sizes.
+  correct:
+    - b
+  explanation: ./explanation.md
+check:
+  mode: choice

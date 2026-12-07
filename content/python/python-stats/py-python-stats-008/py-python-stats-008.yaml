@@ -1,0 +1,22 @@
+id: py-python-stats-008
+skill: python-stats
+kind: kata
+difficulty: 4
+title: "Lower confidence bound: employees"
+prompt: ./prompt.md
+runtime: python
+dataset: interview
+roles: []
+competencies:
+  - python
+hints:
+  - Report a statistic together with the unit of observation. Sample dispersion uses n−1; the standard error of a mean scales with the square root of the sample size.
+check:
+  mode: variable
+  expected_variable: result
+  float_epsilon: 0.01
+  hidden_variants:
+    - interview_v2
+solution:
+  python: ./solution.py
+answer: ./answers.json

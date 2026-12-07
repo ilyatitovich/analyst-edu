@@ -1,0 +1,24 @@
+id: pyiv-theory-perf-019
+skill: pyiv-theory-perf
+kind: quiz
+difficulty: 3
+title: "Cardinality blowup: when to use it"
+prompt: ./prompt.md
+runtime: python
+roles: []
+competencies:
+  - python
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Object columns look unexpectedly cheap in a shallow memory report.
+    - id: b
+      text: You need ten largest numeric values but no complete ordering.
+    - id: c
+      text: A join is slow and unexpectedly returns far more rows than either input.
+  correct:
+    - c
+  explanation: ./explanation.md
+check:
+  mode: choice

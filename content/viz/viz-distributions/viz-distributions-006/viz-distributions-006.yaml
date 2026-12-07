@@ -1,0 +1,23 @@
+id: viz-distributions-006
+skill: viz-distributions
+kind: quiz
+difficulty: 2
+title: "Two modes: when to use it"
+prompt: ./prompt.md
+roles: []
+competencies:
+  - visualization
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Median response time looks fine but the slowest requests drive complaints.
+    - id: b
+      text: Two histograms compare shape across cohorts with very different sizes.
+    - id: c
+      text: A single average duration falls between two dense clusters.
+  correct:
+    - c
+  explanation: ./explanation.md
+check:
+  mode: choice

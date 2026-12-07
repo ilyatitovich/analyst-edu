@@ -11,6 +11,11 @@ mysql -uroot -p"${MYSQL_ROOT_PASSWORD}" <<-EOSQL
   CREATE DATABASE IF NOT EXISTS mobile_game_v2;
   CREATE DATABASE IF NOT EXISTS interview;
   CREATE DATABASE IF NOT EXISTS interview_v2;
+  CREATE DATABASE IF NOT EXISTS marketing;
+  CREATE DATABASE IF NOT EXISTS marketing_v2;
+  CREATE DATABASE IF NOT EXISTS finance;
+  CREATE DATABASE IF NOT EXISTS finance_v2;
+  CREATE DATABASE IF NOT EXISTS ecommerce_incident;
 
   CREATE USER IF NOT EXISTS 'loader'@'%' IDENTIFIED BY '${MYSQL_LOADER_PASSWORD}';
   ALTER USER 'loader'@'%' IDENTIFIED BY '${MYSQL_LOADER_PASSWORD}';
@@ -22,6 +27,11 @@ mysql -uroot -p"${MYSQL_ROOT_PASSWORD}" <<-EOSQL
   GRANT ALL PRIVILEGES ON mobile_game_v2.* TO 'loader'@'%';
   GRANT ALL PRIVILEGES ON interview.* TO 'loader'@'%';
   GRANT ALL PRIVILEGES ON interview_v2.* TO 'loader'@'%';
+  GRANT ALL PRIVILEGES ON marketing.* TO 'loader'@'%';
+  GRANT ALL PRIVILEGES ON marketing_v2.* TO 'loader'@'%';
+  GRANT ALL PRIVILEGES ON finance.* TO 'loader'@'%';
+  GRANT ALL PRIVILEGES ON finance_v2.* TO 'loader'@'%';
+  GRANT ALL PRIVILEGES ON ecommerce_incident.* TO 'loader'@'%';
 
   CREATE USER IF NOT EXISTS 'learner_ro'@'%' IDENTIFIED BY '${MYSQL_LEARNER_PASSWORD}';
   ALTER USER 'learner_ro'@'%' IDENTIFIED BY '${MYSQL_LEARNER_PASSWORD}';
@@ -36,6 +46,11 @@ mysql -uroot -p"${MYSQL_ROOT_PASSWORD}" <<-EOSQL
   GRANT SELECT ON mobile_game_v2.* TO 'learner_ro'@'%';
   GRANT SELECT ON interview.* TO 'learner_ro'@'%';
   GRANT SELECT ON interview_v2.* TO 'learner_ro'@'%';
+  GRANT SELECT ON marketing.* TO 'learner_ro'@'%';
+  GRANT SELECT ON marketing_v2.* TO 'learner_ro'@'%';
+  GRANT SELECT ON finance.* TO 'learner_ro'@'%';
+  GRANT SELECT ON finance_v2.* TO 'learner_ro'@'%';
+  GRANT SELECT ON ecommerce_incident.* TO 'learner_ro'@'%';
 
   FLUSH PRIVILEGES;
 EOSQL

@@ -1,0 +1,28 @@
+id: viz-dashboards-007
+skill: viz-dashboards
+kind: kata
+difficulty: 3
+title: Order status panel
+prompt: ./prompt.md
+runtime: sql
+dataset: ecommerce
+dialects:
+  - postgres
+roles: []
+competencies:
+  - visualization
+check:
+  mode: chart
+solution:
+  postgres: ./solution.pg.sql
+chart:
+  mark: bar
+  encodings:
+    x:
+      field: status
+    y:
+      field: buyers
+      type: quantitative
+  title: Order status panel
+  require_title: true
+  check_data: true

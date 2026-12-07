@@ -1,0 +1,23 @@
+id: st-probability-fundamentals-003
+skill: probability-fundamentals
+kind: quiz
+difficulty: 3
+title: "Union of events: next step"
+prompt: ./prompt.md
+roles: []
+competencies:
+  - statistics
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Sum each revenue weighted by its probability.
+    - id: b
+      text: Add both marginal probabilities and subtract their intersection.
+    - id: c
+      text: Calculate one minus the probability of no failures.
+  correct:
+    - b
+  explanation: ./explanation.md
+check:
+  mode: choice

@@ -1,0 +1,24 @@
+id: pyiv-theory-perf-017
+skill: pyiv-theory-perf
+kind: quiz
+difficulty: 1
+title: "Vector arithmetic: when to use it"
+prompt: ./prompt.md
+runtime: python
+roles: []
+competencies:
+  - python
+quiz:
+  type: single
+  options:
+    - id: a
+      text: A Python row loop only multiplies quantity by price.
+    - id: b
+      text: A loop repeatedly appends new frames to an expanding frame.
+    - id: c
+      text: A join is slow and unexpectedly returns far more rows than either input.
+  correct:
+    - a
+  explanation: ./explanation.md
+check:
+  mode: choice

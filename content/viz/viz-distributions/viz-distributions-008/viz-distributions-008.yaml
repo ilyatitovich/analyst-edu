@@ -1,0 +1,28 @@
+id: viz-distributions-008
+skill: viz-distributions
+kind: kata
+difficulty: 4
+title: Basket line sizes
+prompt: ./prompt.md
+runtime: sql
+dataset: ecommerce
+dialects:
+  - postgres
+roles: []
+competencies:
+  - visualization
+check:
+  mode: chart
+solution:
+  postgres: ./solution.pg.sql
+chart:
+  mark: bar
+  encodings:
+    x:
+      field: quantity
+    y:
+      field: lines
+      type: quantitative
+  title: Basket line sizes
+  require_title: true
+  check_data: true

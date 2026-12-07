@@ -1,0 +1,24 @@
+id: role-product-quiz-038
+skill: role-product
+kind: quiz
+difficulty: 2
+title: "Opportunity sizing: explain the decision"
+prompt: ./prompt.md
+roles:
+  - product
+competencies:
+  - product-sense
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Raw complaint counts cannot quantify the expected impact.
+    - id: b
+      text: Voluntary responses need not represent marginal or churned users.
+    - id: c
+      text: A telemetry break can mimic a product regression.
+  correct:
+    - a
+  explanation: ./explanation.md
+check:
+  mode: choice

@@ -1,0 +1,24 @@
+id: role-product-quiz-016
+skill: role-product
+kind: quiz
+difficulty: 4
+title: "Retention maturity: when to use it"
+prompt: ./prompt.md
+roles:
+  - product
+competencies:
+  - product-sense
+quiz:
+  type: single
+  options:
+    - id: a
+      text: A checkout report counts purchases before cart creation.
+    - id: b
+      text: Daily actives grew when paid acquisition doubled.
+    - id: c
+      text: The latest weekly cohort has zero week-four returns.
+  correct:
+    - c
+  explanation: ./explanation.md
+check:
+  mode: choice

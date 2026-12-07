@@ -17,6 +17,7 @@ import {
   DialectDatasetPicker,
   type SqlDialect,
 } from '../components/DialectDatasetPicker';
+import { ChartWorkspace } from '../components/ChartWorkspace';
 import { ExcelWorkspace } from '../components/ExcelWorkspace';
 import { KataListSidebar } from '../components/KataListSidebar';
 import { KataStatusBadge } from '../components/KataStatusBadge';
@@ -71,6 +72,13 @@ export function TaskWorkspacePage() {
     );
   }
 
+  if (task.data.check.mode === 'chart' && task.data.runtime !== 'python') {
+    return (
+      <RuntimeShell task={task.data}>
+        <ChartWorkspace task={task.data} />
+      </RuntimeShell>
+    );
+  }
   if (task.data.runtime === 'python') {
     return (
       <RuntimeShell task={task.data}>

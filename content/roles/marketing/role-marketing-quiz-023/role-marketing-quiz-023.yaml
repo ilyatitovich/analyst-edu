@@ -1,0 +1,24 @@
+id: role-marketing-quiz-023
+skill: role-marketing
+kind: quiz
+difficulty: 3
+title: "Creative fatigue: when to use it"
+prompt: ./prompt.md
+roles:
+  - marketing
+competencies:
+  - marketing-analytics
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Cost per lead falls while qualified pipeline shrinks.
+    - id: b
+      text: Frequency rises while click-through rate falls for a stable audience.
+    - id: c
+      text: Yesterday’s ad cohorts show exceptionally low purchases.
+  correct:
+    - b
+  explanation: ./explanation.md
+check:
+  mode: choice

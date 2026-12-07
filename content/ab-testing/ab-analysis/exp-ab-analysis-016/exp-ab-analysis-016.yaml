@@ -1,0 +1,23 @@
+id: exp-ab-analysis-016
+skill: ab-analysis
+kind: quiz
+difficulty: 4
+title: "Inconclusive rollout: when to use it"
+prompt: ./prompt.md
+roles: []
+competencies:
+  - experimentation
+quiz:
+  type: single
+  options:
+    - id: a
+      text: A 50:50 allocation has a highly improbable 60:40 observed split.
+    - id: b
+      text: Pre-experiment revenue strongly predicts the same users’ later revenue.
+    - id: c
+      text: The interval contains both harmful and worthwhile effects.
+  correct:
+    - c
+  explanation: ./explanation.md
+check:
+  mode: choice

@@ -1,0 +1,23 @@
+id: exp-ab-design-003
+skill: ab-design
+kind: quiz
+difficulty: 3
+title: "Minimum effect: next step"
+prompt: ./prompt.md
+roles: []
+competencies:
+  - experimentation
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Use stable user-level assignment.
+    - id: b
+      text: Power the design for the smallest commercially worthwhile effect.
+    - id: c
+      text: Set a maximum tolerable error-rate degradation before launch.
+  correct:
+    - b
+  explanation: ./explanation.md
+check:
+  mode: choice

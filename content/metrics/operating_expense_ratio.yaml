@@ -1,0 +1,18 @@
+slug: operating_expense_ratio
+title: Operating expense ratio
+domain: finance
+dataset: finance
+roles:
+  - financial
+  - bi
+definition: Operating expenses excluding cost of goods sold per unit of net revenue.
+formula: operating expenses / net revenue
+interpretation: Use operating expense ratio to compare like periods or populations under the same definition.
+pitfalls:
+  - Match the reporting period, accounting basis and currency before comparing values.
+tags:
+  - finance
+parent: operating_margin
+interview_questions:
+  - How would you calculate operating expense ratio for a single reporting period?
+  - Which timing or classification change could move this metric without changing operating performance?

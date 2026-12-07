@@ -1,0 +1,24 @@
+id: role-bi-quiz-005
+skill: role-bi
+kind: quiz
+difficulty: 1
+title: "Freshness: next step"
+prompt: ./prompt.md
+roles:
+  - bi
+competencies:
+  - business-intelligence
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Show numerator and denominator alongside the rate.
+    - id: b
+      text: Show the last complete source watermark.
+    - id: c
+      text: Pass the selected district and date context to detail.
+  correct:
+    - b
+  explanation: ./explanation.md
+check:
+  mode: choice

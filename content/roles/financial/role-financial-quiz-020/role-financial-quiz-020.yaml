@@ -1,0 +1,24 @@
+id: role-financial-quiz-020
+skill: role-financial
+kind: quiz
+difficulty: 4
+title: "FX impact: when to use it"
+prompt: ./prompt.md
+roles:
+  - financial
+competencies:
+  - financial-analysis
+quiz:
+  type: single
+  options:
+    - id: a
+      text: A large exceptional cost obscures the ongoing expense base.
+    - id: b
+      text: A journal import passes row counts but its trial balance is wrong.
+    - id: c
+      text: Revenue is reported in a different currency from customer contracts.
+  correct:
+    - c
+  explanation: ./explanation.md
+check:
+  mode: choice

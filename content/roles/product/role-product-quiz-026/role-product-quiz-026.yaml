@@ -1,0 +1,24 @@
+id: role-product-quiz-026
+skill: role-product
+kind: quiz
+difficulty: 2
+title: "Launch diagnosis: when to use it"
+prompt: ./prompt.md
+roles:
+  - product
+competencies:
+  - product-sense
+quiz:
+  type: single
+  options:
+    - id: a
+      text: A conversion drop starts exactly with a tracking release.
+    - id: b
+      text: A travel product is naturally used once a quarter.
+    - id: c
+      text: A feature lifts conversion but the interval includes meaningful harm.
+  correct:
+    - a
+  explanation: ./explanation.md
+check:
+  mode: choice

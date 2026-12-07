@@ -1,0 +1,24 @@
+id: role-marketing-quiz-031
+skill: role-marketing
+kind: quiz
+difficulty: 3
+title: "Attribution window: explain the decision"
+prompt: ./prompt.md
+roles:
+  - marketing
+competencies:
+  - marketing-analytics
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Longer windows create more opportunities to claim a conversion.
+    - id: b
+      text: Impressions combine audience size with repeated delivery.
+    - id: c
+      text: Average performance does not capture saturation at the margin.
+  correct:
+    - a
+  explanation: ./explanation.md
+check:
+  mode: choice

@@ -1,0 +1,24 @@
+id: pyiv-theory-perf-007
+skill: pyiv-theory-perf
+kind: quiz
+difficulty: 3
+title: "Cardinality blowup: next step"
+prompt: ./prompt.md
+runtime: python
+roles: []
+competencies:
+  - python
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Inspect memory_usage(deep=True).
+    - id: b
+      text: Use nlargest(10) on the numeric Series.
+    - id: c
+      text: Profile multiplicity on both sides of the join key.
+  correct:
+    - c
+  explanation: ./explanation.md
+check:
+  mode: choice

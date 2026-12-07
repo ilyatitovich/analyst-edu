@@ -1,0 +1,23 @@
+id: exp-ab-design-009
+skill: ab-design
+kind: quiz
+difficulty: 1
+title: "Assignment unit: when to use it"
+prompt: ./prompt.md
+roles: []
+competencies:
+  - experimentation
+quiz:
+  type: single
+  options:
+    - id: a
+      text: A one-cent lift would not justify rollout costs.
+    - id: b
+      text: Teammates share one account and can influence each other.
+    - id: c
+      text: Several correlated conversion metrics could be used to declare success.
+  correct:
+    - b
+  explanation: ./explanation.md
+check:
+  mode: choice

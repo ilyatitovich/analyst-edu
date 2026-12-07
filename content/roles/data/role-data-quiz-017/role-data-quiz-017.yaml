@@ -1,0 +1,24 @@
+id: role-data-quiz-017
+skill: role-data
+kind: quiz
+difficulty: 1
+title: "Idempotency: when to use it"
+prompt: ./prompt.md
+roles:
+  - data
+competencies:
+  - data-quality
+quiz:
+  type: single
+  options:
+    - id: a
+      text: A producer changes an amount from cents to dollars.
+    - id: b
+      text: Retrying an import doubles event counts.
+    - id: c
+      text: Unknown prices are currently replaced by zero.
+  correct:
+    - b
+  explanation: ./explanation.md
+check:
+  mode: choice

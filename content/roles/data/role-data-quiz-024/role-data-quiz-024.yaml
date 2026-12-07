@@ -1,0 +1,24 @@
+id: role-data-quiz-024
+skill: role-data
+kind: quiz
+difficulty: 4
+title: "Sampling grain: when to use it"
+prompt: ./prompt.md
+roles:
+  - data
+competencies:
+  - data-quality
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Local timestamps repeat during daylight-saving transitions.
+    - id: b
+      text: A numeric field passes type checks but its scale changes abruptly.
+    - id: c
+      text: A random event sample overrepresents power users.
+  correct:
+    - c
+  explanation: ./explanation.md
+check:
+  mode: choice

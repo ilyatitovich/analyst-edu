@@ -1,0 +1,24 @@
+id: pyiv-theory-perf-013
+skill: pyiv-theory-perf
+kind: quiz
+difficulty: 1
+title: "Column projection: when to use it"
+prompt: ./prompt.md
+runtime: python
+roles: []
+competencies:
+  - python
+quiz:
+  type: single
+  options:
+    - id: a
+      text: A large column contains only a few repeated long strings.
+    - id: b
+      text: A CSV exceeds memory and you only need sums per key.
+    - id: c
+      text: A wide CSV query needs only the account and amount fields.
+  correct:
+    - c
+  explanation: ./explanation.md
+check:
+  mode: choice

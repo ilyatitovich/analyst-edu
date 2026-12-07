@@ -1,0 +1,23 @@
+id: viziv-dashboard-005
+skill: viziv-dashboard
+kind: quiz
+difficulty: 1
+title: "Ambiguous KPI: when to use it"
+prompt: ./prompt.md
+roles: []
+competencies:
+  - visualization
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Two teams disagree on what the active-user tile measures.
+    - id: b
+      text: A dashboard has dozens of unrelated tiles but no regular users.
+    - id: c
+      text: A filtered regional KPI is being compared to a global target without notice.
+  correct:
+    - a
+  explanation: ./explanation.md
+check:
+  mode: choice

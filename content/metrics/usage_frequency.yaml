@@ -1,0 +1,18 @@
+slug: usage_frequency
+title: Usage frequency
+domain: product
+dataset: saas
+roles:
+  - product
+  - bi
+definition: Mean number of active days per active user within the period.
+formula: total distinct user-days / distinct active users
+interpretation: Use usage frequency to compare like periods or populations under the same definition.
+pitfalls:
+  - Define eligibility and observation windows before comparing cohorts.
+tags:
+  - product
+parent: user_retention
+interview_questions:
+  - How would you calculate usage frequency for a single reporting period?
+  - How would you distinguish a change in user mix from a change in user behavior?

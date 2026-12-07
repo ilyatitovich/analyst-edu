@@ -1,0 +1,23 @@
+id: exp-ab-analysis-006
+skill: ab-analysis
+kind: quiz
+difficulty: 2
+title: "Relative effect: next step"
+prompt: ./prompt.md
+roles: []
+competencies:
+  - experimentation
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Describe the uncertainty and assess whether collecting more data is justified.
+    - id: b
+      text: Report a 25% relative increase.
+    - id: c
+      text: Treat it as exploratory and validate in fresh data.
+  correct:
+    - b
+  explanation: ./explanation.md
+check:
+  mode: choice

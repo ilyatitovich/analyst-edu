@@ -11,7 +11,7 @@ hints:
   - "groupby('status').size() then reset_index"
 solution:
   python: ./solution.py
-answer: ./answer.json
+answer: ./answers.json
 check:
   mode: variable
   expected_variable: result

@@ -1,0 +1,18 @@
+slug: freshness_lag
+title: Freshness lag
+domain: data_quality
+dataset: saas
+roles:
+  - data
+  - bi
+definition: Elapsed time between now and the most recent ingested event time.
+formula: current time − max(ingested event timestamp)
+interpretation: Use freshness lag to compare like periods or populations under the same definition.
+pitfalls:
+  - State the evaluation grain and coverage; unchecked records cannot be assumed valid.
+tags:
+  - data_quality
+parent: pipeline_reliability
+interview_questions:
+  - How would you calculate freshness lag for a single reporting period?
+  - Could one missing partition make this measure look better? How would you detect that?

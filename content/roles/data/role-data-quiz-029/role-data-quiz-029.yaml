@@ -1,0 +1,24 @@
+id: role-data-quiz-029
+skill: role-data
+kind: quiz
+difficulty: 1
+title: "Primary key: explain the decision"
+prompt: ./prompt.md
+roles:
+  - data
+competencies:
+  - data-quality
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Retries should reproduce the same logical facts.
+    - id: b
+      text: A key contract protects downstream join cardinality.
+    - id: c
+      text: An ingestion-time watermark alone can miss delayed event-time partitions.
+  correct:
+    - b
+  explanation: ./explanation.md
+check:
+  mode: choice

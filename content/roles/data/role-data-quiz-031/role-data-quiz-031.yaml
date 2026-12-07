@@ -1,0 +1,24 @@
+id: role-data-quiz-031
+skill: role-data
+kind: quiz
+difficulty: 3
+title: "Idempotency: explain the decision"
+prompt: ./prompt.md
+roles:
+  - data
+competencies:
+  - data-quality
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Retries should reproduce the same logical facts.
+    - id: b
+      text: Zero is an observed amount, not the absence of one.
+    - id: c
+      text: A compatible physical type can conceal a breaking semantic change.
+  correct:
+    - a
+  explanation: ./explanation.md
+check:
+  mode: choice

@@ -1,0 +1,24 @@
+id: pyiv-cases-007
+skill: pyiv-cases
+kind: kata
+difficulty: 4
+title: Geographic exposure
+prompt: ./prompt.md
+runtime: python
+dataset: interview
+roles: []
+competencies:
+  - python
+tags:
+  - case
+hints:
+  - Identify the population before reducing to a single metric.
+check:
+  mode: variable
+  expected_variable: result
+  float_epsilon: 0.01
+  hidden_variants:
+    - interview_v2
+solution:
+  python: ./solution.py
+answer: ./answers.json

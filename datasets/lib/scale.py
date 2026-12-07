@@ -37,11 +37,25 @@ class InterviewScale(TypedDict):
     events: int
 
 
+class MarketingScale(TypedDict):
+    campaigns: int
+    users: int
+    touchpoints: int
+    conversions: int
+
+
+class FinanceScale(TypedDict):
+    cost_centres: int
+    gl_entries: int
+
+
 class ScaleProfile(TypedDict):
     ecommerce: EcommerceScale
     saas: SaasScale
     mobile_game: MobileScale
     interview: InterviewScale
+    marketing: MarketingScale
+    finance: FinanceScale
 
 
 SCALES: dict[str, ScaleProfile] = {
@@ -74,6 +88,16 @@ SCALES: dict[str, ScaleProfile] = {
             "follows": 1_200,
             "events": 5_000,
         },
+        "marketing": {
+            "campaigns": 40,
+            "users": 3_000,
+            "touchpoints": 25_000,
+            "conversions": 2_000,
+        },
+        "finance": {
+            "cost_centres": 12,
+            "gl_entries": 8_000,
+        },
     },
     "full": {
         "ecommerce": {
@@ -103,6 +127,16 @@ SCALES: dict[str, ScaleProfile] = {
             "scores": 1_000,
             "follows": 8_000,
             "events": 50_000,
+        },
+        "marketing": {
+            "campaigns": 120,
+            "users": 50_000,
+            "touchpoints": 500_000,
+            "conversions": 40_000,
+        },
+        "finance": {
+            "cost_centres": 40,
+            "gl_entries": 200_000,
         },
     },
 }

@@ -1,0 +1,24 @@
+id: pyiv-theory-pandas-008
+skill: pyiv-theory-pandas
+kind: quiz
+difficulty: 4
+title: "Repeated pairs: next step"
+prompt: ./prompt.md
+runtime: python
+roles: []
+competencies:
+  - python
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Parse with to_datetime(..., utc=True) before comparing instants.
+    - id: b
+      text: Use pivot_table with aggfunc="sum".
+    - id: c
+      text: Pass dropna=False when grouping by channel.
+  correct:
+    - b
+  explanation: ./explanation.md
+check:
+  mode: choice

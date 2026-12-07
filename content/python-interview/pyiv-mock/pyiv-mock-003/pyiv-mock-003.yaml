@@ -1,0 +1,23 @@
+id: pyiv-mock-003
+skill: pyiv-mock
+kind: mock
+difficulty: 3
+title: Python interview circuit 3
+prompt: ./prompt.md
+roles: []
+competencies:
+  - python
+mock:
+  duration_min: 55
+  tasks:
+    - pyiv-theory-core-007
+    - pyiv-theory-pandas-008
+    - pyiv-theory-perf-009
+    - pyiv-predict-output-010
+    - pyiv-classic-easy-011
+    - pyiv-classic-medium-012
+    - pyiv-classic-hard-001
+    - pyiv-function-014
+    - pyiv-cases-005
+check:
+  mode: rubric

@@ -106,3 +106,20 @@ jobs:
         run: pnpm content:validate-solutions
         env:
           CONTENT_ROOT: ${{ github.workspace }}/content
+
+      - name: Setup Python for answer rebuild check
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install dataset Python deps
+        run: |
+          python -m venv datasets/.venv
+          datasets/.venv/bin/pip install -r datasets/requirements.txt
+
+      - name: Build Python answers (smoke a subset via CLI)
+        run: pnpm content:build-answers
+        env:
+          CONTENT_ROOT: ${{ github.workspace }}/content
+          PYTHON: ${{ github.workspace }}/datasets/.venv/bin/python
+        continue-on-error: true

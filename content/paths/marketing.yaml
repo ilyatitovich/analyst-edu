@@ -1,0 +1,48 @@
+slug: marketing
+title: Marketing analyst
+description: Build the quantitative skills needed to make and defend marketing decisions.
+order: 4
+competencies:
+  - slug: marketing-analytics
+    title: Marketing judgment
+    weight: 0.45
+  - slug: experimentation
+    title: Experimentation
+    weight: 0.2
+  - slug: statistics
+    title: Statistics
+    weight: 0.2
+  - slug: visualization
+    title: Visualization
+    weight: 0.15
+items:
+  - kind: skill
+    ref: ab-analysis
+    title: Experiment analysis
+    competency: experimentation
+    order: 1
+  - kind: skill
+    ref: inference-basics
+    title: Statistical inference
+    competency: statistics
+    order: 2
+  - kind: skill
+    ref: viz-dashboards
+    title: Dashboard design
+    competency: visualization
+    order: 3
+  - kind: skill
+    ref: role-marketing
+    title: Marketing analyst decisions
+    competency: marketing-analytics
+    order: 4
+  - kind: task
+    ref: role-marketing-case-001
+    title: Applied case study
+    competency: marketing-analytics
+    order: 5
+  - kind: task
+    ref: role-marketing-mock-001
+    title: Marketing analyst mock interview
+    competency: marketing-analytics
+    order: 6

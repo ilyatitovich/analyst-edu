@@ -1,0 +1,17 @@
+[
+  {
+    "id": "brief",
+    "type": "markdown",
+    "source": "## Geographic targeting\nWhat share of registered customers comes from the two largest countries by customer count?"
+  },
+  {
+    "id": "analysis",
+    "type": "python",
+    "source": "import pandas as pd\nd = pd.read_csv(\"/data/customers.csv\")\n# Assign your calculation to result."
+  },
+  {
+    "id": "readout",
+    "type": "markdown",
+    "source": "## Decision memo\nPopulation:\n\nFinding:\n\nLimitation and follow-up:"
+  }
+]

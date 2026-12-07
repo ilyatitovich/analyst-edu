@@ -1,0 +1,17 @@
+slug: email_unsubscribe_rate
+title: Email unsubscribe rate
+domain: marketing
+dataset: marketing
+roles:
+  - marketing
+definition: Distinct recipients unsubscribing per delivered recipient in one send.
+formula: unsubscribing recipients / delivered recipients
+interpretation: Use email unsubscribe rate to compare like periods or populations under the same definition.
+pitfalls:
+  - Align attribution windows and deduplicate people across channels.
+tags:
+  - marketing
+parent: campaign_reach
+interview_questions:
+  - How would you calculate email unsubscribe rate for a single reporting period?
+  - How would selection into a campaign affect this measure?

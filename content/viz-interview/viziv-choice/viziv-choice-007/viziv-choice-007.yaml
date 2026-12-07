@@ -1,0 +1,23 @@
+id: viziv-choice-007
+skill: viziv-choice
+kind: quiz
+difficulty: 3
+title: "Uncertainty: when to use it"
+prompt: ./prompt.md
+roles: []
+competencies:
+  - visualization
+quiz:
+  type: single
+  options:
+    - id: a
+      text: A product leader wants to see precision around estimated lift.
+    - id: b
+      text: Support wants the share of requests resolved within any chosen time.
+    - id: c
+      text: Compare the same stores before and after a merchandising change.
+  correct:
+    - a
+  explanation: ./explanation.md
+check:
+  mode: choice

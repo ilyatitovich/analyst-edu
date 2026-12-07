@@ -109,6 +109,9 @@ export class MetricsService {
           title: row.title,
           domainSlug: row.domain.slug,
         })),
+      parentSlug: metric.parentSlug,
+      childrenSlugs: metric.childrenSlugs,
+      interviewQuestions: metric.interviewQuestions,
       sqlByDialect: asSqlMap(metric.sqlByDialect),
       tasks: metric.taskLinks.map((link) => ({
         id: link.task.slug,
@@ -125,6 +128,7 @@ export class MetricsService {
     definition: string;
     formula: string;
     tags: string[];
+    roles: string[];
     dataset: string;
     sqlByDialect: unknown;
     domain: { slug: string; title: string };
@@ -135,6 +139,7 @@ export class MetricsService {
       definition: metric.definition,
       formula: metric.formula,
       tags: metric.tags,
+      roles: metric.roles,
       dataset: metric.dataset,
       domain: metric.domain,
       dialects: dialectsFromSql(metric.sqlByDialect),

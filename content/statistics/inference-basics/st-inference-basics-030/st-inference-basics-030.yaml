@@ -1,0 +1,23 @@
+id: st-inference-basics-030
+skill: inference-basics
+kind: kata
+difficulty: 2
+title: Lower endpoint of price
+prompt: ./prompt.md
+runtime: python
+dataset: ecommerce
+roles: []
+competencies:
+  - statistics
+  - python
+hints:
+  - Uncertainty depends on design and independence, not just row count. Specify the estimator and distinguish statistical evidence from practical importance.
+check:
+  mode: variable
+  expected_variable: result
+  float_epsilon: 0.01
+  hidden_variants:
+    - ecommerce_v2
+solution:
+  python: ./solution.py
+answer: ./answers.json

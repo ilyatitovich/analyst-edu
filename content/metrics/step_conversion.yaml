@@ -1,0 +1,18 @@
+slug: step_conversion
+title: Funnel step conversion
+domain: product
+dataset: ecommerce
+roles:
+  - product
+  - marketing
+definition: Fraction of users at one stage reaching the next stage in order.
+formula: users reaching next stage / users entering current stage
+interpretation: Use funnel step conversion to compare like periods or populations under the same definition.
+pitfalls:
+  - Define eligibility and observation windows before comparing cohorts.
+tags:
+  - product
+parent: onboarding_completion
+interview_questions:
+  - How would you calculate funnel step conversion for a single reporting period?
+  - How would you distinguish a change in user mix from a change in user behavior?

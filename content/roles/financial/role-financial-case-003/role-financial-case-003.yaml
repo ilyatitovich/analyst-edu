@@ -1,0 +1,29 @@
+id: role-financial-case-003
+skill: role-financial
+kind: quiz
+difficulty: 3
+title: "Cash forecast case: measure the rate"
+prompt: ./prompt.md
+roles:
+  - financial
+competencies:
+  - financial-analysis
+  - statistics
+tags:
+  - case
+quiz:
+  type: single
+  options:
+    - id: a
+      text: 75%
+    - id: b
+      text: 25%
+    - id: c
+      text: 20%
+    - id: d
+      text: 5%
+  correct:
+    - b
+  explanation: ./explanation.md
+check:
+  mode: choice

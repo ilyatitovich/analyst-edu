@@ -1,0 +1,25 @@
+slug: quality_rule_pass_rate
+title: Quality rule pass rate
+domain: data_quality
+dataset: ecommerce
+roles:
+  - data
+  - bi
+definition: Fraction of scheduled evaluated quality checks that passed.
+formula: passed checks / evaluated checks
+interpretation: Use quality rule pass rate to compare like periods or populations under the same definition.
+pitfalls:
+  - State the evaluation grain and coverage; unchecked records cannot be assumed valid.
+tags:
+  - data_quality
+children:
+  - nonnull_rate
+  - key_uniqueness_rate
+  - orphan_key_rate
+  - domain_validity_rate
+  - duplicate_row_rate
+  - reconciliation_error
+  - schema_conformance
+interview_questions:
+  - How would you calculate quality rule pass rate for a single reporting period?
+  - Could one missing partition make this measure look better? How would you detect that?

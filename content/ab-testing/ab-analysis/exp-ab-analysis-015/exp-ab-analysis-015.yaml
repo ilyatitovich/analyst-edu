@@ -1,0 +1,23 @@
+id: exp-ab-analysis-015
+skill: ab-analysis
+kind: quiz
+difficulty: 3
+title: "Exploratory subgroup: when to use it"
+prompt: ./prompt.md
+roles: []
+competencies:
+  - experimentation
+quiz:
+  type: single
+  options:
+    - id: a
+      text: A 50:50 allocation has a highly improbable 60:40 observed split.
+    - id: b
+      text: Only one unplanned segment appears significant among many examined.
+    - id: c
+      text: The interval contains both harmful and worthwhile effects.
+  correct:
+    - b
+  explanation: ./explanation.md
+check:
+  mode: choice

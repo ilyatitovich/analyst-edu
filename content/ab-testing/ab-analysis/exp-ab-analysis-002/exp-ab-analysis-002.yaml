@@ -1,0 +1,23 @@
+id: exp-ab-analysis-002
+skill: ab-analysis
+kind: quiz
+difficulty: 2
+title: "Variance reduction: next step"
+prompt: ./prompt.md
+roles: []
+competencies:
+  - experimentation
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Adjust using a prespecified pretreatment covariate such as CUPED.
+    - id: b
+      text: Compare groups according to original assignment.
+    - id: c
+      text: Estimate uncertainty allowing sessions from the same user to correlate.
+  correct:
+    - a
+  explanation: ./explanation.md
+check:
+  mode: choice

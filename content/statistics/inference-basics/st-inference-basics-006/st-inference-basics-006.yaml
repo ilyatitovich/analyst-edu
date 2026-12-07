@@ -1,0 +1,23 @@
+id: st-inference-basics-006
+skill: inference-basics
+kind: quiz
+difficulty: 2
+title: "Paired design: next step"
+prompt: ./prompt.md
+roles: []
+competencies:
+  - statistics
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Analyze the within-account differences.
+    - id: b
+      text: Divide the sample standard deviation by the square root of the sample size.
+    - id: c
+      text: Compare its interval against a meaningful decision threshold.
+  correct:
+    - a
+  explanation: ./explanation.md
+check:
+  mode: choice

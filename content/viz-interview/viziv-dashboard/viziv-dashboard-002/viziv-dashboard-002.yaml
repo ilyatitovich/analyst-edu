@@ -1,0 +1,23 @@
+id: viziv-dashboard-002
+skill: viziv-dashboard
+kind: quiz
+difficulty: 2
+title: "Decision scope: next step"
+prompt: ./prompt.md
+roles: []
+competencies:
+  - visualization
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Identify a recurring decision and remove tiles that cannot inform it.
+    - id: b
+      text: Display the active scope and apply a comparable target.
+    - id: c
+      text: Name the owner and link the drill-down for triage.
+  correct:
+    - a
+  explanation: ./explanation.md
+check:
+  mode: choice

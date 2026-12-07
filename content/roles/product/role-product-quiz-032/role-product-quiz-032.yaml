@@ -1,0 +1,24 @@
+id: role-product-quiz-032
+skill: role-product
+kind: quiz
+difficulty: 4
+title: "Engagement intensity: explain the decision"
+prompt: ./prompt.md
+roles:
+  - product
+competencies:
+  - product-sense
+quiz:
+  type: single
+  options:
+    - id: a
+      text: A change in the population mix can move headline engagement.
+    - id: b
+      text: Message volume can rise while the user experience worsens.
+    - id: c
+      text: Engagement alone misses adverse user outcomes.
+  correct:
+    - a
+  explanation: ./explanation.md
+check:
+  mode: choice

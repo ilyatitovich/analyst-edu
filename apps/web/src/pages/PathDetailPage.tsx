@@ -1,0 +1,228 @@
+import { Link, useParams } from 'react-router';
+import { useQuery } from '@tanstack/react-query';
+import { ApiError, api } from '../lib/api';
+
+export function PathDetailPage() {
+  const { slug = '' } = useParams();
+  const path = useQuery({
+    queryKey: ['paths', slug],
+    queryFn: () => api.getPath(slug),
+    enabled: Boolean(slug),
+  });
+  const readiness = useQuery({
+    queryKey: ['paths', slug, 'readiness'],
+    queryFn: () => api.getPathReadiness(slug),
+    enabled: Boolean(slug),
+    retry: false,
+  });
+
+  if (path.isLoading) {
+    return (
+      <main className="mx-auto max-w-5xl px-4 py-10">
+        <p className="text-slate-500">Loading path…</p>
+      </main>
+    );
+  }
+
+  if (path.isError || !path.data) {
+    return (
+      <main className="mx-auto max-w-5xl px-4 py-10">
+        <p className="text-rose-700">
+          {path.error instanceof ApiError
+            ? path.error.message
+            : 'Path not found'}
+        </p>
+      </main>
+    );
+  }
+
+  const data = path.data;
+  const ready = readiness.data;
+
+  return (
+    <main className="mx-auto max-w-5xl px-4 py-10 sm:px-6">
+      <p className="text-sm font-semibold tracking-[0.2em] text-teal-700 uppercase">
+        Career path
+      </p>
+      <h1 className="mt-2 text-4xl font-semibold text-slate-900">{data.title}</h1>
+      <p className="mt-2 max-w-2xl text-slate-600">{data.description}</p>
+
+      {ready ? (
+        <section className="mt-8 rounded-xl border border-teal-200 bg-teal-50/70 p-5">
+          <div className="flex flex-wrap items-end justify-between gap-4">
+            <div>
+              <p className="text-xs font-medium tracking-wide text-teal-800 uppercase">
+                Readiness
+              </p>
+              <p className="mt-1 text-3xl font-semibold text-teal-900">
+                {Math.round(ready.overall * 100)}%
+              </p>
+              {ready.weakestCompetency ? (
+                <p className="mt-1 text-sm text-teal-800">
+                  Weakest: {ready.weakestCompetency}
+                </p>
+              ) : null}
+            </div>
+            {ready.nextTaskId ? (
+              <Link
+                to={`/tasks/${ready.nextTaskId}`}
+                className="rounded-md bg-teal-700 px-4 py-2 text-sm font-medium text-white hover:bg-teal-800"
+              >
+                Next recommended task
+              </Link>
+            ) : null}
+          </div>
+          <div className="mt-6 grid gap-6 lg:grid-cols-[minmax(0,220px)_1fr]">
+            <ReadinessRadar competencies={ready.competencies} />
+            <div className="grid gap-3 sm:grid-cols-2">
+              {ready.competencies.map((c) => (
+                <div
+                  key={c.slug}
+                  className="rounded-lg border border-teal-100 bg-white px-3 py-2"
+                >
+                  <div className="flex items-center justify-between text-sm">
+                    <span className="font-medium text-slate-800">{c.title}</span>
+                    <span className="text-slate-500">
+                      {Math.round(c.score * 100)}%
+                    </span>
+                  </div>
+                  <div className="mt-2 h-2 overflow-hidden rounded-full bg-slate-100">
+                    <div
+                      className="h-full rounded-full bg-teal-600"
+                      style={{ width: `${Math.round(c.score * 100)}%` }}
+                    />
+                  </div>
+                  <p className="mt-1 text-xs text-slate-500">
+                    {c.solved}/{c.total} · weight {Math.round(c.weight * 100)}%
+                  </p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+      ) : (
+        <p className="mt-6 text-sm text-slate-500">
+          Log in to see your readiness score for this role.
+        </p>
+      )}
+
+      <section className="mt-10">
+        <h2 className="text-xl font-semibold text-slate-900">Roadmap</h2>
+        <ol className="mt-4 space-y-3">
+          {data.items.map((item) => (
+            <li
+              key={`${item.kind}-${item.ref}-${item.order}`}
+              className="flex items-center justify-between gap-3 rounded-xl border border-slate-200 bg-white px-4 py-3"
+            >
+              <div>
+                <p className="font-medium text-slate-900">{item.title}</p>
+                <p className="text-xs text-slate-500">
+                  {item.kind}
+                  {item.competency ? ` · ${item.competency}` : ''}
+                </p>
+              </div>
+              {item.kind === 'task' || item.taskId ? (
+                <Link
+                  to={`/tasks/${item.ref}`}
+                  className="text-sm font-medium text-teal-700 hover:underline"
+                >
+                  {item.completed ? 'Review' : 'Open'}
+                </Link>
+              ) : item.kind === 'skill' ? (
+                <Link
+                  to={`/learn/sql/${item.ref}`}
+                  className="text-sm font-medium text-teal-700 hover:underline"
+                >
+                  Skill
+                </Link>
+              ) : null}
+            </li>
+          ))}
+        </ol>
+      </section>
+    </main>
+  );
+}
+
+function ReadinessRadar({
+  competencies,
+}: {
+  competencies: {
+    slug: string;
+    title: string;
+    score: number;
+  }[];
+}) {
+  const n = competencies.length;
+  if (n < 3) return null;
+  const cx = 100;
+  const cy = 100;
+  const r = 78;
+  const points = competencies.map((c, i) => {
+    const angle = -Math.PI / 2 + (i / n) * Math.PI * 2;
+    const rr = r * Math.max(0, Math.min(1, c.score));
+    return [cx + rr * Math.cos(angle), cy + rr * Math.sin(angle)] as const;
+  });
+  const ring = (scale: number) =>
+    competencies
+      .map((_, i) => {
+        const angle = -Math.PI / 2 + (i / n) * Math.PI * 2;
+        const x = cx + r * scale * Math.cos(angle);
+        const y = cy + r * scale * Math.sin(angle);
+        return `${x},${y}`;
+      })
+      .join(' ');
+
+  return (
+    <svg
+      viewBox="0 0 200 200"
+      className="mx-auto h-52 w-52 text-teal-700"
+      role="img"
+      aria-label="Readiness radar"
+    >
+      {[0.25, 0.5, 0.75, 1].map((scale) => (
+        <polygon
+          key={scale}
+          points={ring(scale)}
+          fill="none"
+          stroke="currentColor"
+          strokeOpacity={0.2}
+        />
+      ))}
+      {competencies.map((c, i) => {
+        const angle = -Math.PI / 2 + (i / n) * Math.PI * 2;
+        const x = cx + r * Math.cos(angle);
+        const y = cy + r * Math.sin(angle);
+        return (
+          <g key={c.slug}>
+            <line
+              x1={cx}
+              y1={cy}
+              x2={x}
+              y2={y}
+              stroke="currentColor"
+              strokeOpacity={0.25}
+            />
+            <text
+              x={cx + (r + 14) * Math.cos(angle)}
+              y={cy + (r + 14) * Math.sin(angle)}
+              textAnchor="middle"
+              dominantBaseline="middle"
+              className="fill-slate-600"
+              fontSize="8"
+            >
+              {c.title.split(' ')[0]}
+            </text>
+          </g>
+        );
+      })}
+      <polygon
+        points={points.map(([x, y]) => `${x},${y}`).join(' ')}
+        fill="currentColor"
+        fillOpacity={0.25}
+        stroke="currentColor"
+        strokeWidth={2}
+      />
+    </svg>
+  );
+}

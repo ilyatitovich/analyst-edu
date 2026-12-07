@@ -1,0 +1,18 @@
+slug: support_contact_rate
+title: Support contact rate
+domain: product
+dataset: saas
+roles:
+  - product
+  - bi
+definition: Share of active accounts contacting support within a fixed period.
+formula: active accounts contacting support / active accounts
+interpretation: Use support contact rate to compare like periods or populations under the same definition.
+pitfalls:
+  - Define eligibility and observation windows before comparing cohorts.
+tags:
+  - product
+parent: user_retention
+interview_questions:
+  - How would you calculate support contact rate for a single reporting period?
+  - How would you distinguish a change in user mix from a change in user behavior?

@@ -1,0 +1,24 @@
+id: role-data-quiz-035
+skill: role-data
+kind: quiz
+difficulty: 3
+title: "Completeness: explain the decision"
+prompt: ./prompt.md
+roles:
+  - data
+competencies:
+  - data-quality
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Fixing only new arrivals leaves historical outputs inconsistent.
+    - id: b
+      text: A busy partition can mask a missing one in totals.
+    - id: c
+      text: An inner join silently drops orphaned facts.
+  correct:
+    - b
+  explanation: ./explanation.md
+check:
+  mode: choice

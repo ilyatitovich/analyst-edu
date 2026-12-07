@@ -1,0 +1,24 @@
+id: pyiv-theory-core-029
+skill: pyiv-theory-core
+kind: quiz
+difficulty: 1
+title: "Aliasing: explain the decision"
+prompt: ./prompt.md
+runtime: python
+roles: []
+competencies:
+  - python
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Each pair contains values from the same position.
+    - id: b
+      text: Python sorting is stable among equal keys.
+    - id: c
+      text: A shallow copy has independent outer storage but still shares nested objects.
+  correct:
+    - c
+  explanation: ./explanation.md
+check:
+  mode: choice

@@ -1,0 +1,1 @@
+In period A, 235 of 500 published KPIs have signed definitions. In B, 260 of 500 published KPIs have signed definitions. What is the absolute change in contract coverage from A to B, in percentage points?

@@ -1,0 +1,25 @@
+slug: cash_conversion_cycle
+title: Cash conversion cycle
+domain: finance
+dataset: finance
+roles:
+  - financial
+definition: Days of operating investment between paying suppliers and collecting from customers.
+formula: inventory days + receivable days − payable days
+interpretation: Use cash conversion cycle to compare like periods or populations under the same definition.
+pitfalls:
+  - Match the reporting period, accounting basis and currency before comparing values.
+tags:
+  - finance
+children:
+  - receivable_days
+  - inventory_days
+  - payable_days
+  - net_working_capital
+  - current_ratio
+  - quick_ratio
+  - free_cash_flow
+  - cash_runway_months
+interview_questions:
+  - How would you calculate cash conversion cycle for a single reporting period?
+  - Which timing or classification change could move this metric without changing operating performance?
