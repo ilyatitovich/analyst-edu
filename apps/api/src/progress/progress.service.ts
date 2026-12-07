@@ -31,7 +31,7 @@ export class ProgressService {
   ) {}
 
   async getMyProgress(user: AuthUser): Promise<UserProgress> {
-    const [dbUser, skills, lastFailOrRun] = await Promise.all([
+    const [dbUser, skills, lastFailOrRun, passedSubs] = await Promise.all([
       this.prisma.user.findUniqueOrThrow({ where: { id: user.id } }),
       this.prisma.skill.findMany({
         orderBy: { sortOrder: 'asc' },
@@ -49,6 +49,11 @@ export class ProgressService {
         },
         orderBy: { createdAt: 'desc' },
         include: { task: { select: { slug: true } } },
+      }),
+      this.prisma.submission.findMany({
+        where: { userId: user.id, status: 'passed' },
+        distinct: ['taskId'],
+        select: { task: { select: { slug: true } } },
       }),
     ]);
 
@@ -77,6 +82,7 @@ export class ProgressService {
       rank: dbUser.rank,
       streakDays: dbUser.streakDays,
       skills: skillProgress,
+      solvedTaskIds: passedSubs.map((row) => row.task.slug),
       continueTaskId: lastFailOrRun?.task.slug ?? null,
     };
   }

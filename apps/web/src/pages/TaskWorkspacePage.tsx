@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useCallback, useMemo, useState } from 'react';
 import { Link, useParams } from 'react-router';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import type {
@@ -8,6 +8,7 @@ import type {
 } from '@analyst-edu/shared';
 import { CheckDiff } from '../components/CheckDiff';
 import { DialectDatasetPicker } from '../components/DialectDatasetPicker';
+import { KataListSidebar } from '../components/KataListSidebar';
 import { Markdown } from '../components/Markdown';
 import { ResultsGrid } from '../components/ResultsGrid';
 import { SchemaExplorer } from '../components/SchemaExplorer';
@@ -59,6 +60,7 @@ function preferredDialect(
 function TaskWorkspace({ task }: { task: PublicTaskDetail }) {
   const queryClient = useQueryClient();
   const [leftTab, setLeftTab] = useState<LeftTab>('prompt');
+  const [listOpen, setListOpen] = useState(false);
   const [sql, setSql] = useState(
     () => `-- ${task.title}\nSELECT\n  *\nFROM\n  \nLIMIT 20;\n`,
   );
@@ -70,6 +72,7 @@ function TaskWorkspace({ task }: { task: PublicTaskDetail }) {
   const [xpAwarded, setXpAwarded] = useState(0);
   const [masteredSkill, setMasteredSkill] = useState(false);
   const [runError, setRunError] = useState<string | null>(null);
+  const closeList = useCallback(() => setListOpen(false), []);
 
   const me = useQuery({
     queryKey: ['auth', 'me'],
@@ -79,12 +82,45 @@ function TaskWorkspace({ task }: { task: PublicTaskDetail }) {
   const loggedIn = Boolean(me.data);
   const dataset = task.dataset as DatasetSlug;
 
+  const skill = useQuery({
+    queryKey: ['curriculum', 'skills', task.skillSlug],
+    queryFn: () => api.getSkill(task.skillSlug),
+  });
+
+  const progress = useQuery({
+    queryKey: ['progress', 'me'],
+    queryFn: api.progress,
+    enabled: loggedIn,
+    retry: false,
+  });
+
   const solutions = useQuery({
     queryKey: ['progress', 'solutions', task.id],
     queryFn: () => api.communitySolutions(task.id),
     enabled: loggedIn && leftTab === 'solutions',
     retry: false,
   });
+
+  const skillTasks = skill.data?.tasks ?? [];
+  const currentIndex = skillTasks.findIndex((item) => item.id === task.id);
+  const prevTask = currentIndex > 0 ? skillTasks[currentIndex - 1] : null;
+  const nextTask =
+    currentIndex >= 0 && currentIndex < skillTasks.length - 1
+      ? skillTasks[currentIndex + 1]
+      : null;
+
+  const solvedTaskIds = useMemo(() => {
+    const ids = new Set(progress.data?.solvedTaskIds ?? []);
+    if (check?.passed) {
+      ids.add(task.id);
+    }
+    return ids;
+  }, [progress.data?.solvedTaskIds, check?.passed, task.id]);
+
+  const skillSolvedCount = useMemo(
+    () => skillTasks.filter((item) => solvedTaskIds.has(item.id)).length,
+    [skillTasks, solvedTaskIds],
+  );
 
   const runMutation = useMutation({
     mutationFn: () =>
@@ -121,6 +157,7 @@ function TaskWorkspace({ task }: { task: PublicTaskDetail }) {
       void queryClient.invalidateQueries({ queryKey: ['auth', 'me'] });
       if (data.check.passed) {
         setLeftTab('solutions');
+        setListOpen(true);
       }
     },
     onError: (error) => {
@@ -140,18 +177,75 @@ function TaskWorkspace({ task }: { task: PublicTaskDetail }) {
     [],
   );
 
+  const skillHref = `/learn/${task.trackSlug}/${task.skillSlug}`;
+  const skillTitle = skill.data?.title ?? task.skillSlug;
+
   return (
     <main className="mx-auto max-w-7xl px-4 py-6 sm:px-6">
-      <p className="text-sm font-medium text-teal-700">
-        <Link
-          to={`/learn/${task.trackSlug}/${task.skillSlug}`}
-          className="hover:underline"
-        >
-          {task.skillSlug}
-        </Link>
-        <span aria-hidden="true"> / </span>
-        {task.id}
-      </p>
+      <KataListSidebar
+        open={listOpen}
+        onClose={closeList}
+        skillTitle={skillTitle}
+        skillHref={skillHref}
+        tasks={skillTasks}
+        currentTaskId={task.id}
+        solvedTaskIds={solvedTaskIds}
+      />
+
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <p className="text-sm font-medium text-teal-700">
+          <Link to={skillHref} className="hover:underline">
+            {skillTitle}
+          </Link>
+          <span aria-hidden="true"> / </span>
+          {task.id}
+        </p>
+        <div className="flex flex-wrap items-center gap-2">
+          <button
+            type="button"
+            className="rounded-md border border-slate-300 bg-white px-3 py-1.5 text-sm font-medium text-slate-700 hover:bg-slate-50"
+            onClick={() => setListOpen(true)}
+          >
+            Kata list
+            {skillTasks.length
+              ? ` · ${skillSolvedCount}/${skillTasks.length}`
+              : ''}
+          </button>
+          <Link
+            to={prevTask ? `/tasks/${prevTask.id}` : '#'}
+            aria-disabled={!prevTask}
+            className={[
+              'rounded-md border px-3 py-1.5 text-sm font-medium',
+              prevTask
+                ? 'border-slate-300 bg-white text-slate-700 hover:bg-slate-50'
+                : 'pointer-events-none border-slate-200 text-slate-400',
+            ].join(' ')}
+            onClick={(event) => {
+              if (!prevTask) event.preventDefault();
+            }}
+            title={prevTask ? prevTask.title : 'No previous kata'}
+          >
+            ← Prev
+          </Link>
+          <Link
+            to={nextTask ? `/tasks/${nextTask.id}` : '#'}
+            aria-disabled={!nextTask}
+            className={[
+              'rounded-md border px-3 py-1.5 text-sm font-medium',
+              nextTask
+                ? 'border-slate-300 bg-white text-slate-700 hover:bg-slate-50'
+                : 'pointer-events-none border-slate-200 text-slate-400',
+            ].join(' ')}
+            onClick={(event) => {
+              if (!nextTask) event.preventDefault();
+            }}
+            title={nextTask ? nextTask.title : 'No next kata'}
+          >
+            Next →
+          </Link>
+        </div>
+      </div>
+
       <div className="mt-2 flex flex-wrap items-end justify-between gap-3">
         <div>
           <h1 className="text-2xl font-semibold tracking-tight text-slate-900">
@@ -159,6 +253,9 @@ function TaskWorkspace({ task }: { task: PublicTaskDetail }) {
           </h1>
           <p className="mt-1 text-sm text-slate-500">
             Difficulty {task.difficulty}/5 · {task.dataset}
+            {currentIndex >= 0
+              ? ` · ${currentIndex + 1} of ${skillTasks.length}`
+              : ''}
           </p>
         </div>
         <DialectDatasetPicker

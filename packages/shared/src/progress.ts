@@ -28,6 +28,7 @@ export const UserProgressSchema = z.object({
   rank: z.string(),
   streakDays: z.number().int().nonnegative(),
   skills: z.array(SkillProgressSchema),
+  solvedTaskIds: z.array(z.string()).default([]),
   continueTaskId: z.string().nullable().optional(),
 });
 export type UserProgress = z.infer<typeof UserProgressSchema>;
