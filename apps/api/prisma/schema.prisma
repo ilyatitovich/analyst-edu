@@ -55,18 +55,20 @@ enum ProjectStepKind {
 }
 
 model User {
-  id           String    @id @default(cuid())
-  email        String?   @unique
-  passwordHash String?
-  githubId     String?   @unique
-  displayName  String
-  avatarUrl    String?
-  xp           Int       @default(0)
-  rank         String    @default("Novice")
-  streakDays   Int       @default(0)
-  lastActiveOn DateTime? @db.Date
-  createdAt    DateTime  @default(now())
-  updatedAt    DateTime  @updatedAt
+  id              String    @id @default(cuid())
+  email           String?   @unique
+  passwordHash    String?
+  githubId        String?   @unique
+  username        String    @unique
+  displayName     String
+  avatarUrl       String?
+  isProfilePublic Boolean   @default(true)
+  xp              Int       @default(0)
+  rank            String    @default("Novice")
+  streakDays      Int       @default(0)
+  lastActiveOn    DateTime? @db.Date
+  createdAt       DateTime  @default(now())
+  updatedAt       DateTime  @updatedAt
 
   submissions   Submission[]
   skillProgress UserSkillProgress[]

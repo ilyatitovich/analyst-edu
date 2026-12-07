@@ -85,9 +85,12 @@ function AppShellInner() {
             <ShortcutsButton />
             {user ? (
               <>
-                <span className="hidden sm:inline">
+                <Link
+                  to={`/u/${user.username}`}
+                  className="hidden sm:inline hover:underline"
+                >
                   {user.displayName} · {user.rank} · {user.streakDays}d streak
-                </span>
+                </Link>
                 <button
                   type="button"
                   className="btn-secondary btn-sm"

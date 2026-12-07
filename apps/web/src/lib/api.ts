@@ -16,6 +16,8 @@ import type {
   RunQueryRequest,
   SubmitTaskRequest,
   SubmitTaskResponse,
+  UpdateProfileRequest,
+  UserProfile,
   UserProgress,
 } from '@analyst-edu/shared';
 
@@ -311,6 +313,15 @@ export const api = {
     request<CommunitySolution[]>(
       `/progress/tasks/${encodeURIComponent(taskId)}/solutions`,
     ),
+
+  getProfile: (username: string) =>
+    request<UserProfile>(`/profiles/${encodeURIComponent(username)}`),
+  updateMyProfile: (body: UpdateProfileRequest) =>
+    request<{ username: string; isProfilePublic: boolean }>('/profiles/me', {
+      method: 'PATCH',
+      body: JSON.stringify(body),
+    }),
+
 
   startMock: (taskId: string) =>
     request<MockAttempt>(

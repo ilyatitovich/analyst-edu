@@ -16,6 +16,7 @@ export type LoginRequest = z.infer<typeof LoginRequestSchema>;
 export const PublicUserSchema = z.object({
   id: z.string().min(1),
   email: z.string().nullable(),
+  username: z.string().min(3).max(30),
   displayName: z.string(),
   avatarUrl: z.string().nullable().optional(),
   xp: z.number().int().nonnegative(),

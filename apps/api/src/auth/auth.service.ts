@@ -16,6 +16,7 @@ import { PrismaService } from '../prisma/prisma.service.js';
 import { AUTH_COOKIE_NAME } from './auth.constants.js';
 import type { AuthUser, JwtPayload } from './auth.types.js';
 import { hashPassword, verifyPassword } from './password.js';
+import { generateUniqueUsername } from './username.js';
 
 @Injectable()
 export class AuthService {
@@ -32,11 +33,18 @@ export class AuthService {
       throw new ConflictException('Email already registered');
     }
 
+    const displayName = input.displayName?.trim() || email.split('@')[0]!;
+    const username = await generateUniqueUsername(
+      this.prisma,
+      email.split('@')[0] || displayName,
+    );
+
     const user = await this.prisma.user.create({
       data: {
         email,
         passwordHash: await hashPassword(input.password),
-        displayName: input.displayName?.trim() || email.split('@')[0]!,
+        displayName,
+        username,
       },
     });
     return toAuthUser(user);
@@ -102,11 +110,20 @@ export class AuthService {
       }
     }
 
+    const displayName =
+      profile.displayName || `github-${profile.githubId}`;
+    const usernameSeed =
+      profile.email?.split('@')[0] ||
+      profile.displayName ||
+      `gh-${profile.githubId}`;
+    const username = await generateUniqueUsername(this.prisma, usernameSeed);
+
     const created = await this.prisma.user.create({
       data: {
         githubId: profile.githubId,
         email: profile.email?.toLowerCase() ?? null,
-        displayName: profile.displayName || `github-${profile.githubId}`,
+        displayName,
+        username,
         avatarUrl: profile.avatarUrl,
       },
     });
@@ -148,6 +165,7 @@ export class AuthService {
     return {
       id: user.id,
       email: user.email,
+      username: user.username,
       displayName: user.displayName,
       avatarUrl: user.avatarUrl,
       xp: user.xp,
@@ -160,6 +178,7 @@ export class AuthService {
 function toAuthUser(user: {
   id: string;
   email: string | null;
+  username: string;
   displayName: string;
   avatarUrl: string | null;
   xp: number;
@@ -169,6 +188,7 @@ function toAuthUser(user: {
   return {
     id: user.id,
     email: user.email,
+    username: user.username,
     displayName: user.displayName,
     avatarUrl: user.avatarUrl,
     xp: user.xp,

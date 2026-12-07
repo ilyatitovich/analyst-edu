@@ -14,6 +14,8 @@ import {
   NotebooksListPage,
 } from './pages/NotebookPage';
 import { PathDetailPage } from './pages/PathDetailPage';
+import { ProfilePage } from './pages/ProfilePage';
+import { ProfileSettingsPage } from './pages/ProfileSettingsPage';
 import { TaskWorkspacePage } from './pages/TaskWorkspacePage';
 import { UploadsPage } from './pages/UploadsPage';
 
@@ -49,9 +51,11 @@ const router = createBrowserRouter([
       { path: 'notebooks/:id', Component: NotebookPage },
       { path: 'paths/:slug', Component: PathDetailPage },
       { path: 'uploads', Component: UploadsPage },
+      { path: 'u/:username', Component: ProfilePage },
       // Flat multi-segment path — more reliable under Vite HMR than a
       // path-only parent without its own Outlet.
       { path: 'settings/keyboard', Component: KeyboardSettingsPage },
+      { path: 'settings/profile', Component: ProfileSettingsPage },
       { path: 'login', Component: LoginPage },
       { path: '*', Component: NotFoundPage },
     ],
