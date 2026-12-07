@@ -1,0 +1,359 @@
+import { useMemo, useState } from 'react';
+import { Link, useParams } from 'react-router';
+import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
+import type {
+  CheckResult,
+  DatasetSlug,
+  QueryResult,
+} from '@analyst-edu/shared';
+import { CheckDiff } from '../components/CheckDiff';
+import { DialectDatasetPicker } from '../components/DialectDatasetPicker';
+import { ResultsGrid } from '../components/ResultsGrid';
+import { SchemaExplorer } from '../components/SchemaExplorer';
+import { SqlEditor } from '../components/SqlEditor';
+import { ApiError, api, type PublicTaskDetail } from '../lib/api';
+import { insertAtCursor } from '../lib/sql-insert';
+
+type LeftTab = 'prompt' | 'hints' | 'solutions';
+
+export function TaskWorkspacePage() {
+  const { taskId = '' } = useParams();
+  const task = useQuery({
+    queryKey: ['curriculum', 'tasks', taskId],
+    queryFn: () => api.getTask(taskId),
+    enabled: Boolean(taskId),
+  });
+
+  if (task.isLoading) {
+    return (
+      <main className="mx-auto max-w-7xl px-4 py-10 sm:px-6">
+        <p className="text-slate-500">Loading task…</p>
+      </main>
+    );
+  }
+
+  if (task.isError || !task.data) {
+    return (
+      <main className="mx-auto max-w-7xl px-4 py-10 sm:px-6">
+        <p className="text-rose-700">
+          {task.error instanceof ApiError
+            ? task.error.message
+            : 'Task not found.'}
+        </p>
+      </main>
+    );
+  }
+
+  return <TaskWorkspace key={task.data.id} task={task.data} />;
+}
+
+function preferredDialect(
+  dialects: string[],
+): 'postgres' | 'clickhouse' {
+  if (dialects.includes('postgres')) return 'postgres';
+  if (dialects.includes('clickhouse')) return 'clickhouse';
+  return 'postgres';
+}
+
+function TaskWorkspace({ task }: { task: PublicTaskDetail }) {
+  const queryClient = useQueryClient();
+  const [leftTab, setLeftTab] = useState<LeftTab>('prompt');
+  const [sql, setSql] = useState(
+    () => `-- ${task.title}\nSELECT\n  *\nFROM\n  \nLIMIT 20;\n`,
+  );
+  const [dialect, setDialect] = useState<'postgres' | 'clickhouse'>(() =>
+    preferredDialect(task.dialects),
+  );
+  const [result, setResult] = useState<QueryResult | null>(null);
+  const [check, setCheck] = useState<CheckResult | null>(null);
+  const [xpAwarded, setXpAwarded] = useState(0);
+  const [masteredSkill, setMasteredSkill] = useState(false);
+  const [runError, setRunError] = useState<string | null>(null);
+
+  const me = useQuery({
+    queryKey: ['auth', 'me'],
+    queryFn: api.me,
+    retry: false,
+  });
+  const loggedIn = Boolean(me.data);
+  const dataset = task.dataset as DatasetSlug;
+
+  const solutions = useQuery({
+    queryKey: ['progress', 'solutions', task.id],
+    queryFn: () => api.communitySolutions(task.id),
+    enabled: loggedIn && leftTab === 'solutions',
+    retry: false,
+  });
+
+  const runMutation = useMutation({
+    mutationFn: () =>
+      api.runQuery({
+        dialect,
+        dataset,
+        sql,
+      }),
+    onSuccess: (data) => {
+      setResult(data);
+      setRunError(null);
+    },
+    onError: (error) => {
+      setRunError(error instanceof ApiError ? error.message : 'Run failed');
+    },
+  });
+
+  const submitMutation = useMutation({
+    mutationFn: () =>
+      api.submit({
+        taskId: task.id,
+        dialect,
+        sql,
+      }),
+    onSuccess: (data) => {
+      setCheck(data.check);
+      setXpAwarded(data.xpAwarded);
+      setMasteredSkill(data.masteredSkill);
+      if (data.check.visible) {
+        setResult(data.check.visible);
+      }
+      setRunError(null);
+      void queryClient.invalidateQueries({ queryKey: ['progress'] });
+      void queryClient.invalidateQueries({ queryKey: ['auth', 'me'] });
+      if (data.check.passed) {
+        setLeftTab('solutions');
+      }
+    },
+    onError: (error) => {
+      setRunError(
+        error instanceof ApiError ? error.message : 'Submit failed',
+      );
+    },
+  });
+
+  const tabs = useMemo(
+    () =>
+      [
+        { id: 'prompt' as const, label: 'Prompt' },
+        { id: 'hints' as const, label: 'Hints' },
+        { id: 'solutions' as const, label: 'Solutions' },
+      ] as const,
+    [],
+  );
+
+  return (
+    <main className="mx-auto max-w-7xl px-4 py-6 sm:px-6">
+      <p className="text-sm font-medium text-teal-700">
+        <Link
+          to={`/learn/${task.trackSlug}/${task.skillSlug}`}
+          className="hover:underline"
+        >
+          {task.skillSlug}
+        </Link>
+        <span aria-hidden="true"> / </span>
+        {task.id}
+      </p>
+      <div className="mt-2 flex flex-wrap items-end justify-between gap-3">
+        <div>
+          <h1 className="text-2xl font-semibold tracking-tight text-slate-900">
+            {task.title}
+          </h1>
+          <p className="mt-1 text-sm text-slate-500">
+            Difficulty {task.difficulty}/5 · {task.dataset}
+          </p>
+        </div>
+        <DialectDatasetPicker
+          dialect={dialect}
+          dataset={dataset}
+          dialects={task.dialects}
+          onDialectChange={setDialect}
+          onDatasetChange={() => undefined}
+          datasetLocked
+        />
+      </div>
+
+      <div className="mt-6 grid gap-4 lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]">
+        <section className="flex min-h-0 flex-col rounded-xl border border-slate-200 bg-white/90">
+          <div
+            role="tablist"
+            aria-label="Task panels"
+            className="flex flex-wrap gap-1 border-b border-slate-200 p-2"
+          >
+            {tabs.map((tab) => (
+              <button
+                key={tab.id}
+                type="button"
+                role="tab"
+                aria-selected={leftTab === tab.id}
+                className={[
+                  'rounded-md px-3 py-1.5 text-sm font-medium',
+                  leftTab === tab.id
+                    ? 'bg-teal-700 text-white'
+                    : 'text-slate-600 hover:bg-slate-100',
+                ].join(' ')}
+                onClick={() => setLeftTab(tab.id)}
+              >
+                {tab.label}
+              </button>
+            ))}
+          </div>
+          <div className="flex-1 overflow-auto p-4 text-sm text-slate-700">
+            {leftTab === 'prompt' ? (
+              <div className="space-y-4">
+                <article className="whitespace-pre-wrap leading-relaxed">
+                  {task.prompt}
+                </article>
+                {task.theoryRefs.length ? (
+                  <p className="text-xs text-slate-500">
+                    Theory: {task.theoryRefs.join(', ')}
+                  </p>
+                ) : null}
+              </div>
+            ) : null}
+            {leftTab === 'hints' ? (
+              <ul className="list-disc space-y-2 ps-5">
+                {task.hints.length === 0 ? (
+                  <li>No hints for this kata.</li>
+                ) : (
+                  task.hints.map((hint) => <li key={hint}>{hint}</li>)
+                )}
+              </ul>
+            ) : null}
+            {leftTab === 'solutions' ? (
+              <SolutionsPanel
+                loggedIn={loggedIn}
+                passed={Boolean(check?.passed)}
+                solutions={solutions.data}
+                loading={solutions.isLoading}
+                error={
+                  solutions.error instanceof ApiError
+                    ? solutions.error.message
+                    : null
+                }
+              />
+            ) : null}
+          </div>
+        </section>
+
+        <section className="flex min-h-0 flex-col gap-3">
+          <SqlEditor
+            value={sql}
+            onChange={setSql}
+            dataset={dataset}
+            path={`task-${task.id}.sql`}
+            height="260px"
+          />
+          <div className="flex flex-wrap gap-2">
+            <button
+              type="button"
+              className="rounded-md bg-slate-900 px-4 py-2 text-sm font-medium text-white hover:bg-slate-800 disabled:opacity-60"
+              disabled={runMutation.isPending || !sql.trim()}
+              onClick={() => runMutation.mutate()}
+            >
+              {runMutation.isPending ? 'Running…' : 'Run'}
+            </button>
+            <button
+              type="button"
+              className="rounded-md bg-teal-700 px-4 py-2 text-sm font-medium text-white hover:bg-teal-800 disabled:opacity-60"
+              disabled={
+                submitMutation.isPending || !sql.trim() || !loggedIn
+              }
+              onClick={() => submitMutation.mutate()}
+              title={loggedIn ? undefined : 'Log in to submit'}
+            >
+              {submitMutation.isPending ? 'Submitting…' : 'Submit'}
+            </button>
+            {!loggedIn ? (
+              <Link
+                to="/login"
+                className="self-center text-sm text-teal-700 hover:underline"
+              >
+                Log in to submit
+              </Link>
+            ) : null}
+          </div>
+          {runError ? (
+            <p className="text-sm text-rose-700" role="alert">
+              {runError}
+            </p>
+          ) : null}
+          {check ? (
+            <CheckDiff
+              check={check}
+              xpAwarded={xpAwarded}
+              masteredSkill={masteredSkill}
+            />
+          ) : null}
+          <details
+            className="rounded-xl border border-slate-200 bg-white/90 open:shadow-sm"
+            open
+          >
+            <summary className="cursor-pointer px-4 py-3 text-sm font-semibold text-slate-800">
+              Schema explorer
+            </summary>
+            <div className="border-t border-slate-200 px-4 py-3">
+              <SchemaExplorer
+                dataset={dataset}
+                dialect={dialect}
+                onInsert={(snippet) =>
+                  setSql((current) => insertAtCursor(current, snippet))
+                }
+              />
+            </div>
+          </details>
+          <div className="rounded-xl border border-slate-200 bg-white/90 p-3">
+            <p className="mb-2 text-sm font-semibold text-slate-800">Results</p>
+            <ResultsGrid result={result} />
+          </div>
+        </section>
+      </div>
+    </main>
+  );
+}
+
+function SolutionsPanel({
+  loggedIn,
+  passed,
+  solutions,
+  loading,
+  error,
+}: {
+  loggedIn: boolean;
+  passed: boolean;
+  solutions:
+    | { id: string; dialect: string; sql: string; displayName: string }[]
+    | undefined;
+  loading: boolean;
+  error: string | null;
+}) {
+  if (!loggedIn) {
+    return (
+      <p>
+        <Link to="/login" className="text-teal-700 hover:underline">
+          Log in
+        </Link>{' '}
+        and solve the kata to unlock community solutions.
+      </p>
+    );
+  }
+  if (!passed) {
+    return <p>Submit a passing solution to unlock community solutions.</p>;
+  }
+  if (loading) return <p>Loading solutions…</p>;
+  if (error) return <p className="text-rose-700">{error}</p>;
+  if (!solutions?.length) {
+    return <p>No community solutions yet — yours may be the first.</p>;
+  }
+  return (
+    <ul className="space-y-4">
+      {solutions.map((solution) => (
+        <li key={solution.id}>
+          <p className="text-xs text-slate-500">
+            {solution.displayName} · {solution.dialect}
+          </p>
+          <pre className="mt-1 overflow-auto rounded-md bg-slate-900 p-3 font-mono text-xs text-slate-100">
+            {solution.sql}
+          </pre>
+        </li>
+      ))}
+    </ul>
+  );
+}

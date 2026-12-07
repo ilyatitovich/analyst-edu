@@ -23,3 +23,59 @@ body {
     radial-gradient(circle at top left, rgba(13, 148, 136, 0.12), transparent 40%),
     linear-gradient(180deg, #f8fafc 0%, #e2e8f0 100%);
 }
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.results-table-wrapper {
+  container-type: inline-size;
+  max-inline-size: 100%;
+}
+
+.results-table {
+  border-collapse: separate;
+  border-spacing: 0;
+}
+
+@container (width < 560px) {
+  .results-table,
+  .results-table thead,
+  .results-table tbody,
+  .results-table tr,
+  .results-table th,
+  .results-table td {
+    display: block;
+  }
+
+  .results-table thead {
+    display: none;
+  }
+
+  .results-table tr {
+    margin-block-end: 1rem;
+    border: 1px solid #e2e8f0;
+    border-radius: 0.5rem;
+    overflow: hidden;
+  }
+
+  .results-table td {
+    border-bottom: 1px solid #f1f5f9;
+    white-space: normal;
+  }
+
+  .results-table td::before {
+    content: attr(data-label) ': ';
+    font-weight: 600;
+    font-family: var(--font-body);
+    color: #64748b;
+  }
+}

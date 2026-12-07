@@ -11,6 +11,7 @@ import { AuthModule } from './auth/auth.module.js';
 import { CheckerModule } from './checker/checker.module.js';
 import { ContentSyncModule } from './content/content-sync.module.js';
 import { CurriculumModule } from './curriculum/curriculum.module.js';
+import { DatasetsModule } from './datasets/datasets.module.js';
 import { ExecutionModule } from './execution/execution.module.js';
 import { PrismaModule } from './prisma/prisma.module.js';
 import { ProgressModule } from './progress/progress.module.js';
@@ -44,6 +45,7 @@ const cwdEnv = join(process.cwd(), '.env');
     CurriculumModule,
     ProgressModule,
     ContentSyncModule,
+    DatasetsModule,
     ExecutionModule,
     CheckerModule,
   ],

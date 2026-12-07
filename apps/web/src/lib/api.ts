@@ -1,0 +1,198 @@
+import type {
+  CommunitySolution,
+  PublicUser,
+  QueryResult,
+  RunQueryRequest,
+  SubmitTaskRequest,
+  SubmitTaskResponse,
+  UserProgress,
+} from '@analyst-edu/shared';
+
+const API_BASE = '/api';
+
+export class ApiError extends Error {
+  status: number;
+  body?: unknown;
+
+  constructor(message: string, status: number, body?: unknown) {
+    super(message);
+    this.name = 'ApiError';
+    this.status = status;
+    this.body = body;
+  }
+}
+
+async function request<T>(path: string, init?: RequestInit): Promise<T> {
+  const response = await fetch(`${API_BASE}${path}`, {
+    credentials: 'include',
+    headers: {
+      Accept: 'application/json',
+      ...(init?.body ? { 'Content-Type': 'application/json' } : {}),
+      ...init?.headers,
+    },
+    ...init,
+  });
+
+  if (!response.ok) {
+    let body: unknown;
+    try {
+      body = await response.json();
+    } catch {
+      body = undefined;
+    }
+    const message =
+      typeof body === 'object' &&
+      body !== null &&
+      'message' in body &&
+      (typeof (body as { message: unknown }).message === 'string' ||
+        Array.isArray((body as { message: unknown }).message))
+        ? Array.isArray((body as { message: unknown[] }).message)
+          ? (body as { message: string[] }).message.join(', ')
+          : String((body as { message: string }).message)
+        : `Request failed (${response.status})`;
+    throw new ApiError(message, response.status, body);
+  }
+
+  if (response.status === 204) {
+    return undefined as T;
+  }
+
+  return (await response.json()) as T;
+}
+
+export interface TrackSummary {
+  slug: string;
+  title: string;
+  description: string;
+  unlocked: boolean;
+  skillCount: number;
+  sortOrder: number;
+}
+
+export interface SkillNode {
+  slug: string;
+  title: string;
+  description: string;
+  sortOrder: number;
+  masteryKataCount: number;
+  hardDifficultyMin: number;
+  prerequisites: string[];
+  taskCount: number;
+}
+
+export interface TrackDetail {
+  slug: string;
+  title: string;
+  description: string;
+  unlocked: boolean;
+  skills: SkillNode[];
+}
+
+export interface TaskSummary {
+  id: string;
+  title: string;
+  kind: string;
+  difficulty: number;
+  dataset: string;
+  dialects: string[];
+}
+
+export interface SkillDetail extends SkillNode {
+  theoryMd: string;
+  trackSlug: string;
+  tasks: TaskSummary[];
+}
+
+export interface PublicTaskDetail {
+  id: string;
+  title: string;
+  kind: string;
+  difficulty: number;
+  dataset: string;
+  dialects: string[];
+  prompt: string;
+  hints: string[];
+  theoryRefs: string[];
+  skillSlug: string;
+  trackSlug: string;
+  check: {
+    mode: string;
+    order_sensitive: boolean;
+    float_epsilon: number;
+    hidden_variants: string[];
+  };
+}
+
+export interface DatasetSummary {
+  slug: string;
+  title: string;
+  description: string;
+  domain: string;
+  variants: { slug: string; title: string }[];
+}
+
+export interface SchemaColumn {
+  name: string;
+  type: string;
+}
+
+export interface SchemaTable {
+  name: string;
+  columns: SchemaColumn[];
+}
+
+export interface DatasetSchema {
+  slug: string;
+  title: string;
+  description: string;
+  tables: SchemaTable[];
+}
+
+export const api = {
+  listTracks: () => request<TrackSummary[]>('/curriculum/tracks'),
+  getTrack: (slug: string) =>
+    request<TrackDetail>(`/curriculum/tracks/${encodeURIComponent(slug)}`),
+  getSkill: (slug: string) =>
+    request<SkillDetail>(`/curriculum/skills/${encodeURIComponent(slug)}`),
+  getTask: (id: string) =>
+    request<PublicTaskDetail>(`/curriculum/tasks/${encodeURIComponent(id)}`),
+
+  listDatasets: () => request<DatasetSummary[]>('/datasets'),
+  getDatasetSchema: (slug: string) =>
+    request<DatasetSchema>(`/datasets/${encodeURIComponent(slug)}/schema`),
+  sampleTable: (slug: string, table: string, dialect: string) =>
+    request<QueryResult>(
+      `/datasets/${encodeURIComponent(slug)}/tables/${encodeURIComponent(table)}/sample?dialect=${encodeURIComponent(dialect)}`,
+    ),
+
+  runQuery: (body: RunQueryRequest) =>
+    request<QueryResult>('/execution/run', {
+      method: 'POST',
+      body: JSON.stringify(body),
+    }),
+
+  me: () => request<PublicUser>('/auth/me'),
+  login: (email: string, password: string) =>
+    request<PublicUser>('/auth/login', {
+      method: 'POST',
+      body: JSON.stringify({ email, password }),
+    }),
+  register: (email: string, password: string, displayName?: string) =>
+    request<PublicUser>('/auth/register', {
+      method: 'POST',
+      body: JSON.stringify({ email, password, displayName }),
+    }),
+  logout: () =>
+    request<{ ok: true }>('/auth/logout', { method: 'POST' }),
+
+  progress: () => request<UserProgress>('/progress/me'),
+  submit: (body: SubmitTaskRequest) =>
+    request<SubmitTaskResponse>('/progress/submissions', {
+      method: 'POST',
+      body: JSON.stringify(body),
+    }),
+  communitySolutions: (taskId: string) =>
+    request<CommunitySolution[]>(
+      `/progress/tasks/${encodeURIComponent(taskId)}/solutions`,
+    ),
+};

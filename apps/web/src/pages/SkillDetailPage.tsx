@@ -1,0 +1,89 @@
+import { Link, useParams } from 'react-router';
+import { useQuery } from '@tanstack/react-query';
+import { ApiError, api } from '../lib/api';
+
+export function SkillDetailPage() {
+  const { trackSlug = 'sql', skillSlug = '' } = useParams();
+  const skill = useQuery({
+    queryKey: ['curriculum', 'skills', skillSlug],
+    queryFn: () => api.getSkill(skillSlug),
+    enabled: Boolean(skillSlug),
+  });
+
+  if (skill.isLoading) {
+    return (
+      <main className="mx-auto max-w-4xl px-4 py-10 sm:px-6">
+        <p className="text-slate-500">Loading skill…</p>
+      </main>
+    );
+  }
+
+  if (skill.isError || !skill.data) {
+    return (
+      <main className="mx-auto max-w-4xl px-4 py-10 sm:px-6">
+        <p className="text-rose-700">
+          {skill.error instanceof ApiError
+            ? skill.error.message
+            : 'Skill not found.'}
+        </p>
+      </main>
+    );
+  }
+
+  return (
+    <main className="mx-auto max-w-4xl px-4 py-10 sm:px-6">
+      <p className="text-sm font-medium text-teal-700">
+        <Link to="/" className="hover:underline">
+          Dashboard
+        </Link>
+        <span aria-hidden="true"> / </span>
+        <Link to={`/learn/${trackSlug}`} className="hover:underline">
+          {trackSlug}
+        </Link>
+        <span aria-hidden="true"> / </span>
+        {skill.data.title}
+      </p>
+      <h1 className="mt-2 text-3xl font-semibold tracking-tight text-slate-900">
+        {skill.data.title}
+      </h1>
+      <p className="mt-2 text-slate-600">{skill.data.description}</p>
+
+      <section className="mt-8">
+        <h2 className="text-lg font-semibold text-slate-900">Theory</h2>
+        <article className="prose-lite mt-3 whitespace-pre-wrap rounded-xl border border-slate-200 bg-white/90 p-5 text-sm leading-relaxed text-slate-700">
+          {skill.data.theoryMd || 'Theory notes will appear here.'}
+        </article>
+      </section>
+
+      <section className="mt-8">
+        <h2 className="text-lg font-semibold text-slate-900">Katas</h2>
+        <ul className="mt-3 divide-y divide-slate-200 rounded-xl border border-slate-200 bg-white">
+          {skill.data.tasks.length === 0 ? (
+            <li className="px-4 py-6 text-sm text-slate-500">
+              No katas synced yet for this skill.
+            </li>
+          ) : (
+            skill.data.tasks.map((task) => (
+              <li key={task.id}>
+                <Link
+                  to={`/tasks/${task.id}`}
+                  className="flex flex-wrap items-center justify-between gap-3 px-4 py-3 hover:bg-teal-50/50"
+                >
+                  <div>
+                    <p className="font-medium text-slate-900">{task.title}</p>
+                    <p className="text-xs text-slate-500">
+                      {task.id} · {task.dataset} · {task.dialects.join(', ')}
+                    </p>
+                  </div>
+                  <span className="rounded bg-slate-100 px-2 py-0.5 text-xs font-medium text-slate-700">
+                    Rank {task.difficulty}/5
+                  </span>
+                </Link>
+              </li>
+            ))
+          )}
+        </ul>
+      </section>
+    </main>
+  );
+}
