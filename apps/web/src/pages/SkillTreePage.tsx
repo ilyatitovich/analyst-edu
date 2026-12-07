@@ -1,11 +1,15 @@
 import { useMemo, useState } from 'react';
-import { Link, useParams } from 'react-router';
+import { Link, useNavigate, useParams } from 'react-router';
 import { useQuery } from '@tanstack/react-query';
 import { ProgressRing } from '../components/ProgressRing';
+import { useRovingFocus } from '../hooks/useRovingFocus';
+import { usePageScopes } from '../keyboard';
 import { ApiError, api, type SkillNode } from '../lib/api';
 
 export function SkillTreePage() {
+  usePageScopes(['list']);
   const { trackSlug = 'sql' } = useParams();
+  const navigate = useNavigate();
   const [lockWarning, setLockWarning] = useState<string | null>(null);
 
   const track = useQuery({
@@ -30,6 +34,26 @@ export function SkillTreePage() {
     );
     return map;
   }, [progress.data]);
+
+  const skills = track.data?.skills ?? [];
+
+  const roving = useRovingFocus({
+    count: skills.length,
+    onActivate: (index) => {
+      const skill = skills[index];
+      if (!skill || !track.data) return;
+      const skillProgress = progressBySlug.get(skill.slug);
+      const locked =
+        skillProgress?.locked ??
+        (skill.prerequisites.length > 0 && index > 0);
+      if (locked && !skillProgress?.mastered) {
+        setLockWarning(
+          `${skill.title} is locked until you master: ${skill.prerequisites.join(', ') || 'prior skills'}.`,
+        );
+      }
+      void navigate(`/learn/${track.data.slug}/${skill.slug}`);
+    },
+  });
 
   if (track.isLoading) {
     return (
@@ -82,7 +106,7 @@ export function SkillTreePage() {
         </div>
       ) : null}
 
-      <ol className="mt-8 space-y-3">
+      <ol className="mt-8 space-y-3" aria-label="Skill tree">
         {track.data.skills.map((skill, index) => (
           <SkillTreeNode
             key={skill.slug}
@@ -95,6 +119,7 @@ export function SkillTreePage() {
               )
             }
             trackSlug={track.data.slug}
+            itemProps={roving.getItemProps(index)}
           />
         ))}
       </ol>
@@ -108,6 +133,7 @@ function SkillTreeNode({
   progress,
   onLockedOpen,
   trackSlug,
+  itemProps,
 }: {
   skill: SkillNode;
   index: number;
@@ -121,6 +147,9 @@ function SkillTreeNode({
     | undefined;
   onLockedOpen: () => void;
   trackSlug: string;
+  itemProps: ReturnType<
+    ReturnType<typeof useRovingFocus>['getItemProps']
+  >;
 }) {
   const locked =
     progress?.locked ?? (skill.prerequisites.length > 0 && index > 0);
@@ -159,7 +188,14 @@ function SkillTreeNode({
         <div className="min-w-0 flex-1">
           <div className="flex flex-wrap items-center gap-2">
             <h2 className="text-lg font-semibold text-slate-900">
-              {skill.title}
+              <Link
+                {...itemProps}
+                to={to}
+                className="outline-none hover:text-teal-800"
+                onClick={locked && !mastered ? onLockedOpen : undefined}
+              >
+                {skill.title}
+              </Link>
             </h2>
             {locked && !mastered ? (
               <span className="rounded bg-amber-100 px-2 py-0.5 text-xs font-medium text-amber-800">
@@ -186,6 +222,7 @@ function SkillTreeNode({
         {locked && !mastered ? (
           <Link
             to={to}
+            tabIndex={-1}
             className="rounded-md border border-amber-300 px-3 py-1.5 text-sm font-medium text-amber-900 hover:bg-amber-50"
             onClick={onLockedOpen}
           >
@@ -194,6 +231,7 @@ function SkillTreeNode({
         ) : (
           <Link
             to={to}
+            tabIndex={-1}
             className="rounded-md bg-teal-700 px-3 py-1.5 text-sm font-medium text-white hover:bg-teal-800"
           >
             Open

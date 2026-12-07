@@ -1,5 +1,6 @@
-import { useState } from 'react';
+import { useMemo, useState } from 'react';
 import { useQuery } from '@tanstack/react-query';
+import { useRovingFocus } from '../hooks/useRovingFocus';
 import { api, type DatasetSchema } from '../lib/api';
 import { ResultsGrid } from './ResultsGrid';
 
@@ -65,6 +66,10 @@ export function SchemaExplorer({
   );
 }
 
+type FlatRow =
+  | { kind: 'table'; name: string; columnCount: number }
+  | { kind: 'column'; table: string; name: string; type: string };
+
 function SchemaTableList({
   schema,
   openTable,
@@ -76,56 +81,123 @@ function SchemaTableList({
   onToggle: (name: string) => void;
   onInsert?: (snippet: string) => void;
 }) {
+  const rows = useMemo(() => {
+    const list: FlatRow[] = [];
+    for (const table of schema.tables) {
+      list.push({
+        kind: 'table',
+        name: table.name,
+        columnCount: table.columns.length,
+      });
+      if (openTable === table.name) {
+        for (const col of table.columns) {
+          list.push({
+            kind: 'column',
+            table: table.name,
+            name: col.name,
+            type: col.type,
+          });
+        }
+      }
+    }
+    return list;
+  }, [schema.tables, openTable]);
+
+  const roving = useRovingFocus({
+    count: rows.length,
+    vimKeys: true,
+    onActivate: (index) => {
+      const row = rows[index];
+      if (!row) return;
+      if (row.kind === 'table') {
+        onToggle(row.name);
+      } else {
+        onInsert?.(row.name);
+      }
+    },
+    onExpand: (index) => {
+      const row = rows[index];
+      if (row?.kind === 'table' && openTable !== row.name) {
+        onToggle(row.name);
+      }
+    },
+    onCollapse: (index) => {
+      const row = rows[index];
+      if (row?.kind === 'table' && openTable === row.name) {
+        onToggle(row.name);
+      }
+      if (row?.kind === 'column' && openTable === row.table) {
+        onToggle(row.table);
+      }
+    },
+  });
+
   return (
-    <ul className="divide-y divide-slate-200 rounded-lg border border-slate-200 bg-white">
-      {schema.tables.map((table) => {
-        const open = openTable === table.name;
-        return (
-          <li key={table.name}>
-            <div className="flex items-center gap-2 px-3 py-2">
-              <button
-                type="button"
-                className="flex flex-1 items-center gap-2 text-left text-sm font-medium text-slate-800"
-                aria-expanded={open}
-                onClick={() => onToggle(table.name)}
-              >
-                <span aria-hidden="true" className="text-slate-400">
-                  {open ? '▾' : '▸'}
-                </span>
-                {table.name}
-                <span className="font-normal text-slate-400">
-                  {table.columns.length} cols
-                </span>
-              </button>
-              {onInsert ? (
+    <ul
+      className="divide-y divide-slate-200 rounded-lg border border-slate-200 bg-white"
+      role="tree"
+      aria-label="Dataset schema"
+      onKeyDown={(event) => {
+        if (event.key === 'i' || event.key === 'I') {
+          const row = rows[roving.activeIndex];
+          if (!row || !onInsert) return;
+          event.preventDefault();
+          onInsert(row.kind === 'table' ? row.name : row.name);
+        }
+      }}
+    >
+      {rows.map((row, index) => {
+        const props = roving.getItemProps(index);
+        if (row.kind === 'table') {
+          const open = openTable === row.name;
+          return (
+            <li key={`t:${row.name}`} role="treeitem" aria-expanded={open}>
+              <div className="flex items-center gap-2 px-3 py-2">
                 <button
                   type="button"
-                  className="text-xs font-medium text-teal-700 hover:underline"
-                  onClick={() => onInsert(table.name)}
+                  {...props}
+                  className="flex flex-1 items-center gap-2 text-left text-sm font-medium text-slate-800 outline-none"
+                  onClick={() => onToggle(row.name)}
                 >
-                  Insert
+                  <span aria-hidden="true" className="text-slate-400">
+                    {open ? '▾' : '▸'}
+                  </span>
+                  {row.name}
+                  <span className="font-normal text-slate-400">
+                    {row.columnCount} cols
+                  </span>
                 </button>
-              ) : null}
-            </div>
-            {open ? (
-              <ul className="border-t border-slate-100 bg-slate-50/80 px-3 py-2">
-                {table.columns.map((col) => (
-                  <li
-                    key={col.name}
-                    className="flex items-center justify-between gap-2 py-0.5 font-mono text-xs text-slate-700"
+                {onInsert ? (
+                  <button
+                    type="button"
+                    className="text-xs font-medium text-teal-700 hover:underline"
+                    onClick={() => onInsert(row.name)}
+                    tabIndex={-1}
                   >
-                    <button
-                      type="button"
-                      className="hover:text-teal-800"
-                      onClick={() => onInsert?.(col.name)}
-                    >
-                      {col.name}
-                    </button>
-                    <span className="text-slate-400">{col.type}</span>
-                  </li>
-                ))}
-              </ul>
-            ) : null}
+                    Insert
+                  </button>
+                ) : null}
+              </div>
+            </li>
+          );
+        }
+        return (
+          <li
+            key={`c:${row.table}.${row.name}`}
+            role="treeitem"
+            className="border-t border-slate-100 bg-slate-50/80"
+          >
+            <div className="flex items-center justify-between gap-2 px-3 py-0.5 ps-8 font-mono text-xs text-slate-700">
+              <button
+                type="button"
+                {...props}
+                className="hover:text-teal-800 outline-none"
+                onClick={() => onInsert?.(row.name)}
+              >
+                {row.name}
+              </button>
+              <span className="text-slate-400">{row.type}</span>
+            </div>
           </li>
         );
       })}

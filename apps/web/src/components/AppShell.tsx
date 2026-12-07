@@ -1,6 +1,10 @@
 import { Link, NavLink, Outlet } from 'react-router';
 import { useQuery } from '@tanstack/react-query';
 import { ApiError, api } from '../lib/api';
+import { KeyboardProvider } from '../keyboard';
+import { useRouteFocus } from '../hooks/useRouteFocus';
+import { ShortcutHelpDialog } from './ShortcutHelpDialog';
+import { CommandPalette } from './CommandPalette';
 
 const navClass = ({ isActive }: { isActive: boolean }) =>
   [
@@ -10,21 +14,35 @@ const navClass = ({ isActive }: { isActive: boolean }) =>
       : 'text-slate-700 hover:bg-teal-50 hover:text-teal-900',
   ].join(' ');
 
-export function AppShell() {
+function AppShellInner() {
+  useRouteFocus();
   const me = useQuery({
     queryKey: ['auth', 'me'],
     queryFn: api.me,
     retry: false,
   });
-  const user = me.isError && me.error instanceof ApiError && me.error.status === 401
-    ? null
-    : me.data;
+  const user =
+    me.isError && me.error instanceof ApiError && me.error.status === 401
+      ? null
+      : me.data;
 
   return (
     <div className="min-h-svh">
+      <a href="#main-content" className="skip-link">
+        Skip to main content
+      </a>
+      <div
+        id="route-announcer"
+        className="sr-only"
+        aria-live="polite"
+        aria-atomic="true"
+      />
       <header className="border-b border-slate-200/80 bg-white/80 backdrop-blur">
         <div className="mx-auto flex max-w-7xl flex-wrap items-center gap-4 px-4 py-3 sm:px-6">
-          <Link to="/" className="text-lg font-semibold tracking-tight text-slate-900">
+          <Link
+            to="/"
+            className="text-lg font-semibold tracking-tight text-slate-900"
+          >
             Analyst Edu
           </Link>
           <nav className="flex flex-wrap items-center gap-1" aria-label="Primary">
@@ -42,6 +60,13 @@ export function AppShell() {
             </NavLink>
           </nav>
           <div className="ms-auto flex items-center gap-3 text-sm text-slate-600">
+            <Link
+              to="/settings/keyboard"
+              className="rounded-md border border-slate-300 px-3 py-1.5 hover:bg-slate-50"
+              title="Keyboard shortcuts"
+            >
+              Shortcuts
+            </Link>
             {user ? (
               <>
                 <span>
@@ -70,7 +95,19 @@ export function AppShell() {
           </div>
         </div>
       </header>
-      <Outlet />
+      <div id="main-content" tabIndex={-1} className="outline-none">
+        <Outlet />
+      </div>
+      <ShortcutHelpDialog />
+      <CommandPalette />
     </div>
+  );
+}
+
+export function AppShell() {
+  return (
+    <KeyboardProvider>
+      <AppShellInner />
+    </KeyboardProvider>
   );
 }

@@ -1,4 +1,4 @@
-import { Controller, Get, Param } from '@nestjs/common';
+import { Controller, Get, Param, Query } from '@nestjs/common';
 import { CurriculumService } from './curriculum.service.js';
 
 @Controller('curriculum')
@@ -18,6 +18,11 @@ export class CurriculumController {
   @Get('skills/:slug')
   getSkill(@Param('slug') slug: string) {
     return this.curriculum.getSkill(slug);
+  }
+
+  @Get('tasks')
+  listTasks(@Query('track') track?: string) {
+    return this.curriculum.listTasks(track);
   }
 
   @Get('tasks/:id')

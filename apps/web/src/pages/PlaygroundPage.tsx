@@ -1,13 +1,15 @@
-import { useMemo, useState } from 'react';
+import { useMemo, useRef, useState } from 'react';
 import { Link, useSearchParams } from 'react-router';
 import { useMutation, useQuery } from '@tanstack/react-query';
 import type { DatasetSlug, QueryResult } from '@analyst-edu/shared';
 import { DialectDatasetPicker } from '../components/DialectDatasetPicker';
+import { Kbd } from '../components/Kbd';
+import { useAriaKeyshortcuts } from '../hooks/useAriaKeyshortcuts';
 import { ResultsGrid } from '../components/ResultsGrid';
 import { SchemaExplorer } from '../components/SchemaExplorer';
-import { SqlEditor } from '../components/SqlEditor';
+import { SqlEditor, type SqlEditorHandle } from '../components/SqlEditor';
+import { useCommand, usePageScopes } from '../keyboard';
 import { ApiError, api } from '../lib/api';
-import { insertAtCursor } from '../lib/sql-insert';
 
 const DEFAULT_SQL = `-- Playground: explore any edu dataset
 SELECT *
@@ -57,7 +59,6 @@ export function PlaygroundPage() {
     enabled: Boolean(metricSlug),
   });
 
-  // Remount the editor when the inbound metric/SQL seed changes.
   const seedKey = [
     metricSlug ?? '',
     sqlParam ?? '',
@@ -109,12 +110,15 @@ function PlaygroundEditor({
   metricTitle?: string;
   metricSqlByDialect?: Record<string, string>;
 }) {
+  usePageScopes(['playground', 'list']);
+  const editorRef = useRef<SqlEditorHandle>(null);
   const [params, setParams] = useSearchParams();
   const dialect = asDialect(params.get('dialect') ?? initialDialect);
   const dataset = asDataset(params.get('dataset') ?? initialDataset);
   const [sql, setSql] = useState(initialSql);
   const [result, setResult] = useState<QueryResult | null>(null);
   const [error, setError] = useState<string | null>(null);
+  const runKeys = useAriaKeyshortcuts('playground.run');
 
   const visibleDatasets = useMemo(
     () =>
@@ -136,6 +140,12 @@ function PlaygroundEditor({
       setError(err instanceof ApiError ? err.message : 'Run failed');
     },
   });
+
+  const canRun = !runMutation.isPending && Boolean(sql.trim());
+  useCommand('playground.run', () => {
+    if (canRun) runMutation.mutate();
+  });
+  useCommand('playground.focusEditor', () => editorRef.current?.focus());
 
   return (
     <main className="mx-auto max-w-7xl px-4 py-6 sm:px-6">
@@ -188,17 +198,23 @@ function PlaygroundEditor({
         />
         <button
           type="button"
-          className="rounded-md bg-slate-900 px-4 py-2 text-sm font-medium text-white hover:bg-slate-800 disabled:opacity-60"
-          disabled={runMutation.isPending || !sql.trim()}
+          className="inline-flex items-center gap-2 rounded-md bg-slate-900 px-4 py-2 text-sm font-medium text-white hover:bg-slate-800 disabled:opacity-60"
+          disabled={!canRun}
           onClick={() => runMutation.mutate()}
+          aria-keyshortcuts={runKeys}
         >
           {runMutation.isPending ? 'Running…' : 'Run'}
+          <Kbd
+            commandId="playground.run"
+            className="border-slate-600 bg-slate-800 text-slate-200"
+          />
         </button>
       </div>
 
       <div className="mt-4 grid gap-4 lg:grid-cols-[minmax(0,3fr)_minmax(16rem,1fr)]">
         <div className="flex flex-col gap-3">
           <SqlEditor
+            ref={editorRef}
             value={sql}
             onChange={setSql}
             dataset={dataset.replace(/_v2$/, '')}
@@ -222,9 +238,7 @@ function PlaygroundEditor({
           <SchemaExplorer
             dataset={dataset.replace(/_v2$/, '')}
             dialect={dialect}
-            onInsert={(snippet) =>
-              setSql((current) => insertAtCursor(current, snippet))
-            }
+            onInsert={(snippet) => editorRef.current?.insertAtCursor(snippet)}
           />
         </aside>
       </div>

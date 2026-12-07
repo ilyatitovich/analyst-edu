@@ -1,5 +1,5 @@
-import { useCallback, useMemo, useState } from 'react';
-import { Link, useParams } from 'react-router';
+import { useCallback, useMemo, useRef, useState } from 'react';
+import { Link, useNavigate, useParams } from 'react-router';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import type {
   CheckResult,
@@ -10,17 +10,23 @@ import { CheckDiff } from '../components/CheckDiff';
 import { DialectDatasetPicker } from '../components/DialectDatasetPicker';
 import { KataListSidebar } from '../components/KataListSidebar';
 import { KataStatusBadge } from '../components/KataStatusBadge';
+import { Kbd } from '../components/Kbd';
+import { useAriaKeyshortcuts } from '../hooks/useAriaKeyshortcuts';
 import { Markdown } from '../components/Markdown';
 import { ResultsGrid } from '../components/ResultsGrid';
 import { SchemaExplorer } from '../components/SchemaExplorer';
-import { SqlEditor } from '../components/SqlEditor';
+import { SqlEditor, type SqlEditorHandle } from '../components/SqlEditor';
+import { Tabs } from '../components/Tabs';
 import { ChevronLeftIcon, ChevronRightIcon } from '../components/icons';
+import {
+  useCommand,
+  usePageScopes,
+} from '../keyboard';
 import { ApiError, api, type PublicTaskDetail } from '../lib/api';
 import {
   kataStatusMap,
   resolveKataStatus,
 } from '../lib/kata-status';
-import { insertAtCursor } from '../lib/sql-insert';
 
 type LeftTab = 'prompt' | 'hints' | 'schema' | 'solutions';
 
@@ -64,7 +70,11 @@ function preferredDialect(
 }
 
 function TaskWorkspace({ task }: { task: PublicTaskDetail }) {
+  usePageScopes(['workspace', 'list']);
+  const navigate = useNavigate();
   const queryClient = useQueryClient();
+  const editorRef = useRef<SqlEditorHandle>(null);
+  const runButtonRef = useRef<HTMLButtonElement>(null);
   const [leftTab, setLeftTab] = useState<LeftTab>('prompt');
   const [listOpen, setListOpen] = useState(false);
   const [sql, setSql] = useState(
@@ -181,6 +191,46 @@ function TaskWorkspace({ task }: { task: PublicTaskDetail }) {
     },
   });
 
+  const canRun = !runMutation.isPending && Boolean(sql.trim());
+  const canSubmit =
+    !submitMutation.isPending && Boolean(sql.trim()) && loggedIn;
+
+  useCommand('workspace.run', () => {
+    if (canRun) runMutation.mutate();
+  });
+  useCommand(
+    'workspace.submit',
+    () => {
+      if (canSubmit) submitMutation.mutate();
+    },
+    { enabled: loggedIn },
+  );
+  useCommand(
+    'workspace.prev',
+    () => {
+      if (prevTask) void navigate(`/tasks/${prevTask.id}`);
+    },
+    { enabled: Boolean(prevTask) },
+  );
+  useCommand(
+    'workspace.next',
+    () => {
+      if (nextTask) void navigate(`/tasks/${nextTask.id}`);
+    },
+    { enabled: Boolean(nextTask) },
+  );
+  useCommand('workspace.list', () => setListOpen(true));
+  useCommand('workspace.tab.prompt', () => setLeftTab('prompt'));
+  useCommand('workspace.tab.hints', () => setLeftTab('hints'));
+  useCommand('workspace.tab.schema', () => setLeftTab('schema'));
+  useCommand('workspace.tab.solutions', () => setLeftTab('solutions'));
+  useCommand('workspace.focusEditor', () => editorRef.current?.focus());
+  useCommand('workspace.exitEditor', () => runButtonRef.current?.focus());
+
+  const runKeys = useAriaKeyshortcuts('workspace.run');
+  const submitKeys = useAriaKeyshortcuts('workspace.submit');
+  const listKeys = useAriaKeyshortcuts('workspace.list');
+
   const tabs = useMemo(
     () =>
       [
@@ -220,11 +270,13 @@ function TaskWorkspace({ task }: { task: PublicTaskDetail }) {
             type="button"
             className="rounded-md border border-slate-300 bg-white px-3 py-1.5 text-sm font-medium text-slate-700 hover:bg-slate-50"
             onClick={() => setListOpen(true)}
+            aria-keyshortcuts={listKeys}
           >
             Kata list
             {skillTasks.length
               ? ` · ${skillSolvedCount}/${skillTasks.length}`
-              : ''}
+              : ''}{' '}
+            <Kbd commandId="workspace.list" className="ms-1" />
           </button>
           <Link
             to={prevTask ? `/tasks/${prevTask.id}` : '#'}
@@ -242,6 +294,7 @@ function TaskWorkspace({ task }: { task: PublicTaskDetail }) {
           >
             <ChevronLeftIcon className="h-4 w-4" />
             Prev
+            <Kbd commandId="workspace.prev" />
           </Link>
           <Link
             to={nextTask ? `/tasks/${nextTask.id}` : '#'}
@@ -258,6 +311,7 @@ function TaskWorkspace({ task }: { task: PublicTaskDetail }) {
             title={nextTask ? nextTask.title : 'No next kata'}
           >
             Next
+            <Kbd commandId="workspace.next" />
             <ChevronRightIcon className="h-4 w-4" />
           </Link>
         </div>
@@ -290,76 +344,65 @@ function TaskWorkspace({ task }: { task: PublicTaskDetail }) {
 
       <div className="mt-6 grid gap-4 lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]">
         <section className="flex min-h-0 flex-col rounded-xl border border-slate-200 bg-white/90">
-          <div
-            role="tablist"
+          <Tabs<LeftTab>
             aria-label="Task panels"
-            className="flex flex-wrap gap-1 border-b border-slate-200 p-2"
+            items={[...tabs]}
+            value={leftTab}
+            onChange={setLeftTab}
+            className="flex min-h-0 flex-1 flex-col"
+            panelClassName="flex-1 overflow-auto p-4 text-sm text-slate-700 outline-none"
           >
-            {tabs.map((tab) => (
-              <button
-                key={tab.id}
-                type="button"
-                role="tab"
-                aria-selected={leftTab === tab.id}
-                className={[
-                  'rounded-md px-3 py-1.5 text-sm font-medium',
-                  leftTab === tab.id
-                    ? 'bg-teal-700 text-white'
-                    : 'text-slate-600 hover:bg-slate-100',
-                ].join(' ')}
-                onClick={() => setLeftTab(tab.id)}
-              >
-                {tab.label}
-              </button>
-            ))}
-          </div>
-          <div className="flex-1 overflow-auto p-4 text-sm text-slate-700">
-            {leftTab === 'prompt' ? (
-              <div className="space-y-4">
-                <Markdown>{task.prompt}</Markdown>
-                {task.theoryRefs.length ? (
-                  <p className="text-xs text-slate-500">
-                    Theory: {task.theoryRefs.join(', ')}
-                  </p>
+            {(tab) => (
+              <>
+                {tab === 'prompt' ? (
+                  <div className="space-y-4">
+                    <Markdown>{task.prompt}</Markdown>
+                    {task.theoryRefs.length ? (
+                      <p className="text-xs text-slate-500">
+                        Theory: {task.theoryRefs.join(', ')}
+                      </p>
+                    ) : null}
+                  </div>
                 ) : null}
-              </div>
-            ) : null}
-            {leftTab === 'hints' ? (
-              <ul className="list-disc space-y-2 ps-5">
-                {task.hints.length === 0 ? (
-                  <li>No hints for this kata.</li>
-                ) : (
-                  task.hints.map((hint) => <li key={hint}>{hint}</li>)
-                )}
-              </ul>
-            ) : null}
-            {leftTab === 'schema' ? (
-              <SchemaExplorer
-                dataset={dataset}
-                dialect={dialect}
-                onInsert={(snippet) =>
-                  setSql((current) => insertAtCursor(current, snippet))
-                }
-              />
-            ) : null}
-            {leftTab === 'solutions' ? (
-              <SolutionsPanel
-                loggedIn={loggedIn}
-                passed={Boolean(check?.passed)}
-                solutions={solutions.data}
-                loading={solutions.isLoading}
-                error={
-                  solutions.error instanceof ApiError
-                    ? solutions.error.message
-                    : null
-                }
-              />
-            ) : null}
-          </div>
+                {tab === 'hints' ? (
+                  <ul className="list-disc space-y-2 ps-5">
+                    {task.hints.length === 0 ? (
+                      <li>No hints for this kata.</li>
+                    ) : (
+                      task.hints.map((hint) => <li key={hint}>{hint}</li>)
+                    )}
+                  </ul>
+                ) : null}
+                {tab === 'schema' ? (
+                  <SchemaExplorer
+                    dataset={dataset}
+                    dialect={dialect}
+                    onInsert={(snippet) =>
+                      editorRef.current?.insertAtCursor(snippet)
+                    }
+                  />
+                ) : null}
+                {tab === 'solutions' ? (
+                  <SolutionsPanel
+                    loggedIn={loggedIn}
+                    passed={Boolean(check?.passed)}
+                    solutions={solutions.data}
+                    loading={solutions.isLoading}
+                    error={
+                      solutions.error instanceof ApiError
+                        ? solutions.error.message
+                        : null
+                    }
+                  />
+                ) : null}
+              </>
+            )}
+          </Tabs>
         </section>
 
         <section className="flex min-h-0 flex-col gap-3">
           <SqlEditor
+            ref={editorRef}
             value={sql}
             onChange={setSql}
             dataset={dataset}
@@ -368,23 +411,26 @@ function TaskWorkspace({ task }: { task: PublicTaskDetail }) {
           />
           <div className="flex flex-wrap gap-2">
             <button
+              ref={runButtonRef}
               type="button"
-              className="rounded-md bg-slate-900 px-4 py-2 text-sm font-medium text-white hover:bg-slate-800 disabled:opacity-60"
-              disabled={runMutation.isPending || !sql.trim()}
+              className="inline-flex items-center gap-2 rounded-md bg-slate-900 px-4 py-2 text-sm font-medium text-white hover:bg-slate-800 disabled:opacity-60"
+              disabled={!canRun}
               onClick={() => runMutation.mutate()}
+              aria-keyshortcuts={runKeys}
             >
               {runMutation.isPending ? 'Running…' : 'Run'}
+              <Kbd commandId="workspace.run" className="border-slate-600 bg-slate-800 text-slate-200" />
             </button>
             <button
               type="button"
-              className="rounded-md bg-teal-700 px-4 py-2 text-sm font-medium text-white hover:bg-teal-800 disabled:opacity-60"
-              disabled={
-                submitMutation.isPending || !sql.trim() || !loggedIn
-              }
+              className="inline-flex items-center gap-2 rounded-md bg-teal-700 px-4 py-2 text-sm font-medium text-white hover:bg-teal-800 disabled:opacity-60"
+              disabled={!canSubmit}
               onClick={() => submitMutation.mutate()}
               title={loggedIn ? undefined : 'Log in to submit'}
+              aria-keyshortcuts={submitKeys}
             >
               {submitMutation.isPending ? 'Submitting…' : 'Submit'}
+              <Kbd commandId="workspace.submit" className="border-teal-500 bg-teal-800 text-teal-100" />
             </button>
             {!loggedIn ? (
               <Link

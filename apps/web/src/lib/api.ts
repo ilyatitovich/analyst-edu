@@ -100,6 +100,13 @@ export interface TaskSummary {
   dialects: string[];
 }
 
+export interface TaskIndexItem {
+  id: string;
+  title: string;
+  skillSlug: string;
+  difficulty: number;
+}
+
 export interface SkillDetail extends SkillNode {
   theoryMd: string;
   trackSlug: string;
@@ -159,6 +166,14 @@ export const api = {
     request<SkillDetail>(`/curriculum/skills/${encodeURIComponent(slug)}`),
   getTask: (id: string) =>
     request<PublicTaskDetail>(`/curriculum/tasks/${encodeURIComponent(id)}`),
+  listTasks: (track?: string) => {
+    const params = new URLSearchParams();
+    if (track) params.set('track', track);
+    const query = params.toString();
+    return request<TaskIndexItem[]>(
+      `/curriculum/tasks${query ? `?${query}` : ''}`,
+    );
+  },
 
   listDatasets: () => request<DatasetSummary[]>('/datasets'),
   getDatasetSchema: (slug: string) =>

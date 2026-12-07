@@ -155,6 +155,29 @@ export class CurriculumService {
     };
   }
 
+  async listTasks(trackSlug?: string): Promise<
+    { id: string; title: string; skillSlug: string; difficulty: number }[]
+  > {
+    const tasks = await this.prisma.task.findMany({
+      where: trackSlug
+        ? { skill: { track: { slug: trackSlug } } }
+        : undefined,
+      orderBy: [{ skill: { sortOrder: 'asc' } }, { difficulty: 'asc' }, { slug: 'asc' }],
+      select: {
+        slug: true,
+        title: true,
+        difficulty: true,
+        skill: { select: { slug: true } },
+      },
+    });
+    return tasks.map((task) => ({
+      id: task.slug,
+      title: task.title,
+      skillSlug: task.skill.slug,
+      difficulty: task.difficulty,
+    }));
+  }
+
   async getTask(taskId: string): Promise<PublicTaskDetail> {
     const task = await this.prisma.task.findUnique({
       where: { slug: taskId },

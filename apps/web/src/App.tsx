@@ -1,6 +1,7 @@
 import { createBrowserRouter, RouterProvider } from 'react-router';
 import { AppShell } from './components/AppShell';
 import { DashboardPage } from './pages/DashboardPage';
+import { KeyboardSettingsPage } from './pages/KeyboardSettingsPage';
 import { LoginPage } from './pages/LoginPage';
 import { MetricDetailPage } from './pages/MetricDetailPage';
 import { MetricsListPage } from './pages/MetricsListPage';
@@ -20,6 +21,7 @@ const router = createBrowserRouter([
       { path: 'metrics', Component: MetricsListPage },
       { path: 'metrics/:slug', Component: MetricDetailPage },
       { path: 'playground', Component: PlaygroundPage },
+      { path: 'settings/keyboard', Component: KeyboardSettingsPage },
       { path: 'login', Component: LoginPage },
     ],
   },

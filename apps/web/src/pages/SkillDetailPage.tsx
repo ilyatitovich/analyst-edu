@@ -1,8 +1,10 @@
 import { useMemo } from 'react';
-import { Link, useParams } from 'react-router';
+import { Link, useNavigate, useParams } from 'react-router';
 import { useQuery } from '@tanstack/react-query';
 import { KataStatusBadge } from '../components/KataStatusBadge';
 import { Markdown } from '../components/Markdown';
+import { useRovingFocus } from '../hooks/useRovingFocus';
+import { usePageScopes } from '../keyboard';
 import { ApiError, api } from '../lib/api';
 import {
   kataStatusMap,
@@ -10,6 +12,8 @@ import {
 } from '../lib/kata-status';
 
 export function SkillDetailPage() {
+  usePageScopes(['list']);
+  const navigate = useNavigate();
   const { trackSlug = 'sql', skillSlug = '' } = useParams();
   const skill = useQuery({
     queryKey: ['curriculum', 'skills', skillSlug],
@@ -32,6 +36,15 @@ export function SkillDetailPage() {
     () => kataStatusMap(progress.data?.taskStatuses),
     [progress.data?.taskStatuses],
   );
+
+  const tasks = skill.data?.tasks ?? [];
+  const roving = useRovingFocus({
+    count: tasks.length,
+    onActivate: (index) => {
+      const task = tasks[index];
+      if (task) void navigate(`/tasks/${task.id}`);
+    },
+  });
 
   if (skill.isLoading) {
     return (
@@ -95,19 +108,27 @@ export function SkillDetailPage() {
             </p>
           ) : null}
         </div>
-        <ul className="mt-3 divide-y divide-slate-200 rounded-xl border border-slate-200 bg-white">
+        <ul
+          className="mt-3 divide-y divide-slate-200 rounded-xl border border-slate-200 bg-white"
+          role="listbox"
+          aria-label="Katas"
+        >
           {skill.data.tasks.length === 0 ? (
             <li className="px-4 py-6 text-sm text-slate-500">
               No katas synced yet for this skill.
             </li>
           ) : (
-            skill.data.tasks.map((task) => {
+            skill.data.tasks.map((task, index) => {
               const status = resolveKataStatus(task.id, statuses);
+              const props = roving.getItemProps(index);
               return (
-                <li key={task.id}>
+                <li key={task.id} role="none">
                   <Link
+                    {...props}
+                    role="option"
+                    aria-selected={roving.activeIndex === index}
                     to={`/tasks/${task.id}`}
-                    className="flex flex-wrap items-center justify-between gap-3 px-4 py-3 hover:bg-teal-50/50"
+                    className="flex flex-wrap items-center justify-between gap-3 px-4 py-3 hover:bg-teal-50/50 outline-none"
                   >
                     <div>
                       <p className="font-medium text-slate-900">{task.title}</p>
