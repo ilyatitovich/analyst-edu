@@ -19,7 +19,7 @@
     "dev": "tsc -p tsconfig.json --watch",
     "lint": "tsc -p tsconfig.json --noEmit",
     "typecheck": "tsc -p tsconfig.json --noEmit",
-    "test": "tsx --test src/task.test.ts"
+    "test": "tsx --test src/*.test.ts"
   },
   "dependencies": {
     "zod": "^4.1.5"

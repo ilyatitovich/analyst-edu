@@ -1,0 +1,63 @@
+import { Module } from '@nestjs/common';
+import { BullModule } from '@nestjs/bullmq';
+import { ConfigModule, ConfigService } from '@nestjs/config';
+import { ThrottlerModule } from '@nestjs/throttler';
+import { Redis } from 'ioredis';
+import type { AppConfig } from '../config/configuration.js';
+import { AdapterRegistry } from './adapters/adapter.registry.js';
+import { ClickHouseAdapter } from './adapters/clickhouse.adapter.js';
+import type { DialectAdapter } from './adapters/dialect-adapter.js';
+import { PostgresAdapter } from './adapters/postgres.adapter.js';
+import { DIALECT_ADAPTERS, EXECUTION_QUEUE, REDIS_CLIENT } from './constants.js';
+import { ExecutionController } from './execution.controller.js';
+import { ExecutionProcessor } from './execution.processor.js';
+import { ExecutionService } from './execution.service.js';
+import { RateLimiterService } from './limits/rate-limiter.service.js';
+
+@Module({
+  imports: [
+    ConfigModule,
+    ThrottlerModule.forRoot({
+      throttlers: [{ name: 'default', ttl: 60_000, limit: 60 }],
+    }),
+    BullModule.registerQueue({
+      name: EXECUTION_QUEUE,
+      defaultJobOptions: {
+        removeOnComplete: 100,
+        removeOnFail: 50,
+      },
+    }),
+  ],
+  controllers: [ExecutionController],
+  providers: [
+    PostgresAdapter,
+    ClickHouseAdapter,
+    {
+      provide: DIALECT_ADAPTERS,
+      useFactory: (
+        postgres: PostgresAdapter,
+        clickhouse: ClickHouseAdapter,
+      ): DialectAdapter[] => [postgres, clickhouse],
+      inject: [PostgresAdapter, ClickHouseAdapter],
+    },
+    AdapterRegistry,
+    {
+      provide: REDIS_CLIENT,
+      inject: [ConfigService],
+      useFactory: (config: ConfigService<AppConfig, true>) => {
+        const redis = config.get('redis', { infer: true });
+        return new Redis({
+          host: redis.host,
+          port: redis.port,
+          maxRetriesPerRequest: null,
+          enableReadyCheck: true,
+        });
+      },
+    },
+    RateLimiterService,
+    ExecutionService,
+    ExecutionProcessor,
+  ],
+  exports: [ExecutionService, AdapterRegistry],
+})
+export class ExecutionModule {}

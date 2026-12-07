@@ -4,3 +4,8 @@ packages:
 
 allowBuilds:
   esbuild: true
+  msgpackr-extract: true
+
+permissions:
+  '@clickhouse/client':
+    skills: true
