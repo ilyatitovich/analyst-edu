@@ -128,9 +128,9 @@ export function PathDetailPage() {
                 >
                   {item.completed ? 'Review' : 'Open'}
                 </Link>
-              ) : item.kind === 'skill' ? (
+              ) : item.kind === 'skill' && item.trackSlug ? (
                 <Link
-                  to={`/learn/sql/${item.ref}`}
+                  to={`/learn/${item.trackSlug}/${item.skillSlug ?? item.ref}`}
                   className="text-sm font-medium text-teal-700 hover:underline"
                 >
                   Skill

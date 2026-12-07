@@ -62,6 +62,7 @@ export const CareerPathDetailSchema = CareerPathSummarySchema.extend({
     CareerPathItemSchema.extend({
       taskId: z.string().optional(),
       skillSlug: z.string().optional(),
+      trackSlug: z.string().optional(),
       completed: z.boolean().optional(),
     }),
   ),

@@ -104,9 +104,44 @@ export class PathsService {
       title: path.title,
       overall,
       competencies,
-      nextTaskId: nextItem?.taskId ?? nextItem?.ref ?? null,
+      nextTaskId: await this.resolveNextTaskSlug(nextItem, solved),
       weakestCompetency: weakest,
     };
+  }
+
+  /** Curriculum task routes use slugs, never Prisma cuids or skill refs. */
+  private async resolveNextTaskSlug(
+    nextItem:
+      | {
+          kind: string;
+          ref: string;
+          taskId?: string;
+          skillSlug?: string;
+        }
+      | undefined,
+    solved: Set<string>,
+  ): Promise<string | null> {
+    if (!nextItem) return null;
+
+    if (nextItem.kind === 'task') {
+      return nextItem.ref;
+    }
+
+    if (nextItem.kind === 'skill') {
+      const skillSlug = nextItem.skillSlug ?? nextItem.ref;
+      const tasks = await this.prisma.task.findMany({
+        where: { skill: { slug: skillSlug } },
+        orderBy: [{ sortOrder: 'asc' }, { difficulty: 'asc' }, { slug: 'asc' }],
+        select: { slug: true },
+      });
+      return (
+        tasks.find((task) => !solved.has(task.slug))?.slug ??
+        tasks[0]?.slug ??
+        null
+      );
+    }
+
+    return null;
   }
 
   async syncFromContent(): Promise<number> {
@@ -200,6 +235,24 @@ export class PathsService {
       for (const r of rows) solved.add(r.task.slug);
     }
 
+    const skillSlugs = [
+      ...new Set(
+        row.items
+          .filter((item) => item.kind === 'skill')
+          .map((item) => item.skillSlug ?? item.ref)
+          .filter(Boolean),
+      ),
+    ];
+    const skills = skillSlugs.length
+      ? await this.prisma.skill.findMany({
+          where: { slug: { in: skillSlugs } },
+          select: { slug: true, track: { select: { slug: true } } },
+        })
+      : [];
+    const trackBySkill = new Map(
+      skills.map((skill) => [skill.slug, skill.track.slug]),
+    );
+
     return {
       slug: row.slug,
       title: row.title,
@@ -207,16 +260,23 @@ export class PathsService {
       sortOrder: row.sortOrder,
       competencies:
         (row.competenciesJson as CareerPathDetail['competencies']) ?? [],
-      items: row.items.map((item) => ({
-        kind: item.kind as 'skill' | 'task' | 'module',
-        ref: item.ref,
-        title: item.title,
-        competency: item.competency ?? undefined,
-        order: item.sortOrder,
-        taskId: item.taskId ?? undefined,
-        skillSlug: item.skillSlug ?? undefined,
-        completed: item.ref ? solved.has(item.ref) : false,
-      })),
+      items: row.items.map((item) => {
+        const skillSlug =
+          item.kind === 'skill'
+            ? (item.skillSlug ?? item.ref)
+            : (item.skillSlug ?? undefined);
+        return {
+          kind: item.kind as 'skill' | 'task' | 'module',
+          ref: item.ref,
+          title: item.title,
+          competency: item.competency ?? undefined,
+          order: item.sortOrder,
+          taskId: item.taskId ?? undefined,
+          skillSlug,
+          trackSlug: skillSlug ? trackBySkill.get(skillSlug) : undefined,
+          completed: item.ref ? solved.has(item.ref) : false,
+        };
+      }),
     };
   }
 }
