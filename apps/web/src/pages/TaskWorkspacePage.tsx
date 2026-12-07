@@ -172,7 +172,6 @@ function TaskWorkspace({ task }: { task: PublicTaskDetail }) {
       void queryClient.invalidateQueries({ queryKey: ['auth', 'me'] });
       if (data.check.passed) {
         setLeftTab('solutions');
-        setListOpen(true);
       }
     },
     onError: (error) => {

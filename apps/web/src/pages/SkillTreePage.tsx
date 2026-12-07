@@ -126,6 +126,7 @@ function SkillTreeNode({
     progress?.locked ?? (skill.prerequisites.length > 0 && index > 0);
   const mastered = progress?.mastered ?? false;
   const solved = progress?.solvedKataCount ?? 0;
+  const totalKatas = skill.taskCount;
   const masteryTarget = progress?.masteryKataCount ?? skill.masteryKataCount;
 
   const to = `/learn/${trackSlug}/${skill.slug}`;
@@ -150,7 +151,7 @@ function SkillTreeNode({
       >
         <ProgressRing
           value={solved}
-          max={masteryTarget}
+          max={Math.max(totalKatas, 1)}
           mastered={mastered}
           locked={locked && !mastered}
           label={`${skill.title} progress`}
@@ -173,7 +174,10 @@ function SkillTreeNode({
           </div>
           <p className="mt-1 text-sm text-slate-600">{skill.description}</p>
           <p className="mt-1 text-xs text-slate-500">
-            {skill.taskCount} kata{skill.taskCount === 1 ? '' : 's'}
+            {solved}/{totalKatas} solved
+            {!mastered && masteryTarget > 0
+              ? ` · master after ${masteryTarget} (+1 hard)`
+              : ''}
             {skill.prerequisites.length
               ? ` · requires ${skill.prerequisites.join(', ')}`
               : ''}
