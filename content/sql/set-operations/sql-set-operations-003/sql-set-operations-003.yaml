@@ -1,0 +1,17 @@
+id: sql-set-operations-003
+skill: set-operations
+difficulty: 2
+dataset: ecommerce
+dialects: [postgres]
+title: "Session users who never ordered"
+prompt: ./prompt.md
+theory_refs: ["set-operations/except"]
+hints:
+  - "EXCEPT"
+solution:
+  postgres: ./solution.pg.sql
+check:
+  mode: resultset
+  order_sensitive: false
+  float_epsilon: 0.01
+  hidden_variants: [ecommerce_v2]

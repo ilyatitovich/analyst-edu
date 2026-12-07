@@ -1,0 +1,18 @@
+id: sqli-classic-medium-004
+skill: iv-classic-medium
+difficulty: 3
+dataset: interview
+dialects: [postgres]
+title: "Month-over-month sales revenue"
+prompt: ./prompt.md
+theory_refs: []
+hints:
+  - "date_trunc; LAG"
+tags: ["dates", "windows"]
+solution:
+  postgres: ./solution.pg.sql
+check:
+  mode: resultset
+  order_sensitive: true
+  float_epsilon: 0.01
+  hidden_variants: [interview_v2]

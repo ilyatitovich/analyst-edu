@@ -1,0 +1,18 @@
+id: sqli-th-fund-020
+skill: iv-theory-fundamentals
+kind: quiz
+difficulty: 1
+title: "INTERSECT"
+prompt: ./prompt.md
+tags: ["set-operations"]
+quiz:
+  type: single
+  options:
+    - { id: "a", text: "Rows in the first set only" }
+    - { id: "b", text: "Distinct rows present in both sets" }
+    - { id: "c", text: "All rows from both sets" }
+    - { id: "d", text: "Rows with NULL keys only" }
+  correct: ["b"]
+  explanation: ./explanation.md
+check:
+  mode: choice

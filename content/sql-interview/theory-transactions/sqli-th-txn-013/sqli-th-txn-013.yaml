@@ -1,0 +1,18 @@
+id: sqli-th-txn-013
+skill: iv-theory-transactions
+kind: quiz
+difficulty: 1
+title: "DDL vs DML"
+prompt: ./prompt.md
+tags: ["transactions"]
+quiz:
+  type: single
+  options:
+    - { id: "a", text: "CREATE TABLE / ALTER TABLE / DROP TABLE" }
+    - { id: "b", text: "SELECT / INSERT / UPDATE / DELETE" }
+    - { id: "c", text: "COMMIT / ROLLBACK only" }
+    - { id: "d", text: "EXPLAIN only" }
+  correct: ["a"]
+  explanation: ./explanation.md
+check:
+  mode: choice

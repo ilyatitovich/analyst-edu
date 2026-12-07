@@ -1,0 +1,18 @@
+id: sqli-th-win-001
+skill: iv-theory-windows-ctes
+kind: quiz
+difficulty: 1
+title: "ROW_NUMBER vs RANK"
+prompt: ./prompt.md
+tags: ["windows"]
+quiz:
+  type: single
+  options:
+    - { id: "a", text: "They always produce the same ranks" }
+    - { id: "b", text: "ROW_NUMBER gives unique numbers; RANK shares ranks and skips the next numbers" }
+    - { id: "c", text: "RANK never skips numbers" }
+    - { id: "d", text: "ROW_NUMBER requires PARTITION BY" }
+  correct: ["b"]
+  explanation: ./explanation.md
+check:
+  mode: choice

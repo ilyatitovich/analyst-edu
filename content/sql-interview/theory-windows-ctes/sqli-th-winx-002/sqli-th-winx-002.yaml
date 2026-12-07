@@ -1,0 +1,18 @@
+id: sqli-th-winx-002
+skill: iv-theory-windows-ctes
+kind: quiz
+difficulty: 1
+title: "FILTER clause"
+prompt: ./prompt.md
+tags: ["aggregation", "windows"]
+quiz:
+  type: single
+  options:
+    - { id: "a", text: "Conditional aggregation / COUNT(CASE WHEN … THEN 1 END)" }
+    - { id: "b", text: "DELETE WHERE" }
+    - { id: "c", text: "CREATE INDEX" }
+    - { id: "d", text: "FULL OUTER JOIN" }
+  correct: ["a"]
+  explanation: ./explanation.md
+check:
+  mode: choice

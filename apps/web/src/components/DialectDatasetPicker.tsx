@@ -9,6 +9,7 @@ const DATASETS: { value: DatasetSlug; label: string }[] = [
   { value: 'ecommerce', label: 'E-commerce' },
   { value: 'saas', label: 'SaaS' },
   { value: 'mobile_game', label: 'Mobile game' },
+  { value: 'interview', label: 'Interview' },
 ];
 
 interface DialectDatasetPickerProps {

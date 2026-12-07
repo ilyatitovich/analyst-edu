@@ -102,6 +102,8 @@ export class ProgressService {
         })),
     ];
 
+    const tagCoverage = await this.buildTagCoverage(solvedSet);
+
     return {
       xp: dbUser.xp,
       rank: dbUser.rank,
@@ -110,6 +112,7 @@ export class ProgressService {
       solvedTaskIds,
       taskStatuses,
       continueTaskId: lastFailOrRun?.task.slug ?? null,
+      tagCoverage,
     };
   }
 
@@ -125,6 +128,19 @@ export class ProgressService {
     if (!task) {
       throw new NotFoundException(`Task ${input.taskId} not found`);
     }
+
+    if (input.attemptId) {
+      await this.assertActiveAttempt(user.id, input.attemptId);
+    }
+
+    if (input.kind === 'quiz' || task.kind === 'quiz') {
+      return this.submitQuiz(user, task, input);
+    }
+
+    if (!('dialect' in input) || !('sql' in input)) {
+      throw new BadRequestException('SQL submission requires dialect and sql');
+    }
+
     if (!task.dialects.includes(input.dialect as Dialect)) {
       throw new BadRequestException(
         `Dialect ${input.dialect} is not supported for this task`,
@@ -132,6 +148,9 @@ export class ProgressService {
     }
     if (input.dialect === 'mysql') {
       throw new BadRequestException('MySQL submissions are not available yet');
+    }
+    if (!task.dataset) {
+      throw new BadRequestException(`Task ${task.slug} has no dataset`);
     }
 
     const solutions = task.solutions as Partial<Record<SharedDialect, string>>;
@@ -157,10 +176,11 @@ export class ProgressService {
         dialect: input.dialect as Dialect,
         sql: input.sql,
         status: 'running',
+        attemptId: input.attemptId,
       },
     });
 
-    let check;
+    let check: SubmitTaskResponse['check'];
     let status: SubmissionStatus = 'error';
     let message: string | undefined;
     let diffJson: object | undefined;
@@ -238,6 +258,150 @@ export class ProgressService {
     };
   }
 
+  private async submitQuiz(
+    user: AuthUser,
+    task: {
+      id: string;
+      slug: string;
+      kind: string;
+      difficulty: number;
+      quizJson: unknown;
+      skillId: string;
+      skill: {
+        id: string;
+        masteryKataCount: number;
+        hardDifficultyMin: number;
+      };
+    },
+    input: { kind?: string; selected?: string[]; attemptId?: string },
+  ): Promise<SubmitTaskResponse> {
+    if (task.kind !== 'quiz') {
+      throw new BadRequestException(`Task ${task.slug} is not a quiz`);
+    }
+    const quiz = parseQuizJson(task.quizJson);
+    const selected = [...new Set(input.selected ?? [])].sort();
+    if (selected.length === 0) {
+      throw new BadRequestException('Quiz submission requires selected options');
+    }
+
+    const correct = [...quiz.correct].sort();
+    const passed =
+      selected.length === correct.length &&
+      selected.every((id, index) => id === correct[index]);
+
+    const submission = await this.prisma.submission.create({
+      data: {
+        userId: user.id,
+        taskId: task.id,
+        sql: '',
+        answerJson: { selected },
+        status: passed ? 'passed' : 'failed',
+        message: passed ? 'Correct' : 'Incorrect',
+        attemptId: input.attemptId,
+        checkedAt: new Date(),
+      },
+    });
+
+    let xpAwarded = 0;
+    let masteredSkill = false;
+    if (passed) {
+      const priorPass = await this.prisma.submission.findFirst({
+        where: {
+          userId: user.id,
+          taskId: task.id,
+          status: 'passed',
+          id: { not: submission.id },
+        },
+      });
+      if (!priorPass) {
+        xpAwarded = xpForDifficulty(task.difficulty);
+        masteredSkill = await this.applyPassRewards(
+          user.id,
+          task,
+          xpAwarded,
+        );
+        await this.prisma.submission.update({
+          where: { id: submission.id },
+          data: { xpAwarded },
+        });
+      } else {
+        await this.touchStreak(user.id);
+      }
+    }
+
+    return {
+      submission: {
+        id: submission.id,
+        userId: submission.userId,
+        taskId: task.slug,
+        selected,
+        status: submission.status,
+        createdAt: submission.createdAt.toISOString(),
+        checkedAt: submission.checkedAt?.toISOString(),
+        message: submission.message ?? undefined,
+      },
+      check: {
+        passed,
+        explanation: quiz.explanation,
+        correct: quiz.correct,
+        diff: passed
+          ? undefined
+          : {
+              missingRows: [],
+              extraRows: [],
+              wrongColumns: [],
+              message: 'Incorrect answer',
+            },
+        durationMs: 0,
+      },
+      xpAwarded,
+      masteredSkill,
+    };
+  }
+
+  private async assertActiveAttempt(
+    userId: string,
+    attemptId: string,
+  ): Promise<void> {
+    const attempt = await this.prisma.mockAttempt.findUnique({
+      where: { id: attemptId },
+    });
+    if (!attempt || attempt.userId !== userId) {
+      throw new NotFoundException(`Mock attempt ${attemptId} not found`);
+    }
+    if (attempt.finishedAt) {
+      throw new BadRequestException('This mock attempt is already finished');
+    }
+    if (attempt.deadline.getTime() < Date.now()) {
+      throw new BadRequestException('This mock attempt has expired');
+    }
+  }
+
+  private async buildTagCoverage(
+    solvedSet: Set<string>,
+  ): Promise<{ tag: string; solved: number; total: number }[]> {
+    const tagged = await this.prisma.task.findMany({
+      select: { slug: true, tags: true },
+    });
+    const totals = new Map<string, { solved: number; total: number }>();
+    for (const task of tagged) {
+      if (task.tags.length === 0) {
+        continue;
+      }
+      for (const tag of task.tags) {
+        const entry = totals.get(tag) ?? { solved: 0, total: 0 };
+        entry.total += 1;
+        if (solvedSet.has(task.slug)) {
+          entry.solved += 1;
+        }
+        totals.set(tag, entry);
+      }
+    }
+    return [...totals.entries()]
+      .map(([tag, counts]) => ({ tag, ...counts }))
+      .sort((a, b) => a.tag.localeCompare(b.tag));
+  }
+
   async listCommunitySolutions(
     user: AuthUser,
     taskSlug: string,
@@ -273,6 +437,9 @@ export class ProgressService {
         continue;
       }
       seen.add(key);
+      if (!row.dialect || !row.sql) {
+        continue;
+      }
       unique.push({
         id: row.id,
         dialect: row.dialect,
@@ -316,7 +483,7 @@ export class ProgressService {
       });
     }
 
-    if (task.kind !== 'kata') {
+    if (task.kind !== 'kata' && task.kind !== 'quiz') {
       return false;
     }
 
@@ -392,4 +559,35 @@ function utcDateOnly(date: Date): Date {
   return new Date(
     Date.UTC(date.getUTCFullYear(), date.getUTCMonth(), date.getUTCDate()),
   );
+}
+
+function parseQuizJson(value: unknown): {
+  type: 'single' | 'multiple';
+  options: { id: string; text: string }[];
+  correct: string[];
+  explanation: string;
+} {
+  if (!value || typeof value !== 'object') {
+    throw new BadRequestException('Quiz task is missing quiz data');
+  }
+  const quiz = value as {
+    type?: string;
+    options?: { id: string; text: string }[];
+    correct?: string[];
+    explanation?: string;
+  };
+  if (
+    (quiz.type !== 'single' && quiz.type !== 'multiple') ||
+    !Array.isArray(quiz.options) ||
+    !Array.isArray(quiz.correct) ||
+    typeof quiz.explanation !== 'string'
+  ) {
+    throw new BadRequestException('Quiz task has invalid quiz data');
+  }
+  return {
+    type: quiz.type,
+    options: quiz.options,
+    correct: quiz.correct,
+    explanation: quiz.explanation,
+  };
 }

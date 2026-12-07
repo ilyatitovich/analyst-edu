@@ -1,0 +1,18 @@
+id: sql-window-ranking-009
+skill: window-ranking
+difficulty: 3
+dataset: ecommerce
+dialects: [postgres, clickhouse]
+title: "Second most expensive item"
+prompt: ./prompt.md
+theory_refs: ["window-ranking/dense-rank"]
+hints:
+  - "DENSE_RANK() OVER (ORDER BY price DESC)"
+solution:
+  postgres: ./solution.pg.sql
+  clickhouse: ./solution.ch.sql
+check:
+  mode: resultset
+  order_sensitive: false
+  float_epsilon: 0.01
+  hidden_variants: [ecommerce_v2]

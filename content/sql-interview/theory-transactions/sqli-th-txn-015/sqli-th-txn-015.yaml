@@ -1,0 +1,18 @@
+id: sqli-th-txn-015
+skill: iv-theory-transactions
+kind: quiz
+difficulty: 1
+title: "Lost update"
+prompt: ./prompt.md
+tags: ["transactions"]
+quiz:
+  type: single
+  options:
+    - { id: "a", text: "Two transactions read the same value and write back, and one write overwrites the other without noticing" }
+    - { id: "b", text: "A disk sector fails" }
+    - { id: "c", text: "UNION drops duplicates" }
+    - { id: "d", text: "A sequence skips values" }
+  correct: ["a"]
+  explanation: ./explanation.md
+check:
+  mode: choice

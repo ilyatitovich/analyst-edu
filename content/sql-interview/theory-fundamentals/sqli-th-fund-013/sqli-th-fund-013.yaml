@@ -1,0 +1,18 @@
+id: sqli-th-fund-013
+skill: iv-theory-fundamentals
+kind: quiz
+difficulty: 1
+title: "FULL OUTER JOIN"
+prompt: ./prompt.md
+tags: ["joins"]
+quiz:
+  type: single
+  options:
+    - { id: "a", text: "Same as INNER JOIN" }
+    - { id: "b", text: "Only left unmatched rows" }
+    - { id: "c", text: "Unmatched rows from both sides" }
+    - { id: "d", text: "Illegal in SQL" }
+  correct: ["c"]
+  explanation: ./explanation.md
+check:
+  mode: choice

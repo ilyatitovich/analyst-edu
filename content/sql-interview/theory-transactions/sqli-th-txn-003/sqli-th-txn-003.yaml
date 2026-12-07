@@ -1,0 +1,18 @@
+id: sqli-th-txn-003
+skill: iv-theory-transactions
+kind: quiz
+difficulty: 1
+title: "ACID — Isolation"
+prompt: ./prompt.md
+tags: ["transactions"]
+quiz:
+  type: single
+  options:
+    - { id: "a", text: "Concurrent transactions do not interfere beyond the defined isolation level" }
+    - { id: "b", text: "The server is offline" }
+    - { id: "c", text: "No backups are allowed" }
+    - { id: "d", text: "Disks are removable" }
+  correct: ["a"]
+  explanation: ./explanation.md
+check:
+  mode: choice

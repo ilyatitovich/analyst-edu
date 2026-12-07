@@ -1,0 +1,18 @@
+id: sqli-th-desx-001
+skill: iv-theory-design
+kind: quiz
+difficulty: 1
+title: "Bridge table"
+prompt: ./prompt.md
+tags: ["design"]
+quiz:
+  type: single
+  options:
+    - { id: "a", text: "A junction/bridge table with FKs to both sides" }
+    - { id: "b", text: "A single nullable column only" }
+    - { id: "c", text: "No keys" }
+    - { id: "d", text: "Only arrays forever without tradeoffs" }
+  correct: ["a"]
+  explanation: ./explanation.md
+check:
+  mode: choice

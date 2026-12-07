@@ -1,0 +1,19 @@
+id: sqli-classic-easy-001
+skill: iv-classic-easy
+difficulty: 1
+dataset: interview
+dialects: [postgres, clickhouse]
+title: "Find duplicate employee names"
+prompt: ./prompt.md
+theory_refs: []
+hints:
+  - "GROUP BY name HAVING count(*) > 1"
+tags: ["duplicates", "aggregation"]
+solution:
+  postgres: ./solution.pg.sql
+  clickhouse: ./solution.ch.sql
+check:
+  mode: resultset
+  order_sensitive: false
+  float_epsilon: 0.01
+  hidden_variants: [interview_v2]

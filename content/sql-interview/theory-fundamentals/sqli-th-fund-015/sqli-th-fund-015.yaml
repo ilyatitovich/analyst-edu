@@ -1,0 +1,18 @@
+id: sqli-th-fund-015
+skill: iv-theory-fundamentals
+kind: quiz
+difficulty: 1
+title: "IS NULL vs = NULL"
+prompt: ./prompt.md
+tags: ["nulls"]
+quiz:
+  type: single
+  options:
+    - { id: "a", text: "= NULL is the portable way to test NULLs" }
+    - { id: "b", text: "Use IS NULL; = NULL never matches" }
+    - { id: "c", text: "Both are identical" }
+    - { id: "d", text: "IS NULL only works in HAVING" }
+  correct: ["b"]
+  explanation: ./explanation.md
+check:
+  mode: choice

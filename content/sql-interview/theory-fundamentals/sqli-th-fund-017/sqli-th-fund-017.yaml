@@ -1,0 +1,18 @@
+id: sqli-th-fund-017
+skill: iv-theory-fundamentals
+kind: quiz
+difficulty: 1
+title: "LIKE wildcards"
+prompt: ./prompt.md
+tags: ["strings"]
+quiz:
+  type: single
+  options:
+    - { id: "a", text: "% matches one character; _ matches any sequence" }
+    - { id: "b", text: "Both match one character" }
+    - { id: "c", text: "% any sequence; _ one character" }
+    - { id: "d", text: "LIKE does not support wildcards" }
+  correct: ["c"]
+  explanation: ./explanation.md
+check:
+  mode: choice

@@ -1,0 +1,17 @@
+id: sqli-mock-senior-001
+skill: iv-mock
+kind: mock
+difficulty: 5
+title: "Senior mock — hard SQL"
+prompt: ./prompt.md
+tags: ["mock"]
+mock:
+  duration_min: 60
+  tasks:
+    - sqli-th-perf-002
+    - sqli-th-des-007
+    - sqli-classic-hard-001
+    - sqli-classic-hard-002
+    - sqli-classic-hard-004
+check:
+  mode: rubric

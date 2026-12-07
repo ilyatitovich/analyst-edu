@@ -1,0 +1,19 @@
+id: sqli-classic-medium-001
+skill: iv-classic-medium
+difficulty: 3
+dataset: interview
+dialects: [postgres, clickhouse]
+title: "Nth highest salary per department (n=2)"
+prompt: ./prompt.md
+theory_refs: []
+hints:
+  - "DENSE_RANK() OVER (PARTITION BY dept_id ORDER BY salary DESC)"
+tags: ["windows", "ranking"]
+solution:
+  postgres: ./solution.pg.sql
+  clickhouse: ./solution.ch.sql
+check:
+  mode: resultset
+  order_sensitive: false
+  float_epsilon: 0.01
+  hidden_variants: [interview_v2]

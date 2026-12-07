@@ -1,0 +1,18 @@
+id: sqli-th-desx-005
+skill: iv-theory-design
+kind: quiz
+difficulty: 1
+title: "Late arriving dimension"
+prompt: ./prompt.md
+tags: ["design"]
+quiz:
+  type: single
+  options:
+    - { id: "a", text: "Ingesting facts with unknown/default dimension keys then updating when the dim arrives" }
+    - { id: "b", text: "Dropping the fact table" }
+    - { id: "c", text: "Ignoring all FKs forever without a plan" }
+    - { id: "d", text: "Disabling time" }
+  correct: ["a"]
+  explanation: ./explanation.md
+check:
+  mode: choice

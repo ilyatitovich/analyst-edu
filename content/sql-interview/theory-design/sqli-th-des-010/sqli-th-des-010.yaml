@@ -1,0 +1,18 @@
+id: sqli-th-des-010
+skill: iv-theory-design
+kind: quiz
+difficulty: 1
+title: "Fact table"
+prompt: ./prompt.md
+tags: ["design"]
+quiz:
+  type: single
+  options:
+    - { id: "a", text: "Measures (metrics) plus foreign keys to dimensions" }
+    - { id: "b", text: "Only VARCHAR descriptions" }
+    - { id: "c", text: "User passwords" }
+    - { id: "d", text: "Database configuration" }
+  correct: ["a"]
+  explanation: ./explanation.md
+check:
+  mode: choice

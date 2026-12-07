@@ -1,0 +1,18 @@
+id: sqli-pred-013
+skill: iv-predict-output
+kind: quiz
+difficulty: 1
+title: "COALESCE chain"
+prompt: ./prompt.md
+tags: ["nulls", "predict"]
+quiz:
+  type: single
+  options:
+    - { id: "a", text: "5" }
+    - { id: "b", text: "7" }
+    - { id: "c", text: "NULL" }
+    - { id: "d", text: "0" }
+  correct: ["a"]
+  explanation: ./explanation.md
+check:
+  mode: choice

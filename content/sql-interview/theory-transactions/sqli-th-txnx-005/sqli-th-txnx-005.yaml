@@ -1,0 +1,18 @@
+id: sqli-th-txnx-005
+skill: iv-theory-transactions
+kind: quiz
+difficulty: 1
+title: "Two-phase commit"
+prompt: ./prompt.md
+tags: ["transactions"]
+quiz:
+  type: single
+  options:
+    - { id: "a", text: "Atomic commit across multiple resource managers" }
+    - { id: "b", text: "Single-row SELECT speedups" }
+    - { id: "c", text: "CSV import only" }
+    - { id: "d", text: "UI theming" }
+  correct: ["a"]
+  explanation: ./explanation.md
+check:
+  mode: choice

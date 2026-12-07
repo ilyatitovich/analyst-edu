@@ -1,0 +1,18 @@
+id: sqli-pred-017
+skill: iv-predict-output
+kind: quiz
+difficulty: 2
+title: "HAVING without GROUP BY"
+prompt: ./prompt.md
+tags: ["aggregation", "predict"]
+quiz:
+  type: single
+  options:
+    - { id: "a", text: "Treats the whole table as one group and may return one row" }
+    - { id: "b", text: "Is always a syntax error" }
+    - { id: "c", text: "Returns every row of t" }
+    - { id: "d", text: "Ignores HAVING" }
+  correct: ["a"]
+  explanation: ./explanation.md
+check:
+  mode: choice

@@ -1,0 +1,18 @@
+id: sqli-th-fund-007
+skill: iv-theory-fundamentals
+kind: quiz
+difficulty: 1
+title: "UNION vs UNION ALL"
+prompt: ./prompt.md
+tags: ["set-operations"]
+quiz:
+  type: single
+  options:
+    - { id: "a", text: "UNION keeps duplicates; UNION ALL removes them" }
+    - { id: "b", text: "UNION removes duplicates; UNION ALL keeps all rows including duplicates" }
+    - { id: "c", text: "They are identical" }
+    - { id: "d", text: "UNION ALL only works with two columns" }
+  correct: ["b"]
+  explanation: ./explanation.md
+check:
+  mode: choice

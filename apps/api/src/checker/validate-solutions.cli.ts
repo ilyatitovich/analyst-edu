@@ -1,6 +1,6 @@
 /**
  * CI / local CLI: run every content reference solution through CheckerService
- * (self-check on the visible dataset + hidden variants).
+ * (self-check on the visible dataset + hidden variants), and validate quizzes.
  *
  * Usage (from repo root):
  *   pnpm content:validate-solutions
@@ -9,7 +9,7 @@ import { Logger } from '@nestjs/common';
 import { NestFactory } from '@nestjs/core';
 import { DatasetSlugSchema, type Dialect } from '@analyst-edu/shared';
 import { CheckerService } from './checker.service.js';
-import { loadContentTasks } from './load-content-tasks.js';
+import { loadContentTasks } from '../content/load-content-tasks.js';
 import { ValidateSolutionsModule } from './validate-solutions.module.js';
 
 const SUPPORTED_DIALECTS = new Set<Dialect>(['postgres', 'clickhouse']);
@@ -19,7 +19,7 @@ async function main(): Promise<void> {
   const tasks = await loadContentTasks();
 
   if (tasks.length === 0) {
-    logger.warn('No content tasks found under content/sql — nothing to validate');
+    logger.warn('No content tasks found — nothing to validate');
     return;
   }
 
@@ -34,10 +34,34 @@ async function main(): Promise<void> {
     const checker = app.get(CheckerService);
     let failures = 0;
     let checks = 0;
+    let quizChecks = 0;
 
     for (const { task, sourcePath } of tasks) {
+      if (task.kind === 'quiz' || task.check.mode === 'choice') {
+        quizChecks += 1;
+        const quizFailures = validateQuiz(task, sourcePath, logger);
+        failures += quizFailures;
+        continue;
+      }
+
+      if (task.kind === 'mock') {
+        if (!task.mock || task.mock.tasks.length < 1) {
+          failures += 1;
+          logger.error(`FAIL ${task.id}: mock missing tasks (${sourcePath})`);
+        } else {
+          logger.log(`ok   ${task.id} (mock, ${task.mock.tasks.length} steps)`);
+        }
+        continue;
+      }
+
       if (task.check.mode === 'rubric') {
         logger.log(`skip ${task.id} (rubric)`);
+        continue;
+      }
+
+      if (!task.dataset) {
+        failures += 1;
+        logger.error(`FAIL ${task.id}: missing dataset (${sourcePath})`);
         continue;
       }
 
@@ -101,7 +125,6 @@ async function main(): Promise<void> {
         }
       }
 
-      // Ensure declared hidden variants are real dataset slugs.
       for (const variant of task.check.hidden_variants) {
         const parsed = DatasetSlugSchema.safeParse(variant);
         if (!parsed.success) {
@@ -111,16 +134,51 @@ async function main(): Promise<void> {
       }
     }
 
-    logger.log(`Checked ${checks} solution(s) across ${tasks.length} task(s)`);
+    logger.log(
+      `Checked ${checks} solution(s) and ${quizChecks} quiz(zes) across ${tasks.length} task(s)`,
+    );
     if (failures > 0) {
       logger.error(`${failures} failure(s)`);
       process.exitCode = 1;
       return;
     }
-    logger.log('All reference solutions passed');
+    logger.log('All reference solutions and quizzes passed');
   } finally {
     await app.close();
   }
+}
+
+function validateQuiz(
+  task: Awaited<ReturnType<typeof loadContentTasks>>[number]['task'],
+  sourcePath: string,
+  logger: Logger,
+): number {
+  const quiz = task.quiz;
+  if (!quiz) {
+    logger.error(`FAIL ${task.id}: quiz kind missing quiz block (${sourcePath})`);
+    return 1;
+  }
+  if (quiz.options.length < 2) {
+    logger.error(`FAIL ${task.id}: quiz needs at least 2 options`);
+    return 1;
+  }
+  const optionIds = new Set(quiz.options.map((option) => option.id));
+  for (const id of quiz.correct) {
+    if (!optionIds.has(id)) {
+      logger.error(`FAIL ${task.id}: correct id "${id}" not in options`);
+      return 1;
+    }
+  }
+  if (quiz.type === 'single' && quiz.correct.length !== 1) {
+    logger.error(`FAIL ${task.id}: single quiz must have exactly 1 correct`);
+    return 1;
+  }
+  if (!quiz.explanation.trim()) {
+    logger.error(`FAIL ${task.id}: quiz explanation is empty`);
+    return 1;
+  }
+  logger.log(`ok   ${task.id} (quiz)`);
+  return 0;
 }
 
 main().catch((error: unknown) => {

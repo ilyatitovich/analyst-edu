@@ -1,0 +1,18 @@
+id: sqli-pred-001
+skill: iv-predict-output
+kind: quiz
+difficulty: 2
+title: "NULL equality"
+prompt: ./prompt.md
+tags: ["nulls", "predict"]
+quiz:
+  type: single
+  options:
+    - { id: "a", text: "1" }
+    - { id: "b", text: "2" }
+    - { id: "c", text: "0" }
+    - { id: "d", text: "NULL" }
+  correct: ["c"]
+  explanation: ./explanation.md
+check:
+  mode: choice

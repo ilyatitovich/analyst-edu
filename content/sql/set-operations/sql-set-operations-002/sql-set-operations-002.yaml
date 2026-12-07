@@ -1,0 +1,17 @@
+id: sql-set-operations-002
+skill: set-operations
+difficulty: 2
+dataset: ecommerce
+dialects: [postgres]
+title: "Users who ordered and had a session"
+prompt: ./prompt.md
+theory_refs: ["set-operations/intersect"]
+hints:
+  - "INTERSECT then count"
+solution:
+  postgres: ./solution.pg.sql
+check:
+  mode: scalar
+  order_sensitive: false
+  float_epsilon: 0.01
+  hidden_variants: [ecommerce_v2]

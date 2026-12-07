@@ -1,0 +1,18 @@
+id: sqli-th-desx-003
+skill: iv-theory-design
+kind: quiz
+difficulty: 1
+title: "Conformed dimension"
+prompt: ./prompt.md
+tags: ["design"]
+quiz:
+  type: single
+  options:
+    - { id: "a", text: "Are shared consistently across multiple fact tables/marts" }
+    - { id: "b", text: "Exist only in OLTP" }
+    - { id: "c", text: "Cannot have primary keys" }
+    - { id: "d", text: "Are always Type 1 SCD" }
+  correct: ["a"]
+  explanation: ./explanation.md
+check:
+  mode: choice

@@ -1,0 +1,18 @@
+id: sqli-th-fund-005
+skill: iv-theory-fundamentals
+kind: quiz
+difficulty: 1
+title: "INNER JOIN vs LEFT JOIN"
+prompt: ./prompt.md
+tags: ["joins"]
+quiz:
+  type: single
+  options:
+    - { id: "a", text: "It still returns unmatched orders with NULL customer fields" }
+    - { id: "b", text: "The WHERE filter on the right table effectively turns the LEFT JOIN into an INNER JOIN" }
+    - { id: "c", text: "The query is illegal" }
+    - { id: "d", text: "Only unmatched rows remain" }
+  correct: ["b"]
+  explanation: ./explanation.md
+check:
+  mode: choice

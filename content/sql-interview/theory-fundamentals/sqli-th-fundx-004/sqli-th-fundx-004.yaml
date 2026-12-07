@@ -1,0 +1,18 @@
+id: sqli-th-fundx-004
+skill: iv-theory-fundamentals
+kind: quiz
+difficulty: 1
+title: "GROUPING SETS concept"
+prompt: ./prompt.md
+tags: ["aggregation"]
+quiz:
+  type: single
+  options:
+    - { id: "a", text: "Compute multiple aggregation levels in one query" }
+    - { id: "b", text: "Create indexes" }
+    - { id: "c", text: "Replace WHERE" }
+    - { id: "d", text: "Delete duplicates from disk" }
+  correct: ["a"]
+  explanation: ./explanation.md
+check:
+  mode: choice

@@ -1,0 +1,19 @@
+id: sqli-classic-easy-004
+skill: iv-classic-easy
+difficulty: 2
+dataset: interview
+dialects: [postgres, clickhouse]
+title: "Second highest salary"
+prompt: ./prompt.md
+theory_refs: []
+hints:
+  - "DENSE_RANK or offset distinct salaries"
+tags: ["windows", "subqueries"]
+solution:
+  postgres: ./solution.pg.sql
+  clickhouse: ./solution.ch.sql
+check:
+  mode: scalar
+  order_sensitive: false
+  float_epsilon: 0.01
+  hidden_variants: [interview_v2]

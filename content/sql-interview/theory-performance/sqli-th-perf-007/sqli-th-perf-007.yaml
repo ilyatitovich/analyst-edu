@@ -1,0 +1,18 @@
+id: sqli-th-perf-007
+skill: iv-theory-performance
+kind: quiz
+difficulty: 1
+title: "Hash join"
+prompt: ./prompt.md
+tags: ["performance"]
+quiz:
+  type: single
+  options:
+    - { id: "a", text: "Equi-joins on larger inputs without useful order" }
+    - { id: "b", text: "Inequality joins only" }
+    - { id: "c", text: "Single-row lookups only" }
+    - { id: "d", text: "Creating indexes" }
+  correct: ["a"]
+  explanation: ./explanation.md
+check:
+  mode: choice

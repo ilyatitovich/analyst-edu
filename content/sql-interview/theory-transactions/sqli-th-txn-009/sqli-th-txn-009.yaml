@@ -1,0 +1,18 @@
+id: sqli-th-txn-009
+skill: iv-theory-transactions
+kind: quiz
+difficulty: 1
+title: "Serializable"
+prompt: ./prompt.md
+tags: ["transactions"]
+quiz:
+  type: single
+  options:
+    - { id: "a", text: "Results as if transactions ran one after another" }
+    - { id: "b", text: "Maximum dirty reads" }
+    - { id: "c", text: "No durability" }
+    - { id: "d", text: "Disabling constraints" }
+  correct: ["a"]
+  explanation: ./explanation.md
+check:
+  mode: choice

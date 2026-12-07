@@ -13,21 +13,41 @@ import { resolveContentRoot } from './resolve-content-root.js';
 
 const ContentSolutionSchema = z.partialRecord(DialectSchema, z.string());
 
-/** On-disk YAML shape: prompt/solution may be relative file paths. */
+const QuizOptionYamlSchema = z.object({
+  id: z.string().min(1),
+  text: z.string().min(1),
+});
+
+const QuizYamlSchema = z.object({
+  type: z.enum(['single', 'multiple']),
+  options: z.array(QuizOptionYamlSchema).min(2),
+  correct: z.array(z.string().min(1)).min(1),
+  explanation: z.string().min(1),
+});
+
+const MockYamlSchema = z.object({
+  duration_min: z.number().int().positive(),
+  tasks: z.array(z.string().min(1)).min(1),
+});
+
+/** On-disk YAML shape: prompt/solution/explanation may be relative file paths. */
 const ContentTaskYamlSchema = z.object({
   id: z.string().min(1),
   skill: z.string().min(1),
-  kind: z.enum(['kata', 'project']).default('kata'),
+  kind: z.enum(['kata', 'project', 'quiz', 'mock']).default('kata'),
   difficulty: z.number().int().min(1).max(5),
-  dataset: z.string().min(1),
-  dialects: z.array(DialectSchema).min(1),
+  dataset: z.string().min(1).optional(),
+  dialects: z.array(DialectSchema).default([]),
   title: z.string().min(1),
   prompt: z.string().min(1),
   theory_refs: z.array(z.string()).default([]),
   hints: z.array(z.string()).default([]),
+  tags: z.array(z.string()).default([]),
   solution: ContentSolutionSchema.optional(),
+  quiz: QuizYamlSchema.optional(),
+  mock: MockYamlSchema.optional(),
   check: z.object({
-    mode: z.enum(['resultset', 'scalar', 'rubric']),
+    mode: z.enum(['resultset', 'scalar', 'rubric', 'choice']),
     order_sensitive: z.boolean().default(false),
     float_epsilon: z.number().positive().default(0.01),
     match_column_names: z.boolean().default(true),
@@ -40,17 +60,20 @@ export interface LoadedContentTask {
   sourcePath: string;
 }
 
-/** Load and resolve every SQL kata/project YAML under content/sql. */
+const CONTENT_TASK_DIRS = ['sql', 'sql-interview'] as const;
+
+/** Load and resolve every kata/project/quiz/mock YAML under content/. */
 export async function loadContentTasks(
   contentRoot?: string,
 ): Promise<LoadedContentTask[]> {
   const root = contentRoot ?? (await resolveContentRoot());
-  const sqlRoot = join(root, 'sql');
-  const yamlFiles = await collectYamlFiles(sqlRoot);
   const loaded: LoadedContentTask[] = [];
 
-  for (const filePath of yamlFiles) {
-    loaded.push(await loadTaskFile(filePath));
+  for (const dir of CONTENT_TASK_DIRS) {
+    const yamlFiles = await collectYamlFiles(join(root, dir));
+    for (const filePath of yamlFiles) {
+      loaded.push(await loadTaskFile(filePath));
+    }
   }
 
   loaded.sort((a, b) => a.task.id.localeCompare(b.task.id));
@@ -74,9 +97,16 @@ async function loadTaskFile(filePath: string): Promise<LoadedContentTask> {
     }
   }
 
+  let quiz = parsed.quiz;
+  if (quiz) {
+    const explanation = await resolveMaybePath(baseDir, quiz.explanation);
+    quiz = { ...quiz, explanation };
+  }
+
   const task = TaskSchema.parse({
     ...parsed,
     prompt,
+    quiz,
     solution: Object.keys(solution).length > 0 ? solution : undefined,
   });
 

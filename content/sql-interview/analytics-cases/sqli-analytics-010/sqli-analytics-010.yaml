@@ -1,0 +1,19 @@
+id: sqli-analytics-010
+skill: iv-analytics-cases
+difficulty: 4
+dataset: ecommerce
+dialects: [postgres, clickhouse]
+title: "Interview: repeat purchase rate"
+prompt: ./prompt.md
+theory_refs: []
+hints:
+  - "HAVING count >= 2"
+tags: ["retention"]
+solution:
+  postgres: ./solution.pg.sql
+  clickhouse: ./solution.ch.sql
+check:
+  mode: scalar
+  order_sensitive: false
+  float_epsilon: 0.01
+  hidden_variants: [ecommerce_v2]

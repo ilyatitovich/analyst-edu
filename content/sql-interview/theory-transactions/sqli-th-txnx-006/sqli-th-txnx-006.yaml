@@ -1,0 +1,18 @@
+id: sqli-th-txnx-006
+skill: iv-theory-transactions
+kind: quiz
+difficulty: 1
+title: "Idempotent writes"
+prompt: ./prompt.md
+tags: ["transactions"]
+quiz:
+  type: single
+  options:
+    - { id: "a", text: "Retrying the same request does not corrupt state (safe replay)" }
+    - { id: "b", text: "Writes always fail" }
+    - { id: "c", text: "Keys are random only" }
+    - { id: "d", text: "Transactions are banned" }
+  correct: ["a"]
+  explanation: ./explanation.md
+check:
+  mode: choice

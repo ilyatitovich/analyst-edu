@@ -1,0 +1,18 @@
+id: sqli-classic-hard-002
+skill: iv-classic-hard
+difficulty: 5
+dataset: interview
+dialects: [postgres]
+title: "Sessionize events (30-minute gap)"
+prompt: ./prompt.md
+theory_refs: []
+hints:
+  - "LAG + cumulative sum of is_new flags"
+tags: ["sessionization"]
+solution:
+  postgres: ./solution.pg.sql
+check:
+  mode: resultset
+  order_sensitive: true
+  float_epsilon: 0.01
+  hidden_variants: [interview_v2]

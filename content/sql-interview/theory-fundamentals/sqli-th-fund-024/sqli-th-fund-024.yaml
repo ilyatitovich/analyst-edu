@@ -1,0 +1,18 @@
+id: sqli-th-fund-024
+skill: iv-theory-fundamentals
+kind: quiz
+difficulty: 1
+title: "AVG and NULLs"
+prompt: ./prompt.md
+tags: ["nulls"]
+quiz:
+  type: single
+  options:
+    - { id: "a", text: "NULLs count as zero in AVG" }
+    - { id: "b", text: "AVG ignores NULLs" }
+    - { id: "c", text: "AVG fails if any NULL exists" }
+    - { id: "d", text: "AVG counts NULLs as 1" }
+  correct: ["b"]
+  explanation: ./explanation.md
+check:
+  mode: choice

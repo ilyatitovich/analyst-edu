@@ -1,0 +1,18 @@
+id: sqli-classic-hard-007
+skill: iv-classic-hard
+difficulty: 5
+dataset: interview
+dialects: [postgres]
+title: "Median without percentile functions"
+prompt: ./prompt.md
+theory_refs: []
+hints:
+  - "ROW_NUMBER + count"
+tags: ["windows"]
+solution:
+  postgres: ./solution.pg.sql
+check:
+  mode: scalar
+  order_sensitive: false
+  float_epsilon: 0.01
+  hidden_variants: [interview_v2]

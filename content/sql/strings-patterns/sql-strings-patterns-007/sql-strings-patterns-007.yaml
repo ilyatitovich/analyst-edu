@@ -1,0 +1,17 @@
+id: sql-strings-patterns-007
+skill: strings-patterns
+difficulty: 3
+dataset: ecommerce
+dialects: [postgres]
+title: "Emails matching pattern"
+prompt: ./prompt.md
+theory_refs: ["strings-patterns/regex"]
+hints:
+  - "~ in Postgres; match in ClickHouse"
+solution:
+  postgres: ./solution.pg.sql
+check:
+  mode: resultset
+  order_sensitive: false
+  float_epsilon: 0.01
+  hidden_variants: [ecommerce_v2]

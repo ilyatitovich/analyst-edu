@@ -1,0 +1,18 @@
+id: sqli-th-win-003
+skill: iv-theory-windows-ctes
+kind: quiz
+difficulty: 1
+title: "Default window frame"
+prompt: ./prompt.md
+tags: ["windows", "frames"]
+quiz:
+  type: single
+  options:
+    - { id: "a", text: "ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW (running frame)" }
+    - { id: "b", text: "Entire partition only, ignoring ORDER BY" }
+    - { id: "c", text: "Only the current row" }
+    - { id: "d", text: "There is no default; it errors" }
+  correct: ["a"]
+  explanation: ./explanation.md
+check:
+  mode: choice

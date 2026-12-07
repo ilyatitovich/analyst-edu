@@ -1,0 +1,1 @@
+ROLLBACK undoes uncommitted work.

@@ -1,0 +1,19 @@
+id: sqli-classic-hard-005
+skill: iv-classic-hard
+difficulty: 5
+dataset: interview
+dialects: [postgres, clickhouse]
+title: "Market basket pairs"
+prompt: ./prompt.md
+theory_refs: []
+hints:
+  - "Self-join sales"
+tags: ["self-join"]
+solution:
+  postgres: ./solution.pg.sql
+  clickhouse: ./solution.ch.sql
+check:
+  mode: resultset
+  order_sensitive: false
+  float_epsilon: 0.01
+  hidden_variants: [interview_v2]

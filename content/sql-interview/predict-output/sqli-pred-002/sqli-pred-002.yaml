@@ -1,0 +1,18 @@
+id: sqli-pred-002
+skill: iv-predict-output
+kind: quiz
+difficulty: 3
+title: "NOT IN with NULL list"
+prompt: ./prompt.md
+tags: ["nulls", "predict"]
+quiz:
+  type: single
+  options:
+    - { id: "a", text: "2 and 3" }
+    - { id: "b", text: "2 only" }
+    - { id: "c", text: "Empty result" }
+    - { id: "d", text: "1, 2, 3" }
+  correct: ["c"]
+  explanation: ./explanation.md
+check:
+  mode: choice

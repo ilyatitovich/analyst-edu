@@ -1,0 +1,19 @@
+id: sqli-analytics-011
+skill: iv-analytics-cases
+difficulty: 3
+dataset: saas
+dialects: [postgres, clickhouse]
+title: "Interview: MRR snapshot"
+prompt: ./prompt.md
+theory_refs: []
+hints:
+  - "SUM"
+tags: ["mrr"]
+solution:
+  postgres: ./solution.pg.sql
+  clickhouse: ./solution.ch.sql
+check:
+  mode: scalar
+  order_sensitive: false
+  float_epsilon: 0.01
+  hidden_variants: [saas_v2]

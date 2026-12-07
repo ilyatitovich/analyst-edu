@@ -6,8 +6,10 @@ from __future__ import annotations
 import argparse
 import csv
 import os
+import re
 import sys
 import time
+from datetime import date, datetime
 from pathlib import Path
 from typing import Any
 
@@ -25,6 +27,19 @@ TABLES: dict[str, list[str]] = {
     "ecommerce": ["users", "items", "orders", "order_items", "sessions"],
     "saas": ["plans", "accounts", "subscriptions", "invoices", "events"],
     "mobile_game": ["installs", "ab_assignments", "sessions", "purchases"],
+    "interview": [
+        "departments",
+        "employees",
+        "salary_history",
+        "logins",
+        "transactions",
+        "customers",
+        "products",
+        "sales",
+        "scores",
+        "follows",
+        "events",
+    ],
 }
 
 VARIANT_DOMAIN = {
@@ -34,6 +49,8 @@ VARIANT_DOMAIN = {
     "saas_v2": "saas",
     "mobile_game": "mobile_game",
     "mobile_game_v2": "mobile_game",
+    "interview": "interview",
+    "interview_v2": "interview",
 }
 
 BOOL_COLUMNS = {
@@ -135,6 +152,27 @@ def apply_clickhouse_schema(client: Any, domain: str, database: str) -> None:
         client.command(statement, settings={"database": database})
 
 
+_DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
+_DATETIME_RE = re.compile(
+    r"^\d{4}-\d{2}-\d{2}[ T]\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:Z|[+-]\d{2}:?\d{2})?$"
+)
+
+
+def _parse_clickhouse_cell(value: Any) -> Any:
+    """Convert CSV strings into types clickhouse-connect expects for Date/DateTime."""
+    if not isinstance(value, str):
+        return value
+    if _DATE_RE.match(value):
+        return date.fromisoformat(value)
+    if _DATETIME_RE.match(value):
+        normalized = value.replace("Z", "+00:00").replace(" ", "T", 1)
+        # Allow "2024-01-01T00:00:00+00:00" and "2024-01-01T00:00:00+0000"
+        if re.search(r"[+-]\d{4}$", normalized):
+            normalized = normalized[:-2] + ":" + normalized[-2:]
+        return datetime.fromisoformat(normalized)
+    return value
+
+
 def load_clickhouse_variant(client: Any, data_dir: Path, variant: str, domain: str) -> None:
     apply_clickhouse_schema(client, domain, variant)
     for table in TABLES[domain]:
@@ -142,18 +180,19 @@ def load_clickhouse_variant(client: Any, data_dir: Path, variant: str, domain: s
         cols, rows = read_csv_rows(csv_path)
         # Convert Python bools to 0/1 for ClickHouse UInt8 columns
         bool_cols = BOOL_COLUMNS.get(table, set())
-        if bool_cols:
-            bool_idx = [i for i, c in enumerate(cols) if c in bool_cols]
-            converted: list[list[Any]] = []
-            for row in rows:
-                new_row = list(row)
-                for idx in bool_idx:
+        converted_rows: list[list[Any]] = []
+        for row in rows:
+            new_row = [_parse_clickhouse_cell(cell) for cell in row]
+            if bool_cols:
+                for idx, col in enumerate(cols):
+                    if col not in bool_cols:
+                        continue
                     if new_row[idx] is None:
                         new_row[idx] = 0
                     else:
                         new_row[idx] = 1 if new_row[idx] else 0
-                converted.append(new_row)
-            rows = converted
+            converted_rows.append(new_row)
+        rows = converted_rows
         if rows:
             client.insert(
                 table,

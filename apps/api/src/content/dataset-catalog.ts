@@ -38,4 +38,19 @@ export const DATASET_CATALOG = [
       },
     ],
   },
+  {
+    slug: 'interview',
+    title: 'Interview HR / classic',
+    description:
+      'Employees, departments, logins, sales, and events for classic SQL interview problems.',
+    domain: 'interview',
+    variants: [
+      { slug: 'interview', title: 'Interview (visible)', isHidden: false },
+      {
+        slug: 'interview_v2',
+        title: 'Interview hidden variant',
+        isHidden: true,
+      },
+    ],
+  },
 ] as const;

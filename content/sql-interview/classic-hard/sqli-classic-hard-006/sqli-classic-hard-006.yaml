@@ -1,0 +1,18 @@
+id: sqli-classic-hard-006
+skill: iv-classic-hard
+difficulty: 4
+dataset: interview
+dialects: [postgres]
+title: "Missing employee ids in range"
+prompt: ./prompt.md
+theory_refs: []
+hints:
+  - "generate_series EXCEPT"
+tags: ["gaps"]
+solution:
+  postgres: ./solution.pg.sql
+check:
+  mode: resultset
+  order_sensitive: false
+  float_epsilon: 0.01
+  hidden_variants: [interview_v2]

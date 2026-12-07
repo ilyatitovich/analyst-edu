@@ -1,0 +1,18 @@
+id: sqli-th-des-003
+skill: iv-theory-design
+kind: quiz
+difficulty: 1
+title: "3NF"
+prompt: ./prompt.md
+tags: ["design"]
+quiz:
+  type: single
+  options:
+    - { id: "a", text: "Transitive dependencies of non-key attributes on other non-key attributes" }
+    - { id: "b", text: "All indexes" }
+    - { id: "c", text: "Primary keys" }
+    - { id: "d", text: "Joins from the database" }
+  correct: ["a"]
+  explanation: ./explanation.md
+check:
+  mode: choice

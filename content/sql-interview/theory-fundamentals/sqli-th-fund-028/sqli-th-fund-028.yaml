@@ -1,0 +1,18 @@
+id: sqli-th-fund-028
+skill: iv-theory-fundamentals
+kind: quiz
+difficulty: 1
+title: "Correlated subquery"
+prompt: ./prompt.md
+tags: ["subqueries"]
+quiz:
+  type: single
+  options:
+    - { id: "a", text: "Never references the outer query" }
+    - { id: "b", text: "Can only appear in FROM" }
+    - { id: "c", text: "References outer columns and is tied to each outer row" }
+    - { id: "d", text: "Is illegal in SQL" }
+  correct: ["c"]
+  explanation: ./explanation.md
+check:
+  mode: choice

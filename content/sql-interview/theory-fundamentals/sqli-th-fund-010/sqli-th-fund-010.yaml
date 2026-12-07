@@ -1,0 +1,18 @@
+id: sqli-th-fund-010
+skill: iv-theory-fundamentals
+kind: quiz
+difficulty: 1
+title: "DISTINCT vs GROUP BY"
+prompt: ./prompt.md
+tags: ["aggregation"]
+quiz:
+  type: single
+  options:
+    - { id: "a", text: "SELECT DISTINCT col and GROUP BY col are typically equivalent for that purpose" }
+    - { id: "b", text: "GROUP BY cannot be used without aggregates" }
+    - { id: "c", text: "DISTINCT is illegal with one column" }
+    - { id: "d", text: "GROUP BY always sorts the output" }
+  correct: ["a"]
+  explanation: ./explanation.md
+check:
+  mode: choice

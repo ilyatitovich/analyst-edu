@@ -1,0 +1,18 @@
+id: sqli-th-fund-002
+skill: iv-theory-fundamentals
+kind: quiz
+difficulty: 1
+title: "Logical execution order"
+prompt: ./prompt.md
+tags: ["execution-order"]
+quiz:
+  type: single
+  options:
+    - { id: "a", text: "SELECT → FROM → WHERE → GROUP BY → HAVING → ORDER BY" }
+    - { id: "b", text: "FROM → WHERE → GROUP BY → HAVING → SELECT → ORDER BY" }
+    - { id: "c", text: "FROM → SELECT → WHERE → GROUP BY → HAVING → ORDER BY" }
+    - { id: "d", text: "WHERE → FROM → SELECT → GROUP BY → HAVING → ORDER BY" }
+  correct: ["b"]
+  explanation: ./explanation.md
+check:
+  mode: choice

@@ -1,0 +1,18 @@
+id: sqli-pred-016
+skill: iv-predict-output
+kind: quiz
+difficulty: 1
+title: "INNER JOIN unmatched"
+prompt: ./prompt.md
+tags: ["joins", "predict"]
+quiz:
+  type: single
+  options:
+    - { id: "a", text: "Rows without a match on the other side" }
+    - { id: "b", text: "Matched rows" }
+    - { id: "c", text: "All NULLs in SELECT list" }
+    - { id: "d", text: "Duplicates only" }
+  correct: ["a"]
+  explanation: ./explanation.md
+check:
+  mode: choice

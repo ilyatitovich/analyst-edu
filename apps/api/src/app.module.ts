@@ -14,6 +14,7 @@ import { CurriculumModule } from './curriculum/curriculum.module.js';
 import { DatasetsModule } from './datasets/datasets.module.js';
 import { ExecutionModule } from './execution/execution.module.js';
 import { MetricsModule } from './metrics/metrics.module.js';
+import { MocksModule } from './mocks/mocks.module.js';
 import { PrismaModule } from './prisma/prisma.module.js';
 import { ProgressModule } from './progress/progress.module.js';
 
@@ -50,6 +51,7 @@ const cwdEnv = join(process.cwd(), '.env');
     ExecutionModule,
     CheckerModule,
     MetricsModule,
+    MocksModule,
   ],
   controllers: [AppController],
   providers: [AppService],

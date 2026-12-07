@@ -1,0 +1,19 @@
+id: sqli-classic-easy-008
+skill: iv-classic-easy
+difficulty: 2
+dataset: interview
+dialects: [postgres, clickhouse]
+title: "Products never sold"
+prompt: ./prompt.md
+theory_refs: []
+hints:
+  - "LEFT JOIN sales"
+tags: ["anti-join"]
+solution:
+  postgres: ./solution.pg.sql
+  clickhouse: ./solution.ch.sql
+check:
+  mode: resultset
+  order_sensitive: false
+  float_epsilon: 0.01
+  hidden_variants: [interview_v2]

@@ -1,0 +1,1 @@
+Classic conditional aggregation pattern.

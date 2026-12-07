@@ -1,0 +1,19 @@
+id: sqli-classic-medium-014
+skill: iv-classic-medium
+difficulty: 4
+dataset: interview
+dialects: [postgres, clickhouse]
+title: "Customers with purchases in 2+ categories"
+prompt: ./prompt.md
+theory_refs: []
+hints:
+  - "COUNT(DISTINCT category)"
+tags: ["aggregation", "joins"]
+solution:
+  postgres: ./solution.pg.sql
+  clickhouse: ./solution.ch.sql
+check:
+  mode: resultset
+  order_sensitive: false
+  float_epsilon: 0.01
+  hidden_variants: [interview_v2]

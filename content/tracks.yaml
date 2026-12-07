@@ -14,11 +14,20 @@ tracks:
         hard_difficulty_min: 4
         prerequisites: []
 
+      - slug: strings-patterns
+        title: Strings and patterns
+        description: LIKE, ILIKE, regex, split, concat, trim, and case folding.
+        theory: ./sql/strings-patterns/theory.md
+        order: 2
+        mastery_kata_count: 5
+        hard_difficulty_min: 4
+        prerequisites: [select-where]
+
       - slug: group-by
         title: GROUP BY and HAVING
         description: Aggregate with GROUP BY and filter groups with HAVING.
         theory: ./sql/group-by/theory.md
-        order: 2
+        order: 3
         mastery_kata_count: 5
         hard_difficulty_min: 4
         prerequisites: [select-where]
@@ -27,16 +36,25 @@ tracks:
         title: JOINs
         description: Inner, outer, anti-joins, and self-joins.
         theory: ./sql/joins/theory.md
-        order: 3
+        order: 4
         mastery_kata_count: 5
         hard_difficulty_min: 4
         prerequisites: [group-by]
+
+      - slug: set-operations
+        title: Set operations
+        description: UNION, UNION ALL, INTERSECT, EXCEPT, and symmetric difference.
+        theory: ./sql/set-operations/theory.md
+        order: 5
+        mastery_kata_count: 5
+        hard_difficulty_min: 4
+        prerequisites: [joins]
 
       - slug: case-conditional
         title: CASE and conditional aggregation
         description: Branching logic and counting or summing with CASE.
         theory: ./sql/case-conditional/theory.md
-        order: 4
+        order: 6
         mastery_kata_count: 5
         hard_difficulty_min: 4
         prerequisites: [joins]
@@ -45,7 +63,7 @@ tracks:
         title: Subqueries
         description: Scalar, IN, EXISTS, and correlated subqueries.
         theory: ./sql/subqueries/theory.md
-        order: 5
+        order: 7
         mastery_kata_count: 5
         hard_difficulty_min: 4
         prerequisites: [case-conditional]
@@ -54,7 +72,7 @@ tracks:
         title: CTEs
         description: Common table expressions, including recursive CTEs.
         theory: ./sql/ctes/theory.md
-        order: 6
+        order: 8
         mastery_kata_count: 5
         hard_difficulty_min: 4
         prerequisites: [subqueries]
@@ -63,7 +81,7 @@ tracks:
         title: Window functions — ranking
         description: ROW_NUMBER, RANK, DENSE_RANK, and NTILE.
         theory: ./sql/window-ranking/theory.md
-        order: 7
+        order: 9
         mastery_kata_count: 5
         hard_difficulty_min: 4
         prerequisites: [ctes]
@@ -72,7 +90,7 @@ tracks:
         title: Window functions — LAG/LEAD and frames
         description: Offset windows and running aggregates with frames.
         theory: ./sql/window-frames/theory.md
-        order: 8
+        order: 10
         mastery_kata_count: 5
         hard_difficulty_min: 4
         prerequisites: [window-ranking]
@@ -81,7 +99,7 @@ tracks:
         title: Dates and time series
         description: Truncation, ranges, and calendar-aware analytics.
         theory: ./sql/dates-timeseries/theory.md
-        order: 9
+        order: 11
         mastery_kata_count: 5
         hard_difficulty_min: 4
         prerequisites: [window-frames]
@@ -90,7 +108,7 @@ tracks:
         title: NULLs and data quality
         description: NULL semantics, coalescing, and quality checks.
         theory: ./sql/nulls-quality/theory.md
-        order: 10
+        order: 12
         mastery_kata_count: 5
         hard_difficulty_min: 4
         prerequisites: [dates-timeseries]
@@ -99,7 +117,7 @@ tracks:
         title: Analyst patterns
         description: Top-N per group, deduplication, running totals, gaps and islands, sessionization.
         theory: ./sql/analyst-patterns/theory.md
-        order: 11
+        order: 13
         mastery_kata_count: 5
         hard_difficulty_min: 4
         prerequisites: [nulls-quality]
@@ -108,7 +126,7 @@ tracks:
         title: Product analytics SQL
         description: DAU/MAU, cohorts and retention, funnels, ARPU/LTV.
         theory: ./sql/product-analytics/theory.md
-        order: 12
+        order: 14
         mastery_kata_count: 5
         hard_difficulty_min: 4
         prerequisites: [analyst-patterns]
@@ -117,21 +135,126 @@ tracks:
         title: A/B test SQL
         description: Assignment sanity checks, sample ratio mismatch, conversion per variant.
         theory: ./sql/ab-test-sql/theory.md
-        order: 13
+        order: 15
         mastery_kata_count: 5
         hard_difficulty_min: 4
         prerequisites: [product-analytics]
 
+  - slug: sql-interview
+    title: SQL Interview
+    description: Blind classic problems, theory quizzes, predict-the-output, analytics cases, and timed mock interviews.
+    order: 2
+    unlocked: true
+    skills:
+      - slug: iv-theory-fundamentals
+        title: Theory — fundamentals
+        description: Execution order, WHERE vs HAVING, joins, COUNT, DISTINCT, UNION, and NULL logic.
+        theory: ./sql-interview/theory-fundamentals/theory.md
+        order: 1
+        mastery_kata_count: 10
+        hard_difficulty_min: 4
+        prerequisites: []
+
+      - slug: iv-theory-windows-ctes
+        title: Theory — windows and CTEs
+        description: Ranking functions, frames, CTE vs subquery, recursive CTEs.
+        theory: ./sql-interview/theory-windows-ctes/theory.md
+        order: 2
+        mastery_kata_count: 8
+        hard_difficulty_min: 4
+        prerequisites: []
+
+      - slug: iv-theory-performance
+        title: Theory — performance
+        description: Indexes, sargability, EXPLAIN, join algorithms, partitioning, N+1.
+        theory: ./sql-interview/theory-performance/theory.md
+        order: 3
+        mastery_kata_count: 8
+        hard_difficulty_min: 4
+        prerequisites: []
+
+      - slug: iv-theory-design
+        title: Theory — design
+        description: Normalization, keys, star schemas, SCD, OLTP vs OLAP, columnar storage.
+        theory: ./sql-interview/theory-design/theory.md
+        order: 4
+        mastery_kata_count: 8
+        hard_difficulty_min: 4
+        prerequisites: []
+
+      - slug: iv-theory-transactions
+        title: Theory — transactions
+        description: ACID, isolation levels, locks, DELETE vs TRUNCATE, DDL vs DML.
+        theory: ./sql-interview/theory-transactions/theory.md
+        order: 5
+        mastery_kata_count: 8
+        hard_difficulty_min: 4
+        prerequisites: []
+
+      - slug: iv-predict-output
+        title: Predict the output
+        description: Read a SQL snippet and choose the correct result.
+        theory: ./sql-interview/predict-output/theory.md
+        order: 6
+        mastery_kata_count: 8
+        hard_difficulty_min: 4
+        prerequisites: []
+
+      - slug: iv-classic-easy
+        title: Classic problems — easy
+        description: Blind interview queries on the interview dataset.
+        theory: ./sql-interview/classic-easy/theory.md
+        order: 7
+        mastery_kata_count: 5
+        hard_difficulty_min: 4
+        prerequisites: []
+
+      - slug: iv-classic-medium
+        title: Classic problems — medium
+        description: Top-N, streaks, medians, pivots, and running aggregates.
+        theory: ./sql-interview/classic-medium/theory.md
+        order: 8
+        mastery_kata_count: 8
+        hard_difficulty_min: 4
+        prerequisites: []
+
+      - slug: iv-classic-hard
+        title: Classic problems — hard
+        description: Gaps and islands, sessionization, recursive hierarchies, intervals.
+        theory: ./sql-interview/classic-hard/theory.md
+        order: 9
+        mastery_kata_count: 5
+        hard_difficulty_min: 4
+        prerequisites: []
+
+      - slug: iv-analytics-cases
+        title: Analytics interview cases
+        description: Retention, funnels, A/B, ARPU, and churn phrased as interview questions.
+        theory: ./sql-interview/analytics-cases/theory.md
+        order: 10
+        mastery_kata_count: 5
+        hard_difficulty_min: 4
+        prerequisites: []
+
+      - slug: iv-mock
+        title: Mock interviews
+        description: Timed mixed sets of quizzes and query problems.
+        theory: ./sql-interview/mock/theory.md
+        order: 11
+        mastery_kata_count: 3
+        hard_difficulty_min: 4
+        prerequisites: []
+
   - slug: python
     title: Learn Python
     description: Pandas and scipy in the browser (phase 2).
-    order: 2
+    order: 3
     unlocked: false
     skills: []
 
   - slug: statistics
     title: Statistics
     description: Probability, inference, and A/B testing theory (phase 2).
-    order: 3
+    order: 4
     unlocked: false
     skills: []

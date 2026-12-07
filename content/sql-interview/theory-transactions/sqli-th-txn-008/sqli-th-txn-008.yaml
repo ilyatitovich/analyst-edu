@@ -1,0 +1,18 @@
+id: sqli-th-txn-008
+skill: iv-theory-transactions
+kind: quiz
+difficulty: 1
+title: "Read committed"
+prompt: ./prompt.md
+tags: ["transactions"]
+quiz:
+  type: single
+  options:
+    - { id: "a", text: "Dirty reads" }
+    - { id: "b", text: "All phantoms and non-repeatable reads" }
+    - { id: "c", text: "All writes" }
+    - { id: "d", text: "Index scans" }
+  correct: ["a"]
+  explanation: ./explanation.md
+check:
+  mode: choice

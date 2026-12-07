@@ -1,0 +1,17 @@
+id: sql-set-operations-007
+skill: set-operations
+difficulty: 4
+dataset: ecommerce
+dialects: [postgres]
+title: "Item ids sold vs catalog"
+prompt: ./prompt.md
+theory_refs: ["set-operations/except"]
+hints:
+  - "EXCEPT"
+solution:
+  postgres: ./solution.pg.sql
+check:
+  mode: resultset
+  order_sensitive: false
+  float_epsilon: 0.01
+  hidden_variants: [ecommerce_v2]

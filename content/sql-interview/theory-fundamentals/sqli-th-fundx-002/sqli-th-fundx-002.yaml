@@ -1,0 +1,18 @@
+id: sqli-th-fundx-002
+skill: iv-theory-fundamentals
+kind: quiz
+difficulty: 1
+title: "Semi-join"
+prompt: ./prompt.md
+tags: ["joins", "subqueries"]
+quiz:
+  type: single
+  options:
+    - { id: "a", text: "Rows from the left that have at least one match (no right-side duplication)" }
+    - { id: "b", text: "All Cartesian pairs" }
+    - { id: "c", text: "Only unmatched rows" }
+    - { id: "d", text: "A FULL OUTER JOIN" }
+  correct: ["a"]
+  explanation: ./explanation.md
+check:
+  mode: choice

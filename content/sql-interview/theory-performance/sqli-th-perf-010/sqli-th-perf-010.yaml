@@ -1,0 +1,18 @@
+id: sqli-th-perf-010
+skill: iv-theory-performance
+kind: quiz
+difficulty: 1
+title: "Partitioning benefit"
+prompt: ./prompt.md
+tags: ["performance"]
+quiz:
+  type: single
+  options:
+    - { id: "a", text: "Queries prune to a subset of partitions (e.g. by date)" }
+    - { id: "b", text: "You never filter on the partition key" }
+    - { id: "c", text: "You only insert one row ever" }
+    - { id: "d", text: "You disable indexes" }
+  correct: ["a"]
+  explanation: ./explanation.md
+check:
+  mode: choice

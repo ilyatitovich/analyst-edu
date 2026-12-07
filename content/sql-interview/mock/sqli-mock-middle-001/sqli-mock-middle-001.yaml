@@ -1,0 +1,18 @@
+id: sqli-mock-middle-001
+skill: iv-mock
+kind: mock
+difficulty: 3
+title: "Middle mock — windows"
+prompt: ./prompt.md
+tags: ["mock"]
+mock:
+  duration_min: 50
+  tasks:
+    - sqli-th-win-001
+    - sqli-th-win-003
+    - sqli-pred-005
+    - sqli-classic-medium-001
+    - sqli-classic-medium-003
+    - sqli-classic-medium-006
+check:
+  mode: rubric

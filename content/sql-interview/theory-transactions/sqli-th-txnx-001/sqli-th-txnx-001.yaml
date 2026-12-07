@@ -1,0 +1,18 @@
+id: sqli-th-txnx-001
+skill: iv-theory-transactions
+kind: quiz
+difficulty: 1
+title: "Savepoint"
+prompt: ./prompt.md
+tags: ["transactions"]
+quiz:
+  type: single
+  options:
+    - { id: "a", text: "Partial rollback to a named point inside a transaction" }
+    - { id: "b", text: "Dropping the database" }
+    - { id: "c", text: "Creating users" }
+    - { id: "d", text: "Disabling FK checks forever" }
+  correct: ["a"]
+  explanation: ./explanation.md
+check:
+  mode: choice

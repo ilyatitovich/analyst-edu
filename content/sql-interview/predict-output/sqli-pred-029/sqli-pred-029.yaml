@@ -1,0 +1,18 @@
+id: sqli-pred-029
+skill: iv-predict-output
+kind: quiz
+difficulty: 2
+title: "Percent of total"
+prompt: ./prompt.md
+tags: ["windows", "predict"]
+quiz:
+  type: single
+  options:
+    - { id: "a", text: "Each row's share of the total" }
+    - { id: "b", text: "A running total" }
+    - { id: "c", text: "A rank" }
+    - { id: "d", text: "A join key" }
+  correct: ["a"]
+  explanation: ./explanation.md
+check:
+  mode: choice

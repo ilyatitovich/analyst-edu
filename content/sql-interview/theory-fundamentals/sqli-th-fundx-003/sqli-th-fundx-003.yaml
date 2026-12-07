@@ -1,0 +1,18 @@
+id: sqli-th-fundx-003
+skill: iv-theory-fundamentals
+kind: quiz
+difficulty: 1
+title: "CAST vs CONVERT"
+prompt: ./prompt.md
+tags: ["fundamentals"]
+quiz:
+  type: single
+  options:
+    - { id: "a", text: "Avoid silent integer division / wrong comparisons and document intent" }
+    - { id: "b", text: "Casts are illegal in SELECT" }
+    - { id: "c", text: "Casts disable indexes always" }
+    - { id: "d", text: "Casts delete NULLs" }
+  correct: ["a"]
+  explanation: ./explanation.md
+check:
+  mode: choice

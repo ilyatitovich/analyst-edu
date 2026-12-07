@@ -1,0 +1,18 @@
+id: sqli-th-winx-001
+skill: iv-theory-windows-ctes
+kind: quiz
+difficulty: 1
+title: "PERCENT_RANK"
+prompt: ./prompt.md
+tags: ["windows"]
+quiz:
+  type: single
+  options:
+    - { id: "a", text: "Relative rank as a fraction between 0 and 1" }
+    - { id: "b", text: "Absolute salary" }
+    - { id: "c", text: "Join selectivity" }
+    - { id: "d", text: "Index height" }
+  correct: ["a"]
+  explanation: ./explanation.md
+check:
+  mode: choice

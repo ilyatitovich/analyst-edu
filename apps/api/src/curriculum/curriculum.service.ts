@@ -32,8 +32,9 @@ export interface TaskSummary {
   title: string;
   kind: string;
   difficulty: number;
-  dataset: string;
+  dataset: string | null;
   dialects: string[];
+  tags: string[];
 }
 
 export interface PublicTaskDetail {
@@ -41,13 +42,22 @@ export interface PublicTaskDetail {
   title: string;
   kind: string;
   difficulty: number;
-  dataset: string;
+  dataset: string | null;
   dialects: string[];
   prompt: string;
   hints: string[];
   theoryRefs: string[];
+  tags: string[];
   skillSlug: string;
   trackSlug: string;
+  quiz?: {
+    type: 'single' | 'multiple';
+    options: { id: string; text: string }[];
+  };
+  mock?: {
+    duration_min: number;
+    tasks: string[];
+  };
   check: {
     mode: string;
     order_sensitive: boolean;
@@ -149,8 +159,9 @@ export class CurriculumService {
         title: task.title,
         kind: task.kind,
         difficulty: task.difficulty,
-        dataset: task.dataset.slug,
+        dataset: task.dataset?.slug ?? null,
         dialects: task.dialects,
+        tags: task.tags,
       })),
     };
   }
@@ -192,18 +203,40 @@ export class CurriculumService {
       throw new NotFoundException(`Task ${taskId} not found`);
     }
 
+    const quizJson = task.quizJson as
+      | {
+          type?: 'single' | 'multiple';
+          options?: { id: string; text: string }[];
+        }
+      | null;
+    const mockJson = task.mockJson as
+      | { duration_min?: number; tasks?: string[] }
+      | null;
+
     return {
       id: task.slug,
       title: task.title,
       kind: task.kind,
       difficulty: task.difficulty,
-      dataset: task.dataset.slug,
+      dataset: task.dataset?.slug ?? null,
       dialects: task.dialects,
       prompt: task.promptMd,
       hints: task.hints,
       theoryRefs: task.theoryRefs,
+      tags: task.tags,
       skillSlug: task.skill.slug,
       trackSlug: task.skill.track.slug,
+      quiz:
+        quizJson?.type && quizJson.options
+          ? { type: quizJson.type, options: quizJson.options }
+          : undefined,
+      mock:
+        mockJson?.duration_min && mockJson.tasks
+          ? {
+              duration_min: mockJson.duration_min,
+              tasks: mockJson.tasks,
+            }
+          : undefined,
       check: {
         mode: task.checkMode,
         order_sensitive: task.orderSensitive,

@@ -1,0 +1,18 @@
+id: sqli-th-perf-015
+skill: iv-theory-performance
+kind: quiz
+difficulty: 1
+title: "ClickHouse order key"
+prompt: ./prompt.md
+tags: ["performance", "clickhouse"]
+quiz:
+  type: single
+  options:
+    - { id: "a", text: "Controls data layout and is critical for filter locality and primary-index effectiveness" }
+    - { id: "b", text: "Only affects column display names" }
+    - { id: "c", text: "Is ignored for queries" }
+    - { id: "d", text: "Must equal the Postgres primary key always" }
+  correct: ["a"]
+  explanation: ./explanation.md
+check:
+  mode: choice

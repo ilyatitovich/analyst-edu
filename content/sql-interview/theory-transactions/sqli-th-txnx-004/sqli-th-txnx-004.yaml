@@ -1,0 +1,18 @@
+id: sqli-th-txnx-004
+skill: iv-theory-transactions
+kind: quiz
+difficulty: 1
+title: "Optimistic locking"
+prompt: ./prompt.md
+tags: ["transactions"]
+quiz:
+  type: single
+  options:
+    - { id: "a", text: "A version/etag column checked on update" }
+    - { id: "b", text: "Table locks for every read" }
+    - { id: "c", text: "Disabling primary keys" }
+    - { id: "d", text: "READ UNCOMMITTED only" }
+  correct: ["a"]
+  explanation: ./explanation.md
+check:
+  mode: choice

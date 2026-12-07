@@ -13,6 +13,7 @@ import { KataStatusBadge } from '../components/KataStatusBadge';
 import { Kbd } from '../components/Kbd';
 import { useAriaKeyshortcuts } from '../hooks/useAriaKeyshortcuts';
 import { Markdown } from '../components/Markdown';
+import { QuizPanel } from '../components/QuizPanel';
 import { ResultsGrid } from '../components/ResultsGrid';
 import { SchemaExplorer } from '../components/SchemaExplorer';
 import { SqlEditor, type SqlEditorHandle } from '../components/SqlEditor';
@@ -84,11 +85,15 @@ function TaskWorkspace({ task }: { task: PublicTaskDetail }) {
     preferredDialect(task.dialects),
   );
   const [result, setResult] = useState<QueryResult | null>(null);
-  const [check, setCheck] = useState<CheckResult | null>(null);
+  const [check, setCheck] = useState<
+    (CheckResult & { explanation?: string; correct?: string[] }) | null
+  >(null);
   const [xpAwarded, setXpAwarded] = useState(0);
   const [masteredSkill, setMasteredSkill] = useState(false);
   const [runError, setRunError] = useState<string | null>(null);
   const closeList = useCallback(() => setListOpen(false), []);
+  const isQuiz = task.kind === 'quiz';
+  const isMock = task.kind === 'mock';
 
   const me = useQuery({
     queryKey: ['auth', 'me'],
@@ -96,7 +101,7 @@ function TaskWorkspace({ task }: { task: PublicTaskDetail }) {
     retry: false,
   });
   const loggedIn = Boolean(me.data);
-  const dataset = task.dataset as DatasetSlug;
+  const dataset = (task.dataset ?? 'ecommerce') as DatasetSlug;
 
   const skill = useQuery({
     queryKey: ['curriculum', 'skills', task.skillSlug],
@@ -166,6 +171,7 @@ function TaskWorkspace({ task }: { task: PublicTaskDetail }) {
   const submitMutation = useMutation({
     mutationFn: () =>
       api.submit({
+        kind: 'sql',
         taskId: task.id,
         dialect,
         sql,
@@ -191,9 +197,48 @@ function TaskWorkspace({ task }: { task: PublicTaskDetail }) {
     },
   });
 
-  const canRun = !runMutation.isPending && Boolean(sql.trim());
+  const quizMutation = useMutation({
+    mutationFn: (selected: string[]) =>
+      api.submit({
+        kind: 'quiz',
+        taskId: task.id,
+        selected,
+      }),
+    onSuccess: (data) => {
+      setCheck(data.check);
+      setXpAwarded(data.xpAwarded);
+      setMasteredSkill(data.masteredSkill);
+      setRunError(null);
+      void queryClient.invalidateQueries({ queryKey: ['progress'] });
+      void queryClient.invalidateQueries({ queryKey: ['auth', 'me'] });
+    },
+    onError: (error) => {
+      setRunError(
+        error instanceof ApiError ? error.message : 'Submit failed',
+      );
+    },
+  });
+
+  const startMock = useMutation({
+    mutationFn: () => api.startMock(task.id),
+    onSuccess: (attempt) => {
+      void navigate(`/mocks/${attempt.id}`);
+    },
+    onError: (error) => {
+      setRunError(
+        error instanceof ApiError ? error.message : 'Could not start mock',
+      );
+    },
+  });
+
+  const canRun =
+    !isQuiz && !isMock && !runMutation.isPending && Boolean(sql.trim());
   const canSubmit =
-    !submitMutation.isPending && Boolean(sql.trim()) && loggedIn;
+    !isQuiz &&
+    !isMock &&
+    !submitMutation.isPending &&
+    Boolean(sql.trim()) &&
+    loggedIn;
 
   useCommand('workspace.run', () => {
     if (canRun) runMutation.mutate();
@@ -326,22 +371,55 @@ function TaskWorkspace({ task }: { task: PublicTaskDetail }) {
             <KataStatusBadge status={currentStatus} />
           </div>
           <p className="mt-1 text-sm text-slate-500">
-            Difficulty {task.difficulty}/5 · {task.dataset}
+            Difficulty {task.difficulty}/5
+            {task.dataset ? ` · ${task.dataset}` : ` · ${task.kind}`}
             {currentIndex >= 0
               ? ` · ${currentIndex + 1} of ${skillTasks.length}`
               : ''}
           </p>
         </div>
-        <DialectDatasetPicker
-          dialect={dialect}
-          dataset={dataset}
-          dialects={task.dialects}
-          onDialectChange={setDialect}
-          onDatasetChange={() => undefined}
-          datasetLocked
-        />
+        {!isQuiz && !isMock ? (
+          <DialectDatasetPicker
+            dialect={dialect}
+            dataset={dataset}
+            dialects={task.dialects}
+            onDialectChange={setDialect}
+            onDatasetChange={() => undefined}
+            datasetLocked
+          />
+        ) : null}
       </div>
 
+      {isMock ? (
+        <section className="mt-6 rounded-xl border border-slate-200 bg-white p-6">
+          <Markdown>{task.prompt}</Markdown>
+          <p className="mt-3 text-sm text-slate-600">
+            Duration: {task.mock?.duration_min ?? 45} minutes ·{' '}
+            {task.mock?.tasks.length ?? 0} questions
+          </p>
+          {runError ? (
+            <p className="mt-3 text-sm text-rose-700" role="alert">
+              {runError}
+            </p>
+          ) : null}
+          <button
+            type="button"
+            className="mt-4 rounded-md bg-teal-700 px-4 py-2 text-sm font-medium text-white hover:bg-teal-800 disabled:opacity-60"
+            disabled={!loggedIn || startMock.isPending}
+            onClick={() => startMock.mutate()}
+          >
+            {startMock.isPending ? 'Starting…' : 'Start timed mock'}
+          </button>
+          {!loggedIn ? (
+            <p className="mt-3 text-sm">
+              <Link to="/login" className="text-teal-700 hover:underline">
+                Log in
+              </Link>{' '}
+              to start a mock interview.
+            </p>
+          ) : null}
+        </section>
+      ) : (
       <div className="mt-6 grid gap-4 lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]">
         <section className="flex min-h-0 flex-col rounded-xl border border-slate-200 bg-white/90">
           <Tabs<LeftTab>
@@ -362,6 +440,18 @@ function TaskWorkspace({ task }: { task: PublicTaskDetail }) {
                         Theory: {task.theoryRefs.join(', ')}
                       </p>
                     ) : null}
+                    {check?.passed && task.tags && task.tags.length > 0 ? (
+                      <p className="flex flex-wrap gap-1.5">
+                        {task.tags.map((tag) => (
+                          <span
+                            key={tag}
+                            className="rounded-full bg-slate-100 px-2 py-0.5 text-xs text-slate-700"
+                          >
+                            {tag}
+                          </span>
+                        ))}
+                      </p>
+                    ) : null}
                   </div>
                 ) : null}
                 {tab === 'hints' ? (
@@ -374,6 +464,9 @@ function TaskWorkspace({ task }: { task: PublicTaskDetail }) {
                   </ul>
                 ) : null}
                 {tab === 'schema' ? (
+                  isQuiz ? (
+                    <p>Quizzes do not use a sandbox schema.</p>
+                  ) : (
                   <SchemaExplorer
                     dataset={dataset}
                     dialect={dialect}
@@ -381,6 +474,7 @@ function TaskWorkspace({ task }: { task: PublicTaskDetail }) {
                       editorRef.current?.insertAtCursor(snippet)
                     }
                   />
+                  )
                 ) : null}
                 {tab === 'solutions' ? (
                   <SolutionsPanel
@@ -401,6 +495,43 @@ function TaskWorkspace({ task }: { task: PublicTaskDetail }) {
         </section>
 
         <section className="flex min-h-0 flex-col gap-3">
+          {isQuiz && task.quiz ? (
+            <>
+              <div className="rounded-xl border border-slate-200 bg-white p-4">
+                <QuizPanel
+                  type={task.quiz.type}
+                  options={task.quiz.options}
+                  disabled={!loggedIn}
+                  submitting={quizMutation.isPending}
+                  explanation={check?.explanation}
+                  correct={check?.correct}
+                  passed={check ? check.passed : null}
+                  onSubmit={(selected) => quizMutation.mutate(selected)}
+                />
+              </div>
+              {!loggedIn ? (
+                <Link
+                  to="/login"
+                  className="text-sm text-teal-700 hover:underline"
+                >
+                  Log in to submit
+                </Link>
+              ) : null}
+              {runError ? (
+                <p className="text-sm text-rose-700" role="alert">
+                  {runError}
+                </p>
+              ) : null}
+              {xpAwarded > 0 || masteredSkill ? (
+                <CheckDiff
+                  check={check ?? { passed: Boolean(check?.passed) }}
+                  xpAwarded={xpAwarded}
+                  masteredSkill={masteredSkill}
+                />
+              ) : null}
+            </>
+          ) : (
+            <>
           <SqlEditor
             ref={editorRef}
             value={sql}
@@ -457,8 +588,11 @@ function TaskWorkspace({ task }: { task: PublicTaskDetail }) {
             <p className="mb-2 text-sm font-semibold text-slate-800">Results</p>
             <ResultsGrid result={result} />
           </div>
+            </>
+          )}
         </section>
       </div>
+      )}
     </main>
   );
 }

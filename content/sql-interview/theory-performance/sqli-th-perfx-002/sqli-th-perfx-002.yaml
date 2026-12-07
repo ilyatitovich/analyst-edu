@@ -1,0 +1,18 @@
+id: sqli-th-perfx-002
+skill: iv-theory-performance
+kind: quiz
+difficulty: 1
+title: "Work_mem"
+prompt: ./prompt.md
+tags: ["performance"]
+quiz:
+  type: single
+  options:
+    - { id: "a", text: "Sorts/hashes spilling to disk (temp files)" }
+    - { id: "b", text: "Automatic schema drops" }
+    - { id: "c", text: "NULL promotion" }
+    - { id: "d", text: "Foreign key creation" }
+  correct: ["a"]
+  explanation: ./explanation.md
+check:
+  mode: choice

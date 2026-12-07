@@ -1,0 +1,18 @@
+id: sqli-th-txn-011
+skill: iv-theory-transactions
+kind: quiz
+difficulty: 1
+title: "DELETE vs TRUNCATE"
+prompt: ./prompt.md
+tags: ["transactions"]
+quiz:
+  type: single
+  options:
+    - { id: "a", text: "Is a bulk DDL-like operation that empties a table fast and may not fire per-row triggers the same way" }
+    - { id: "b", text: "Deletes one row only" }
+    - { id: "c", text: "Is identical to DROP DATABASE" }
+    - { id: "d", text: "Cannot run inside any transaction in Postgres" }
+  correct: ["a"]
+  explanation: ./explanation.md
+check:
+  mode: choice

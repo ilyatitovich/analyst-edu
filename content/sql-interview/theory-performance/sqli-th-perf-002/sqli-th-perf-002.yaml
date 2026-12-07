@@ -1,0 +1,18 @@
+id: sqli-th-perf-002
+skill: iv-theory-performance
+kind: quiz
+difficulty: 1
+title: "Sargability"
+prompt: ./prompt.md
+tags: ["performance"]
+quiz:
+  type: single
+  options:
+    - { id: "a", text: "WHERE DATE(created_at) = DATE '2024-01-01'" }
+    - { id: "b", text: "WHERE created_at >= TIMESTAMP '2024-01-01' AND created_at < TIMESTAMP '2024-01-02'" }
+    - { id: "c", text: "WHERE YEAR(created_at) = 2024" }
+    - { id: "d", text: "WHERE created_at::text LIKE '2024%'" }
+  correct: ["b"]
+  explanation: ./explanation.md
+check:
+  mode: choice

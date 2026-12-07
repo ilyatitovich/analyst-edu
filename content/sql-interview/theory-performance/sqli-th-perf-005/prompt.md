@@ -1,0 +1,1 @@
+Why read EXPLAIN (ANALYZE)?

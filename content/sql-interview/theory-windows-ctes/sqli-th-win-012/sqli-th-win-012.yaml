@@ -1,0 +1,18 @@
+id: sqli-th-win-012
+skill: iv-theory-windows-ctes
+kind: quiz
+difficulty: 1
+title: "QUALIFY (concept)"
+prompt: ./prompt.md
+tags: ["windows"]
+quiz:
+  type: single
+  options:
+    - { id: "a", text: "Filtering on window function results without a subquery" }
+    - { id: "b", text: "Creating indexes" }
+    - { id: "c", text: "Replacing WHERE entirely" }
+    - { id: "d", text: "Only used in MySQL 5.0" }
+  correct: ["a"]
+  explanation: ./explanation.md
+check:
+  mode: choice

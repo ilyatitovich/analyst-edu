@@ -1,0 +1,18 @@
+id: sqli-th-win-010
+skill: iv-theory-windows-ctes
+kind: quiz
+difficulty: 1
+title: "Running total"
+prompt: ./prompt.md
+tags: ["windows"]
+quiz:
+  type: single
+  options:
+    - { id: "a", text: "SUM(x) OVER (ORDER BY day ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW)" }
+    - { id: "b", text: "SUM(x) GROUP BY day without OVER" }
+    - { id: "c", text: "COUNT(*) WHERE x > 0 only" }
+    - { id: "d", text: "AVG(x) without ORDER BY always" }
+  correct: ["a"]
+  explanation: ./explanation.md
+check:
+  mode: choice

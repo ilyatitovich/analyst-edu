@@ -9,6 +9,8 @@ mysql -uroot -p"${MYSQL_ROOT_PASSWORD}" <<-EOSQL
   CREATE DATABASE IF NOT EXISTS saas_v2;
   CREATE DATABASE IF NOT EXISTS mobile_game;
   CREATE DATABASE IF NOT EXISTS mobile_game_v2;
+  CREATE DATABASE IF NOT EXISTS interview;
+  CREATE DATABASE IF NOT EXISTS interview_v2;
 
   CREATE USER IF NOT EXISTS 'loader'@'%' IDENTIFIED BY '${MYSQL_LOADER_PASSWORD}';
   ALTER USER 'loader'@'%' IDENTIFIED BY '${MYSQL_LOADER_PASSWORD}';
@@ -18,6 +20,8 @@ mysql -uroot -p"${MYSQL_ROOT_PASSWORD}" <<-EOSQL
   GRANT ALL PRIVILEGES ON saas_v2.* TO 'loader'@'%';
   GRANT ALL PRIVILEGES ON mobile_game.* TO 'loader'@'%';
   GRANT ALL PRIVILEGES ON mobile_game_v2.* TO 'loader'@'%';
+  GRANT ALL PRIVILEGES ON interview.* TO 'loader'@'%';
+  GRANT ALL PRIVILEGES ON interview_v2.* TO 'loader'@'%';
 
   CREATE USER IF NOT EXISTS 'learner_ro'@'%' IDENTIFIED BY '${MYSQL_LEARNER_PASSWORD}';
   ALTER USER 'learner_ro'@'%' IDENTIFIED BY '${MYSQL_LEARNER_PASSWORD}';
@@ -30,6 +34,8 @@ mysql -uroot -p"${MYSQL_ROOT_PASSWORD}" <<-EOSQL
   GRANT SELECT ON saas_v2.* TO 'learner_ro'@'%';
   GRANT SELECT ON mobile_game.* TO 'learner_ro'@'%';
   GRANT SELECT ON mobile_game_v2.* TO 'learner_ro'@'%';
+  GRANT SELECT ON interview.* TO 'learner_ro'@'%';
+  GRANT SELECT ON interview_v2.* TO 'learner_ro'@'%';
 
   FLUSH PRIVILEGES;
 EOSQL

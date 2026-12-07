@@ -1,0 +1,18 @@
+id: sqli-th-win-006
+skill: iv-theory-windows-ctes
+kind: quiz
+difficulty: 1
+title: "CTE vs subquery"
+prompt: ./prompt.md
+tags: ["ctes"]
+quiz:
+  type: single
+  options:
+    - { id: "a", text: "They always materialize and are always faster than subqueries" }
+    - { id: "b", text: "They name intermediate results and can improve readability (and enable recursion)" }
+    - { id: "c", text: "They replace indexes" }
+    - { id: "d", text: "They disable the optimizer" }
+  correct: ["b"]
+  explanation: ./explanation.md
+check:
+  mode: choice

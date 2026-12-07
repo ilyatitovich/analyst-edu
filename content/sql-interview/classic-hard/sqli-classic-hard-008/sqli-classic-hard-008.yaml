@@ -1,0 +1,19 @@
+id: sqli-classic-hard-008
+skill: iv-classic-hard
+difficulty: 4
+dataset: interview
+dialects: [postgres, clickhouse]
+title: "Histogram of scores"
+prompt: ./prompt.md
+theory_refs: []
+hints:
+  - "CASE WHEN"
+tags: ["case", "aggregation"]
+solution:
+  postgres: ./solution.pg.sql
+  clickhouse: ./solution.ch.sql
+check:
+  mode: resultset
+  order_sensitive: false
+  float_epsilon: 0.01
+  hidden_variants: [interview_v2]

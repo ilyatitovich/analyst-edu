@@ -1,0 +1,18 @@
+id: sqli-th-txnx-008
+skill: iv-theory-transactions
+kind: quiz
+difficulty: 1
+title: "Write skew"
+prompt: ./prompt.md
+tags: ["transactions"]
+quiz:
+  type: single
+  options:
+    - { id: "a", text: "Two transactions read overlapping state and write disjoint rows that violate a multi-row invariant" }
+    - { id: "b", text: "Disk fills with indexes" }
+    - { id: "c", text: "UNION removes duplicates" }
+    - { id: "d", text: "EXPLAIN is slow" }
+  correct: ["a"]
+  explanation: ./explanation.md
+check:
+  mode: choice

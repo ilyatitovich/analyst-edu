@@ -1,0 +1,18 @@
+id: sqli-th-fund-014
+skill: iv-theory-fundamentals
+kind: quiz
+difficulty: 1
+title: "COALESCE"
+prompt: ./prompt.md
+tags: ["nulls"]
+quiz:
+  type: single
+  options:
+    - { id: "a", text: "First non-NULL argument" }
+    - { id: "b", text: "Last argument always" }
+    - { id: "c", text: "Sum of arguments" }
+    - { id: "d", text: "Count of NULL arguments" }
+  correct: ["a"]
+  explanation: ./explanation.md
+check:
+  mode: choice

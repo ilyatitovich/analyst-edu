@@ -1,0 +1,18 @@
+id: sqli-th-des-005
+skill: iv-theory-design
+kind: quiz
+difficulty: 1
+title: "Snowflake schema"
+prompt: ./prompt.md
+tags: ["design"]
+quiz:
+  type: single
+  options:
+    - { id: "a", text: "Normalize dimensions into sub-dimensions" }
+    - { id: "b", text: "Forbid fact tables" }
+    - { id: "c", text: "Are identical to star always" }
+    - { id: "d", text: "Only exist in MongoDB" }
+  correct: ["a"]
+  explanation: ./explanation.md
+check:
+  mode: choice

@@ -1,0 +1,18 @@
+id: sqli-th-fundx-005
+skill: iv-theory-fundamentals
+kind: quiz
+difficulty: 1
+title: "Temporary table vs CTE"
+prompt: ./prompt.md
+tags: ["ctes"]
+quiz:
+  type: single
+  options:
+    - { id: "a", text: "Can be indexed/reused across statements in a session; CTEs are query-scoped" }
+    - { id: "b", text: "Is always slower" }
+    - { id: "c", text: "Cannot store rows" }
+    - { id: "d", text: "Is required for SELECT" }
+  correct: ["a"]
+  explanation: ./explanation.md
+check:
+  mode: choice

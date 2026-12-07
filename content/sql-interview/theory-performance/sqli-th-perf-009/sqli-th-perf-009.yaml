@@ -1,0 +1,18 @@
+id: sqli-th-perf-009
+skill: iv-theory-performance
+kind: quiz
+difficulty: 1
+title: "N+1 queries"
+prompt: ./prompt.md
+tags: ["performance"]
+quiz:
+  type: single
+  options:
+    - { id: "a", text: "Running one query plus one query per returned row instead of a single joined/batched query" }
+    - { id: "b", text: "Using OFFSET pagination" }
+    - { id: "c", text: "Having N indexes plus 1 table" }
+    - { id: "d", text: "A type of isolation anomaly" }
+  correct: ["a"]
+  explanation: ./explanation.md
+check:
+  mode: choice

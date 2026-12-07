@@ -1,0 +1,18 @@
+id: sqli-th-perf-008
+skill: iv-theory-performance
+kind: quiz
+difficulty: 1
+title: "Selectivity"
+prompt: ./prompt.md
+tags: ["performance"]
+quiz:
+  type: single
+  options:
+    - { id: "a", text: "Filter down to a small fraction of rows and often favor index use" }
+    - { id: "b", text: "Match almost every row" }
+    - { id: "c", text: "Cannot appear in WHERE" }
+    - { id: "d", text: "Force FULL OUTER JOIN" }
+  correct: ["a"]
+  explanation: ./explanation.md
+check:
+  mode: choice

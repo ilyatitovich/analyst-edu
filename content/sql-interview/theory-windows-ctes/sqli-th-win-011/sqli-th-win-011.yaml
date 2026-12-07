@@ -1,0 +1,18 @@
+id: sqli-th-win-011
+skill: iv-theory-windows-ctes
+kind: quiz
+difficulty: 1
+title: "FIRST_VALUE"
+prompt: ./prompt.md
+tags: ["windows"]
+quiz:
+  type: single
+  options:
+    - { id: "a", text: "The first row's col in the window frame" }
+    - { id: "b", text: "The median" }
+    - { id: "c", text: "A random row" }
+    - { id: "d", text: "Only NULLs" }
+  correct: ["a"]
+  explanation: ./explanation.md
+check:
+  mode: choice

@@ -1,0 +1,18 @@
+id: sqli-th-des-004
+skill: iv-theory-design
+kind: quiz
+difficulty: 1
+title: "Star schema"
+prompt: ./prompt.md
+tags: ["design"]
+quiz:
+  type: single
+  options:
+    - { id: "a", text: "A central fact table surrounded by denormalized dimension tables" }
+    - { id: "b", text: "Only normalized 6NF tables" }
+    - { id: "c", text: "No numeric measures" }
+    - { id: "d", text: "A single column total" }
+  correct: ["a"]
+  explanation: ./explanation.md
+check:
+  mode: choice

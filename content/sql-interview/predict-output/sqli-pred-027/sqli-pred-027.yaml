@@ -1,0 +1,18 @@
+id: sqli-pred-027
+skill: iv-predict-output
+kind: quiz
+difficulty: 2
+title: "Row number filter"
+prompt: ./prompt.md
+tags: ["windows", "predict"]
+quiz:
+  type: single
+  options:
+    - { id: "a", text: "Compute rn in a subquery/CTE and filter WHERE rn = 1 outside" }
+    - { id: "b", text: "Put ROW_NUMBER in WHERE directly in all engines" }
+    - { id: "c", text: "Use CROSS JOIN only" }
+    - { id: "d", text: "Avoid ORDER BY in the window" }
+  correct: ["a"]
+  explanation: ./explanation.md
+check:
+  mode: choice

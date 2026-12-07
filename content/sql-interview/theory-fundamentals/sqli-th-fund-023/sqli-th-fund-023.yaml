@@ -1,0 +1,18 @@
+id: sqli-th-fund-023
+skill: iv-theory-fundamentals
+kind: quiz
+difficulty: 1
+title: "Foreign key"
+prompt: ./prompt.md
+tags: ["design"]
+quiz:
+  type: single
+  options:
+    - { id: "a", text: "References a key in another (or the same) table" }
+    - { id: "b", text: "Always creates an index automatically in every engine" }
+    - { id: "c", text: "Allows orphan children by definition" }
+    - { id: "d", text: "Is the same as a primary key" }
+  correct: ["a"]
+  explanation: ./explanation.md
+check:
+  mode: choice

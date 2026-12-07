@@ -1,0 +1,18 @@
+id: sqli-th-win-007
+skill: iv-theory-windows-ctes
+kind: quiz
+difficulty: 1
+title: "Recursive CTE"
+prompt: ./prompt.md
+tags: ["ctes", "recursion"]
+quiz:
+  type: single
+  options:
+    - { id: "a", text: "SELECT and DELETE" }
+    - { id: "b", text: "Anchor (base) member UNION ALL recursive member that references the CTE" }
+    - { id: "c", text: "INDEX and VACUUM" }
+    - { id: "d", text: "HAVING and QUALIFY" }
+  correct: ["b"]
+  explanation: ./explanation.md
+check:
+  mode: choice

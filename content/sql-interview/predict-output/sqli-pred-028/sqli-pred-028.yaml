@@ -1,0 +1,18 @@
+id: sqli-pred-028
+skill: iv-predict-output
+kind: quiz
+difficulty: 1
+title: "Date truncation"
+prompt: ./prompt.md
+tags: ["dates", "predict"]
+quiz:
+  type: single
+  options:
+    - { id: "a", text: "Bucket events for daily metrics" }
+    - { id: "b", text: "Delete the time zone database" }
+    - { id: "c", text: "Create foreign keys" }
+    - { id: "d", text: "Disable indexes" }
+  correct: ["a"]
+  explanation: ./explanation.md
+check:
+  mode: choice

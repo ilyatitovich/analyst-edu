@@ -1,0 +1,18 @@
+id: sql-window-ranking-010
+skill: window-ranking
+difficulty: 4
+dataset: ecommerce
+dialects: [postgres, clickhouse]
+title: "Nth highest price per category (n=3)"
+prompt: ./prompt.md
+theory_refs: ["window-ranking/rank"]
+hints:
+  - "RANK() OVER (PARTITION BY category ORDER BY price DESC)"
+solution:
+  postgres: ./solution.pg.sql
+  clickhouse: ./solution.ch.sql
+check:
+  mode: resultset
+  order_sensitive: false
+  float_epsilon: 0.01
+  hidden_variants: [ecommerce_v2]

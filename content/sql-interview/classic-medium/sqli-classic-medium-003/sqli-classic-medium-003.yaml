@@ -1,0 +1,19 @@
+id: sqli-classic-medium-003
+skill: iv-classic-medium
+difficulty: 3
+dataset: interview
+dialects: [postgres, clickhouse]
+title: "Running total of transactions per employee"
+prompt: ./prompt.md
+theory_refs: []
+hints:
+  - "SUM() OVER (PARTITION BY emp_id ORDER BY …)"
+tags: ["windows", "running-total"]
+solution:
+  postgres: ./solution.pg.sql
+  clickhouse: ./solution.ch.sql
+check:
+  mode: resultset
+  order_sensitive: true
+  float_epsilon: 0.01
+  hidden_variants: [interview_v2]

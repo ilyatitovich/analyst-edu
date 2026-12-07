@@ -1,0 +1,18 @@
+id: sqli-th-perf-013
+skill: iv-theory-performance
+kind: quiz
+difficulty: 1
+title: "Statistics"
+prompt: ./prompt.md
+tags: ["performance"]
+quiz:
+  type: single
+  options:
+    - { id: "a", text: "Estimate row counts and choose joins/indexes wisely" }
+    - { id: "b", text: "Encrypt columns" }
+    - { id: "c", text: "Create foreign keys" }
+    - { id: "d", text: "Replace EXPLAIN" }
+  correct: ["a"]
+  explanation: ./explanation.md
+check:
+  mode: choice

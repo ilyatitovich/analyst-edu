@@ -1,0 +1,18 @@
+id: sqli-th-fund-008
+skill: iv-theory-fundamentals
+kind: quiz
+difficulty: 1
+title: "NULL = NULL"
+prompt: ./prompt.md
+tags: ["nulls"]
+quiz:
+  type: single
+  options:
+    - { id: "a", text: "TRUE — the row is kept" }
+    - { id: "b", text: "FALSE — the row is filtered out" }
+    - { id: "c", text: "UNKNOWN — the row is filtered out by WHERE" }
+    - { id: "d", text: "It raises an error" }
+  correct: ["c"]
+  explanation: ./explanation.md
+check:
+  mode: choice

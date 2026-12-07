@@ -1,0 +1,19 @@
+id: sqli-analytics-009
+skill: iv-analytics-cases
+difficulty: 3
+dataset: ecommerce
+dialects: [postgres, clickhouse]
+title: "Interview: AOV"
+prompt: ./prompt.md
+theory_refs: []
+hints:
+  - "SUM / COUNT"
+tags: ["aov"]
+solution:
+  postgres: ./solution.pg.sql
+  clickhouse: ./solution.ch.sql
+check:
+  mode: scalar
+  order_sensitive: false
+  float_epsilon: 0.01
+  hidden_variants: [ecommerce_v2]

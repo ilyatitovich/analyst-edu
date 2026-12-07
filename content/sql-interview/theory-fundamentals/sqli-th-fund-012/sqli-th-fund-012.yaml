@@ -1,0 +1,18 @@
+id: sqli-th-fund-012
+skill: iv-theory-fundamentals
+kind: quiz
+difficulty: 1
+title: "CROSS JOIN"
+prompt: ./prompt.md
+tags: ["joins"]
+quiz:
+  type: single
+  options:
+    - { id: "a", text: "Same as INNER JOIN" }
+    - { id: "b", text: "Cartesian product of both sides" }
+    - { id: "c", text: "Only matching keys" }
+    - { id: "d", text: "Removes duplicates" }
+  correct: ["b"]
+  explanation: ./explanation.md
+check:
+  mode: choice

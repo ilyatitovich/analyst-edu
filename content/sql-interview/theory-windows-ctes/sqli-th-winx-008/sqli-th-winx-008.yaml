@@ -1,0 +1,18 @@
+id: sqli-th-winx-008
+skill: iv-theory-windows-ctes
+kind: quiz
+difficulty: 1
+title: "Distinct on vs row_number"
+prompt: ./prompt.md
+tags: ["windows", "dedupe"]
+quiz:
+  type: single
+  options:
+    - { id: "a", text: "ROW_NUMBER()=1 in an outer filter (or DISTINCT ON in Postgres)" }
+    - { id: "b", text: "CROSS JOIN only" }
+    - { id: "c", text: "DROP TABLE" }
+    - { id: "d", text: "VACUUM FULL always" }
+  correct: ["a"]
+  explanation: ./explanation.md
+check:
+  mode: choice

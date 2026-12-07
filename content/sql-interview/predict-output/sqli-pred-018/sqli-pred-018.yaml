@@ -1,0 +1,18 @@
+id: sqli-pred-018
+skill: iv-predict-output
+kind: quiz
+difficulty: 3
+title: "DISTINCT ON concept"
+prompt: ./prompt.md
+tags: ["predict"]
+quiz:
+  type: single
+  options:
+    - { id: "a", text: "ORDER BY that starts with the DISTINCT ON expressions" }
+    - { id: "b", text: "A FULL OUTER JOIN" }
+    - { id: "c", text: "No ORDER BY ever" }
+    - { id: "d", text: "MySQL mode" }
+  correct: ["a"]
+  explanation: ./explanation.md
+check:
+  mode: choice

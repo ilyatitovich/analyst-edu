@@ -1,0 +1,18 @@
+id: sqli-th-win-008
+skill: iv-theory-windows-ctes
+kind: quiz
+difficulty: 1
+title: "NTILE"
+prompt: ./prompt.md
+tags: ["windows"]
+quiz:
+  type: single
+  options:
+    - { id: "a", text: "Splits rows into 4 as-equal buckets by order" }
+    - { id: "b", text: "Returns the 4th row only" }
+    - { id: "c", text: "Creates 4 partitions automatically" }
+    - { id: "d", text: "Is the same as RANK" }
+  correct: ["a"]
+  explanation: ./explanation.md
+check:
+  mode: choice

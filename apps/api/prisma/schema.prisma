@@ -11,12 +11,15 @@ datasource db {
 enum TaskKind {
   kata
   project
+  quiz
+  mock
 }
 
 enum CheckMode {
   resultset
   scalar
   rubric
+  choice
 }
 
 enum Dialect {
@@ -37,6 +40,7 @@ enum ProjectStepKind {
   query
   chart
   written
+  quiz
 }
 
 model User {
@@ -55,6 +59,7 @@ model User {
 
   submissions   Submission[]
   skillProgress UserSkillProgress[]
+  mockAttempts  MockAttempt[]
 }
 
 model Track {
@@ -135,8 +140,11 @@ model Task {
   promptMd       String
   hints          String[]  @default([])
   theoryRefs     String[]  @default([])
+  tags           String[]  @default([])
   dialects       Dialect[]
   solutions      Json      @default("{}")
+  quizJson       Json?
+  mockJson       Json?
   checkMode         CheckMode @default(resultset)
   orderSensitive    Boolean   @default(false)
   floatEpsilon      Float     @default(0.01)
@@ -144,8 +152,8 @@ model Task {
   hiddenVariants    String[]  @default([])
   skillId        String
   skill          Skill     @relation(fields: [skillId], references: [id], onDelete: Cascade)
-  datasetId      String
-  dataset        Dataset   @relation(fields: [datasetId], references: [id])
+  datasetId      String?
+  dataset        Dataset?  @relation(fields: [datasetId], references: [id])
   sortOrder      Int       @default(0)
   createdAt      DateTime  @default(now())
   updatedAt      DateTime  @updatedAt
@@ -153,6 +161,7 @@ model Task {
   steps            ProjectStep[]
   submissions      Submission[]
   metricLinks      MetricTaskLink[]
+  mockAttempts     MockAttempt[]
 
   @@index([skillId])
   @@index([datasetId])
@@ -176,23 +185,47 @@ model ProjectStep {
 }
 
 model Submission {
-  id        String           @id @default(cuid())
-  userId    String
-  user      User             @relation(fields: [userId], references: [id], onDelete: Cascade)
-  taskId    String
-  task      Task             @relation(fields: [taskId], references: [id], onDelete: Cascade)
-  dialect   Dialect
-  sql       String
-  status    SubmissionStatus @default(queued)
-  message   String?
-  diffJson  Json?
-  xpAwarded Int              @default(0)
-  createdAt DateTime         @default(now())
-  checkedAt DateTime?
+  id         String           @id @default(cuid())
+  userId     String
+  user       User             @relation(fields: [userId], references: [id], onDelete: Cascade)
+  taskId     String
+  task       Task             @relation(fields: [taskId], references: [id], onDelete: Cascade)
+  dialect    Dialect?
+  sql        String           @default("")
+  answerJson Json?
+  status     SubmissionStatus @default(queued)
+  message    String?
+  diffJson   Json?
+  xpAwarded  Int              @default(0)
+  attemptId  String?
+  attempt    MockAttempt?     @relation(fields: [attemptId], references: [id], onDelete: SetNull)
+  createdAt  DateTime         @default(now())
+  checkedAt  DateTime?
 
   @@index([userId, taskId])
   @@index([taskId, status])
   @@index([userId, createdAt])
+  @@index([attemptId])
+}
+
+model MockAttempt {
+  id         String    @id @default(cuid())
+  userId     String
+  user       User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  taskId     String
+  task       Task      @relation(fields: [taskId], references: [id], onDelete: Cascade)
+  startedAt  DateTime  @default(now())
+  deadline   DateTime
+  finishedAt DateTime?
+  score      Float?
+  resultsJson Json?
+  createdAt  DateTime  @default(now())
+  updatedAt  DateTime  @updatedAt
+
+  submissions Submission[]
+
+  @@index([userId, taskId])
+  @@index([userId, startedAt])
 }
 
 model UserSkillProgress {

@@ -1,0 +1,18 @@
+id: sqli-th-desx-004
+skill: iv-theory-design
+kind: quiz
+difficulty: 1
+title: "Junk dimension"
+prompt: ./prompt.md
+tags: ["design"]
+quiz:
+  type: single
+  options:
+    - { id: "a", text: "Low-cardinality flags/attributes into one dimension table" }
+    - { id: "b", text: "All facts into one column" }
+    - { id: "c", text: "Binary logs" }
+    - { id: "d", text: "User passwords" }
+  correct: ["a"]
+  explanation: ./explanation.md
+check:
+  mode: choice

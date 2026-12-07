@@ -1,0 +1,18 @@
+id: sqli-th-fundx-007
+skill: iv-theory-fundamentals
+kind: quiz
+difficulty: 1
+title: "UNIQUE constraint"
+prompt: ./prompt.md
+tags: ["design"]
+quiz:
+  type: single
+  options:
+    - { id: "a", text: "Disallow duplicate non-NULL values (NULL handling varies by dialect)" }
+    - { id: "b", text: "Allow unlimited duplicates" }
+    - { id: "c", text: "Are the same as CHECK always" }
+    - { id: "d", text: "Forbid SELECT" }
+  correct: ["a"]
+  explanation: ./explanation.md
+check:
+  mode: choice

@@ -1,0 +1,18 @@
+id: sqli-th-txn-002
+skill: iv-theory-transactions
+kind: quiz
+difficulty: 1
+title: "ACID — Consistency"
+prompt: ./prompt.md
+tags: ["transactions"]
+quiz:
+  type: single
+  options:
+    - { id: "a", text: "A transaction takes the DB from one valid state to another, respecting constraints" }
+    - { id: "b", text: "All caches are cold" }
+    - { id: "c", text: "Only one user exists" }
+    - { id: "d", text: "Queries never use joins" }
+  correct: ["a"]
+  explanation: ./explanation.md
+check:
+  mode: choice

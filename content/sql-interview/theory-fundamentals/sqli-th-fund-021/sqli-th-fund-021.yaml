@@ -1,0 +1,18 @@
+id: sqli-th-fund-021
+skill: iv-theory-fundamentals
+kind: quiz
+difficulty: 1
+title: "EXCEPT / MINUS"
+prompt: ./prompt.md
+tags: ["set-operations"]
+quiz:
+  type: single
+  options:
+    - { id: "a", text: "Rows in the first set but not the second" }
+    - { id: "b", text: "Rows in either set" }
+    - { id: "c", text: "Intersection of both sets" }
+    - { id: "d", text: "Cartesian product" }
+  correct: ["a"]
+  explanation: ./explanation.md
+check:
+  mode: choice

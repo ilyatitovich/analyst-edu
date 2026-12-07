@@ -1,0 +1,18 @@
+id: sqli-th-winx-005
+skill: iv-theory-windows-ctes
+kind: quiz
+difficulty: 1
+title: "Recursive search depth"
+prompt: ./prompt.md
+tags: ["recursion"]
+quiz:
+  type: single
+  options:
+    - { id: "a", text: "Carry a depth column and stop when depth exceeds a limit" }
+    - { id: "b", text: "Omit the anchor member" }
+    - { id: "c", text: "Use CROSS JOIN only" }
+    - { id: "d", text: "Disable UNION ALL" }
+  correct: ["a"]
+  explanation: ./explanation.md
+check:
+  mode: choice

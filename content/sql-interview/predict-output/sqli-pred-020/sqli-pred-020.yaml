@@ -1,0 +1,18 @@
+id: sqli-pred-020
+skill: iv-predict-output
+kind: quiz
+difficulty: 2
+title: "Window after WHERE"
+prompt: ./prompt.md
+tags: ["windows", "execution-order", "predict"]
+quiz:
+  type: single
+  options:
+    - { id: "a", text: "After FROM/WHERE/GROUP BY/HAVING — they do not see rows filtered out by WHERE" }
+    - { id: "b", text: "Before WHERE" }
+    - { id: "c", text: "Only inside indexes" }
+    - { id: "d", text: "Only on the first partition" }
+  correct: ["a"]
+  explanation: ./explanation.md
+check:
+  mode: choice

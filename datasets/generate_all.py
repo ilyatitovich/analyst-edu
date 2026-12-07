@@ -16,7 +16,7 @@ if str(ROOT) not in sys.path:
 from lib.io_util import load_json, write_json  # noqa: E402
 from lib.scale import get_scale  # noqa: E402
 
-DOMAINS = ("ecommerce", "saas", "mobile_game")
+DOMAINS = ("ecommerce", "saas", "mobile_game", "interview")
 VARIANTS = ("default", "v2")
 
 

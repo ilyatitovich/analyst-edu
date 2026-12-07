@@ -1,0 +1,18 @@
+id: sqli-th-fund-004
+skill: iv-theory-fundamentals
+kind: quiz
+difficulty: 1
+title: "COUNT(DISTINCT col)"
+prompt: ./prompt.md
+tags: ["aggregation"]
+quiz:
+  type: single
+  options:
+    - { id: "a", text: "Number of rows including duplicates and NULLs" }
+    - { id: "b", text: "Number of distinct non-NULL values of col" }
+    - { id: "c", text: "Number of NULL values of col" }
+    - { id: "d", text: "Always 1" }
+  correct: ["b"]
+  explanation: ./explanation.md
+check:
+  mode: choice

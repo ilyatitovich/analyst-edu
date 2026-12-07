@@ -1,0 +1,18 @@
+id: sqli-th-perf-012
+skill: iv-theory-performance
+kind: quiz
+difficulty: 1
+title: "Update index tradeoff"
+prompt: ./prompt.md
+tags: ["indexes"]
+quiz:
+  type: single
+  options:
+    - { id: "a", text: "Speed up reads that use them but slow inserts/updates/deletes" }
+    - { id: "b", text: "Always speed up writes" }
+    - { id: "c", text: "Have no downside" }
+    - { id: "d", text: "Delete data automatically" }
+  correct: ["a"]
+  explanation: ./explanation.md
+check:
+  mode: choice

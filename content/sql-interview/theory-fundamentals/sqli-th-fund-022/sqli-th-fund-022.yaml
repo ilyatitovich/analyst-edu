@@ -1,0 +1,18 @@
+id: sqli-th-fund-022
+skill: iv-theory-fundamentals
+kind: quiz
+difficulty: 1
+title: "Primary key"
+prompt: ./prompt.md
+tags: ["design"]
+quiz:
+  type: single
+  options:
+    - { id: "a", text: "May contain duplicate values" }
+    - { id: "b", text: "May be all NULLs" }
+    - { id: "c", text: "Unique and not NULL" }
+    - { id: "d", text: "Only exists in NoSQL" }
+  correct: ["c"]
+  explanation: ./explanation.md
+check:
+  mode: choice

@@ -1,0 +1,18 @@
+id: sqli-th-txn-006
+skill: iv-theory-transactions
+kind: quiz
+difficulty: 1
+title: "Non-repeatable read"
+prompt: ./prompt.md
+tags: ["transactions"]
+quiz:
+  type: single
+  options:
+    - { id: "a", text: "Re-reading a row in one transaction and seeing a committed update from another" }
+    - { id: "b", text: "Reading uncommitted data" }
+    - { id: "c", text: "Seeing brand-new rows only" }
+    - { id: "d", text: "A failed UNIQUE check" }
+  correct: ["a"]
+  explanation: ./explanation.md
+check:
+  mode: choice

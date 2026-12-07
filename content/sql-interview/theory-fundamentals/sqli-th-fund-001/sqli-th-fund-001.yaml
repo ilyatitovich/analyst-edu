@@ -1,0 +1,18 @@
+id: sqli-th-fund-001
+skill: iv-theory-fundamentals
+kind: quiz
+difficulty: 1
+title: "WHERE vs HAVING"
+prompt: ./prompt.md
+tags: ["aggregation", "execution-order"]
+quiz:
+  type: single
+  options:
+    - { id: "a", text: "HAVING filters rows before grouping" }
+    - { id: "b", text: "WHERE filters rows before grouping; HAVING filters groups after aggregation" }
+    - { id: "c", text: "WHERE and HAVING are interchangeable" }
+    - { id: "d", text: "HAVING can only be used with window functions" }
+  correct: ["b"]
+  explanation: ./explanation.md
+check:
+  mode: choice

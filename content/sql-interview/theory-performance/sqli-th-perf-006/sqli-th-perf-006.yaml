@@ -1,0 +1,18 @@
+id: sqli-th-perf-006
+skill: iv-theory-performance
+kind: quiz
+difficulty: 1
+title: "Nested loop join"
+prompt: ./prompt.md
+tags: ["performance"]
+quiz:
+  type: single
+  options:
+    - { id: "a", text: "The outer input is small and the inner side is indexed" }
+    - { id: "b", text: "Both sides are huge with no indexes" }
+    - { id: "c", text: "You need a Cartesian product intentionally always" }
+    - { id: "d", text: "There is no join condition ever" }
+  correct: ["a"]
+  explanation: ./explanation.md
+check:
+  mode: choice

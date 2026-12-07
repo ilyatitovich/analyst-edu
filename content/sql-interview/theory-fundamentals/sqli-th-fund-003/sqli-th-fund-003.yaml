@@ -1,0 +1,18 @@
+id: sqli-th-fund-003
+skill: iv-theory-fundamentals
+kind: quiz
+difficulty: 1
+title: "COUNT(*) vs COUNT(col)"
+prompt: ./prompt.md
+tags: ["aggregation", "nulls"]
+quiz:
+  type: single
+  options:
+    - { id: "a", text: "They always return the same number" }
+    - { id: "b", text: "COUNT(*) counts rows; COUNT(col) skips NULL values in col" }
+    - { id: "c", text: "COUNT(col) counts distinct values of col" }
+    - { id: "d", text: "COUNT(*) ignores rows where any column is NULL" }
+  correct: ["b"]
+  explanation: ./explanation.md
+check:
+  mode: choice

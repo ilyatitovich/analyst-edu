@@ -1,0 +1,18 @@
+id: sqli-th-desx-006
+skill: iv-theory-design
+kind: quiz
+difficulty: 1
+title: "Kimball vs Inmon (high level)"
+prompt: ./prompt.md
+tags: ["design"]
+quiz:
+  type: single
+  options:
+    - { id: "a", text: "Dimensional marts/star schemas for business processes" }
+    - { id: "b", text: "Only 6NF enterprise models with no stars" }
+    - { id: "c", text: "No facts" }
+    - { id: "d", text: "CSV as the system of record" }
+  correct: ["a"]
+  explanation: ./explanation.md
+check:
+  mode: choice

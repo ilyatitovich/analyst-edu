@@ -1,0 +1,19 @@
+id: sqli-classic-medium-017
+skill: iv-classic-medium
+difficulty: 3
+dataset: interview
+dialects: [postgres, clickhouse]
+title: "Average transaction amount by employee"
+prompt: ./prompt.md
+theory_refs: []
+hints:
+  - "GROUP BY emp_id"
+tags: ["aggregation"]
+solution:
+  postgres: ./solution.pg.sql
+  clickhouse: ./solution.ch.sql
+check:
+  mode: resultset
+  order_sensitive: false
+  float_epsilon: 0.01
+  hidden_variants: [interview_v2]

@@ -1,0 +1,18 @@
+id: sqli-th-fund-030
+skill: iv-theory-fundamentals
+kind: quiz
+difficulty: 1
+title: "LIMIT / OFFSET"
+prompt: ./prompt.md
+tags: ["fundamentals"]
+quiz:
+  type: single
+  options:
+    - { id: "a", text: "LIMIT applies before WHERE" }
+    - { id: "b", text: "Without ORDER BY, LIMIT picks an undefined set of rows" }
+    - { id: "c", text: "OFFSET requires a primary key" }
+    - { id: "d", text: "LIMIT is only for UPDATE" }
+  correct: ["b"]
+  explanation: ./explanation.md
+check:
+  mode: choice

@@ -1,0 +1,19 @@
+id: sqli-classic-easy-003
+skill: iv-classic-easy
+difficulty: 2
+dataset: interview
+dialects: [postgres, clickhouse]
+title: "Customers who never purchased"
+prompt: ./prompt.md
+theory_refs: []
+hints:
+  - "LEFT JOIN … WHERE sales.sale_id IS NULL"
+tags: ["anti-join"]
+solution:
+  postgres: ./solution.pg.sql
+  clickhouse: ./solution.ch.sql
+check:
+  mode: resultset
+  order_sensitive: false
+  float_epsilon: 0.01
+  hidden_variants: [interview_v2]

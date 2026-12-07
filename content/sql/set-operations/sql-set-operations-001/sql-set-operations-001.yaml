@@ -1,0 +1,18 @@
+id: sql-set-operations-001
+skill: set-operations
+difficulty: 1
+dataset: ecommerce
+dialects: [postgres, clickhouse]
+title: "Users who ordered or had a session"
+prompt: ./prompt.md
+theory_refs: ["set-operations/union"]
+hints:
+  - "UNION of two projections, then count"
+solution:
+  postgres: ./solution.pg.sql
+  clickhouse: ./solution.ch.sql
+check:
+  mode: scalar
+  order_sensitive: false
+  float_epsilon: 0.01
+  hidden_variants: [ecommerce_v2]

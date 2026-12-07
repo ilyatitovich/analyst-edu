@@ -1,0 +1,18 @@
+id: sqli-th-des-009
+skill: iv-theory-design
+kind: quiz
+difficulty: 1
+title: "Columnar storage"
+prompt: ./prompt.md
+tags: ["design", "clickhouse"]
+quiz:
+  type: single
+  options:
+    - { id: "a", text: "Queries read few columns over many rows (analytics)" }
+    - { id: "b", text: "You update single rows constantly with wide rows" }
+    - { id: "c", text: "You only need point lookups of entire documents" }
+    - { id: "d", text: "You never aggregate" }
+  correct: ["a"]
+  explanation: ./explanation.md
+check:
+  mode: choice

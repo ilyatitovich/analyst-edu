@@ -1,0 +1,18 @@
+id: sqli-mock-junior-001
+skill: iv-mock
+kind: mock
+difficulty: 2
+title: "Junior mock — fundamentals"
+prompt: ./prompt.md
+tags: ["mock"]
+mock:
+  duration_min: 45
+  tasks:
+    - sqli-th-fund-001
+    - sqli-th-fund-003
+    - sqli-pred-001
+    - sqli-classic-easy-001
+    - sqli-classic-easy-003
+    - sqli-classic-easy-004
+check:
+  mode: rubric

@@ -1,0 +1,18 @@
+id: sqli-th-txnx-002
+skill: iv-theory-transactions
+kind: quiz
+difficulty: 1
+title: "Autocommit"
+prompt: ./prompt.md
+tags: ["transactions"]
+quiz:
+  type: single
+  options:
+    - { id: "a", text: "Is its own transaction unless you begin an explicit one" }
+    - { id: "b", text: "Never commits" }
+    - { id: "c", text: "Ignores errors" }
+    - { id: "d", text: "Requires SERIALIZABLE" }
+  correct: ["a"]
+  explanation: ./explanation.md
+check:
+  mode: choice

@@ -1,0 +1,18 @@
+id: sqli-th-fund-006
+skill: iv-theory-fundamentals
+kind: quiz
+difficulty: 1
+title: "Anti-join pattern"
+prompt: ./prompt.md
+tags: ["joins", "anti-join"]
+quiz:
+  type: single
+  options:
+    - { id: "a", text: "FROM customers c INNER JOIN orders o ON c.id = o.customer_id" }
+    - { id: "b", text: "FROM customers c LEFT JOIN orders o ON c.id = o.customer_id WHERE o.id IS NULL" }
+    - { id: "c", text: "FROM customers c RIGHT JOIN orders o ON c.id = o.customer_id" }
+    - { id: "d", text: "FROM customers c CROSS JOIN orders o" }
+  correct: ["b"]
+  explanation: ./explanation.md
+check:
+  mode: choice

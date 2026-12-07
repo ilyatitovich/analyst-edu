@@ -1,0 +1,18 @@
+id: sql-strings-patterns-005
+skill: strings-patterns
+difficulty: 2
+dataset: ecommerce
+dialects: [postgres, clickhouse]
+title: "Trimmed landing pages"
+prompt: ./prompt.md
+theory_refs: ["strings-patterns/trim"]
+hints:
+  - "trim(landing_page)"
+solution:
+  postgres: ./solution.pg.sql
+  clickhouse: ./solution.ch.sql
+check:
+  mode: resultset
+  order_sensitive: false
+  float_epsilon: 0.01
+  hidden_variants: [ecommerce_v2]

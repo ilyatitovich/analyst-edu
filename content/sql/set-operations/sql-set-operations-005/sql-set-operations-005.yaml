@@ -1,0 +1,17 @@
+id: sql-set-operations-005
+skill: set-operations
+difficulty: 3
+dataset: ecommerce
+dialects: [postgres]
+title: "Symmetric difference of buyers and visitors"
+prompt: ./prompt.md
+theory_refs: ["set-operations/except"]
+hints:
+  - "(A EXCEPT B) UNION (B EXCEPT A)"
+solution:
+  postgres: ./solution.pg.sql
+check:
+  mode: resultset
+  order_sensitive: false
+  float_epsilon: 0.01
+  hidden_variants: [ecommerce_v2]

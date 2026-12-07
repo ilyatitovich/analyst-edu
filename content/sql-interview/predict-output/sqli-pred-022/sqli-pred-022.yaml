@@ -1,0 +1,18 @@
+id: sqli-pred-022
+skill: iv-predict-output
+kind: quiz
+difficulty: 2
+title: "SUM of empty group"
+prompt: ./prompt.md
+tags: ["aggregation", "predict"]
+quiz:
+  type: single
+  options:
+    - { id: "a", text: "NULL" }
+    - { id: "b", text: "0" }
+    - { id: "c", text: "Error" }
+    - { id: "d", text: "1" }
+  correct: ["a"]
+  explanation: ./explanation.md
+check:
+  mode: choice

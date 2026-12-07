@@ -22,9 +22,11 @@ function asDataset(value: string | null): DatasetSlug {
     value === 'ecommerce' ||
     value === 'saas' ||
     value === 'mobile_game' ||
+    value === 'interview' ||
     value === 'ecommerce_v2' ||
     value === 'saas_v2' ||
-    value === 'mobile_game_v2'
+    value === 'mobile_game_v2' ||
+    value === 'interview_v2'
   ) {
     return value;
   }

@@ -1,0 +1,18 @@
+id: sqli-th-txnx-007
+skill: iv-theory-transactions
+kind: quiz
+difficulty: 1
+title: "TRUNCATE and MVCC"
+prompt: ./prompt.md
+tags: ["transactions"]
+quiz:
+  type: single
+  options:
+    - { id: "a", text: "It deallocates pages / rewrites emptiness rather than row-by-row MVCC deletes" }
+    - { id: "b", text: "It skips permissions" }
+    - { id: "c", text: "It never logs anything in any engine" }
+    - { id: "d", text: "It only works on views" }
+  correct: ["a"]
+  explanation: ./explanation.md
+check:
+  mode: choice

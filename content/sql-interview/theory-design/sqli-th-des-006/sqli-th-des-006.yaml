@@ -1,0 +1,18 @@
+id: sqli-th-des-006
+skill: iv-theory-design
+kind: quiz
+difficulty: 1
+title: "SCD Type 1"
+prompt: ./prompt.md
+tags: ["design"]
+quiz:
+  type: single
+  options:
+    - { id: "a", text: "Overwrites the attribute; history is not kept" }
+    - { id: "b", text: "Adds a new row for every change with validity dates" }
+    - { id: "c", text: "Creates a new database" }
+    - { id: "d", text: "Deletes the dimension" }
+  correct: ["a"]
+  explanation: ./explanation.md
+check:
+  mode: choice

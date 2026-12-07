@@ -1,0 +1,1 @@
+Classic pessimistic concurrency control.

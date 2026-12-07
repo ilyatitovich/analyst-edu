@@ -1,0 +1,19 @@
+id: sqli-classic-medium-016
+skill: iv-classic-medium
+difficulty: 3
+dataset: interview
+dialects: [postgres, clickhouse]
+title: "Yearly hire counts"
+prompt: ./prompt.md
+theory_refs: []
+hints:
+  - "EXTRACT(YEAR FROM hire_date)"
+tags: ["dates", "aggregation"]
+solution:
+  postgres: ./solution.pg.sql
+  clickhouse: ./solution.ch.sql
+check:
+  mode: resultset
+  order_sensitive: false
+  float_epsilon: 0.01
+  hidden_variants: [interview_v2]

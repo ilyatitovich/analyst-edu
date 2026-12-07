@@ -1,0 +1,18 @@
+id: sqli-pred-023
+skill: iv-predict-output
+kind: quiz
+difficulty: 1
+title: "Boolean CHECK"
+prompt: ./prompt.md
+tags: ["predict"]
+quiz:
+  type: single
+  options:
+    - { id: "a", text: "Row excluded (UNKNOWN)" }
+    - { id: "b", text: "Row kept" }
+    - { id: "c", text: "Error" }
+    - { id: "d", text: "x rewritten to 0" }
+  correct: ["a"]
+  explanation: ./explanation.md
+check:
+  mode: choice

@@ -1,0 +1,18 @@
+id: sqli-th-perf-011
+skill: iv-theory-performance
+kind: quiz
+difficulty: 1
+title: "SELECT * cost"
+prompt: ./prompt.md
+tags: ["performance"]
+quiz:
+  type: single
+  options:
+    - { id: "a", text: "It fetches unneeded columns, hurts IO/network, and breaks covering-index opportunities" }
+    - { id: "b", text: "It is a syntax error" }
+    - { id: "c", text: "It disables WHERE" }
+    - { id: "d", text: "It always locks the table" }
+  correct: ["a"]
+  explanation: ./explanation.md
+check:
+  mode: choice

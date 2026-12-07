@@ -133,8 +133,26 @@ export function SkillDetailPage() {
                     <div>
                       <p className="font-medium text-slate-900">{task.title}</p>
                       <p className="text-xs text-slate-500">
-                        {task.id} · {task.dataset} · {task.dialects.join(', ')}
+                        {task.id}
+                        {task.dataset ? ` · ${task.dataset}` : ` · ${task.kind}`}
+                        {task.dialects.length
+                          ? ` · ${task.dialects.join(', ')}`
+                          : ''}
                       </p>
+                      {status === 'solved' &&
+                      task.tags &&
+                      task.tags.length > 0 ? (
+                        <p className="mt-1 flex flex-wrap gap-1">
+                          {task.tags.map((tag) => (
+                            <span
+                              key={tag}
+                              className="rounded-full bg-slate-100 px-2 py-0.5 text-[10px] text-slate-600"
+                            >
+                              {tag}
+                            </span>
+                          ))}
+                        </p>
+                      ) : null}
                     </div>
                     <div className="flex flex-wrap items-center gap-2">
                       <KataStatusBadge status={status} />

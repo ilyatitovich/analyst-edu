@@ -10,16 +10,40 @@ export const SubmissionStatusSchema = z.enum([
 ]);
 export type SubmissionStatus = z.infer<typeof SubmissionStatusSchema>;
 
-export const CreateSubmissionSchema = z.object({
+export const CreateSqlSubmissionSchema = z.object({
+  kind: z.literal('sql').optional().default('sql'),
   taskId: z.string().min(1),
   dialect: DialectSchema,
   sql: z.string().min(1).max(50_000),
+  attemptId: z.string().min(1).optional(),
 });
+export type CreateSqlSubmission = z.infer<typeof CreateSqlSubmissionSchema>;
+
+export const CreateQuizSubmissionSchema = z.object({
+  kind: z.literal('quiz'),
+  taskId: z.string().min(1),
+  selected: z.array(z.string().min(1)).min(1),
+  attemptId: z.string().min(1).optional(),
+});
+export type CreateQuizSubmission = z.infer<typeof CreateQuizSubmissionSchema>;
+
+/**
+ * Accepts either a SQL submission (default when `kind` is omitted) or a quiz
+ * answer (`kind: "quiz"`).
+ */
+export const CreateSubmissionSchema = z.union([
+  CreateQuizSubmissionSchema,
+  CreateSqlSubmissionSchema,
+]);
 export type CreateSubmission = z.infer<typeof CreateSubmissionSchema>;
 
-export const SubmissionSchema = CreateSubmissionSchema.extend({
+export const SubmissionSchema = z.object({
   id: z.string().min(1),
   userId: z.string().min(1),
+  taskId: z.string().min(1),
+  dialect: DialectSchema.optional(),
+  sql: z.string().optional(),
+  selected: z.array(z.string()).optional(),
   status: SubmissionStatusSchema,
   createdAt: z.string().datetime(),
   checkedAt: z.string().datetime().optional(),

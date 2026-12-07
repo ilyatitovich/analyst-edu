@@ -1,0 +1,18 @@
+id: sqli-th-des-011
+skill: iv-theory-design
+kind: quiz
+difficulty: 1
+title: "Surrogate key"
+prompt: ./prompt.md
+tags: ["design"]
+quiz:
+  type: single
+  options:
+    - { id: "a", text: "A system-generated identifier not derived from business attributes" }
+    - { id: "b", text: "Always the customer email" }
+    - { id: "c", text: "A composite of all columns" }
+    - { id: "d", text: "Forbidden in star schemas" }
+  correct: ["a"]
+  explanation: ./explanation.md
+check:
+  mode: choice

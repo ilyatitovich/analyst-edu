@@ -1,0 +1,17 @@
+id: sqli-mock-junior-002
+skill: iv-mock
+kind: mock
+difficulty: 2
+title: "Junior mock — joins & NULLs"
+prompt: ./prompt.md
+tags: ["mock"]
+mock:
+  duration_min: 40
+  tasks:
+    - sqli-th-fund-005
+    - sqli-th-fund-008
+    - sqli-pred-003
+    - sqli-classic-easy-002
+    - sqli-classic-easy-005
+check:
+  mode: rubric

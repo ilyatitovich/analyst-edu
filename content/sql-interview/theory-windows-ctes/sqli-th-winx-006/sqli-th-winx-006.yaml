@@ -1,0 +1,18 @@
+id: sqli-th-winx-006
+skill: iv-theory-windows-ctes
+kind: quiz
+difficulty: 1
+title: "MATERIALIZED CTE hint"
+prompt: ./prompt.md
+tags: ["ctes", "performance"]
+quiz:
+  type: single
+  options:
+    - { id: "a", text: "Whether the CTE is computed once into a temp result or inlined" }
+    - { id: "b", text: "Column encryption" }
+    - { id: "c", text: "User roles" }
+    - { id: "d", text: "Replication slots" }
+  correct: ["a"]
+  explanation: ./explanation.md
+check:
+  mode: choice

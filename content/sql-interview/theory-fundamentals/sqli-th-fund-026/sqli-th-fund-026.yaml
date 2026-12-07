@@ -1,0 +1,18 @@
+id: sqli-th-fund-026
+skill: iv-theory-fundamentals
+kind: quiz
+difficulty: 1
+title: "CASE expression"
+prompt: ./prompt.md
+tags: ["case"]
+quiz:
+  type: single
+  options:
+    - { id: "a", text: "CASE can only appear in WHERE" }
+    - { id: "b", text: "CASE returns a value and can appear in SELECT/ORDER BY/etc." }
+    - { id: "c", text: "CASE always short-circuits joins" }
+    - { id: "d", text: "CASE is illegal with aggregates" }
+  correct: ["b"]
+  explanation: ./explanation.md
+check:
+  mode: choice

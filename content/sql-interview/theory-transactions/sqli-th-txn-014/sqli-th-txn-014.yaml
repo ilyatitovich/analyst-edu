@@ -1,0 +1,18 @@
+id: sqli-th-txn-014
+skill: iv-theory-transactions
+kind: quiz
+difficulty: 1
+title: "COMMIT"
+prompt: ./prompt.md
+tags: ["transactions"]
+quiz:
+  type: single
+  options:
+    - { id: "a", text: "Makes the transaction's changes permanent (durable per settings)" }
+    - { id: "b", text: "Undoes all changes" }
+    - { id: "c", text: "Creates an index" }
+    - { id: "d", text: "Starts a savepoint only" }
+  correct: ["a"]
+  explanation: ./explanation.md
+check:
+  mode: choice

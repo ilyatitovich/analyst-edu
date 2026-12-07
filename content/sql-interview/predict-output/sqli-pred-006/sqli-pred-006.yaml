@@ -1,0 +1,18 @@
+id: sqli-pred-006
+skill: iv-predict-output
+kind: quiz
+difficulty: 1
+title: "COUNT NULL column"
+prompt: ./prompt.md
+tags: ["nulls", "predict"]
+quiz:
+  type: single
+  options:
+    - { id: "a", text: "3" }
+    - { id: "b", text: "1" }
+    - { id: "c", text: "2" }
+    - { id: "d", text: "0" }
+  correct: ["b"]
+  explanation: ./explanation.md
+check:
+  mode: choice

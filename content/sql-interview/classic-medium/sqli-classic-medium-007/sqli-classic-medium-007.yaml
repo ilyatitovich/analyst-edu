@@ -1,0 +1,19 @@
+id: sqli-classic-medium-007
+skill: iv-classic-medium
+difficulty: 3
+dataset: interview
+dialects: [postgres, clickhouse]
+title: "Median employee salary"
+prompt: ./prompt.md
+theory_refs: []
+hints:
+  - "percentile_cont / median"
+tags: ["aggregation"]
+solution:
+  postgres: ./solution.pg.sql
+  clickhouse: ./solution.ch.sql
+check:
+  mode: scalar
+  order_sensitive: false
+  float_epsilon: 0.01
+  hidden_variants: [interview_v2]

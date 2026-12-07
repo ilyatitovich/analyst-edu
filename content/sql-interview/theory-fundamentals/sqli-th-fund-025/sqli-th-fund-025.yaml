@@ -1,0 +1,18 @@
+id: sqli-th-fund-025
+skill: iv-theory-fundamentals
+kind: quiz
+difficulty: 1
+title: "SUM and empty set"
+prompt: ./prompt.md
+tags: ["aggregation"]
+quiz:
+  type: single
+  options:
+    - { id: "a", text: "SUM over zero rows is NULL; COUNT is 0" }
+    - { id: "b", text: "Both return 0" }
+    - { id: "c", text: "Both return NULL" }
+    - { id: "d", text: "SUM returns 0; COUNT returns NULL" }
+  correct: ["a"]
+  explanation: ./explanation.md
+check:
+  mode: choice

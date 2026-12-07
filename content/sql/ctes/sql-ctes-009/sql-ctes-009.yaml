@@ -1,0 +1,18 @@
+id: sql-ctes-009
+skill: ctes
+difficulty: 4
+dataset: interview
+dialects: [postgres]
+title: "Employee depth from CEO"
+prompt: ./prompt.md
+theory_refs: ["ctes/recursive"]
+hints:
+  - "WITH RECURSIVE … UNION ALL"
+tags: ["recursion"]
+solution:
+  postgres: ./solution.pg.sql
+check:
+  mode: resultset
+  order_sensitive: false
+  float_epsilon: 0.01
+  hidden_variants: [interview_v2]

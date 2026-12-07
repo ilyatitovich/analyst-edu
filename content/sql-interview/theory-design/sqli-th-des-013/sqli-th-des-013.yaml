@@ -1,0 +1,18 @@
+id: sqli-th-des-013
+skill: iv-theory-design
+kind: quiz
+difficulty: 1
+title: "Denormalization tradeoff"
+prompt: ./prompt.md
+tags: ["design"]
+quiz:
+  type: single
+  options:
+    - { id: "a", text: "Reduce joins / speed reads at the cost of redundancy and harder updates" }
+    - { id: "b", text: "Enforce more foreign keys" }
+    - { id: "c", text: "Eliminate all redundancy always safely" }
+    - { id: "d", text: "Replace transactions" }
+  correct: ["a"]
+  explanation: ./explanation.md
+check:
+  mode: choice

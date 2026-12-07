@@ -1,0 +1,18 @@
+id: sqli-th-win-015
+skill: iv-theory-windows-ctes
+kind: quiz
+difficulty: 1
+title: "Recursive cycle risk"
+prompt: ./prompt.md
+tags: ["recursion"]
+quiz:
+  type: single
+  options:
+    - { id: "a", text: "Cycles / infinite recursion without a depth guard" }
+    - { id: "b", text: "Missing SELECT keyword only" }
+    - { id: "c", text: "Inability to use UNION ALL" }
+    - { id: "d", text: "They cannot join tables" }
+  correct: ["a"]
+  explanation: ./explanation.md
+check:
+  mode: choice

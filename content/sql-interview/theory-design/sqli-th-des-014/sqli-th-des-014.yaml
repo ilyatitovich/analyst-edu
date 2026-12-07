@@ -1,0 +1,18 @@
+id: sqli-th-des-014
+skill: iv-theory-design
+kind: quiz
+difficulty: 1
+title: "Grain"
+prompt: ./prompt.md
+tags: ["design"]
+quiz:
+  type: single
+  options:
+    - { id: "a", text: "What a single fact row represents (e.g. one order line per day)" }
+    - { id: "b", text: "The disk format only" }
+    - { id: "c", text: "The number of indexes" }
+    - { id: "d", text: "The admin password" }
+  correct: ["a"]
+  explanation: ./explanation.md
+check:
+  mode: choice

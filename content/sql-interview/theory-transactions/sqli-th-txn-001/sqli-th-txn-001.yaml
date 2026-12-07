@@ -1,0 +1,18 @@
+id: sqli-th-txn-001
+skill: iv-theory-transactions
+kind: quiz
+difficulty: 1
+title: "ACID — Atomicity"
+prompt: ./prompt.md
+tags: ["transactions"]
+quiz:
+  type: single
+  options:
+    - { id: "a", text: "A transaction fully commits or fully rolls back" }
+    - { id: "b", text: "Data is never encrypted" }
+    - { id: "c", text: "Reads are always dirty" }
+    - { id: "d", text: "Indexes are optional" }
+  correct: ["a"]
+  explanation: ./explanation.md
+check:
+  mode: choice

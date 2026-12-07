@@ -1,0 +1,18 @@
+id: sqli-mock-senior-002
+skill: iv-mock
+kind: mock
+difficulty: 4
+title: "Senior mock — design & transactions"
+prompt: ./prompt.md
+tags: ["mock"]
+mock:
+  duration_min: 45
+  tasks:
+    - sqli-th-des-001
+    - sqli-th-des-008
+    - sqli-th-txn-005
+    - sqli-th-txn-010
+    - sqli-th-perf-001
+    - sqli-classic-medium-005
+check:
+  mode: rubric

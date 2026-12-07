@@ -1,0 +1,18 @@
+id: sqli-th-txn-005
+skill: iv-theory-transactions
+kind: quiz
+difficulty: 1
+title: "Dirty read"
+prompt: ./prompt.md
+tags: ["transactions"]
+quiz:
+  type: single
+  options:
+    - { id: "a", text: "Reading another transaction's uncommitted changes" }
+    - { id: "b", text: "Reading committed data twice" }
+    - { id: "c", text: "A sequential scan" }
+    - { id: "d", text: "Using UNION ALL" }
+  correct: ["a"]
+  explanation: ./explanation.md
+check:
+  mode: choice

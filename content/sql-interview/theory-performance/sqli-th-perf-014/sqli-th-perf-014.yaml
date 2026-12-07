@@ -1,0 +1,18 @@
+id: sqli-th-perf-014
+skill: iv-theory-performance
+kind: quiz
+difficulty: 1
+title: "Premature DISTINCT"
+prompt: ./prompt.md
+tags: ["performance"]
+quiz:
+  type: single
+  options:
+    - { id: "a", text: "Can hide join fan-out bugs and add a costly unique/sort step" }
+    - { id: "b", text: "Always makes queries faster" }
+    - { id: "c", text: "Is required after every JOIN" }
+    - { id: "d", text: "Removes the need for WHERE" }
+  correct: ["a"]
+  explanation: ./explanation.md
+check:
+  mode: choice

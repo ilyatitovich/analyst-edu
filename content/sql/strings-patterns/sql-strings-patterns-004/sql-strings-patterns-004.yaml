@@ -1,0 +1,18 @@
+id: sql-strings-patterns-004
+skill: strings-patterns
+difficulty: 2
+dataset: ecommerce
+dialects: [postgres, clickhouse]
+title: "Items with phone in name"
+prompt: ./prompt.md
+theory_refs: ["strings-patterns/like"]
+hints:
+  - "ILIKE or position(lower(name), 'phone')"
+solution:
+  postgres: ./solution.pg.sql
+  clickhouse: ./solution.ch.sql
+check:
+  mode: resultset
+  order_sensitive: false
+  float_epsilon: 0.01
+  hidden_variants: [ecommerce_v2]

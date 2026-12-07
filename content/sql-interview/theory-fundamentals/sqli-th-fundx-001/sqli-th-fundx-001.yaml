@@ -1,0 +1,18 @@
+id: sqli-th-fundx-001
+skill: iv-theory-fundamentals
+kind: quiz
+difficulty: 1
+title: "ON vs WHERE for outer joins"
+prompt: ./prompt.md
+tags: ["joins"]
+quiz:
+  type: single
+  options:
+    - { id: "a", text: "ON — so unmatched left rows are preserved" }
+    - { id: "b", text: "WHERE — always equivalent" }
+    - { id: "c", text: "HAVING only" }
+    - { id: "d", text: "ORDER BY" }
+  correct: ["a"]
+  explanation: ./explanation.md
+check:
+  mode: choice

@@ -1,0 +1,18 @@
+id: sqli-th-perfx-006
+skill: iv-theory-performance
+kind: quiz
+difficulty: 1
+title: "Prepared statements"
+prompt: ./prompt.md
+tags: ["performance"]
+quiz:
+  type: single
+  options:
+    - { id: "a", text: "Reusing plans / reducing parse overhead and enabling bind parameters safely" }
+    - { id: "b", text: "Deleting logs" }
+    - { id: "c", text: "Turning off ACID" }
+    - { id: "d", text: "Creating views automatically" }
+  correct: ["a"]
+  explanation: ./explanation.md
+check:
+  mode: choice

@@ -1,0 +1,18 @@
+id: sqli-th-perf-001
+skill: iv-theory-performance
+kind: quiz
+difficulty: 1
+title: "B-tree index use"
+prompt: ./prompt.md
+tags: ["performance", "indexes"]
+quiz:
+  type: single
+  options:
+    - { id: "a", text: "Equality and range predicates on the leading key columns" }
+    - { id: "b", text: "Every SELECT * with no WHERE" }
+    - { id: "c", text: "Only FULL OUTER JOIN" }
+    - { id: "d", text: "Replacing the need for primary keys" }
+  correct: ["a"]
+  explanation: ./explanation.md
+check:
+  mode: choice

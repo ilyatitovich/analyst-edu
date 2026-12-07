@@ -1,0 +1,19 @@
+id: sqli-classic-easy-009
+skill: iv-classic-easy
+difficulty: 1
+dataset: interview
+dialects: [postgres, clickhouse]
+title: "Top-level managers"
+prompt: ./prompt.md
+theory_refs: []
+hints:
+  - "IS NULL"
+tags: ["nulls"]
+solution:
+  postgres: ./solution.pg.sql
+  clickhouse: ./solution.ch.sql
+check:
+  mode: resultset
+  order_sensitive: false
+  float_epsilon: 0.01
+  hidden_variants: [interview_v2]

@@ -1,0 +1,19 @@
+id: sqli-analytics-001
+skill: iv-analytics-cases
+difficulty: 3
+dataset: ecommerce
+dialects: [postgres, clickhouse]
+title: "Interview: daily active users"
+prompt: ./prompt.md
+theory_refs: []
+hints:
+  - "date_trunc/toDate + count distinct"
+tags: ["dau", "product-analytics"]
+solution:
+  postgres: ./solution.pg.sql
+  clickhouse: ./solution.ch.sql
+check:
+  mode: resultset
+  order_sensitive: false
+  float_epsilon: 0.01
+  hidden_variants: [ecommerce_v2]

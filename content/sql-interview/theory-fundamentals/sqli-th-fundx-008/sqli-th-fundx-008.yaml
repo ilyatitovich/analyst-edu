@@ -1,0 +1,18 @@
+id: sqli-th-fundx-008
+skill: iv-theory-fundamentals
+kind: quiz
+difficulty: 1
+title: "CHECK constraint"
+prompt: ./prompt.md
+tags: ["design"]
+quiz:
+  type: single
+  options:
+    - { id: "a", text: "Enforce a boolean predicate on row values" }
+    - { id: "b", text: "Create foreign keys" }
+    - { id: "c", text: "Sort the table" }
+    - { id: "d", text: "Grant privileges" }
+  correct: ["a"]
+  explanation: ./explanation.md
+check:
+  mode: choice

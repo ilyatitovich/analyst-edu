@@ -1,0 +1,18 @@
+id: sqli-analytics-003
+skill: iv-analytics-cases
+difficulty: 4
+dataset: ecommerce
+dialects: [postgres]
+title: "Interview: signup cohort retention D7"
+prompt: ./prompt.md
+theory_refs: []
+hints:
+  - "Join users to sessions with window"
+tags: ["retention", "cohorts"]
+solution:
+  postgres: ./solution.pg.sql
+check:
+  mode: resultset
+  order_sensitive: false
+  float_epsilon: 0.01
+  hidden_variants: [ecommerce_v2]

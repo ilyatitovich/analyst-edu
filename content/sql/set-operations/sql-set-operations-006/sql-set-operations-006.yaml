@@ -1,0 +1,17 @@
+id: sql-set-operations-006
+skill: set-operations
+difficulty: 3
+dataset: ecommerce
+dialects: [postgres]
+title: "Countries from users vs acquisition"
+prompt: ./prompt.md
+theory_refs: ["set-operations/intersect"]
+hints:
+  - "INTERSECT paid countries with all countries — or simply filter paid"
+solution:
+  postgres: ./solution.pg.sql
+check:
+  mode: resultset
+  order_sensitive: false
+  float_epsilon: 0.01
+  hidden_variants: [ecommerce_v2]

@@ -1,0 +1,18 @@
+id: sqli-th-perfx-003
+skill: iv-theory-performance
+kind: quiz
+difficulty: 1
+title: "Index on expression"
+prompt: ./prompt.md
+tags: ["indexes"]
+quiz:
+  type: single
+  options:
+    - { id: "a", text: "Queries filter on the same expression (e.g. lower(email))" }
+    - { id: "b", text: "You never filter" }
+    - { id: "c", text: "You only insert" }
+    - { id: "d", text: "You disable WHERE" }
+  correct: ["a"]
+  explanation: ./explanation.md
+check:
+  mode: choice

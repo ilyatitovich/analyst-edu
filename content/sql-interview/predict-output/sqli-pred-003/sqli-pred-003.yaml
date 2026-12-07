@@ -1,0 +1,18 @@
+id: sqli-pred-003
+skill: iv-predict-output
+kind: quiz
+difficulty: 2
+title: "LEFT JOIN + WHERE"
+prompt: ./prompt.md
+tags: ["joins", "predict"]
+quiz:
+  type: single
+  options:
+    - { id: "a", text: "1 and 2" }
+    - { id: "b", text: "1 only" }
+    - { id: "c", text: "2 only" }
+    - { id: "d", text: "Empty" }
+  correct: ["b"]
+  explanation: ./explanation.md
+check:
+  mode: choice

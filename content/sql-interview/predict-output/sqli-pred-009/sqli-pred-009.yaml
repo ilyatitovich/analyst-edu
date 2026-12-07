@@ -1,0 +1,18 @@
+id: sqli-pred-009
+skill: iv-predict-output
+kind: quiz
+difficulty: 2
+title: "FILTER WHERE vs CASE"
+prompt: ./prompt.md
+tags: ["aggregation", "predict"]
+quiz:
+  type: single
+  options:
+    - { id: "a", text: "Rows where status is ok (treating others as 0)" }
+    - { id: "b", text: "All rows always" }
+    - { id: "c", text: "Only NULL statuses" }
+    - { id: "d", text: "Distinct statuses" }
+  correct: ["a"]
+  explanation: ./explanation.md
+check:
+  mode: choice

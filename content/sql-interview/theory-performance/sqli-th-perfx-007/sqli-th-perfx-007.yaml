@@ -1,0 +1,18 @@
+id: sqli-th-perfx-007
+skill: iv-theory-performance
+kind: quiz
+difficulty: 1
+title: "Connection pooling"
+prompt: ./prompt.md
+tags: ["performance"]
+quiz:
+  type: single
+  options:
+    - { id: "a", text: "Opening DB connections is expensive relative to many short queries" }
+    - { id: "b", text: "SQL cannot run without pools" }
+    - { id: "c", text: "Pools replace indexes" }
+    - { id: "d", text: "Pools store table data" }
+  correct: ["a"]
+  explanation: ./explanation.md
+check:
+  mode: choice

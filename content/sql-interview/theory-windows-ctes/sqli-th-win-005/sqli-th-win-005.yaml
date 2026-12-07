@@ -1,0 +1,18 @@
+id: sqli-th-win-005
+skill: iv-theory-windows-ctes
+kind: quiz
+difficulty: 1
+title: "PARTITION BY"
+prompt: ./prompt.md
+tags: ["windows"]
+quiz:
+  type: single
+  options:
+    - { id: "a", text: "Which rows form independent windows" }
+    - { id: "b", text: "The output column order" }
+    - { id: "c", text: "Whether NULLs are allowed" }
+    - { id: "d", text: "The join algorithm" }
+  correct: ["a"]
+  explanation: ./explanation.md
+check:
+  mode: choice

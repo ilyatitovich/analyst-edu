@@ -1,0 +1,17 @@
+id: sqli-mock-middle-002
+skill: iv-mock
+kind: mock
+difficulty: 3
+title: "Middle mock — analytics"
+prompt: ./prompt.md
+tags: ["mock"]
+mock:
+  duration_min: 55
+  tasks:
+    - sqli-th-fund-002
+    - sqli-analytics-001
+    - sqli-analytics-004
+    - sqli-analytics-007
+    - sqli-classic-medium-007
+check:
+  mode: rubric

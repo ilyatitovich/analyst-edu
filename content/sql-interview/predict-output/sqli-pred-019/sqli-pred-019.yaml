@@ -1,0 +1,18 @@
+id: sqli-pred-019
+skill: iv-predict-output
+kind: quiz
+difficulty: 2
+title: "EXCEPT vs NOT IN"
+prompt: ./prompt.md
+tags: ["set-operations", "predict"]
+quiz:
+  type: single
+  options:
+    - { id: "a", text: "Operates on whole rows/sets and does not have the NULL NOT IN trap the same way" }
+    - { id: "b", text: "Is identical to NOT IN with NULLs" }
+    - { id: "c", text: "Only works on integers" }
+    - { id: "d", text: "Deletes tables" }
+  correct: ["a"]
+  explanation: ./explanation.md
+check:
+  mode: choice

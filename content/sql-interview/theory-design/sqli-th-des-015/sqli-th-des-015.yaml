@@ -1,0 +1,18 @@
+id: sqli-th-des-015
+skill: iv-theory-design
+kind: quiz
+difficulty: 1
+title: "Wide vs tall events"
+prompt: ./prompt.md
+tags: ["design"]
+quiz:
+  type: single
+  options:
+    - { id: "a", text: "New event types can be added without constant schema migrations" }
+    - { id: "b", text: "Tall tables forbid filtering" }
+    - { id: "c", text: "Wide tables cannot store timestamps" }
+    - { id: "d", text: "SQL cannot pivot tall data" }
+  correct: ["a"]
+  explanation: ./explanation.md
+check:
+  mode: choice

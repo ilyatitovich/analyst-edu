@@ -1,0 +1,18 @@
+id: sqli-th-txn-007
+skill: iv-theory-transactions
+kind: quiz
+difficulty: 1
+title: "Phantom read"
+prompt: ./prompt.md
+tags: ["transactions"]
+quiz:
+  type: single
+  options:
+    - { id: "a", text: "Re-running a range query and seeing new rows that another transaction inserted" }
+    - { id: "b", text: "Reading NULLs" }
+    - { id: "c", text: "Using LIMIT without ORDER BY" }
+    - { id: "d", text: "A hash join spill" }
+  correct: ["a"]
+  explanation: ./explanation.md
+check:
+  mode: choice

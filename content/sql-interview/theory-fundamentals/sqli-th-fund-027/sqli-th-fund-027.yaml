@@ -1,0 +1,18 @@
+id: sqli-th-fund-027
+skill: iv-theory-fundamentals
+kind: quiz
+difficulty: 1
+title: "EXISTS"
+prompt: ./prompt.md
+tags: ["subqueries"]
+quiz:
+  type: single
+  options:
+    - { id: "a", text: "TRUE if the subquery returns any row" }
+    - { id: "b", text: "TRUE only if the subquery returns exactly one row" }
+    - { id: "c", text: "Counts the subquery rows" }
+    - { id: "d", text: "Same as IN always" }
+  correct: ["a"]
+  explanation: ./explanation.md
+check:
+  mode: choice

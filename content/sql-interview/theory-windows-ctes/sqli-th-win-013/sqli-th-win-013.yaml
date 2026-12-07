@@ -1,0 +1,18 @@
+id: sqli-th-win-013
+skill: iv-theory-windows-ctes
+kind: quiz
+difficulty: 1
+title: "Multiple windows"
+prompt: ./prompt.md
+tags: ["windows"]
+quiz:
+  type: single
+  options:
+    - { id: "a", text: "Yes — each expression can have its own window" }
+    - { id: "b", text: "No — only one OVER per query" }
+    - { id: "c", text: "Only with UNION" }
+    - { id: "d", text: "Only inside WHERE" }
+  correct: ["a"]
+  explanation: ./explanation.md
+check:
+  mode: choice

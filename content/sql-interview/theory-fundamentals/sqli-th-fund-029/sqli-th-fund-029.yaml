@@ -1,0 +1,18 @@
+id: sqli-th-fund-029
+skill: iv-theory-fundamentals
+kind: quiz
+difficulty: 1
+title: "ORDER BY NULLS"
+prompt: ./prompt.md
+tags: ["nulls"]
+quiz:
+  type: single
+  options:
+    - { id: "a", text: "NULL sort order is dialect-specific; Postgres allows NULLS FIRST/LAST" }
+    - { id: "b", text: "NULLs always sort first everywhere" }
+    - { id: "c", text: "NULLs are illegal in ORDER BY" }
+    - { id: "d", text: "ORDER BY ignores NULL columns" }
+  correct: ["a"]
+  explanation: ./explanation.md
+check:
+  mode: choice

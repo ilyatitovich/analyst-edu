@@ -1,0 +1,18 @@
+id: sqli-analytics-012
+skill: iv-analytics-cases
+difficulty: 4
+dataset: ecommerce
+dialects: [postgres]
+title: "Interview: stickiness DAU/MAU for a month"
+prompt: ./prompt.md
+theory_refs: []
+hints:
+  - "Daily distinct then average / monthly distinct"
+tags: ["stickiness"]
+solution:
+  postgres: ./solution.pg.sql
+check:
+  mode: scalar
+  order_sensitive: false
+  float_epsilon: 0.01
+  hidden_variants: [ecommerce_v2]

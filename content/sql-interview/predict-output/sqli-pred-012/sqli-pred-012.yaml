@@ -1,0 +1,18 @@
+id: sqli-pred-012
+skill: iv-predict-output
+kind: quiz
+difficulty: 1
+title: "TRUE OR NULL"
+prompt: ./prompt.md
+tags: ["nulls", "predict"]
+quiz:
+  type: single
+  options:
+    - { id: "a", text: "TRUE" }
+    - { id: "b", text: "FALSE" }
+    - { id: "c", text: "NULL" }
+    - { id: "d", text: "Error" }
+  correct: ["a"]
+  explanation: ./explanation.md
+check:
+  mode: choice

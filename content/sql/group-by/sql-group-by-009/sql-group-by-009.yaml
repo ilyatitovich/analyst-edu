@@ -1,0 +1,18 @@
+id: sql-group-by-009
+skill: group-by
+difficulty: 3
+dataset: ecommerce
+dialects: [postgres, clickhouse]
+title: "Median item price"
+prompt: ./prompt.md
+theory_refs: ["group-by/percentiles"]
+hints:
+  - "percentile_cont in Postgres; median/quantileExact in ClickHouse"
+solution:
+  postgres: ./solution.pg.sql
+  clickhouse: ./solution.ch.sql
+check:
+  mode: scalar
+  order_sensitive: false
+  float_epsilon: 0.01
+  hidden_variants: [ecommerce_v2]

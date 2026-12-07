@@ -1,0 +1,18 @@
+id: sqli-th-desx-008
+skill: iv-theory-design
+kind: quiz
+difficulty: 1
+title: "CDC"
+prompt: ./prompt.md
+tags: ["design"]
+quiz:
+  type: single
+  options:
+    - { id: "a", text: "Stream inserts/updates/deletes from source systems into warehouses" }
+    - { id: "b", text: "Compress PNG files" }
+    - { id: "c", text: "Replace PRIMARY KEY" }
+    - { id: "d", text: "Disable WAL" }
+  correct: ["a"]
+  explanation: ./explanation.md
+check:
+  mode: choice

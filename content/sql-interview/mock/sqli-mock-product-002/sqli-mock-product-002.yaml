@@ -1,0 +1,17 @@
+id: sqli-mock-product-002
+skill: iv-mock
+kind: mock
+difficulty: 3
+title: "Product analyst mock — metrics"
+prompt: ./prompt.md
+tags: ["mock"]
+mock:
+  duration_min: 40
+  tasks:
+    - sqli-analytics-002
+    - sqli-analytics-008
+    - sqli-analytics-009
+    - sqli-analytics-011
+    - sqli-pred-029
+check:
+  mode: rubric

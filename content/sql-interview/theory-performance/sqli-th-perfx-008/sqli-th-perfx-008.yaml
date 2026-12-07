@@ -1,0 +1,18 @@
+id: sqli-th-perfx-008
+skill: iv-theory-performance
+kind: quiz
+difficulty: 1
+title: "Vacuum"
+prompt: ./prompt.md
+tags: ["performance"]
+quiz:
+  type: single
+  options:
+    - { id: "a", text: "Reclaims dead tuple space and maintains visibility map / stats (ANALYZE)" }
+    - { id: "b", text: "Drops all indexes" }
+    - { id: "c", text: "Commits open transactions of other users" }
+    - { id: "d", text: "Converts tables to CSV" }
+  correct: ["a"]
+  explanation: ./explanation.md
+check:
+  mode: choice

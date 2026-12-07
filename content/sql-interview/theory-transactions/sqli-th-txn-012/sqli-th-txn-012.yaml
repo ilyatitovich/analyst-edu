@@ -1,0 +1,18 @@
+id: sqli-th-txn-012
+skill: iv-theory-transactions
+kind: quiz
+difficulty: 1
+title: "DROP vs DELETE"
+prompt: ./prompt.md
+tags: ["transactions"]
+quiz:
+  type: single
+  options:
+    - { id: "a", text: "Removes the table definition and its data" }
+    - { id: "b", text: "Removes rows but keeps the table structure" }
+    - { id: "c", text: "Only vacuums indexes" }
+    - { id: "d", text: "Grants SELECT to PUBLIC" }
+  correct: ["a"]
+  explanation: ./explanation.md
+check:
+  mode: choice

@@ -1,0 +1,12 @@
+{
+  "name": "interview",
+  "seed": 101,
+  "start": "2024-01-01T00:00:00+00:00",
+  "end": "2025-07-01T00:00:00+00:00",
+  "effects": {
+    "null_salary_rate": 0.04,
+    "empty_dept": true,
+    "salary_ties": true,
+    "overlap_rate": 0.08
+  }
+}

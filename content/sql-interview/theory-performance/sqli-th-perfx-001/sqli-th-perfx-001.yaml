@@ -1,0 +1,18 @@
+id: sqli-th-perfx-001
+skill: iv-theory-performance
+kind: quiz
+difficulty: 1
+title: "Bitmap index scan"
+prompt: ./prompt.md
+tags: ["performance"]
+quiz:
+  type: single
+  options:
+    - { id: "a", text: "Combining multiple index conditions before hitting the heap" }
+    - { id: "b", text: "You SELECT without FROM" }
+    - { id: "c", text: "Disk is read-only forever" }
+    - { id: "d", text: "You only use CROSS JOIN" }
+  correct: ["a"]
+  explanation: ./explanation.md
+check:
+  mode: choice

@@ -1,0 +1,18 @@
+id: sqli-th-fundx-006
+skill: iv-theory-fundamentals
+kind: quiz
+difficulty: 1
+title: "View"
+prompt: ./prompt.md
+tags: ["design"]
+quiz:
+  type: single
+  options:
+    - { id: "a", text: "A stored query definition (virtual table) unless materialized" }
+    - { id: "b", text: "Always a physical copy of all rows" }
+    - { id: "c", text: "A synonym for INDEX" }
+    - { id: "d", text: "Only for DELETE" }
+  correct: ["a"]
+  explanation: ./explanation.md
+check:
+  mode: choice

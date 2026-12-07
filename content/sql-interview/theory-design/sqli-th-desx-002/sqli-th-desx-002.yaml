@@ -1,0 +1,18 @@
+id: sqli-th-desx-002
+skill: iv-theory-design
+kind: quiz
+difficulty: 1
+title: "Degenerate dimension"
+prompt: ./prompt.md
+tags: ["design"]
+quiz:
+  type: single
+  options:
+    - { id: "a", text: "A dimension key stored in the fact without its own dimension table (e.g. order_id)" }
+    - { id: "b", text: "A deleted database" }
+    - { id: "c", text: "A bitmap index" }
+    - { id: "d", text: "A CHECK constraint" }
+  correct: ["a"]
+  explanation: ./explanation.md
+check:
+  mode: choice

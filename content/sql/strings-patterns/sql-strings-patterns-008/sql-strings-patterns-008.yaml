@@ -1,0 +1,18 @@
+id: sql-strings-patterns-008
+skill: strings-patterns
+difficulty: 4
+dataset: ecommerce
+dialects: [postgres, clickhouse]
+title: "Country from email TLD guess"
+prompt: ./prompt.md
+theory_refs: ["strings-patterns/split"]
+hints:
+  - "split domain then reverse/split on dots"
+solution:
+  postgres: ./solution.pg.sql
+  clickhouse: ./solution.ch.sql
+check:
+  mode: resultset
+  order_sensitive: false
+  float_epsilon: 0.01
+  hidden_variants: [ecommerce_v2]

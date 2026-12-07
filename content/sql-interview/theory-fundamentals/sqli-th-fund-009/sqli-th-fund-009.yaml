@@ -1,0 +1,18 @@
+id: sqli-th-fund-009
+skill: iv-theory-fundamentals
+kind: quiz
+difficulty: 1
+title: "NOT IN with NULL"
+prompt: ./prompt.md
+tags: ["nulls", "subqueries"]
+quiz:
+  type: single
+  options:
+    - { id: "a", text: "Returns rows where x is not 1 or 2" }
+    - { id: "b", text: "The predicate never becomes TRUE, so no rows match" }
+    - { id: "c", text: "Only NULL values of x match" }
+    - { id: "d", text: "It is a syntax error" }
+  correct: ["b"]
+  explanation: ./explanation.md
+check:
+  mode: choice

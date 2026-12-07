@@ -25,10 +25,23 @@ class MobileScale(TypedDict):
     ab_assignments: int
 
 
+class InterviewScale(TypedDict):
+    employees: int
+    logins: int
+    transactions: int
+    customers: int
+    products: int
+    sales: int
+    scores: int
+    follows: int
+    events: int
+
+
 class ScaleProfile(TypedDict):
     ecommerce: EcommerceScale
     saas: SaasScale
     mobile_game: MobileScale
+    interview: InterviewScale
 
 
 SCALES: dict[str, ScaleProfile] = {
@@ -50,6 +63,17 @@ SCALES: dict[str, ScaleProfile] = {
             "purchases": 6_000,
             "ab_assignments": 5_000,
         },
+        "interview": {
+            "employees": 400,
+            "logins": 4_000,
+            "transactions": 3_000,
+            "customers": 500,
+            "products": 80,
+            "sales": 3_000,
+            "scores": 200,
+            "follows": 1_200,
+            "events": 5_000,
+        },
     },
     "full": {
         "ecommerce": {
@@ -68,6 +92,17 @@ SCALES: dict[str, ScaleProfile] = {
             "sessions": 3_000_000,
             "purchases": 120_000,
             "ab_assignments": 100_000,
+        },
+        "interview": {
+            "employees": 2_000,
+            "logins": 40_000,
+            "transactions": 30_000,
+            "customers": 5_000,
+            "products": 500,
+            "sales": 40_000,
+            "scores": 1_000,
+            "follows": 8_000,
+            "events": 50_000,
         },
     },
 }

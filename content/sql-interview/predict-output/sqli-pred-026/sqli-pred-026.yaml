@@ -1,0 +1,18 @@
+id: sqli-pred-026
+skill: iv-predict-output
+kind: quiz
+difficulty: 3
+title: "INTERSECT ALL awareness"
+prompt: ./prompt.md
+tags: ["set-operations", "predict"]
+quiz:
+  type: single
+  options:
+    - { id: "a", text: "Distinct rows in both inputs" }
+    - { id: "b", text: "Multiset intersection preserving all duplicates always" }
+    - { id: "c", text: "Only the first input" }
+    - { id: "d", text: "A Cartesian product" }
+  correct: ["a"]
+  explanation: ./explanation.md
+check:
+  mode: choice

@@ -1,0 +1,1 @@
+Example: amount >= 0.

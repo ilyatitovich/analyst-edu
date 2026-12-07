@@ -1,0 +1,18 @@
+id: sqli-pred-025
+skill: iv-predict-output
+kind: quiz
+difficulty: 1
+title: "ORDER BY alias"
+prompt: ./prompt.md
+tags: ["execution-order", "predict"]
+quiz:
+  type: single
+  options:
+    - { id: "a", text: "Yes" }
+    - { id: "b", text: "Never" }
+    - { id: "c", text: "Only with GROUP BY" }
+    - { id: "d", text: "Only in subqueries" }
+  correct: ["a"]
+  explanation: ./explanation.md
+check:
+  mode: choice

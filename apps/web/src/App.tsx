@@ -8,6 +8,7 @@ import { MetricsListPage } from './pages/MetricsListPage';
 import { PlaygroundPage } from './pages/PlaygroundPage';
 import { SkillDetailPage } from './pages/SkillDetailPage';
 import { SkillTreePage } from './pages/SkillTreePage';
+import { MockAttemptPage } from './pages/MockAttemptPage';
 import { TaskWorkspacePage } from './pages/TaskWorkspacePage';
 
 function NotFoundPage() {
@@ -34,6 +35,7 @@ const router = createBrowserRouter([
       { path: 'learn/:trackSlug', Component: SkillTreePage },
       { path: 'learn/:trackSlug/:skillSlug', Component: SkillDetailPage },
       { path: 'tasks/:taskId', Component: TaskWorkspacePage },
+      { path: 'mocks/:attemptId', Component: MockAttemptPage },
       { path: 'metrics', Component: MetricsListPage },
       { path: 'metrics/:slug', Component: MetricDetailPage },
       { path: 'playground', Component: PlaygroundPage },

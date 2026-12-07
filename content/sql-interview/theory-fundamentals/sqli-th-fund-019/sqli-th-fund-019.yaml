@@ -1,0 +1,18 @@
+id: sqli-th-fund-019
+skill: iv-theory-fundamentals
+kind: quiz
+difficulty: 1
+title: "SELECT aliases in WHERE"
+prompt: ./prompt.md
+tags: ["execution-order"]
+quiz:
+  type: single
+  options:
+    - { id: "a", text: "Aliases from SELECT are usually unavailable in WHERE" }
+    - { id: "b", text: "Aliases always work everywhere" }
+    - { id: "c", text: "Aliases only fail in ORDER BY" }
+    - { id: "d", text: "Aliases are required in WHERE" }
+  correct: ["a"]
+  explanation: ./explanation.md
+check:
+  mode: choice

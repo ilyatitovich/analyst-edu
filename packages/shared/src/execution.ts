@@ -10,6 +10,8 @@ export const DatasetSlugSchema = z.enum([
   'saas_v2',
   'mobile_game',
   'mobile_game_v2',
+  'interview',
+  'interview_v2',
 ]);
 export type DatasetSlug = z.infer<typeof DatasetSlugSchema>;
 

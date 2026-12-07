@@ -1,0 +1,18 @@
+id: sqli-th-des-008
+skill: iv-theory-design
+kind: quiz
+difficulty: 1
+title: "OLTP vs OLAP"
+prompt: ./prompt.md
+tags: ["design"]
+quiz:
+  type: single
+  options:
+    - { id: "a", text: "Many small transactional reads/writes with strong integrity" }
+    - { id: "b", text: "Large analytical scans only" }
+    - { id: "c", text: "Columnar compression exclusively" }
+    - { id: "d", text: "No indexes ever" }
+  correct: ["a"]
+  explanation: ./explanation.md
+check:
+  mode: choice

@@ -125,6 +125,10 @@ export class ContentSyncService {
       tasks.filter(({ task }) => task.kind === 'project').map(({ task }) => task.id),
     );
 
+    await this.syncMockSteps(
+      tasks.filter(({ task }) => task.kind === 'mock').map(({ task }) => task),
+    );
+
     const domainIdBySlug = new Map<string, string>();
     let metricCount = 0;
     for (const { metric } of metrics) {
@@ -326,6 +330,67 @@ export class ContentSyncService {
     }
   }
 
+  /**
+   * Attach mock interview steps from `mock.tasks` references.
+   */
+  private async syncMockSteps(mockTasks: Task[]): Promise<void> {
+    for (const mock of mockTasks) {
+      const project = await this.prisma.task.findUnique({
+        where: { slug: mock.id },
+        select: { id: true },
+      });
+      if (!project || !mock.mock) {
+        continue;
+      }
+
+      await this.prisma.projectStep.deleteMany({
+        where: { taskId: project.id },
+      });
+
+      let sortOrder = 0;
+      for (const sourceSlug of mock.mock.tasks) {
+        const source = await this.prisma.task.findUnique({
+          where: { slug: sourceSlug },
+          select: {
+            slug: true,
+            title: true,
+            kind: true,
+            promptMd: true,
+            checkMode: true,
+            quizJson: true,
+          },
+        });
+        if (!source) {
+          this.logger.warn(
+            `Mock ${mock.id} references unknown task ${sourceSlug}`,
+          );
+          continue;
+        }
+
+        sortOrder += 1;
+        const stepKind =
+          source.kind === 'quiz'
+            ? ('quiz' as const)
+            : ('query' as const);
+        await this.prisma.projectStep.create({
+          data: {
+            taskId: project.id,
+            slug: `q${String(sortOrder).padStart(2, '0')}`,
+            title: source.title,
+            kind: stepKind,
+            promptMd: source.promptMd,
+            sortOrder,
+            checkMode: source.checkMode,
+            checkJson: {
+              source_task: source.slug,
+              quiz: source.quizJson,
+            },
+          },
+        });
+      }
+    }
+  }
+
   private async upsertTask(
     task: Task,
     skillIdBySlug: Map<string, string>,
@@ -337,12 +402,19 @@ export class ContentSyncService {
         `Task ${task.id} references unknown skill "${task.skill}"`,
       );
     }
-    const datasetId = datasetIdBySlug.get(task.dataset);
-    if (!datasetId) {
-      throw new Error(
-        `Task ${task.id} references unknown dataset "${task.dataset}"`,
-      );
+
+    let datasetId: string | null = null;
+    if (task.dataset) {
+      datasetId = datasetIdBySlug.get(task.dataset) ?? null;
+      if (!datasetId) {
+        throw new Error(
+          `Task ${task.id} references unknown dataset "${task.dataset}"`,
+        );
+      }
     }
+
+    const quizJson = task.quiz ?? undefined;
+    const mockJson = task.mock ?? undefined;
 
     await this.prisma.task.upsert({
       where: { slug: task.id },
@@ -354,8 +426,11 @@ export class ContentSyncService {
         promptMd: task.prompt,
         hints: task.hints,
         theoryRefs: task.theory_refs,
+        tags: task.tags,
         dialects: task.dialects as PrismaDialect[],
         solutions: task.solution ?? {},
+        quizJson,
+        mockJson,
         checkMode: task.check.mode as CheckMode,
         orderSensitive: task.check.order_sensitive,
         floatEpsilon: task.check.float_epsilon,
@@ -371,8 +446,11 @@ export class ContentSyncService {
         promptMd: task.prompt,
         hints: task.hints,
         theoryRefs: task.theory_refs,
+        tags: task.tags,
         dialects: task.dialects as PrismaDialect[],
         solutions: task.solution ?? {},
+        quizJson,
+        mockJson,
         checkMode: task.check.mode as CheckMode,
         orderSensitive: task.check.order_sensitive,
         floatEpsilon: task.check.float_epsilon,

@@ -1,0 +1,18 @@
+id: sqli-th-perf-003
+skill: iv-theory-performance
+kind: quiz
+difficulty: 1
+title: "Covering index"
+prompt: ./prompt.md
+tags: ["indexes"]
+quiz:
+  type: single
+  options:
+    - { id: "a", text: "Contains all columns needed by the query so the heap/table need not be visited" }
+    - { id: "b", text: "Covers the entire database" }
+    - { id: "c", text: "Is only for foreign keys" }
+    - { id: "d", text: "Disables sequential scans forever" }
+  correct: ["a"]
+  explanation: ./explanation.md
+check:
+  mode: choice

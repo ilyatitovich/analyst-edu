@@ -1,0 +1,18 @@
+id: sqli-th-fund-016
+skill: iv-theory-fundamentals
+kind: quiz
+difficulty: 1
+title: "BETWEEN"
+prompt: ./prompt.md
+tags: ["fundamentals"]
+quiz:
+  type: single
+  options:
+    - { id: "a", text: "Inclusive on both ends" }
+    - { id: "b", text: "Exclusive on both ends" }
+    - { id: "c", text: "Inclusive only on the left" }
+    - { id: "d", text: "Only works for dates" }
+  correct: ["a"]
+  explanation: ./explanation.md
+check:
+  mode: choice

@@ -1,0 +1,18 @@
+id: sqli-th-winx-003
+skill: iv-theory-windows-ctes
+kind: quiz
+difficulty: 1
+title: "Named WINDOW clause"
+prompt: ./prompt.md
+tags: ["windows"]
+quiz:
+  type: single
+  options:
+    - { id: "a", text: "Reuse the same window definition for multiple functions" }
+    - { id: "b", text: "Drop tables" }
+    - { id: "c", text: "Encrypt columns" }
+    - { id: "d", text: "Disable ORDER BY" }
+  correct: ["a"]
+  explanation: ./explanation.md
+check:
+  mode: choice

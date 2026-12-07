@@ -1,0 +1,18 @@
+id: sqli-th-winx-007
+skill: iv-theory-windows-ctes
+kind: quiz
+difficulty: 1
+title: "nth_value"
+prompt: ./prompt.md
+tags: ["windows"]
+quiz:
+  type: single
+  options:
+    - { id: "a", text: "The value of col from the n-th row of the frame" }
+    - { id: "b", text: "Always the max" }
+    - { id: "c", text: "The primary key" }
+    - { id: "d", text: "A random UUID" }
+  correct: ["a"]
+  explanation: ./explanation.md
+check:
+  mode: choice

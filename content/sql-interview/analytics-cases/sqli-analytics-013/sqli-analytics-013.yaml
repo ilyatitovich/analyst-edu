@@ -1,0 +1,19 @@
+id: sqli-analytics-013
+skill: iv-analytics-cases
+difficulty: 3
+dataset: ecommerce
+dialects: [postgres, clickhouse]
+title: "Interview: conversion session to order"
+prompt: ./prompt.md
+theory_refs: []
+hints:
+  - "Two distinct counts"
+tags: ["conversion"]
+solution:
+  postgres: ./solution.pg.sql
+  clickhouse: ./solution.ch.sql
+check:
+  mode: scalar
+  order_sensitive: false
+  float_epsilon: 0.01
+  hidden_variants: [ecommerce_v2]

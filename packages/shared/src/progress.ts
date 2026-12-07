@@ -7,7 +7,10 @@ export type SubmitTaskRequest = z.infer<typeof SubmitTaskRequestSchema>;
 
 export const SubmitTaskResponseSchema = z.object({
   submission: SubmissionSchema,
-  check: CheckResultSchema,
+  check: CheckResultSchema.extend({
+    explanation: z.string().optional(),
+    correct: z.array(z.string()).optional(),
+  }),
   xpAwarded: z.number().int().nonnegative(),
   masteredSkill: z.boolean().default(false),
 });
@@ -32,6 +35,13 @@ export const TaskStatusEntrySchema = z.object({
 });
 export type TaskStatusEntry = z.infer<typeof TaskStatusEntrySchema>;
 
+export const TagCoverageSchema = z.object({
+  tag: z.string(),
+  solved: z.number().int().nonnegative(),
+  total: z.number().int().nonnegative(),
+});
+export type TagCoverage = z.infer<typeof TagCoverageSchema>;
+
 export const UserProgressSchema = z.object({
   xp: z.number().int().nonnegative(),
   rank: z.string(),
@@ -40,6 +50,7 @@ export const UserProgressSchema = z.object({
   solvedTaskIds: z.array(z.string()).default([]),
   taskStatuses: z.array(TaskStatusEntrySchema).default([]),
   continueTaskId: z.string().nullable().optional(),
+  tagCoverage: z.array(TagCoverageSchema).default([]),
 });
 export type UserProgress = z.infer<typeof UserProgressSchema>;
 
@@ -51,3 +62,33 @@ export const CommunitySolutionSchema = z.object({
   createdAt: z.string().datetime(),
 });
 export type CommunitySolution = z.infer<typeof CommunitySolutionSchema>;
+
+export const MockAttemptSchema = z.object({
+  id: z.string(),
+  taskId: z.string(),
+  title: z.string(),
+  startedAt: z.string().datetime(),
+  deadline: z.string().datetime(),
+  finishedAt: z.string().datetime().nullable(),
+  score: z.number().nullable(),
+  durationMin: z.number().int().positive(),
+  steps: z.array(
+    z.object({
+      slug: z.string(),
+      title: z.string(),
+      kind: z.string(),
+      sourceTask: z.string(),
+      passed: z.boolean().optional(),
+    }),
+  ),
+  results: z
+    .array(
+      z.object({
+        taskId: z.string(),
+        passed: z.boolean(),
+        tags: z.array(z.string()).default([]),
+      }),
+    )
+    .optional(),
+});
+export type MockAttempt = z.infer<typeof MockAttemptSchema>;

@@ -1,0 +1,18 @@
+id: sqli-pred-010
+skill: iv-predict-output
+kind: quiz
+difficulty: 2
+title: "AVG of empty after filter"
+prompt: ./prompt.md
+tags: ["aggregation", "predict"]
+quiz:
+  type: single
+  options:
+    - { id: "a", text: "0" }
+    - { id: "b", text: "NULL (one row with NULL avg)" }
+    - { id: "c", text: "Error" }
+    - { id: "d", text: "Empty result with zero rows" }
+  correct: ["b"]
+  explanation: ./explanation.md
+check:
+  mode: choice

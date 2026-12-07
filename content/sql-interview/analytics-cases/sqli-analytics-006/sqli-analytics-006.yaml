@@ -1,0 +1,19 @@
+id: sqli-analytics-006
+skill: iv-analytics-cases
+difficulty: 4
+dataset: mobile_game
+dialects: [postgres, clickhouse]
+title: "Interview: sample ratio mismatch check"
+prompt: ./prompt.md
+theory_refs: []
+hints:
+  - "GROUP BY variant + window or subquery total"
+tags: ["ab-test", "srm"]
+solution:
+  postgres: ./solution.pg.sql
+  clickhouse: ./solution.ch.sql
+check:
+  mode: resultset
+  order_sensitive: false
+  float_epsilon: 0.01
+  hidden_variants: [mobile_game_v2]

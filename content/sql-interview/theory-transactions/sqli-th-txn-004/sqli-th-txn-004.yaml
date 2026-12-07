@@ -1,0 +1,18 @@
+id: sqli-th-txn-004
+skill: iv-theory-transactions
+kind: quiz
+difficulty: 1
+title: "ACID — Durability"
+prompt: ./prompt.md
+tags: ["transactions"]
+quiz:
+  type: single
+  options:
+    - { id: "a", text: "Committed data survives crashes (via WAL/fsync etc.)" }
+    - { id: "b", text: "Data is kept only in memory forever" }
+    - { id: "c", text: "Uncommitted data is immortal" }
+    - { id: "d", text: "Constraints are disabled" }
+  correct: ["a"]
+  explanation: ./explanation.md
+check:
+  mode: choice

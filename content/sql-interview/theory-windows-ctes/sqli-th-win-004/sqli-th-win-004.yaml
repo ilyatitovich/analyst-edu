@@ -1,0 +1,18 @@
+id: sqli-th-win-004
+skill: iv-theory-windows-ctes
+kind: quiz
+difficulty: 1
+title: "LAG / LEAD"
+prompt: ./prompt.md
+tags: ["windows"]
+quiz:
+  type: single
+  options:
+    - { id: "a", text: "The next row's value of col" }
+    - { id: "b", text: "The previous row's value of col within the window ordering" }
+    - { id: "c", text: "The max of col" }
+    - { id: "d", text: "Always NULL" }
+  correct: ["b"]
+  explanation: ./explanation.md
+check:
+  mode: choice

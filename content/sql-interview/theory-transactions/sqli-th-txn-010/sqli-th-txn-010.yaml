@@ -1,0 +1,18 @@
+id: sqli-th-txn-010
+skill: iv-theory-transactions
+kind: quiz
+difficulty: 1
+title: "Deadlock"
+prompt: ./prompt.md
+tags: ["transactions"]
+quiz:
+  type: single
+  options:
+    - { id: "a", text: "Transactions wait on each other's locks in a cycle" }
+    - { id: "b", text: "A query uses GROUP BY" }
+    - { id: "c", text: "Disk is full of indexes only" }
+    - { id: "d", text: "EXPLAIN is run" }
+  correct: ["a"]
+  explanation: ./explanation.md
+check:
+  mode: choice

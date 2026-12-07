@@ -1,0 +1,18 @@
+id: sqli-pred-024
+skill: iv-predict-output
+kind: quiz
+difficulty: 1
+title: "CROSS JOIN counts"
+prompt: ./prompt.md
+tags: ["joins", "predict"]
+quiz:
+  type: single
+  options:
+    - { id: "a", text: "12 rows" }
+    - { id: "b", text: "7 rows" }
+    - { id: "c", text: "4 rows" }
+    - { id: "d", text: "3 rows" }
+  correct: ["a"]
+  explanation: ./explanation.md
+check:
+  mode: choice

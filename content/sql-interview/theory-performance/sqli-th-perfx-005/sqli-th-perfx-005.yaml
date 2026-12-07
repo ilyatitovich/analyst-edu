@@ -1,0 +1,18 @@
+id: sqli-th-perfx-005
+skill: iv-theory-performance
+kind: quiz
+difficulty: 1
+title: "Clustered index concept"
+prompt: ./prompt.md
+tags: ["indexes"]
+quiz:
+  type: single
+  options:
+    - { id: "a", text: "Table row order is organized by the index key" }
+    - { id: "b", text: "No indexes exist" }
+    - { id: "c", text: "Foreign keys are disabled" }
+    - { id: "d", text: "Only hash joins run" }
+  correct: ["a"]
+  explanation: ./explanation.md
+check:
+  mode: choice

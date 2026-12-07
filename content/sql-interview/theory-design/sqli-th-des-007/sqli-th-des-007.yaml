@@ -1,0 +1,18 @@
+id: sqli-th-des-007
+skill: iv-theory-design
+kind: quiz
+difficulty: 1
+title: "SCD Type 2"
+prompt: ./prompt.md
+tags: ["design"]
+quiz:
+  type: single
+  options:
+    - { id: "a", text: "Keeps history by inserting new dimension rows (often with valid_from/valid_to or current flags)" }
+    - { id: "b", text: "Overwrites in place only" }
+    - { id: "c", text: "Is illegal in warehouses" }
+    - { id: "d", text: "Only stores the first value forever" }
+  correct: ["a"]
+  explanation: ./explanation.md
+check:
+  mode: choice

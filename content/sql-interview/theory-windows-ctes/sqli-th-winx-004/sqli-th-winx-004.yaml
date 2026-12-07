@@ -1,0 +1,18 @@
+id: sqli-th-winx-004
+skill: iv-theory-windows-ctes
+kind: quiz
+difficulty: 1
+title: "EXCLUDE CURRENT ROW"
+prompt: ./prompt.md
+tags: ["frames"]
+quiz:
+  type: single
+  options:
+    - { id: "a", text: "Omit the current row (or group) from the frame aggregate" }
+    - { id: "b", text: "Exclude the entire database" }
+    - { id: "c", text: "Skip HAVING" }
+    - { id: "d", text: "Ban NULLs globally" }
+  correct: ["a"]
+  explanation: ./explanation.md
+check:
+  mode: choice

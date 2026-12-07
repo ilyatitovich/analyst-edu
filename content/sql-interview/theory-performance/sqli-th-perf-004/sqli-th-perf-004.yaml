@@ -1,0 +1,18 @@
+id: sqli-th-perf-004
+skill: iv-theory-performance
+kind: quiz
+difficulty: 1
+title: "Composite index order"
+prompt: ./prompt.md
+tags: ["indexes"]
+quiz:
+  type: single
+  options:
+    - { id: "a", text: "(a, b) or (b, a) depending on selectivity — leading column must match equality filters used" }
+    - { id: "b", text: "(c) unrelated column" }
+    - { id: "c", text: "No index ever helps" }
+    - { id: "d", text: "Only a hash index on the table oid" }
+  correct: ["a"]
+  explanation: ./explanation.md
+check:
+  mode: choice

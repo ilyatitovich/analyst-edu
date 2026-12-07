@@ -1,0 +1,18 @@
+id: sqli-th-win-009
+skill: iv-theory-windows-ctes
+kind: quiz
+difficulty: 1
+title: "ROWS vs RANGE"
+prompt: ./prompt.md
+tags: ["frames"]
+quiz:
+  type: single
+  options:
+    - { id: "a", text: "ROWS counts physical rows; RANGE peers by ORDER BY values" }
+    - { id: "b", text: "They are identical in every engine" }
+    - { id: "c", text: "RANGE counts physical rows only" }
+    - { id: "d", text: "ROWS ignores ORDER BY" }
+  correct: ["a"]
+  explanation: ./explanation.md
+check:
+  mode: choice

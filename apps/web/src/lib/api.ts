@@ -3,6 +3,7 @@ import type {
   MetricDetail,
   MetricDomainSummary,
   MetricSummary,
+  MockAttempt,
   PublicUser,
   QueryResult,
   RunQueryRequest,
@@ -96,8 +97,9 @@ export interface TaskSummary {
   title: string;
   kind: string;
   difficulty: number;
-  dataset: string;
+  dataset: string | null;
   dialects: string[];
+  tags?: string[];
 }
 
 export interface TaskIndexItem {
@@ -118,17 +120,27 @@ export interface PublicTaskDetail {
   title: string;
   kind: string;
   difficulty: number;
-  dataset: string;
+  dataset: string | null;
   dialects: string[];
   prompt: string;
   hints: string[];
   theoryRefs: string[];
+  tags?: string[];
   skillSlug: string;
   trackSlug: string;
+  quiz?: {
+    type: 'single' | 'multiple';
+    options: { id: string; text: string }[];
+  };
+  mock?: {
+    duration_min: number;
+    tasks: string[];
+  };
   check: {
     mode: string;
     order_sensitive: boolean;
     float_epsilon: number;
+    match_column_names?: boolean;
     hidden_variants: string[];
   };
 }
@@ -212,6 +224,21 @@ export const api = {
   communitySolutions: (taskId: string) =>
     request<CommunitySolution[]>(
       `/progress/tasks/${encodeURIComponent(taskId)}/solutions`,
+    ),
+
+  startMock: (taskId: string) =>
+    request<MockAttempt>(
+      `/mocks/${encodeURIComponent(taskId)}/start`,
+      { method: 'POST' },
+    ),
+  getMockAttempt: (attemptId: string) =>
+    request<MockAttempt>(
+      `/mocks/attempts/${encodeURIComponent(attemptId)}`,
+    ),
+  finishMockAttempt: (attemptId: string) =>
+    request<MockAttempt>(
+      `/mocks/attempts/${encodeURIComponent(attemptId)}/finish`,
+      { method: 'POST' },
     ),
 
   listMetricDomains: () =>

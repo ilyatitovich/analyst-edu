@@ -1,0 +1,18 @@
+id: sqli-pred-015
+skill: iv-predict-output
+kind: quiz
+difficulty: 3
+title: "LAST_VALUE default frame trap"
+prompt: ./prompt.md
+tags: ["windows", "predict"]
+quiz:
+  type: single
+  options:
+    - { id: "a", text: "Default frame ends at CURRENT ROW, so last value in-frame is often the current row" }
+    - { id: "b", text: "LAST_VALUE ignores ORDER BY" }
+    - { id: "c", text: "LAST_VALUE always equals FIRST_VALUE" }
+    - { id: "d", text: "It is a parser bug only in Postgres 9" }
+  correct: ["a"]
+  explanation: ./explanation.md
+check:
+  mode: choice

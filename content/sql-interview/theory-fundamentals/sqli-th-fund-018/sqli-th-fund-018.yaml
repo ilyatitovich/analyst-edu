@@ -1,0 +1,18 @@
+id: sqli-th-fund-018
+skill: iv-theory-fundamentals
+kind: quiz
+difficulty: 1
+title: "Aggregate filter"
+prompt: ./prompt.md
+tags: ["aggregation"]
+quiz:
+  type: single
+  options:
+    - { id: "a", text: "Put aggregates in WHERE" }
+    - { id: "b", text: "Filter aggregates with HAVING" }
+    - { id: "c", text: "Only ORDER BY can use aggregates" }
+    - { id: "d", text: "Use LIMIT on aggregates" }
+  correct: ["b"]
+  explanation: ./explanation.md
+check:
+  mode: choice

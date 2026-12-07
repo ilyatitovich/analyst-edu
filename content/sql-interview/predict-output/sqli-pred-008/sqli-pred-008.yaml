@@ -1,0 +1,18 @@
+id: sqli-pred-008
+skill: iv-predict-output
+kind: quiz
+difficulty: 2
+title: "Join fan-out"
+prompt: ./prompt.md
+tags: ["joins", "predict"]
+quiz:
+  type: single
+  options:
+    - { id: "a", text: "1" }
+    - { id: "b", text: "3" }
+    - { id: "c", text: "4" }
+    - { id: "d", text: "0" }
+  correct: ["b"]
+  explanation: ./explanation.md
+check:
+  mode: choice

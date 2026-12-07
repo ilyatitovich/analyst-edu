@@ -1,0 +1,18 @@
+id: sqli-th-win-014
+skill: iv-theory-windows-ctes
+kind: quiz
+difficulty: 1
+title: "Window vs GROUP BY"
+prompt: ./prompt.md
+tags: ["windows", "aggregation"]
+quiz:
+  type: single
+  options:
+    - { id: "a", text: "Windows compute aggregates while keeping detail rows; GROUP BY collapses rows" }
+    - { id: "b", text: "GROUP BY keeps all detail rows" }
+    - { id: "c", text: "Windows cannot use SUM" }
+    - { id: "d", text: "They are identical" }
+  correct: ["a"]
+  explanation: ./explanation.md
+check:
+  mode: choice

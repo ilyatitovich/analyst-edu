@@ -1,0 +1,18 @@
+id: sqli-th-des-002
+skill: iv-theory-design
+kind: quiz
+difficulty: 1
+title: "2NF"
+prompt: ./prompt.md
+tags: ["design"]
+quiz:
+  type: single
+  options:
+    - { id: "a", text: "Non-key attributes fully depend on the whole composite key (no partial dependence)" }
+    - { id: "b", text: "Tables must be heaps" }
+    - { id: "c", text: "All columns are nullable" }
+    - { id: "d", text: "You must use star schemas" }
+  correct: ["a"]
+  explanation: ./explanation.md
+check:
+  mode: choice

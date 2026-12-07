@@ -1,0 +1,18 @@
+id: sqli-th-des-001
+skill: iv-theory-design
+kind: quiz
+difficulty: 1
+title: "1NF"
+prompt: ./prompt.md
+tags: ["design"]
+quiz:
+  type: single
+  options:
+    - { id: "a", text: "Atomic values in cells; no repeating groups" }
+    - { id: "b", text: "Every table has exactly two columns" }
+    - { id: "c", text: "No foreign keys" }
+    - { id: "d", text: "Denormalized documents only" }
+  correct: ["a"]
+  explanation: ./explanation.md
+check:
+  mode: choice

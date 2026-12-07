@@ -106,6 +106,53 @@ export function SkillTreePage() {
         </div>
       ) : null}
 
+      {trackSlug === 'sql-interview' && progress.data?.tagCoverage?.length ? (
+        <section className="mt-8 rounded-xl border border-slate-200 bg-white p-5">
+          <h2 className="text-lg font-semibold text-slate-900">
+            Interview readiness
+          </h2>
+          <p className="mt-1 text-sm text-slate-600">
+            Coverage by technique tag across solved interview tasks.
+          </p>
+          <ul className="mt-4 grid gap-2 sm:grid-cols-2">
+            {progress.data.tagCoverage
+              .filter((row) =>
+                [
+                  'fundamentals',
+                  'joins',
+                  'aggregation',
+                  'windows',
+                  'ctes',
+                  'recursion',
+                  'dates',
+                  'performance',
+                  'design',
+                  'nulls',
+                  'anti-join',
+                  'transactions',
+                ].some(
+                  (key) =>
+                    row.tag === key ||
+                    row.tag.startsWith(key) ||
+                    key.startsWith(row.tag),
+                ) || row.total >= 3,
+              )
+              .slice(0, 16)
+              .map((row) => (
+                <li
+                  key={row.tag}
+                  className="flex items-center justify-between rounded-lg bg-slate-50 px-3 py-2 text-sm"
+                >
+                  <span className="font-medium text-slate-800">{row.tag}</span>
+                  <span className="tabular-nums text-slate-600">
+                    {row.solved}/{row.total}
+                  </span>
+                </li>
+              ))}
+          </ul>
+        </section>
+      ) : null}
+
       <ol className="mt-8 space-y-3" aria-label="Skill tree">
         {track.data.skills.map((skill, index) => (
           <SkillTreeNode

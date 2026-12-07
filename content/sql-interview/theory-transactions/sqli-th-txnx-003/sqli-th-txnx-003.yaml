@@ -1,0 +1,18 @@
+id: sqli-th-txnx-003
+skill: iv-theory-transactions
+kind: quiz
+difficulty: 1
+title: "SELECT FOR UPDATE"
+prompt: ./prompt.md
+tags: ["transactions"]
+quiz:
+  type: single
+  options:
+    - { id: "a", text: "Locks selected rows against concurrent updates until commit" }
+    - { id: "b", text: "Deletes the rows" }
+    - { id: "c", text: "Creates a view" }
+    - { id: "d", text: "Drops indexes" }
+  correct: ["a"]
+  explanation: ./explanation.md
+check:
+  mode: choice

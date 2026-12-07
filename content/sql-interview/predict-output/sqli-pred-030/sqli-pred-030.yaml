@@ -1,0 +1,18 @@
+id: sqli-pred-030
+skill: iv-predict-output
+kind: quiz
+difficulty: 2
+title: "Anti-join NOT EXISTS"
+prompt: ./prompt.md
+tags: ["anti-join", "predict"]
+quiz:
+  type: single
+  options:
+    - { id: "a", text: "With no matching orders" }
+    - { id: "b", text: "With at least one order" }
+    - { id: "c", text: "With NULL ids only" }
+    - { id: "d", text: "Sorted by order count" }
+  correct: ["a"]
+  explanation: ./explanation.md
+check:
+  mode: choice

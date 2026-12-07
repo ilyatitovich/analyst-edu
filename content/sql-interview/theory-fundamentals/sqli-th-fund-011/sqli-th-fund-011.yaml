@@ -1,0 +1,18 @@
+id: sqli-th-fund-011
+skill: iv-theory-fundamentals
+kind: quiz
+difficulty: 1
+title: "Self-join"
+prompt: ./prompt.md
+tags: ["joins"]
+quiz:
+  type: single
+  options:
+    - { id: "a", text: "Joining a table to itself with aliases" }
+    - { id: "b", text: "Joining every row to every other table" }
+    - { id: "c", text: "A join without an ON clause" }
+    - { id: "d", text: "Only possible with UNION" }
+  correct: ["a"]
+  explanation: ./explanation.md
+check:
+  mode: choice

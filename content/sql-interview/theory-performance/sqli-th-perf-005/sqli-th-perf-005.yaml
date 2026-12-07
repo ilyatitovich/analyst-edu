@@ -1,0 +1,18 @@
+id: sqli-th-perf-005
+skill: iv-theory-performance
+kind: quiz
+difficulty: 1
+title: "EXPLAIN purpose"
+prompt: ./prompt.md
+tags: ["performance"]
+quiz:
+  type: single
+  options:
+    - { id: "a", text: "To see the chosen plan and actual timings/row counts vs estimates" }
+    - { id: "b", text: "To rewrite SQL automatically into NoSQL" }
+    - { id: "c", text: "To grant user privileges" }
+    - { id: "d", text: "To drop unused schemas" }
+  correct: ["a"]
+  explanation: ./explanation.md
+check:
+  mode: choice

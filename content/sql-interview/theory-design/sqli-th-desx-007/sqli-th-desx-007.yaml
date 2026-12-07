@@ -1,0 +1,18 @@
+id: sqli-th-desx-007
+skill: iv-theory-design
+kind: quiz
+difficulty: 1
+title: "Data vault hub"
+prompt: ./prompt.md
+tags: ["design"]
+quiz:
+  type: single
+  options:
+    - { id: "a", text: "Business keys for an entity" }
+    - { id: "b", text: "Only measures" }
+    - { id: "c", text: "UI themes" }
+    - { id: "d", text: "Vacuum settings" }
+  correct: ["a"]
+  explanation: ./explanation.md
+check:
+  mode: choice

@@ -1,0 +1,18 @@
+id: sqli-th-win-002
+skill: iv-theory-windows-ctes
+kind: quiz
+difficulty: 1
+title: "DENSE_RANK"
+prompt: ./prompt.md
+tags: ["windows"]
+quiz:
+  type: single
+  options:
+    - { id: "a", text: "Skips ranks after ties" }
+    - { id: "b", text: "Shares ranks with ties and does not skip the next rank" }
+    - { id: "c", text: "Errors on ties" }
+    - { id: "d", text: "Ignores ORDER BY" }
+  correct: ["b"]
+  explanation: ./explanation.md
+check:
+  mode: choice
