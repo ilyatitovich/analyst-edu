@@ -1,0 +1,42 @@
+slug: repeat_purchase_rate
+title: Repeat Purchase Rate
+domain: ecommerce
+dataset: ecommerce
+definition: Share of buyers who have placed two or more completed orders.
+formula: "repeat_purchase_rate = buyers_with_2plus_orders / buyers_with_1plus_orders"
+interpretation: |
+  Repeat purchase rate tells you whether acquisition is feeding a loyal base or
+  one-off bargain hunters. It is a leading indicator for LTV. Compare cohorts of
+  equal age because older customers have had more time to reorder.
+pitfalls:
+  - Mixing customer cohorts of different ages inflates the rate for early adopters.
+  - Counting cancelled or refunded orders as purchases overstates loyalty.
+  - Using all users as the denominator turns it into a mix of conversion and loyalty.
+tags: [ecommerce, retention, loyalty]
+related: [new_buyer_share, ltv, signup_to_purchase]
+sql:
+  postgres: |
+    WITH buyers AS (
+      SELECT user_id, COUNT(*) AS orders
+      FROM orders
+      WHERE status = 'completed'
+      GROUP BY user_id
+    )
+    SELECT COUNT(*) AS buyers,
+           COUNT(*) FILTER (WHERE orders >= 2) AS repeat_buyers,
+           ROUND(COUNT(*) FILTER (WHERE orders >= 2)::numeric / NULLIF(COUNT(*), 0), 4)
+             AS repeat_purchase_rate
+    FROM buyers;
+  clickhouse: |
+    WITH buyers AS (
+      SELECT user_id, count() AS orders
+      FROM orders
+      WHERE status = 'completed'
+      GROUP BY user_id
+    )
+    SELECT count() AS buyers,
+           countIf(orders >= 2) AS repeat_buyers,
+           round(countIf(orders >= 2) / nullIf(count(), 0), 4) AS repeat_purchase_rate
+    FROM buyers;
+tasks:
+  - sql-analyst-patterns-006

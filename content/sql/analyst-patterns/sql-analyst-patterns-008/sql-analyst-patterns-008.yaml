@@ -1,0 +1,21 @@
+id: sql-analyst-patterns-008
+skill: analyst-patterns
+kind: kata
+difficulty: 4
+dataset: mobile_game
+dialects: [postgres, clickhouse]
+title: "Peak-level session per influencer install"
+prompt: ./prompt.md
+theory_refs: [analyst-patterns/top-n-per-group, analyst-patterns/tie-breaks]
+hints:
+  - "Join sessions to installs and keep only installs whose campaign is 'influencer'"
+  - "Rank each install's sessions by level_reached DESC, then earliest started_at, then session_id"
+  - "Return the session where the highest level was reached, not just the maximum value"
+solution:
+  postgres: ./solution.pg.sql
+  clickhouse: ./solution.ch.sql
+check:
+  mode: resultset
+  order_sensitive: false
+  float_epsilon: 0.01
+  hidden_variants: [mobile_game_v2]

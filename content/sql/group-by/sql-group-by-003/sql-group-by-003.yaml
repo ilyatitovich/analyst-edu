@@ -1,0 +1,18 @@
+id: sql-group-by-003
+skill: group-by
+difficulty: 2
+dataset: ecommerce
+dialects: [postgres, clickhouse]
+title: "Users per acquisition channel"
+prompt: ./prompt.md
+theory_refs: [group-by/basics]
+hints:
+  - "One output row per channel - that is what GROUP BY gives you"
+solution:
+  postgres: ./solution.pg.sql
+  clickhouse: ./solution.ch.sql
+check:
+  mode: resultset
+  order_sensitive: false
+  float_epsilon: 0.01
+  hidden_variants: [ecommerce_v2]

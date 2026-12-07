@@ -1,0 +1,19 @@
+id: sql-joins-006
+skill: joins
+difficulty: 3
+dataset: saas
+dialects: [postgres, clickhouse]
+title: "Enterprise subscriptions at fintech accounts"
+prompt: ./prompt.md
+theory_refs: [joins/multi-table]
+hints:
+  - "subscriptions is the hub: join accounts on account_id and plans on plan_id"
+  - "Alias plans.name as plan_name to avoid confusion"
+solution:
+  postgres: ./solution.pg.sql
+  clickhouse: ./solution.ch.sql
+check:
+  mode: resultset
+  order_sensitive: false
+  float_epsilon: 0.01
+  hidden_variants: [saas_v2]

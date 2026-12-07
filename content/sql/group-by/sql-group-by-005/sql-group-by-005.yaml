@@ -1,0 +1,19 @@
+id: sql-group-by-005
+skill: group-by
+difficulty: 3
+dataset: ecommerce
+dialects: [postgres, clickhouse]
+title: "Orders per customer country"
+prompt: ./prompt.md
+theory_refs: [group-by/join-then-group]
+hints:
+  - "JOIN orders to users on user_id first, then group the joined rows"
+  - "Qualify columns with table aliases (o., u.)"
+solution:
+  postgres: ./solution.pg.sql
+  clickhouse: ./solution.ch.sql
+check:
+  mode: resultset
+  order_sensitive: false
+  float_epsilon: 0.01
+  hidden_variants: [ecommerce_v2]

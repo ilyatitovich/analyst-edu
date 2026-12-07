@@ -1,0 +1,19 @@
+id: sql-subqueries-004
+skill: subqueries
+difficulty: 3
+dataset: ecommerce
+dialects: [postgres, clickhouse]
+title: "Categories pricier than the catalog average"
+prompt: ./prompt.md
+theory_refs: [subqueries/scalar, group-by/having]
+hints:
+  - "Group by category first, then compare each group's AVG(price) in HAVING"
+  - "The overall average comes from a scalar subquery over the whole items table"
+solution:
+  postgres: ./solution.pg.sql
+  clickhouse: ./solution.ch.sql
+check:
+  mode: resultset
+  order_sensitive: false
+  float_epsilon: 0.01
+  hidden_variants: [ecommerce_v2]

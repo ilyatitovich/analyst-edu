@@ -1,0 +1,20 @@
+id: sql-dates-timeseries-005
+skill: dates-timeseries
+kind: kata
+difficulty: 2
+dataset: saas
+dialects: [postgres, clickhouse]
+title: "Paid invoice amount per month"
+prompt: ./prompt.md
+theory_refs: [dates-timeseries/date-trunc]
+hints:
+  - "Only invoices with status 'paid' count toward the amount"
+  - "Truncate `issued_at` to the month and SUM `amount`"
+solution:
+  postgres: ./solution.pg.sql
+  clickhouse: ./solution.ch.sql
+check:
+  mode: resultset
+  order_sensitive: false
+  float_epsilon: 0.01
+  hidden_variants: [saas_v2]

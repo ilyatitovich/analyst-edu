@@ -1,0 +1,49 @@
+slug: revenue_per_install
+title: Revenue per Install
+domain: growth
+dataset: mobile_game
+definition: Net in-app purchase revenue (excluding refunds) divided by the number of installs.
+formula: "revenue_per_install = SUM(amount_usd WHERE is_refunded = false) / COUNT(installs)"
+interpretation: |
+  Revenue per install (ARPI) is the monetisation side of user acquisition: compare
+  it with cost per install to judge whether a platform, country or campaign pays
+  back. Use cohorts of equal age since revenue accrues over time.
+pitfalls:
+  - Installs of different ages have had different time to monetise — compare equal-age windows.
+  - Averages hide the whale effect; a handful of big spenders can dominate.
+  - Joining purchases directly to installs and then counting installs multiplies rows — aggregate purchases first.
+tags: [growth, monetization, acquisition]
+related: [payer_rate, arpdau, ltv]
+sql:
+  postgres: |
+    WITH revenue AS (
+      SELECT install_id, SUM(amount_usd) AS revenue
+      FROM purchases
+      WHERE NOT is_refunded
+      GROUP BY install_id
+    )
+    SELECT i.platform,
+           COUNT(*) AS installs,
+           COALESCE(SUM(r.revenue), 0) AS revenue,
+           ROUND(COALESCE(SUM(r.revenue), 0) / NULLIF(COUNT(*), 0), 4) AS revenue_per_install
+    FROM installs i
+    LEFT JOIN revenue r ON r.install_id = i.install_id
+    GROUP BY i.platform
+    ORDER BY i.platform;
+  clickhouse: |
+    WITH revenue AS (
+      SELECT install_id, toFloat64(sum(amount_usd)) AS revenue
+      FROM purchases
+      WHERE is_refunded = 0
+      GROUP BY install_id
+    )
+    SELECT i.platform AS platform,
+           count() AS installs,
+           sum(r.revenue) AS revenue,
+           round(sum(r.revenue) / nullIf(count(), 0), 4) AS revenue_per_install
+    FROM installs i
+    LEFT JOIN revenue r ON r.install_id = i.install_id
+    GROUP BY platform
+    ORDER BY platform;
+tasks:
+  - sql-window-ranking-007

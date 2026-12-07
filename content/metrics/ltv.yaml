@@ -11,7 +11,7 @@ pitfalls:
   - Comparing LTV across cohorts of different ages without age-normalizing.
   - Ignoring refunds, payment fees, and COGS overstates economic LTV.
 tags: [revenue, product, retention]
-related: [arpu, retention_d7]
+related: [arpu, retention_d7, retention_d30, repeat_purchase_rate, revenue_per_install]
 sql:
   postgres: |
     SELECT u.acquisition_channel,

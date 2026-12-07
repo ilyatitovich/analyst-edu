@@ -1,0 +1,21 @@
+id: sql-nulls-quality-003
+skill: nulls-quality
+kind: kata
+difficulty: 3
+dataset: ecommerce
+dialects: [postgres, clickhouse]
+title: "Share of sessions without landing page by device"
+prompt: ./prompt.md
+theory_refs: [nulls-quality/null-rate]
+hints:
+  - "A NULL rate is (rows where the column IS NULL) / (all rows)"
+  - "Use conditional aggregation: count(*) FILTER (...) in Postgres, countIf(...) in ClickHouse"
+  - "Multiply by 100.0 so the division is not integer division"
+solution:
+  postgres: ./solution.pg.sql
+  clickhouse: ./solution.ch.sql
+check:
+  mode: resultset
+  order_sensitive: false
+  float_epsilon: 0.02
+  hidden_variants: [ecommerce_v2]

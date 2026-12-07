@@ -1,0 +1,61 @@
+slug: net_dollar_retention
+title: Net Dollar Retention (Simplified)
+domain: saas
+dataset: saas
+definition: Current MRR from accounts that were paying 90 days before the latest subscription start, as a share of what those accounts paid then.
+formula: "NDR = current_MRR(cohort accounts) / MRR_at_cutoff(cohort accounts)"
+interpretation: |
+  NDR above 100% means expansion from the existing base outweighs churn and
+  contraction; below 100% means the base is shrinking before new logos. This
+  simplified version has a single static mrr per subscription, so expansion only
+  shows up when a cohort account adds another active subscription.
+pitfalls:
+  - New accounts acquired after the cutoff must be excluded from the numerator — only cohort accounts count.
+  - The cutoff is derived from the data (max started_at minus 90 days); fix a calendar date for reproducible reporting.
+  - Without price-change history this cannot see in-place upgrades or downgrades.
+tags: [retention, saas, revenue]
+related: [mrr, logo_churn, churn_rate, expansion_mrr_proxy]
+sql:
+  postgres: |
+    WITH base AS (
+      SELECT account_id, SUM(mrr) AS start_mrr
+      FROM subscriptions
+      WHERE started_at <= (SELECT MAX(started_at) - INTERVAL '90 days' FROM subscriptions)
+        AND (ended_at IS NULL
+             OR ended_at > (SELECT MAX(started_at) - INTERVAL '90 days' FROM subscriptions))
+      GROUP BY account_id
+    ),
+    current_mrr AS (
+      SELECT account_id, SUM(mrr) AS current_mrr
+      FROM subscriptions
+      WHERE status = 'active'
+      GROUP BY account_id
+    )
+    SELECT SUM(b.start_mrr) AS starting_mrr,
+           SUM(COALESCE(c.current_mrr, 0)) AS current_mrr,
+           ROUND(SUM(COALESCE(c.current_mrr, 0)) / NULLIF(SUM(b.start_mrr), 0), 4)
+             AS net_dollar_retention
+    FROM base b
+    LEFT JOIN current_mrr c ON c.account_id = b.account_id;
+  clickhouse: |
+    WITH base AS (
+      SELECT account_id, sum(mrr) AS start_mrr
+      FROM subscriptions
+      WHERE started_at <= (SELECT max(started_at) - INTERVAL 90 DAY FROM subscriptions)
+        AND (ended_at IS NULL
+             OR ended_at > (SELECT max(started_at) - INTERVAL 90 DAY FROM subscriptions))
+      GROUP BY account_id
+    ),
+    current_mrr AS (
+      SELECT account_id, sum(mrr) AS current_mrr
+      FROM subscriptions
+      WHERE status = 'active'
+      GROUP BY account_id
+    )
+    SELECT toFloat64(sum(b.start_mrr)) AS starting_mrr,
+           toFloat64(sum(c.current_mrr)) AS current_mrr,
+           round(toFloat64(sum(c.current_mrr)) / nullIf(toFloat64(sum(b.start_mrr)), 0), 4)
+             AS net_dollar_retention
+    FROM base b
+    LEFT JOIN current_mrr c ON c.account_id = b.account_id;
+tasks: []

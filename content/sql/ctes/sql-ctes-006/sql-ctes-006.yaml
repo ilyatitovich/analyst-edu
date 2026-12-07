@@ -1,0 +1,20 @@
+id: sql-ctes-006
+skill: ctes
+difficulty: 3
+dataset: mobile_game
+dialects: [postgres, clickhouse]
+title: "Net purchases per install"
+prompt: ./prompt.md
+theory_refs: [ctes/basics]
+hints:
+  - "CTE: keep only purchases that are not refunded"
+  - "Aggregate that CTE per install_id"
+  - "Postgres: NOT is_refunded; ClickHouse: is_refunded = 0"
+solution:
+  postgres: ./solution.pg.sql
+  clickhouse: ./solution.ch.sql
+check:
+  mode: resultset
+  order_sensitive: false
+  float_epsilon: 0.01
+  hidden_variants: [mobile_game_v2]

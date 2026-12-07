@@ -121,6 +121,10 @@ export class ContentSyncService {
       taskCount += 1;
     }
 
+    await this.syncProjectSteps(
+      tasks.filter(({ task }) => task.kind === 'project').map(({ task }) => task.id),
+    );
+
     const domainIdBySlug = new Map<string, string>();
     let metricCount = 0;
     for (const { metric } of metrics) {
@@ -241,6 +245,82 @@ export class ContentSyncService {
           },
         });
       }
+    }
+  }
+
+  /**
+   * Attach query steps (sibling katas `{projectId}-sN`) plus a written
+   * conclusion step for each project overview task.
+   */
+  private async syncProjectSteps(projectIds: string[]): Promise<void> {
+    for (const projectSlug of projectIds) {
+      const project = await this.prisma.task.findUnique({
+        where: { slug: projectSlug },
+        select: { id: true, promptMd: true },
+      });
+      if (!project) {
+        continue;
+      }
+
+      const stepTasks = await this.prisma.task.findMany({
+        where: {
+          slug: { startsWith: `${projectSlug}-s` },
+          kind: 'kata',
+        },
+        orderBy: { slug: 'asc' },
+        select: {
+          slug: true,
+          title: true,
+          promptMd: true,
+          checkMode: true,
+          orderSensitive: true,
+          floatEpsilon: true,
+          hiddenVariants: true,
+          solutions: true,
+        },
+      });
+
+      await this.prisma.projectStep.deleteMany({
+        where: { taskId: project.id },
+      });
+
+      let sortOrder = 0;
+      for (const step of stepTasks) {
+        sortOrder += 1;
+        const stepSlug = step.slug.slice(`${projectSlug}-`.length);
+        await this.prisma.projectStep.create({
+          data: {
+            taskId: project.id,
+            slug: stepSlug,
+            title: step.title,
+            kind: 'query',
+            promptMd: step.promptMd,
+            sortOrder,
+            checkMode: step.checkMode,
+            checkJson: {
+              order_sensitive: step.orderSensitive,
+              float_epsilon: step.floatEpsilon,
+              hidden_variants: step.hiddenVariants,
+              solution: step.solutions,
+              source_task: step.slug,
+            },
+          },
+        });
+      }
+
+      sortOrder += 1;
+      await this.prisma.projectStep.create({
+        data: {
+          taskId: project.id,
+          slug: 'written-conclusion',
+          title: 'Written conclusion',
+          kind: 'written',
+          promptMd: project.promptMd,
+          sortOrder,
+          checkMode: 'rubric',
+          checkJson: { mode: 'rubric' },
+        },
+      });
     }
   }
 

@@ -1,0 +1,42 @@
+slug: refund_rate
+title: Order Refund Rate
+domain: ecommerce
+dataset: ecommerce
+definition: Share of fulfilled orders (completed or refunded) that ended up refunded.
+formula: "refund_rate = refunded_orders / (completed_orders + refunded_orders)"
+interpretation: |
+  Refund rate is a product-quality and expectation-gap signal. Cancelled orders
+  are excluded from the denominator because they never shipped. Segment by
+  category to find problem items.
+pitfalls:
+  - Including cancelled orders in the denominator dilutes the rate.
+  - Count-based and value-based refund rates differ when expensive items return more often.
+  - Refunds lag the sale, so the most recent cohorts look better than they will end up.
+tags: [ecommerce, quality]
+related: [cancel_rate, net_revenue, gmv]
+sql:
+  postgres: |
+    SELECT DATE_TRUNC('month', ordered_at)::date AS month,
+           COUNT(*) FILTER (WHERE status IN ('completed', 'refunded')) AS fulfilled_orders,
+           COUNT(*) FILTER (WHERE status = 'refunded') AS refunded_orders,
+           ROUND(
+             COUNT(*) FILTER (WHERE status = 'refunded')::numeric
+               / NULLIF(COUNT(*) FILTER (WHERE status IN ('completed', 'refunded')), 0),
+             4
+           ) AS refund_rate
+    FROM orders
+    GROUP BY 1
+    ORDER BY 1;
+  clickhouse: |
+    SELECT toStartOfMonth(ordered_at) AS month,
+           countIf(status IN ('completed', 'refunded')) AS fulfilled_orders,
+           countIf(status = 'refunded') AS refunded_orders,
+           round(
+             countIf(status = 'refunded')
+               / nullIf(countIf(status IN ('completed', 'refunded')), 0),
+             4
+           ) AS refund_rate
+    FROM orders
+    GROUP BY month
+    ORDER BY month;
+tasks: []

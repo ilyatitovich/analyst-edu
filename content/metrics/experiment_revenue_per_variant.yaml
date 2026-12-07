@@ -1,0 +1,52 @@
+slug: experiment_revenue_per_variant
+title: Experiment Revenue per Variant
+domain: ab_testing
+dataset: mobile_game
+definition: Net purchase revenue (excluding refunds) per assigned unit in each experiment variant.
+formula: "revenue_per_unit(variant) = SUM(amount_usd WHERE is_refunded = false) / assigned_units(variant)"
+interpretation: |
+  Revenue per assigned unit is an intent-to-treat metric: the denominator is
+  everyone assigned, not just payers, so it is not biased by who converts.
+  Revenue is heavy-tailed, so a few whales can swing the means — check the
+  distribution and use robust or bootstrap intervals before declaring a winner.
+pitfalls:
+  - Dividing by payers instead of all assigned units introduces selection bias.
+  - Whale purchases dominate the mean — consider winsorising or bootstrapping.
+  - Purchases made before assignment should be excluded in a real analysis.
+tags: [ab_testing, revenue, monetization]
+related: [absolute_lift, relative_lift, payer_rate, revenue_per_install]
+sql:
+  postgres: |
+    WITH revenue AS (
+      SELECT install_id, SUM(amount_usd) AS revenue
+      FROM purchases
+      WHERE NOT is_refunded
+      GROUP BY install_id
+    )
+    SELECT a.experiment_id,
+           a.variant,
+           COUNT(*) AS units,
+           COALESCE(SUM(r.revenue), 0) AS revenue,
+           ROUND(COALESCE(SUM(r.revenue), 0) / NULLIF(COUNT(*), 0), 4) AS revenue_per_unit
+    FROM ab_assignments a
+    LEFT JOIN revenue r ON r.install_id = a.install_id
+    GROUP BY a.experiment_id, a.variant
+    ORDER BY a.experiment_id, a.variant;
+  clickhouse: |
+    WITH revenue AS (
+      SELECT install_id, toFloat64(sum(amount_usd)) AS revenue
+      FROM purchases
+      WHERE is_refunded = 0
+      GROUP BY install_id
+    )
+    SELECT a.experiment_id AS experiment_id,
+           a.variant AS variant,
+           count() AS units,
+           sum(r.revenue) AS revenue,
+           round(sum(r.revenue) / nullIf(count(), 0), 4) AS revenue_per_unit
+    FROM ab_assignments a
+    LEFT JOIN revenue r ON r.install_id = a.install_id
+    GROUP BY experiment_id, variant
+    ORDER BY experiment_id, variant;
+tasks:
+  - proj-ab-readout-s3

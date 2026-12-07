@@ -1,0 +1,21 @@
+id: sql-analyst-patterns-007
+skill: analyst-patterns
+kind: kata
+difficulty: 3
+dataset: saas
+dialects: [postgres, clickhouse]
+title: "Latest invoice per account"
+prompt: ./prompt.md
+theory_refs: [analyst-patterns/dedupe-latest]
+hints:
+  - "Number each account's invoices from newest to oldest"
+  - "Order by issued_at DESC, then invoice_id DESC to break ties"
+  - "Join accounts to restrict to the healthcare industry"
+solution:
+  postgres: ./solution.pg.sql
+  clickhouse: ./solution.ch.sql
+check:
+  mode: resultset
+  order_sensitive: false
+  float_epsilon: 0.01
+  hidden_variants: [saas_v2]

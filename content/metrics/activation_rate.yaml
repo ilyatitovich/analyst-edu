@@ -1,0 +1,54 @@
+slug: activation_rate
+title: Activation Rate
+domain: saas
+dataset: saas
+definition: Share of accounts that have triggered at least one feature_used event.
+formula: "activation_rate = accounts_with_feature_used_event / all_accounts"
+interpretation: |
+  Activation measures whether new accounts reach the first moment of value.
+  Low activation with healthy sign-ups points to onboarding problems rather than
+  acquisition problems. Define the activating event explicitly and, in
+  production, add a time window such as within 14 days of signup.
+pitfalls:
+  - Without a time window, old accounts that activated years later inflate the rate.
+  - Picking an event that is too easy (login) makes activation meaningless.
+  - Counting events instead of distinct accounts overstates activation for heavy users.
+tags: [activation, saas, onboarding]
+related: [mrr, churn_rate, signup_to_purchase]
+sql:
+  postgres: |
+    SELECT DATE_TRUNC('month', a.created_at)::date AS signup_month,
+           COUNT(*) AS accounts,
+           COUNT(*) FILTER (
+             WHERE a.account_id IN (
+               SELECT account_id FROM events WHERE event_name = 'feature_used'
+             )
+           ) AS activated_accounts,
+           ROUND(
+             COUNT(*) FILTER (
+               WHERE a.account_id IN (
+                 SELECT account_id FROM events WHERE event_name = 'feature_used'
+               )
+             )::numeric / NULLIF(COUNT(*), 0),
+             4
+           ) AS activation_rate
+    FROM accounts a
+    GROUP BY 1
+    ORDER BY 1;
+  clickhouse: |
+    SELECT toStartOfMonth(a.created_at) AS signup_month,
+           count() AS accounts,
+           countIf(a.account_id IN (
+             SELECT account_id FROM events WHERE event_name = 'feature_used'
+           )) AS activated_accounts,
+           round(
+             countIf(a.account_id IN (
+               SELECT account_id FROM events WHERE event_name = 'feature_used'
+             )) / nullIf(count(), 0),
+             4
+           ) AS activation_rate
+    FROM accounts a
+    GROUP BY signup_month
+    ORDER BY signup_month;
+tasks:
+  - sql-select-where-007

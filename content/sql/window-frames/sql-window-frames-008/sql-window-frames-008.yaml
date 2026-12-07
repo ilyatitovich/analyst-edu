@@ -1,0 +1,20 @@
+id: sql-window-frames-008
+skill: window-frames
+difficulty: 3
+dataset: ecommerce
+dialects: [postgres, clickhouse]
+title: "Cumulative GMV by day"
+prompt: ./prompt.md
+theory_refs: [window-frames/running-total]
+hints:
+  - "GMV here = SUM(quantity * unit_price) over lines of completed orders"
+  - "Aggregate to one row per date, then take the running SUM over that daily series"
+  - "Cumulative means ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW"
+solution:
+  postgres: ./solution.pg.sql
+  clickhouse: ./solution.ch.sql
+check:
+  mode: resultset
+  order_sensitive: false
+  float_epsilon: 0.01
+  hidden_variants: [ecommerce_v2]

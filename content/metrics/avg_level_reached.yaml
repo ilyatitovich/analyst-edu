@@ -1,0 +1,45 @@
+slug: avg_level_reached
+title: Average Level Reached
+domain: product
+dataset: mobile_game
+definition: Mean of each install's highest level_reached across its sessions.
+formula: "avg_level_reached = AVG(MAX(level_reached) per install)"
+interpretation: |
+  Progression depth is a proxy for how far players get into the game and where
+  difficulty or content walls sit. Compare it across platforms and experiment
+  variants. A flat average with growing installs may hide a growing cohort of
+  players who churn at level one.
+pitfalls:
+  - Averaging raw session rows weights frequent players more — take the max per install first.
+  - Installs with no sessions are excluded; report their count separately.
+  - Level numbers are not equally spaced in effort, so differences of one level are not comparable across the curve.
+tags: [engagement, product, mobile, progression]
+related: [avg_session_length_sec, retention_d7, retention_d1]
+sql:
+  postgres: |
+    WITH max_level AS (
+      SELECT install_id, MAX(level_reached) AS max_level
+      FROM sessions
+      GROUP BY install_id
+    )
+    SELECT i.platform,
+           COUNT(*) AS installs_with_sessions,
+           ROUND(AVG(m.max_level), 2) AS avg_level_reached
+    FROM max_level m
+    JOIN installs i ON i.install_id = m.install_id
+    GROUP BY i.platform
+    ORDER BY i.platform;
+  clickhouse: |
+    WITH max_level AS (
+      SELECT install_id, max(level_reached) AS max_level
+      FROM sessions
+      GROUP BY install_id
+    )
+    SELECT i.platform AS platform,
+           count() AS installs_with_sessions,
+           round(avg(m.max_level), 2) AS avg_level_reached
+    FROM max_level m
+    INNER JOIN installs i ON i.install_id = m.install_id
+    GROUP BY platform
+    ORDER BY platform;
+tasks: []

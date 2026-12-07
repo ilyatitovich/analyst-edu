@@ -1,0 +1,32 @@
+slug: arr
+title: Annual Recurring Revenue
+domain: saas
+dataset: saas
+definition: Annualised value of currently active recurring subscriptions.
+formula: "ARR = 12 × SUM(subscription.mrr) WHERE status = 'active'"
+interpretation: |
+  ARR restates MRR on an annual scale, which is how SaaS businesses are usually
+  benchmarked and valued. It is a snapshot of committed recurring run-rate, not
+  recognised revenue. Report it with net new ARR drivers: new, expansion and
+  churn.
+pitfalls:
+  - Multiplying a one-off or usage-based spike by 12 overstates run-rate.
+  - Mixing monthly and annual contract customers needs consistent normalisation to monthly values first.
+  - ARR is not GAAP revenue — do not compare directly with the income statement.
+tags: [revenue, saas, recurring]
+related: [mrr, arpa, churn_rate]
+sql:
+  postgres: |
+    SELECT COUNT(*) AS active_subscriptions,
+           SUM(mrr) AS mrr,
+           SUM(mrr) * 12 AS arr
+    FROM subscriptions
+    WHERE status = 'active';
+  clickhouse: |
+    SELECT count() AS active_subscriptions,
+           sum(mrr) AS mrr,
+           sum(mrr) * 12 AS arr
+    FROM subscriptions
+    WHERE status = 'active';
+tasks:
+  - sql-group-by-007

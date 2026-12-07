@@ -1,0 +1,20 @@
+id: proj-ab-readout-s3
+skill: ab-test-sql
+kind: kata
+difficulty: 3
+dataset: mobile_game
+dialects: [postgres, clickhouse]
+title: "A/B readout step 3: revenue per assigned install"
+prompt: ./prompt.md
+theory_refs: [ab-test-sql/revenue-per-user]
+hints:
+  - "The denominator is every assigned install, including those who never purchased"
+  - "Sum non-refunded `amount_usd` per variant in one subquery, count assigned installs in another, then join on variant"
+solution:
+  postgres: ./solution.pg.sql
+  clickhouse: ./solution.ch.sql
+check:
+  mode: resultset
+  order_sensitive: false
+  float_epsilon: 0.001
+  hidden_variants: [mobile_game_v2]

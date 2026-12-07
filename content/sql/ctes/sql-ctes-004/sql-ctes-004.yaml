@@ -1,0 +1,19 @@
+id: sql-ctes-004
+skill: ctes
+difficulty: 2
+dataset: saas
+dialects: [postgres, clickhouse]
+title: "Active subscriptions by plan"
+prompt: ./prompt.md
+theory_refs: [ctes/basics, joins/inner]
+hints:
+  - "CTE: active subscriptions only"
+  - "Join the CTE to plans on plan_id, then GROUP BY plan_code"
+solution:
+  postgres: ./solution.pg.sql
+  clickhouse: ./solution.ch.sql
+check:
+  mode: resultset
+  order_sensitive: false
+  float_epsilon: 0.01
+  hidden_variants: [saas_v2]

@@ -11,7 +11,7 @@ pitfalls:
   - Day-N usually means calendar day N, not a rolling 7×24h window — pick one.
   - Excluding same-day reinstalls without a stable install_id double-counts.
 tags: [retention, product, mobile]
-related: [dau, ltv]
+related: [dau, ltv, retention_d1, retention_d30]
 sql:
   postgres: |
     WITH cohorts AS (
@@ -53,4 +53,5 @@ sql:
            round(retained_d7 / nullIf(installs, 0), 4) AS retention_d7
     FROM returned
     ORDER BY install_day;
-tasks: []
+tasks:
+  - sql-product-analytics-004

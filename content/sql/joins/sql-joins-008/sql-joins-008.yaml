@@ -1,0 +1,20 @@
+id: sql-joins-008
+skill: joins
+difficulty: 4
+dataset: mobile_game
+dialects: [postgres, clickhouse]
+title: "Net purchases by platform"
+prompt: ./prompt.md
+theory_refs: [joins/join-aggregate]
+hints:
+  - "Join purchases to installs on install_id"
+  - "COUNT(DISTINCT install_id) counts each buyer once"
+  - "In Postgres is_refunded is boolean (NOT is_refunded); in ClickHouse it is UInt8 (= 0)"
+solution:
+  postgres: ./solution.pg.sql
+  clickhouse: ./solution.ch.sql
+check:
+  mode: resultset
+  order_sensitive: false
+  float_epsilon: 0.01
+  hidden_variants: [mobile_game_v2]

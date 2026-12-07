@@ -11,7 +11,7 @@ pitfalls:
   - Annual contracts must be divided by 12 consistently.
   - Counting trial or paused subscriptions as active inflates MRR.
 tags: [saas, revenue]
-related: [churn_rate]
+related: [churn_rate, arr, arpa, net_dollar_retention]
 sql:
   postgres: |
     SELECT DATE_TRUNC('month', started_at)::date AS month,
@@ -27,4 +27,6 @@ sql:
     WHERE status = 'active'
     GROUP BY month
     ORDER BY month;
-tasks: []
+tasks:
+  - sql-group-by-007
+  - sql-ctes-004

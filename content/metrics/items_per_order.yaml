@@ -1,0 +1,39 @@
+slug: items_per_order
+title: Items per Order
+domain: ecommerce
+dataset: ecommerce
+definition: Average number of units (sum of quantity) in a completed order.
+formula: "items_per_order = SUM(quantity) / COUNT(DISTINCT order_id) over completed orders"
+interpretation: |
+  Basket size in units is one of the two levers of AOV (the other is price per
+  unit). Increases usually come from bundling, cross-sell and free-shipping
+  thresholds. Read it with AOV to tell volume-driven from price-driven growth.
+pitfalls:
+  - Counting order_items rows instead of summing quantity measures distinct products per order, not units.
+  - Including cancelled orders pollutes the basket with carts that never shipped.
+tags: [ecommerce, basket]
+related: [aov, net_revenue, category_revenue_share]
+sql:
+  postgres: |
+    SELECT DATE_TRUNC('month', o.ordered_at)::date AS month,
+           COUNT(DISTINCT o.order_id) AS orders,
+           SUM(oi.quantity) AS units,
+           ROUND(SUM(oi.quantity)::numeric / NULLIF(COUNT(DISTINCT o.order_id), 0), 2)
+             AS items_per_order
+    FROM orders o
+    JOIN order_items oi ON oi.order_id = o.order_id
+    WHERE o.status = 'completed'
+    GROUP BY 1
+    ORDER BY 1;
+  clickhouse: |
+    SELECT toStartOfMonth(o.ordered_at) AS month,
+           uniqExact(o.order_id) AS orders,
+           sum(oi.quantity) AS units,
+           round(sum(oi.quantity) / nullIf(uniqExact(o.order_id), 0), 2) AS items_per_order
+    FROM orders o
+    INNER JOIN order_items oi ON oi.order_id = o.order_id
+    WHERE o.status = 'completed'
+    GROUP BY month
+    ORDER BY month;
+tasks:
+  - sql-joins-001

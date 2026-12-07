@@ -1,0 +1,60 @@
+slug: retention_d30
+title: Day-30 Retention
+domain: product
+dataset: mobile_game
+definition: Share of installs that have a session exactly thirty calendar days after their install day.
+formula: "D30 retention = installs_with_session_on(install_day + 30) / installs"
+interpretation: |
+  D30 retention indicates whether a product has built a lasting habit rather
+  than a novelty spike. A curve that flattens above zero signals a durable core
+  audience; one that keeps falling points to a leaky product. Use it alongside
+  D1 and D7 when judging cohort quality.
+pitfalls:
+  - Only cohorts at least 30 days old are complete — recent installs make D30 look artificially low.
+  - Small daily cohorts produce noisy rates; aggregate by week or campaign for stable reads.
+  - Exact-day retention is stricter than "active in the days 30+" rolling retention.
+tags: [retention, product, cohort]
+related: [retention_d1, retention_d7, ltv]
+sql:
+  postgres: |
+    WITH cohorts AS (
+      SELECT install_id, DATE(installed_at) AS install_day
+      FROM installs
+    ),
+    returned AS (
+      SELECT c.install_day,
+             COUNT(DISTINCT c.install_id) AS installs,
+             COUNT(DISTINCT CASE
+               WHEN DATE(s.started_at) = c.install_day + 30 THEN c.install_id
+             END) AS retained_d30
+      FROM cohorts c
+      LEFT JOIN sessions s ON s.install_id = c.install_id
+      GROUP BY 1
+    )
+    SELECT install_day,
+           installs,
+           retained_d30,
+           ROUND(retained_d30::numeric / NULLIF(installs, 0), 4) AS retention_d30
+    FROM returned
+    ORDER BY install_day;
+  clickhouse: |
+    WITH cohorts AS (
+      SELECT install_id, toDate(installed_at) AS install_day
+      FROM installs
+    ),
+    returned AS (
+      SELECT c.install_day,
+             uniqExact(c.install_id) AS installs,
+             uniqExactIf(c.install_id, toDate(s.started_at) = c.install_day + 30) AS retained_d30
+      FROM cohorts c
+      LEFT JOIN sessions s ON s.install_id = c.install_id
+      GROUP BY c.install_day
+    )
+    SELECT install_day,
+           installs,
+           retained_d30,
+           round(retained_d30 / nullIf(installs, 0), 4) AS retention_d30
+    FROM returned
+    ORDER BY install_day;
+tasks:
+  - sql-product-analytics-004

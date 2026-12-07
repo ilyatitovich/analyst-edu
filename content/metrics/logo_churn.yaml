@@ -1,0 +1,43 @@
+slug: logo_churn
+title: Logo Churn
+domain: saas
+dataset: saas
+definition: Share of subscribing accounts that no longer have any active subscription.
+formula: "logo_churn = accounts_with_no_active_subscription / accounts_ever_subscribed"
+interpretation: |
+  Logo churn counts customers lost regardless of their size, so it complements
+  revenue churn. If logo churn is high but revenue churn is low, you are losing
+  small accounts; the reverse means large accounts are leaving. This is a
+  cumulative view — use a period-based version for monthly monitoring.
+pitfalls:
+  - An account with several subscriptions is churned only when all of them have ended.
+  - Cumulative logo churn grows with company age, so compare periods, not totals across vintages.
+  - Counting subscriptions instead of accounts double-counts customers who downgrade and re-subscribe.
+tags: [churn, saas, retention]
+related: [churn_rate, net_dollar_retention, mrr]
+sql:
+  postgres: |
+    WITH acct AS (
+      SELECT account_id,
+             COUNT(*) FILTER (WHERE status = 'active') AS active_subs
+      FROM subscriptions
+      GROUP BY account_id
+    )
+    SELECT COUNT(*) AS accounts_ever_subscribed,
+           COUNT(*) FILTER (WHERE active_subs = 0) AS churned_accounts,
+           ROUND(COUNT(*) FILTER (WHERE active_subs = 0)::numeric / NULLIF(COUNT(*), 0), 4)
+             AS logo_churn
+    FROM acct;
+  clickhouse: |
+    WITH acct AS (
+      SELECT account_id,
+             countIf(status = 'active') AS active_subs
+      FROM subscriptions
+      GROUP BY account_id
+    )
+    SELECT count() AS accounts_ever_subscribed,
+           countIf(active_subs = 0) AS churned_accounts,
+           round(countIf(active_subs = 0) / nullIf(count(), 0), 4) AS logo_churn
+    FROM acct;
+tasks:
+  - sql-group-by-006

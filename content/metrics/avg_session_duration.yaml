@@ -1,0 +1,36 @@
+slug: avg_session_duration
+title: Average Session Duration
+domain: product
+dataset: ecommerce
+definition: Mean time in seconds between session start and session end, over sessions that have a recorded end.
+formula: "avg_session_duration = AVG(ended_at - started_at) WHERE ended_at IS NOT NULL"
+interpretation: |
+  Duration is a rough proxy for engagement depth, but longer is not always
+  better — a confusing checkout also lengthens sessions. Segment by device and
+  landing page and read it with conversion. The mobile-game equivalent, based
+  on duration_sec, is avg_session_length_sec.
+pitfalls:
+  - Sessions with no ended_at (bounces, crashes, closed tabs) are dropped, which biases the mean upward.
+  - The mean is dominated by a few very long idle sessions — look at the median too.
+  - Comparing devices is unfair if each platform ends sessions by different rules.
+tags: [engagement, product]
+related: [sessions_per_user, avg_session_length_sec, dau]
+sql:
+  postgres: |
+    SELECT device,
+           COUNT(*) AS sessions_with_end,
+           ROUND(AVG(EXTRACT(EPOCH FROM (ended_at - started_at)))::numeric, 1)
+             AS avg_session_sec
+    FROM sessions
+    WHERE ended_at IS NOT NULL
+    GROUP BY 1
+    ORDER BY 1;
+  clickhouse: |
+    SELECT device,
+           count() AS sessions_with_end,
+           round(avg(dateDiff('second', started_at, ended_at)), 1) AS avg_session_sec
+    FROM sessions
+    WHERE ended_at IS NOT NULL
+    GROUP BY device
+    ORDER BY device;
+tasks: []

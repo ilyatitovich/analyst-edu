@@ -11,7 +11,7 @@ pitfalls:
   - Including cancelled or refunded orders understates or overstates AOV.
   - Mixing currencies without FX conversion makes AOV meaningless.
 tags: [revenue, ecommerce]
-related: [gmv, arpu]
+related: [gmv, arpu, items_per_order, net_revenue]
 sql:
   postgres: |
     SELECT DATE_TRUNC('day', o.ordered_at)::date AS day,
@@ -39,4 +39,5 @@ sql:
     WHERE o.status = 'completed'
     GROUP BY day
     ORDER BY day;
-tasks: []
+tasks:
+  - sql-subqueries-003

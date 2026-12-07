@@ -1,0 +1,20 @@
+id: sql-window-frames-006
+skill: window-frames
+difficulty: 3
+dataset: saas
+dialects: [postgres, clickhouse]
+title: "Running invoice total per account"
+prompt: ./prompt.md
+theory_refs: [window-frames/running-total]
+hints:
+  - "PARTITION BY account_id restarts the total for every account"
+  - "ORDER BY issued_at, invoice_id keeps the order deterministic"
+  - "Use an explicit ROWS frame so equal timestamps are not summed together"
+solution:
+  postgres: ./solution.pg.sql
+  clickhouse: ./solution.ch.sql
+check:
+  mode: resultset
+  order_sensitive: false
+  float_epsilon: 0.01
+  hidden_variants: [saas_v2]

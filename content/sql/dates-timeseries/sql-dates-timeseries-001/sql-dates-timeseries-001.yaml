@@ -1,0 +1,20 @@
+id: sql-dates-timeseries-001
+skill: dates-timeseries
+kind: kata
+difficulty: 2
+dataset: ecommerce
+dialects: [postgres, clickhouse]
+title: "Orders per day in January 2025"
+prompt: ./prompt.md
+theory_refs: [dates-timeseries/date-trunc]
+hints:
+  - "Truncate the timestamp to the day, then GROUP BY the truncated value"
+  - "Filter with a half-open range: >= '2025-01-01' AND < '2025-02-01'"
+solution:
+  postgres: ./solution.pg.sql
+  clickhouse: ./solution.ch.sql
+check:
+  mode: resultset
+  order_sensitive: false
+  float_epsilon: 0.01
+  hidden_variants: [ecommerce_v2]

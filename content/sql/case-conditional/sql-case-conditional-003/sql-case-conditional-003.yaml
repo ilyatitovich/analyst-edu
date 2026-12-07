@@ -1,0 +1,19 @@
+id: sql-case-conditional-003
+skill: case-conditional
+difficulty: 2
+dataset: ecommerce
+dialects: [postgres, clickhouse]
+title: "US vs international users"
+prompt: ./prompt.md
+theory_refs: [case-conditional/case-expression]
+hints:
+  - "Use a two-way CASE: WHEN ... THEN ... ELSE ... END"
+  - "GROUP BY the label alias"
+solution:
+  postgres: ./solution.pg.sql
+  clickhouse: ./solution.ch.sql
+check:
+  mode: resultset
+  order_sensitive: false
+  float_epsilon: 0.01
+  hidden_variants: [ecommerce_v2]

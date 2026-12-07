@@ -12,7 +12,7 @@ pitfalls:
   - Define "active" explicitly (session start, event, login) and keep it stable.
   - Timezone truncation changes the day boundary and can shift DAU by double digits.
 tags: [engagement, product]
-related: [mau, stickiness]
+related: [mau, wau, stickiness, sessions_per_user, arpdau]
 sql:
   postgres: |
     SELECT DATE(started_at) AS day, COUNT(DISTINCT user_id) AS dau
@@ -24,4 +24,5 @@ sql:
     FROM sessions
     GROUP BY day
     ORDER BY day;
-tasks: []
+tasks:
+  - sql-product-analytics-001

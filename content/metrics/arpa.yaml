@@ -1,0 +1,40 @@
+slug: arpa
+title: Average Revenue per Account
+domain: saas
+dataset: saas
+definition: Average monthly recurring revenue per account that currently has an active subscription.
+formula: "ARPA = SUM(mrr of active subscriptions) / COUNT(DISTINCT active account_id)"
+interpretation: |
+  ARPA shows how much each paying customer is worth per month and reflects
+  pricing and plan mix. Rising ARPA with stable logos signals upsell success; a
+  falling ARPA can mean the base is shifting to cheaper plans. Segment by plan
+  to separate mix from pricing effects.
+pitfalls:
+  - Accounts with several active subscriptions must be counted once in the denominator.
+  - Including free-plan accounts at 0 MRR drags ARPA down — decide whether free accounts are in scope.
+  - Averages hide skew from a few large enterprise accounts.
+tags: [revenue, saas, unit_economics]
+related: [mrr, arr, expansion_mrr_proxy, arpu]
+sql:
+  postgres: |
+    SELECT p.plan_code,
+           COUNT(DISTINCT s.account_id) AS accounts,
+           SUM(s.mrr) AS mrr,
+           ROUND(SUM(s.mrr) / NULLIF(COUNT(DISTINCT s.account_id), 0), 2) AS arpa
+    FROM subscriptions s
+    JOIN plans p ON p.plan_id = s.plan_id
+    WHERE s.status = 'active'
+    GROUP BY p.plan_code
+    ORDER BY p.plan_code;
+  clickhouse: |
+    SELECT p.plan_code AS plan_code,
+           uniqExact(s.account_id) AS accounts,
+           sum(s.mrr) AS mrr,
+           round(toFloat64(sum(s.mrr)) / nullIf(uniqExact(s.account_id), 0), 2) AS arpa
+    FROM subscriptions s
+    INNER JOIN plans p ON p.plan_id = s.plan_id
+    WHERE s.status = 'active'
+    GROUP BY plan_code
+    ORDER BY plan_code;
+tasks:
+  - sql-window-ranking-006

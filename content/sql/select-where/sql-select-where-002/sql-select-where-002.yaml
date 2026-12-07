@@ -1,0 +1,18 @@
+id: sql-select-where-002
+skill: select-where
+difficulty: 1
+dataset: ecommerce
+dialects: [postgres, clickhouse]
+title: "Distinct user countries"
+prompt: ./prompt.md
+theory_refs: [select-where/distinct]
+hints:
+  - "DISTINCT removes duplicate rows from the projected columns"
+solution:
+  postgres: ./solution.pg.sql
+  clickhouse: ./solution.ch.sql
+check:
+  mode: resultset
+  order_sensitive: false
+  float_epsilon: 0.01
+  hidden_variants: [ecommerce_v2]

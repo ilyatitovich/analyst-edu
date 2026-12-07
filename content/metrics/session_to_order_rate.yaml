@@ -1,0 +1,59 @@
+slug: session_to_order_rate
+title: Session-to-Order Rate
+domain: growth
+dataset: ecommerce
+definition: Completed orders divided by sessions on the same day.
+formula: "session_to_order_rate(day) = COUNT(completed orders on day) / COUNT(sessions on day)"
+interpretation: |
+  This visit-level conversion rate is the standard ecommerce funnel headline.
+  Unlike user-based conversion it counts every visit, so frequent browsers lower
+  it. Track it by device and landing page to find leaks, and remember it is an
+  aggregate ratio rather than per-session attribution.
+pitfalls:
+  - Orders and sessions are matched by calendar day, so an order placed days after browsing is counted on the order day.
+  - One session can lead to several orders, so the ratio can in theory exceed the share of converting sessions.
+  - Bot sessions inflate the denominator.
+tags: [growth, funnel, conversion]
+related: [conversion_rate, revenue_per_session, signup_to_purchase]
+sql:
+  postgres: |
+    WITH sessions_day AS (
+      SELECT DATE(started_at) AS day, COUNT(*) AS sessions
+      FROM sessions
+      GROUP BY 1
+    ),
+    orders_day AS (
+      SELECT DATE(ordered_at) AS day, COUNT(*) AS orders
+      FROM orders
+      WHERE status = 'completed'
+      GROUP BY 1
+    )
+    SELECT s.day,
+           s.sessions,
+           COALESCE(o.orders, 0) AS orders,
+           ROUND(COALESCE(o.orders, 0)::numeric / NULLIF(s.sessions, 0), 4)
+             AS session_to_order_rate
+    FROM sessions_day s
+    LEFT JOIN orders_day o ON o.day = s.day
+    ORDER BY s.day;
+  clickhouse: |
+    WITH sessions_day AS (
+      SELECT toDate(started_at) AS day, count() AS sessions
+      FROM sessions
+      GROUP BY day
+    ),
+    orders_day AS (
+      SELECT toDate(ordered_at) AS day, count() AS orders
+      FROM orders
+      WHERE status = 'completed'
+      GROUP BY day
+    )
+    SELECT s.day AS day,
+           s.sessions AS sessions,
+           o.orders AS orders,
+           round(o.orders / nullIf(s.sessions, 0), 4) AS session_to_order_rate
+    FROM sessions_day s
+    LEFT JOIN orders_day o ON o.day = s.day
+    ORDER BY day;
+tasks:
+  - proj-ecommerce-funnel-s4

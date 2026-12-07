@@ -1,0 +1,19 @@
+id: sql-select-where-008
+skill: select-where
+difficulty: 4
+dataset: mobile_game
+dialects: [postgres, clickhouse]
+title: "Android installs from organic or unattributed traffic"
+prompt: ./prompt.md
+theory_refs: [select-where/nulls]
+hints:
+  - "Use IS NULL for the missing-campaign case"
+  - "Wrap the OR in parentheses so it applies before the AND with platform"
+solution:
+  postgres: ./solution.pg.sql
+  clickhouse: ./solution.ch.sql
+check:
+  mode: scalar
+  order_sensitive: false
+  float_epsilon: 0.01
+  hidden_variants: [mobile_game_v2]

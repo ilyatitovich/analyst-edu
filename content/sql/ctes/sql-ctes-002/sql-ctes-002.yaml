@@ -1,0 +1,19 @@
+id: sql-ctes-002
+skill: ctes
+difficulty: 2
+dataset: ecommerce
+dialects: [postgres, clickhouse]
+title: "Revenue by category from a line-revenue CTE"
+prompt: ./prompt.md
+theory_refs: [ctes/basics]
+hints:
+  - "First CTE: one row per completed order line with category and quantity * unit_price"
+  - "Then GROUP BY category in the main query"
+solution:
+  postgres: ./solution.pg.sql
+  clickhouse: ./solution.ch.sql
+check:
+  mode: resultset
+  order_sensitive: false
+  float_epsilon: 0.01
+  hidden_variants: [ecommerce_v2]

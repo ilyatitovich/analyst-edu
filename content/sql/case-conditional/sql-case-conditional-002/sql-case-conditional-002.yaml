@@ -1,0 +1,19 @@
+id: sql-case-conditional-002
+skill: case-conditional
+difficulty: 2
+dataset: ecommerce
+dialects: [postgres, clickhouse]
+title: "Completed vs other orders"
+prompt: ./prompt.md
+theory_refs: [case-conditional/conditional-aggregation]
+hints:
+  - "SUM(CASE WHEN condition THEN 1 ELSE 0 END) counts matching rows"
+  - "No GROUP BY needed - the result is one row"
+solution:
+  postgres: ./solution.pg.sql
+  clickhouse: ./solution.ch.sql
+check:
+  mode: resultset
+  order_sensitive: false
+  float_epsilon: 0.01
+  hidden_variants: [ecommerce_v2]

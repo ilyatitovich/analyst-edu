@@ -1,0 +1,19 @@
+id: sql-joins-001
+skill: joins
+difficulty: 2
+dataset: ecommerce
+dialects: [postgres, clickhouse]
+title: "Order lines with item names"
+prompt: ./prompt.md
+theory_refs: [joins/inner]
+hints:
+  - "order_items only stores item_id - join to items to get name"
+  - "Alias both tables and qualify every column"
+solution:
+  postgres: ./solution.pg.sql
+  clickhouse: ./solution.ch.sql
+check:
+  mode: resultset
+  order_sensitive: false
+  float_epsilon: 0.01
+  hidden_variants: [ecommerce_v2]

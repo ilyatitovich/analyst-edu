@@ -1,0 +1,34 @@
+slug: avg_session_length_sec
+title: Average Session Length (Mobile)
+domain: product
+dataset: mobile_game
+definition: Mean session duration in seconds, taken from the recorded duration_sec of mobile game sessions.
+formula: "avg_session_length_sec = AVG(duration_sec)"
+interpretation: |
+  Session length indicates how deeply players engage per visit, and with
+  sessions per user it forms total playtime. Short sessions with high frequency
+  are normal for casual games. Compare it across platforms and experiment
+  variants to catch engagement regressions.
+pitfalls:
+  - Backgrounded or idle apps can produce unrealistically long sessions — cap or winsorise outliers.
+  - The mean is skewed by the long tail; check the median as well.
+  - Longer sessions are not always better if they reflect friction like loading or retries.
+tags: [engagement, product, mobile]
+related: [avg_session_duration, avg_level_reached, arpdau, dau]
+sql:
+  postgres: |
+    SELECT DATE(started_at) AS day,
+           COUNT(*) AS sessions,
+           ROUND(AVG(duration_sec), 1) AS avg_session_length_sec
+    FROM sessions
+    GROUP BY 1
+    ORDER BY 1;
+  clickhouse: |
+    SELECT toDate(started_at) AS day,
+           count() AS sessions,
+           round(avg(duration_sec), 1) AS avg_session_length_sec
+    FROM sessions
+    GROUP BY day
+    ORDER BY day;
+tasks:
+  - sql-window-frames-007

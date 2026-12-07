@@ -2,31 +2,38 @@ slug: gmv
 title: Gross Merchandise Value
 domain: ecommerce
 dataset: ecommerce
-definition: Total merchandise value of orders before discounts, cancellations, or refunds — definition varies by company.
-formula: "GMV = SUM(quantity * unit_price) over orders in period"
+definition: Total merchandise value of all placed orders (quantity × unit price) before cancellations or refunds are removed — definition varies by company.
+formula: "GMV = SUM(quantity * unit_price) over all placed orders in period (any status)"
 interpretation: >
-  GMV is a top-of-funnel commerce volume metric. Pair it with net revenue and
-  take rate when the business model includes marketplace fees.
+  GMV is a top-of-funnel commerce volume metric: it counts every order that was
+  placed, including ones later cancelled or refunded. In this dataset the only
+  statuses are completed, cancelled and refunded, so the query below reports
+  GMV (all statuses) next to the completed-only portion. Pair GMV with net
+  revenue and take rate when the business model includes marketplace fees.
 pitfalls:
-  - Teams disagree on whether GMV is pre- or post-discount — document the choice.
+  - Teams disagree on whether GMV is pre- or post-discount and pre- or post-cancellation — document the choice.
   - Double-counting multi-item orders if you sum line items and parent orders.
+  - Reporting GMV as revenue overstates the business when cancel and refund rates are high.
 tags: [revenue, ecommerce]
-related: [aov, arpu]
+related: [aov, arpu, net_revenue, cancel_rate]
 sql:
   postgres: |
     SELECT DATE_TRUNC('day', o.ordered_at)::date AS day,
-           SUM(oi.quantity * oi.unit_price) AS gmv
+           SUM(oi.quantity * oi.unit_price) AS gmv,
+           SUM(oi.quantity * oi.unit_price) FILTER (WHERE o.status = 'completed')
+             AS completed_gmv
     FROM orders o
     JOIN order_items oi ON oi.order_id = o.order_id
-    WHERE o.status IN ('completed', 'shipped', 'paid')
     GROUP BY 1
     ORDER BY 1;
   clickhouse: |
     SELECT toDate(o.ordered_at) AS day,
-           sum(oi.quantity * oi.unit_price) AS gmv
+           sum(oi.quantity * oi.unit_price) AS gmv,
+           sumIf(oi.quantity * oi.unit_price, o.status = 'completed') AS completed_gmv
     FROM orders o
     INNER JOIN order_items oi ON oi.order_id = o.order_id
-    WHERE o.status IN ('completed', 'shipped', 'paid')
     GROUP BY day
     ORDER BY day;
-tasks: []
+tasks:
+  - sql-ctes-002
+  - sql-window-frames-008

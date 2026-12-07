@@ -1,0 +1,20 @@
+id: sql-ctes-003
+skill: ctes
+difficulty: 3
+dataset: ecommerce
+dialects: [postgres, clickhouse]
+title: "Average daily completed orders (multi-CTE)"
+prompt: ./prompt.md
+theory_refs: [ctes/multiple, ctes/basics]
+hints:
+  - "CTE 1: completed orders with their calendar date"
+  - "CTE 2 can read CTE 1: count orders per date"
+  - "Final query: AVG over the daily counts (days with zero orders do not appear)"
+solution:
+  postgres: ./solution.pg.sql
+  clickhouse: ./solution.ch.sql
+check:
+  mode: scalar
+  order_sensitive: false
+  float_epsilon: 0.01
+  hidden_variants: [ecommerce_v2]

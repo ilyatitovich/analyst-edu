@@ -1,0 +1,19 @@
+id: sql-select-where-003
+skill: select-where
+difficulty: 2
+dataset: ecommerce
+dialects: [postgres, clickhouse]
+title: "US paid-search signups in January 2025"
+prompt: ./prompt.md
+theory_refs: [select-where/filtering]
+hints:
+  - "Combine conditions with AND"
+  - "For a month, use >= the first day and < the first day of the next month"
+solution:
+  postgres: ./solution.pg.sql
+  clickhouse: ./solution.ch.sql
+check:
+  mode: resultset
+  order_sensitive: false
+  float_epsilon: 0.01
+  hidden_variants: [ecommerce_v2]

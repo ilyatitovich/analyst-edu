@@ -1,0 +1,19 @@
+id: sql-group-by-001
+skill: group-by
+difficulty: 2
+dataset: ecommerce
+dialects: [postgres, clickhouse]
+title: "Active items per category"
+prompt: ./prompt.md
+theory_refs: [group-by/basics]
+hints:
+  - "Filter active items with WHERE before aggregating"
+  - "Every non-aggregated column in SELECT must appear in GROUP BY"
+solution:
+  postgres: ./solution.pg.sql
+  clickhouse: ./solution.ch.sql
+check:
+  mode: resultset
+  order_sensitive: false
+  float_epsilon: 0.01
+  hidden_variants: [ecommerce_v2]

@@ -1,0 +1,19 @@
+id: sql-group-by-004
+skill: group-by
+difficulty: 2
+dataset: ecommerce
+dialects: [postgres, clickhouse]
+title: "Average item price per category"
+prompt: ./prompt.md
+theory_refs: [group-by/aggregates]
+hints:
+  - "AVG() is an aggregate just like COUNT()"
+  - "Wrap the average in round(..., 2)"
+solution:
+  postgres: ./solution.pg.sql
+  clickhouse: ./solution.ch.sql
+check:
+  mode: resultset
+  order_sensitive: false
+  float_epsilon: 0.01
+  hidden_variants: [ecommerce_v2]

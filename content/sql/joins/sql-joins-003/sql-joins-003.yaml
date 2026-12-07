@@ -1,0 +1,19 @@
+id: sql-joins-003
+skill: joins
+difficulty: 3
+dataset: ecommerce
+dialects: [postgres, clickhouse]
+title: "Users with no orders"
+prompt: ./prompt.md
+theory_refs: [joins/anti-join]
+hints:
+  - "LEFT JOIN keeps every user; unmatched rows have NULL order columns"
+  - "ClickHouse: LEFT ANTI JOIN returns only left rows with no match (plain LEFT JOIN fills defaults, not NULLs)"
+solution:
+  postgres: ./solution.pg.sql
+  clickhouse: ./solution.ch.sql
+check:
+  mode: resultset
+  order_sensitive: false
+  float_epsilon: 0.01
+  hidden_variants: [ecommerce_v2]

@@ -1,0 +1,20 @@
+id: sql-group-by-008
+skill: group-by
+difficulty: 4
+dataset: ecommerce
+dialects: [postgres, clickhouse]
+title: "Premium categories with HAVING"
+prompt: ./prompt.md
+theory_refs: [group-by/having]
+hints:
+  - "is_active is a row-level filter - use WHERE"
+  - "Conditions on COUNT/AVG belong in HAVING"
+  - "Repeat the aggregate expression in HAVING; do not rely on the SELECT alias"
+solution:
+  postgres: ./solution.pg.sql
+  clickhouse: ./solution.ch.sql
+check:
+  mode: resultset
+  order_sensitive: false
+  float_epsilon: 0.01
+  hidden_variants: [ecommerce_v2]

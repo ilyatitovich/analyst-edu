@@ -1,0 +1,19 @@
+id: sql-subqueries-005
+skill: subqueries
+difficulty: 3
+dataset: saas
+dialects: [postgres, clickhouse]
+title: "Accounts with above-average active MRR"
+prompt: ./prompt.md
+theory_refs: [subqueries/scalar]
+hints:
+  - "Filter to status = 'active' both in the outer query and inside the subquery"
+  - "Free-plan subscriptions have mrr = 0 and still count toward the average"
+solution:
+  postgres: ./solution.pg.sql
+  clickhouse: ./solution.ch.sql
+check:
+  mode: resultset
+  order_sensitive: false
+  float_epsilon: 0.01
+  hidden_variants: [saas_v2]

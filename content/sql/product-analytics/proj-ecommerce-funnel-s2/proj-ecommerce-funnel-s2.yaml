@@ -1,0 +1,21 @@
+id: proj-ecommerce-funnel-s2
+skill: product-analytics
+kind: kata
+difficulty: 2
+dataset: ecommerce
+dialects: [postgres, clickhouse]
+title: "Funnel step 2: session users who placed any order"
+prompt: ./prompt.md
+theory_refs: [product-analytics/funnels]
+hints:
+  - "A valid funnel step must be a subset of the previous step"
+  - "Count distinct users in orders whose user_id also appears in sessions (IN subquery)"
+  - "Any status counts \u2014 cancelled and refunded orders were still placed"
+solution:
+  postgres: ./solution.pg.sql
+  clickhouse: ./solution.ch.sql
+check:
+  mode: scalar
+  order_sensitive: false
+  float_epsilon: 0.01
+  hidden_variants: [ecommerce_v2]

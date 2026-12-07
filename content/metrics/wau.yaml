@@ -1,0 +1,31 @@
+slug: wau
+title: Weekly Active Users
+domain: product
+dataset: ecommerce
+definition: Count of distinct users who started at least one session in a given calendar week.
+formula: "WAU(week) = COUNT(DISTINCT user_id) WHERE session_start IN week"
+interpretation: |
+  WAU smooths day-of-week effects that make DAU noisy, which suits products
+  used a few times per week. Compare it with DAU and MAU to see how much of the
+  monthly base returns each week. Watch the most recent week — it is usually
+  partial.
+pitfalls:
+  - Weeks start on Monday in Postgres and ClickHouse toStartOfWeek(…, 1) but Sunday by default in ClickHouse — pin the convention.
+  - The current, incomplete week will look like a drop in WAU.
+tags: [engagement, product]
+related: [dau, mau, stickiness]
+sql:
+  postgres: |
+    SELECT DATE_TRUNC('week', started_at)::date AS week,
+           COUNT(DISTINCT user_id) AS wau
+    FROM sessions
+    GROUP BY 1
+    ORDER BY 1;
+  clickhouse: |
+    SELECT toStartOfWeek(started_at, 1) AS week,
+           uniqExact(user_id) AS wau
+    FROM sessions
+    GROUP BY week
+    ORDER BY week;
+tasks:
+  - sql-product-analytics-001

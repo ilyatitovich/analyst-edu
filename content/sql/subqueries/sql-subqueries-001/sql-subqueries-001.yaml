@@ -1,0 +1,19 @@
+id: sql-subqueries-001
+skill: subqueries
+difficulty: 1
+dataset: ecommerce
+dialects: [postgres, clickhouse]
+title: "Items priced above the average"
+prompt: ./prompt.md
+theory_refs: [subqueries/scalar]
+hints:
+  - "A scalar subquery returns exactly one row and one column, so it can sit on the right side of a comparison"
+  - "Compute the overall average price in the subquery, not in the outer query"
+solution:
+  postgres: ./solution.pg.sql
+  clickhouse: ./solution.ch.sql
+check:
+  mode: resultset
+  order_sensitive: false
+  float_epsilon: 0.01
+  hidden_variants: [ecommerce_v2]

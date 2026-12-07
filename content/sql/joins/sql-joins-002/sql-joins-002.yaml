@@ -1,0 +1,19 @@
+id: sql-joins-002
+skill: joins
+difficulty: 3
+dataset: ecommerce
+dialects: [postgres, clickhouse]
+title: "Top 5 customers by completed GMV"
+prompt: ./prompt.md
+theory_refs: [joins/join-aggregate]
+hints:
+  - "Join orders to order_items, filter on o.status, then group by user"
+  - "ORDER BY ... DESC LIMIT 5 keeps the top rows"
+solution:
+  postgres: ./solution.pg.sql
+  clickhouse: ./solution.ch.sql
+check:
+  mode: resultset
+  order_sensitive: true
+  float_epsilon: 0.01
+  hidden_variants: [ecommerce_v2]

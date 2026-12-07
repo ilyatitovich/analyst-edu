@@ -1,0 +1,21 @@
+id: sql-product-analytics-004
+skill: product-analytics
+kind: kata
+difficulty: 4
+dataset: ecommerce
+dialects: [postgres, clickhouse]
+title: "Day-7 retention for the H1 2025 signup cohort"
+prompt: ./prompt.md
+theory_refs: [product-analytics/retention]
+hints:
+  - "Cohort = users with signup_at in 2025-01-01 up to but not including 2025-07-01"
+  - "A user is retained if they have a session on the calendar day exactly 7 days after their signup day"
+  - "Build the set of retained users separately (DISTINCT user_id), then compare it to the cohort size"
+solution:
+  postgres: ./solution.pg.sql
+  clickhouse: ./solution.ch.sql
+check:
+  mode: resultset
+  order_sensitive: false
+  float_epsilon: 0.02
+  hidden_variants: [ecommerce_v2]

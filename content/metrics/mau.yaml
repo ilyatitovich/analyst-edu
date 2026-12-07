@@ -11,7 +11,7 @@ pitfalls:
   - Calendar-month vs trailing-30-day MAU are not comparable without labeling.
   - Deduplicate carefully when users appear in multiple session tables.
 tags: [engagement, product]
-related: [dau, stickiness]
+related: [dau, wau, stickiness]
 sql:
   postgres: |
     SELECT DATE_TRUNC('month', started_at)::date AS month,
@@ -25,4 +25,5 @@ sql:
     FROM sessions
     GROUP BY month
     ORDER BY month;
-tasks: []
+tasks:
+  - sql-product-analytics-002

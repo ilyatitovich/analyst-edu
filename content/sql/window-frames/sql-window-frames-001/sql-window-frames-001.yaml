@@ -1,0 +1,20 @@
+id: sql-window-frames-001
+skill: window-frames
+difficulty: 2
+dataset: ecommerce
+dialects: [postgres, clickhouse]
+title: "Previous day's order count (LAG)"
+prompt: ./prompt.md
+theory_refs: [window-frames/lag-lead]
+hints:
+  - "First build one row per date with the order count (CTE)"
+  - "LAG(order_count, 1, 0) OVER (ORDER BY order_date) reads the previous row; 0 is the default for the first row"
+  - "ClickHouse 24.8: lagInFrame(..., 1, 0) with ROWS BETWEEN UNBOUNDED PRECEDING AND UNBOUNDED FOLLOWING"
+solution:
+  postgres: ./solution.pg.sql
+  clickhouse: ./solution.ch.sql
+check:
+  mode: resultset
+  order_sensitive: false
+  float_epsilon: 0.01
+  hidden_variants: [ecommerce_v2]

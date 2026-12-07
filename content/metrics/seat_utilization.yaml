@@ -1,0 +1,67 @@
+slug: seat_utilization
+title: Seat Utilization (Proxy)
+domain: saas
+dataset: saas
+definition: Proxy for how heavily active plans are expanded, comparing seat_added events with the seats included in each active plan.
+formula: "seat_adds_per_included_seat = SUM(seat_added events of active accounts) / SUM(plan.seats_included of active subscriptions)"
+interpretation: |
+  The dataset has no per-account seat counts, so true utilisation is not
+  observable. This proxy shows capacity per plan and how many seat_added events
+  accounts generate relative to it. High values hint at accounts outgrowing
+  their plan and are a natural upsell signal.
+pitfalls:
+  - This is an activity proxy, not occupied seats divided by purchased seats.
+  - Accounts with more than one active subscription repeat their events per subscription.
+  - seat_added events cover the whole history, not just the current billing period.
+tags: [expansion, saas, proxy]
+related: [expansion_mrr_proxy, arpa, net_dollar_retention]
+sql:
+  postgres: |
+    WITH active AS (
+      SELECT s.account_id, p.plan_code, p.seats_included
+      FROM subscriptions s
+      JOIN plans p ON p.plan_id = s.plan_id
+      WHERE s.status = 'active'
+    ),
+    seat_events AS (
+      SELECT account_id, COUNT(*) AS seat_adds
+      FROM events
+      WHERE event_name = 'seat_added'
+      GROUP BY account_id
+    )
+    SELECT a.plan_code,
+           COUNT(*) AS active_subscriptions,
+           ROUND(AVG(a.seats_included), 1) AS avg_seats_included,
+           COALESCE(SUM(e.seat_adds), 0) AS seat_added_events,
+           ROUND(
+             COALESCE(SUM(e.seat_adds), 0)::numeric / NULLIF(SUM(a.seats_included), 0),
+             4
+           ) AS seat_adds_per_included_seat
+    FROM active a
+    LEFT JOIN seat_events e ON e.account_id = a.account_id
+    GROUP BY a.plan_code
+    ORDER BY a.plan_code;
+  clickhouse: |
+    WITH active AS (
+      SELECT s.account_id AS account_id, p.plan_code AS plan_code, p.seats_included AS seats_included
+      FROM subscriptions s
+      INNER JOIN plans p ON p.plan_id = s.plan_id
+      WHERE s.status = 'active'
+    ),
+    seat_events AS (
+      SELECT account_id, count() AS seat_adds
+      FROM events
+      WHERE event_name = 'seat_added'
+      GROUP BY account_id
+    )
+    SELECT a.plan_code AS plan_code,
+           count() AS active_subscriptions,
+           round(avg(a.seats_included), 1) AS avg_seats_included,
+           sum(e.seat_adds) AS seat_added_events,
+           round(sum(e.seat_adds) / nullIf(sum(a.seats_included), 0), 4)
+             AS seat_adds_per_included_seat
+    FROM active a
+    LEFT JOIN seat_events e ON e.account_id = a.account_id
+    GROUP BY a.plan_code
+    ORDER BY a.plan_code;
+tasks: []

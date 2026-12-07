@@ -1,0 +1,37 @@
+slug: cancel_rate
+title: Order Cancellation Rate
+domain: ecommerce
+dataset: ecommerce
+definition: Share of placed orders whose status is cancelled.
+formula: "cancel_rate = cancelled_orders / all_orders"
+interpretation: |
+  A rising cancel rate points to stock-outs, payment friction, slow shipping
+  promises or fraud filters. Break it down by category and device to localise
+  the cause. It directly lowers net revenue relative to GMV.
+pitfalls:
+  - Cancellations are recorded against the order date, not the cancellation date, so recent months can still change.
+  - Excluding refunded orders from the denominator changes the story — state your denominator.
+tags: [ecommerce, quality, funnel]
+related: [refund_rate, net_revenue, gmv]
+sql:
+  postgres: |
+    SELECT DATE_TRUNC('month', ordered_at)::date AS month,
+           COUNT(*) AS orders,
+           COUNT(*) FILTER (WHERE status = 'cancelled') AS cancelled_orders,
+           ROUND(
+             COUNT(*) FILTER (WHERE status = 'cancelled')::numeric / NULLIF(COUNT(*), 0),
+             4
+           ) AS cancel_rate
+    FROM orders
+    GROUP BY 1
+    ORDER BY 1;
+  clickhouse: |
+    SELECT toStartOfMonth(ordered_at) AS month,
+           count() AS orders,
+           countIf(status = 'cancelled') AS cancelled_orders,
+           round(countIf(status = 'cancelled') / nullIf(count(), 0), 4) AS cancel_rate
+    FROM orders
+    GROUP BY month
+    ORDER BY month;
+tasks:
+  - sql-group-by-002

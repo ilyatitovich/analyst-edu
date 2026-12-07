@@ -1,0 +1,56 @@
+slug: arpdau
+title: ARPDAU
+domain: product
+dataset: mobile_game
+definition: Average net revenue per daily active user — non-refunded purchase revenue on a day divided by installs with a session that day.
+formula: "ARPDAU(day) = SUM(amount_usd WHERE is_refunded = false) / COUNT(DISTINCT active install_id)"
+interpretation: |
+  ARPDAU is the standard daily monetisation KPI for mobile games. Because it is
+  normalised by active users, it separates monetisation changes from audience
+  size changes. Combine it with retention to estimate lifetime value.
+pitfalls:
+  - Purchases by installs that had no session that day raise the numerator without matching denominator.
+  - Weekend or event spikes make single-day values volatile — use a rolling average.
+  - Refunds arrive late, so recent days look better than they will end up.
+tags: [monetization, product, mobile]
+related: [payer_rate, revenue_per_install, dau, avg_session_length_sec]
+sql:
+  postgres: |
+    WITH dau AS (
+      SELECT DATE(started_at) AS day, COUNT(DISTINCT install_id) AS dau
+      FROM sessions
+      GROUP BY 1
+    ),
+    revenue AS (
+      SELECT DATE(purchased_at) AS day, SUM(amount_usd) AS revenue
+      FROM purchases
+      WHERE NOT is_refunded
+      GROUP BY 1
+    )
+    SELECT d.day,
+           d.dau,
+           COALESCE(r.revenue, 0) AS revenue,
+           ROUND(COALESCE(r.revenue, 0) / NULLIF(d.dau, 0), 4) AS arpdau
+    FROM dau d
+    LEFT JOIN revenue r ON r.day = d.day
+    ORDER BY d.day;
+  clickhouse: |
+    WITH dau AS (
+      SELECT toDate(started_at) AS day, uniqExact(install_id) AS dau
+      FROM sessions
+      GROUP BY day
+    ),
+    revenue AS (
+      SELECT toDate(purchased_at) AS day, toFloat64(sum(amount_usd)) AS revenue
+      FROM purchases
+      WHERE is_refunded = 0
+      GROUP BY day
+    )
+    SELECT d.day AS day,
+           d.dau AS dau,
+           r.revenue AS revenue,
+           round(r.revenue / nullIf(d.dau, 0), 4) AS arpdau
+    FROM dau d
+    LEFT JOIN revenue r ON r.day = d.day
+    ORDER BY day;
+tasks: []

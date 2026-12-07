@@ -1,0 +1,19 @@
+id: sql-window-frames-003
+skill: window-frames
+difficulty: 2
+dataset: ecommerce
+dialects: [postgres, clickhouse]
+title: "Running total of daily completed orders"
+prompt: ./prompt.md
+theory_refs: [window-frames/running-total]
+hints:
+  - "Aggregate to one row per date first"
+  - "SUM(daily_orders) OVER (ORDER BY order_date ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW)"
+solution:
+  postgres: ./solution.pg.sql
+  clickhouse: ./solution.ch.sql
+check:
+  mode: resultset
+  order_sensitive: false
+  float_epsilon: 0.01
+  hidden_variants: [ecommerce_v2]

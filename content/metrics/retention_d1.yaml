@@ -1,0 +1,60 @@
+slug: retention_d1
+title: Day-1 Retention
+domain: product
+dataset: mobile_game
+definition: Share of installs that have a session exactly one calendar day after their install day.
+formula: "D1 retention = installs_with_session_on(install_day + 1) / installs"
+interpretation: |
+  D1 retention is the earliest read on first-session quality and onboarding.
+  It is typically the highest retention point on the curve, so judge it against
+  your own history and platform benchmarks. Combine it with D7 and D30 to see
+  the shape of the curve.
+pitfalls:
+  - Cohorts whose day 1 has not fully elapsed yet must be excluded or they understate retention.
+  - Exact-day retention differs from rolling ("returned on or after day 1") retention — state which one you use.
+  - Timezone cut-offs shift late-night installs into the wrong cohort day.
+tags: [retention, product, cohort]
+related: [retention_d7, retention_d30, dau]
+sql:
+  postgres: |
+    WITH cohorts AS (
+      SELECT install_id, DATE(installed_at) AS install_day
+      FROM installs
+    ),
+    returned AS (
+      SELECT c.install_day,
+             COUNT(DISTINCT c.install_id) AS installs,
+             COUNT(DISTINCT CASE
+               WHEN DATE(s.started_at) = c.install_day + 1 THEN c.install_id
+             END) AS retained_d1
+      FROM cohorts c
+      LEFT JOIN sessions s ON s.install_id = c.install_id
+      GROUP BY 1
+    )
+    SELECT install_day,
+           installs,
+           retained_d1,
+           ROUND(retained_d1::numeric / NULLIF(installs, 0), 4) AS retention_d1
+    FROM returned
+    ORDER BY install_day;
+  clickhouse: |
+    WITH cohorts AS (
+      SELECT install_id, toDate(installed_at) AS install_day
+      FROM installs
+    ),
+    returned AS (
+      SELECT c.install_day,
+             uniqExact(c.install_id) AS installs,
+             uniqExactIf(c.install_id, toDate(s.started_at) = c.install_day + 1) AS retained_d1
+      FROM cohorts c
+      LEFT JOIN sessions s ON s.install_id = c.install_id
+      GROUP BY c.install_day
+    )
+    SELECT install_day,
+           installs,
+           retained_d1,
+           round(retained_d1 / nullIf(installs, 0), 4) AS retention_d1
+    FROM returned
+    ORDER BY install_day;
+tasks:
+  - sql-product-analytics-004

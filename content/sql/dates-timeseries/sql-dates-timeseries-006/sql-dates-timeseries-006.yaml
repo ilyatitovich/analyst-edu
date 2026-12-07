@@ -1,0 +1,20 @@
+id: sql-dates-timeseries-006
+skill: dates-timeseries
+kind: kata
+difficulty: 2
+dataset: mobile_game
+dialects: [postgres, clickhouse]
+title: "Game sessions per week"
+prompt: ./prompt.md
+theory_refs: [dates-timeseries/week-buckets]
+hints:
+  - "Truncate `started_at` to the start of its week \u2014 weeks start on Monday"
+  - "In ClickHouse `toStartOfWeek(x, 1)` makes Monday the first day"
+solution:
+  postgres: ./solution.pg.sql
+  clickhouse: ./solution.ch.sql
+check:
+  mode: resultset
+  order_sensitive: false
+  float_epsilon: 0.01
+  hidden_variants: [mobile_game_v2]

@@ -1,0 +1,19 @@
+id: sql-select-where-006
+skill: select-where
+difficulty: 3
+dataset: ecommerce
+dialects: [postgres, clickhouse]
+title: "Finished mobile sessions"
+prompt: ./prompt.md
+theory_refs: [select-where/nulls]
+hints:
+  - "NULL never equals anything - test it with IS NULL / IS NOT NULL"
+  - "Combine the two conditions with AND"
+solution:
+  postgres: ./solution.pg.sql
+  clickhouse: ./solution.ch.sql
+check:
+  mode: scalar
+  order_sensitive: false
+  float_epsilon: 0.01
+  hidden_variants: [ecommerce_v2]

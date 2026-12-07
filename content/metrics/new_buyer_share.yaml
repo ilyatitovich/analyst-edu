@@ -1,0 +1,71 @@
+slug: new_buyer_share
+title: New Buyer Share
+domain: ecommerce
+dataset: ecommerce
+definition: Share of a month's buyers whose first completed order happened in that same month.
+formula: "new_buyer_share(month) = buyers_with_first_order_in_month / distinct_buyers_in_month"
+interpretation: |
+  A high share means growth leans on acquisition; a low share means revenue
+  depends on returning customers. Track it next to repeat purchase rate to
+  balance acquisition spend against retention. Early months trivially show 100%
+  because the dataset has no earlier history.
+pitfalls:
+  - The first month of data is always 100% new — drop it or treat it as a warm-up.
+  - A customer's first order may predate your data window, misclassifying returning buyers as new.
+  - Only completed orders count here, so a buyer whose first order was cancelled is classified by a later order.
+tags: [ecommerce, acquisition, retention]
+related: [repeat_purchase_rate, signup_to_purchase, channel_conversion]
+sql:
+  postgres: |
+    WITH first_orders AS (
+      SELECT user_id, MIN(ordered_at) AS first_at
+      FROM orders
+      WHERE status = 'completed'
+      GROUP BY user_id
+    ),
+    monthly_buyers AS (
+      SELECT DATE_TRUNC('month', ordered_at)::date AS order_month, user_id
+      FROM orders
+      WHERE status = 'completed'
+      GROUP BY 1, 2
+    )
+    SELECT mb.order_month,
+           COUNT(*) AS buyers,
+           COUNT(*) FILTER (
+             WHERE DATE_TRUNC('month', f.first_at)::date = mb.order_month
+           ) AS new_buyers,
+           ROUND(
+             COUNT(*) FILTER (
+               WHERE DATE_TRUNC('month', f.first_at)::date = mb.order_month
+             )::numeric / NULLIF(COUNT(*), 0),
+             4
+           ) AS new_buyer_share
+    FROM monthly_buyers mb
+    JOIN first_orders f ON f.user_id = mb.user_id
+    GROUP BY mb.order_month
+    ORDER BY mb.order_month;
+  clickhouse: |
+    WITH first_orders AS (
+      SELECT user_id, min(ordered_at) AS first_at
+      FROM orders
+      WHERE status = 'completed'
+      GROUP BY user_id
+    ),
+    monthly_buyers AS (
+      SELECT toStartOfMonth(ordered_at) AS order_month, user_id
+      FROM orders
+      WHERE status = 'completed'
+      GROUP BY order_month, user_id
+    )
+    SELECT mb.order_month AS order_month,
+           count() AS buyers,
+           countIf(toStartOfMonth(f.first_at) = mb.order_month) AS new_buyers,
+           round(
+             countIf(toStartOfMonth(f.first_at) = mb.order_month) / nullIf(count(), 0),
+             4
+           ) AS new_buyer_share
+    FROM monthly_buyers mb
+    INNER JOIN first_orders f ON f.user_id = mb.user_id
+    GROUP BY mb.order_month
+    ORDER BY mb.order_month;
+tasks: []

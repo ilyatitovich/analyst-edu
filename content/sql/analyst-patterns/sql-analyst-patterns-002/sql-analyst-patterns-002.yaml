@@ -1,0 +1,21 @@
+id: sql-analyst-patterns-002
+skill: analyst-patterns
+kind: kata
+difficulty: 3
+dataset: ecommerce
+dialects: [postgres, clickhouse]
+title: "Latest session per user"
+prompt: ./prompt.md
+theory_refs: [analyst-patterns/dedupe-latest]
+hints:
+  - "Number each user's sessions from newest to oldest with ROW_NUMBER() and keep rn = 1"
+  - "Order by started_at DESC, then session_id DESC to break ties"
+  - "Join to users to restrict to country 'AU'"
+solution:
+  postgres: ./solution.pg.sql
+  clickhouse: ./solution.ch.sql
+check:
+  mode: resultset
+  order_sensitive: false
+  float_epsilon: 0.01
+  hidden_variants: [ecommerce_v2]

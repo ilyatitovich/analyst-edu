@@ -1,0 +1,18 @@
+id: proj-ab-readout
+skill: ab-test-sql
+kind: project
+difficulty: 4
+dataset: mobile_game
+dialects: [postgres, clickhouse]
+title: "Paywall A/B test readout"
+prompt: ./prompt.md
+theory_refs: [ab-test-sql/srm, ab-test-sql/lift]
+hints:
+  - "Always check the sample ratio before reading conversion or revenue"
+  - "If the split is far from the design, treat the lift numbers as untrustworthy until the cause is found"
+  - "Quote the absolute lift in percentage points and the relative lift in percent"
+check:
+  mode: rubric
+  order_sensitive: false
+  float_epsilon: 0.01
+  hidden_variants: []

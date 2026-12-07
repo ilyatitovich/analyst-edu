@@ -1,0 +1,21 @@
+id: sql-nulls-quality-007
+skill: nulls-quality
+kind: kata
+difficulty: 4
+dataset: ecommerce
+dialects: [postgres, clickhouse]
+title: "Safe average order value with NULLIF"
+prompt: ./prompt.md
+theory_refs: [nulls-quality/nullif, nulls-quality/null-safe-division]
+hints:
+  - "Order value = SUM(quantity * unit_price) over the order's lines \u2014 compute it per order first"
+  - "Conditional aggregation gives completed orders and their revenue per country in one pass"
+  - "Wrap the denominator in NULLIF(x, 0) so a country with no completed orders yields NULL instead of an error or NaN"
+solution:
+  postgres: ./solution.pg.sql
+  clickhouse: ./solution.ch.sql
+check:
+  mode: resultset
+  order_sensitive: false
+  float_epsilon: 0.02
+  hidden_variants: [ecommerce_v2]

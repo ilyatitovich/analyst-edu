@@ -11,7 +11,7 @@ pitfalls:
   - Mixing calendar MAU with trailing DAU windows invents fake trends.
   - Early in the month MAU is incomplete if you use calendar-month MAU.
 tags: [engagement, product]
-related: [dau, mau]
+related: [dau, mau, wau]
 sql:
   postgres: |
     WITH daily AS (
@@ -50,4 +50,5 @@ sql:
     FROM daily d
     INNER JOIN monthly m ON toStartOfMonth(d.day) = m.month
     ORDER BY d.day;
-tasks: []
+tasks:
+  - sql-product-analytics-003

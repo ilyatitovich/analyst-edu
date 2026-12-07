@@ -1,0 +1,51 @@
+slug: expansion_mrr_proxy
+title: Premium Plan MRR Share (Expansion Proxy)
+domain: saas
+dataset: saas
+definition: Share of active subscriptions and active MRR that sits on the growth and enterprise plans.
+formula: "premium_mrr_share = SUM(mrr WHERE plan IN ('growth','enterprise')) / SUM(mrr) over active subscriptions"
+interpretation: |
+  With no plan-change history, the mix of higher tiers is the best available
+  proxy for successful expansion. A rising premium share means the base is
+  trading up or the business is landing larger customers. Compare the
+  subscription share with the MRR share to see how much revenue the top tiers
+  concentrate.
+pitfalls:
+  - A static snapshot cannot distinguish upgrades from customers who were acquired on a premium plan.
+  - High concentration in a few enterprise accounts increases revenue risk.
+  - Treat it as a mix indicator, not as real expansion MRR, which requires before/after values per account.
+tags: [expansion, saas, mix, proxy]
+related: [mrr, arpa, net_dollar_retention, seat_utilization]
+sql:
+  postgres: |
+    SELECT COUNT(*) AS active_subscriptions,
+           COUNT(*) FILTER (WHERE p.plan_code IN ('growth', 'enterprise')) AS premium_subscriptions,
+           ROUND(
+             COUNT(*) FILTER (WHERE p.plan_code IN ('growth', 'enterprise'))::numeric
+               / NULLIF(COUNT(*), 0),
+             4
+           ) AS premium_subscription_share,
+           ROUND(
+             SUM(s.mrr) FILTER (WHERE p.plan_code IN ('growth', 'enterprise'))
+               / NULLIF(SUM(s.mrr), 0),
+             4
+           ) AS premium_mrr_share
+    FROM subscriptions s
+    JOIN plans p ON p.plan_id = s.plan_id
+    WHERE s.status = 'active';
+  clickhouse: |
+    SELECT count() AS active_subscriptions,
+           countIf(p.plan_code IN ('growth', 'enterprise')) AS premium_subscriptions,
+           round(
+             countIf(p.plan_code IN ('growth', 'enterprise')) / nullIf(count(), 0),
+             4
+           ) AS premium_subscription_share,
+           round(
+             toFloat64(sumIf(s.mrr, p.plan_code IN ('growth', 'enterprise')))
+               / nullIf(toFloat64(sum(s.mrr)), 0),
+             4
+           ) AS premium_mrr_share
+    FROM subscriptions s
+    INNER JOIN plans p ON p.plan_id = s.plan_id
+    WHERE s.status = 'active';
+tasks: []

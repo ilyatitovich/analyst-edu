@@ -1,0 +1,41 @@
+slug: assignment_share
+title: Variant Assignment Share
+domain: ab_testing
+dataset: mobile_game
+definition: Fraction of an experiment's assigned units that landed in each variant, compared with the intended split.
+formula: "assignment_share(variant) = assigned_in_variant / assigned_in_experiment"
+interpretation: |
+  Assignment share is the descriptive input to an SRM check: it shows whether
+  observed traffic matches the planned allocation (here an even split is
+  assumed). Small deviations are expected from randomness; large ones require a
+  chi-square test and investigation before any result is trusted.
+pitfalls:
+  - A visually small gap can still be statistically significant with large samples — test it, do not eyeball.
+  - Uneven planned splits (for example 90/10) need the expected share set explicitly instead of 1/k.
+  - Checking only converters hides upstream assignment bugs.
+tags: [ab_testing, quality, randomization]
+related: [srm, absolute_lift, relative_lift]
+sql:
+  postgres: |
+    SELECT experiment_id,
+           variant,
+           COUNT(*) AS assigned,
+           ROUND(COUNT(*)::numeric / SUM(COUNT(*)) OVER (PARTITION BY experiment_id), 4)
+             AS observed_share,
+           ROUND(1.0 / COUNT(*) OVER (PARTITION BY experiment_id), 4) AS expected_even_share
+    FROM ab_assignments
+    GROUP BY experiment_id, variant
+    ORDER BY experiment_id, variant;
+  clickhouse: |
+    SELECT experiment_id,
+           variant,
+           count() AS assigned,
+           round(count() / sum(count()) OVER (PARTITION BY experiment_id), 4)
+             AS observed_share,
+           round(1.0 / count() OVER (PARTITION BY experiment_id), 4) AS expected_even_share
+    FROM ab_assignments
+    GROUP BY experiment_id, variant
+    ORDER BY experiment_id, variant;
+tasks:
+  - proj-ab-readout-s1
+  - sql-ab-test-sql-002

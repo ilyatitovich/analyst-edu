@@ -1,0 +1,19 @@
+id: sql-joins-007
+skill: joins
+difficulty: 4
+dataset: saas
+dialects: [postgres, clickhouse]
+title: "Accounts without an active subscription"
+prompt: ./prompt.md
+theory_refs: [joins/anti-join]
+hints:
+  - "In Postgres, put status = 'active' in the ON clause, not in WHERE (WHERE would turn the LEFT JOIN into an inner join)"
+  - "ClickHouse: pre-filter subscriptions in a subquery, then LEFT ANTI JOIN it"
+solution:
+  postgres: ./solution.pg.sql
+  clickhouse: ./solution.ch.sql
+check:
+  mode: scalar
+  order_sensitive: false
+  float_epsilon: 0.01
+  hidden_variants: [saas_v2]

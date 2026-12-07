@@ -1,0 +1,18 @@
+id: sql-case-conditional-006
+skill: case-conditional
+difficulty: 2
+dataset: ecommerce
+dialects: [postgres, clickhouse]
+title: "Sessions by device group"
+prompt: ./prompt.md
+theory_refs: [case-conditional/case-expression]
+hints:
+  - "ELSE catches every value that did not match an earlier WHEN"
+solution:
+  postgres: ./solution.pg.sql
+  clickhouse: ./solution.ch.sql
+check:
+  mode: resultset
+  order_sensitive: false
+  float_epsilon: 0.01
+  hidden_variants: [ecommerce_v2]

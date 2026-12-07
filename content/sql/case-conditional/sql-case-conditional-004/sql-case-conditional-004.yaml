@@ -1,0 +1,19 @@
+id: sql-case-conditional-004
+skill: case-conditional
+difficulty: 4
+dataset: ecommerce
+dialects: [postgres, clickhouse]
+title: "Total vs completed revenue by category"
+prompt: ./prompt.md
+theory_refs: [case-conditional/conditional-aggregation]
+hints:
+  - "Do not filter in WHERE - you still need the total across all statuses"
+  - "Put CASE inside SUM so non-completed lines contribute 0"
+solution:
+  postgres: ./solution.pg.sql
+  clickhouse: ./solution.ch.sql
+check:
+  mode: resultset
+  order_sensitive: false
+  float_epsilon: 0.01
+  hidden_variants: [ecommerce_v2]

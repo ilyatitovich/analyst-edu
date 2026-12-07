@@ -11,7 +11,7 @@ pitfalls:
   - Session-based vs user-based conversion rates tell different stories.
   - Multi-touch journeys make last-touch conversion attribution fragile.
 tags: [growth, funnel]
-related: [aov, gmv]
+related: [aov, gmv, session_to_order_rate, signup_to_purchase, channel_conversion]
 sql:
   postgres: |
     WITH sessions_day AS (
@@ -54,4 +54,6 @@ sql:
     FROM sessions_day s
     LEFT JOIN buyers b USING (day)
     ORDER BY s.day;
-tasks: []
+tasks:
+  - proj-ecommerce-funnel-s4
+  - sql-case-conditional-002

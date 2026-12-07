@@ -11,7 +11,7 @@ pitfalls:
   - Running SRM only on converters hides assignment bugs upstream.
   - Multiple concurrent experiments can interact with eligibility filters.
 tags: [ab_testing, quality]
-related: [conversion_rate]
+related: [conversion_rate, assignment_share, absolute_lift, relative_lift]
 sql:
   postgres: |
     SELECT experiment_id,
@@ -31,4 +31,6 @@ sql:
     FROM ab_assignments
     GROUP BY experiment_id, variant
     ORDER BY experiment_id, variant;
-tasks: []
+tasks:
+  - sql-ab-test-sql-001
+  - proj-ab-readout-s1

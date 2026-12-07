@@ -1,0 +1,20 @@
+id: sql-window-ranking-007
+skill: window-ranking
+difficulty: 3
+dataset: mobile_game
+dialects: [postgres, clickhouse]
+title: "Top 10 installs by net spend"
+prompt: ./prompt.md
+theory_refs: [window-ranking/rank, window-ranking/top-n]
+hints:
+  - "Net spend = sum of amount_usd over non-refunded purchases"
+  - "Postgres: NOT is_refunded; ClickHouse: is_refunded = 0"
+  - "Rank in a CTE, then filter spend_rank <= 10 in the outer query"
+solution:
+  postgres: ./solution.pg.sql
+  clickhouse: ./solution.ch.sql
+check:
+  mode: resultset
+  order_sensitive: false
+  float_epsilon: 0.01
+  hidden_variants: [mobile_game_v2]

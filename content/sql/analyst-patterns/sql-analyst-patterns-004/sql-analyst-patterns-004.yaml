@@ -1,0 +1,21 @@
+id: sql-analyst-patterns-004
+skill: analyst-patterns
+kind: kata
+difficulty: 4
+dataset: ecommerce
+dialects: [postgres, clickhouse]
+title: "Gaps: days without a cancelled order in Q4 2025"
+prompt: ./prompt.md
+theory_refs: [analyst-patterns/calendar-gaps]
+hints:
+  - "Gaps never appear in GROUP BY output \u2014 build a calendar of every day first"
+  - "Postgres: generate_series(date '2025-10-01', date '2025-12-31', interval '1 day'). ClickHouse: arrayJoin(range(92)) added to a start date"
+  - "Keep calendar days NOT IN the set of days that had a cancelled order"
+solution:
+  postgres: ./solution.pg.sql
+  clickhouse: ./solution.ch.sql
+check:
+  mode: resultset
+  order_sensitive: false
+  float_epsilon: 0.01
+  hidden_variants: [ecommerce_v2]

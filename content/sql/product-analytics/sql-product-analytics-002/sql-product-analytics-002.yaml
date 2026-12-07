@@ -1,0 +1,20 @@
+id: sql-product-analytics-002
+skill: product-analytics
+kind: kata
+difficulty: 2
+dataset: ecommerce
+dialects: [postgres, clickhouse]
+title: "Monthly active users"
+prompt: ./prompt.md
+theory_refs: [product-analytics/dau-mau]
+hints:
+  - "Same definition of active as DAU, but bucket by calendar month"
+  - "Count distinct users per month \u2014 a user active on many days counts once"
+solution:
+  postgres: ./solution.pg.sql
+  clickhouse: ./solution.ch.sql
+check:
+  mode: resultset
+  order_sensitive: false
+  float_epsilon: 0.01
+  hidden_variants: [ecommerce_v2]

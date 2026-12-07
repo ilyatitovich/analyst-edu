@@ -1,0 +1,21 @@
+id: sql-ab-test-sql-003
+skill: ab-test-sql
+kind: kata
+difficulty: 4
+dataset: mobile_game
+dialects: [postgres, clickhouse]
+title: "SRM helper: observed versus expected 50/50"
+prompt: ./prompt.md
+theory_refs: [ab-test-sql/srm]
+hints:
+  - "Expected per variant = total assigned / 2 under a 50/50 design"
+  - "Use SUM(COUNT(*)) OVER () to get the total next to each variant's count"
+  - "Chi-square contribution = (observed - expected)^2 / expected"
+solution:
+  postgres: ./solution.pg.sql
+  clickhouse: ./solution.ch.sql
+check:
+  mode: resultset
+  order_sensitive: false
+  float_epsilon: 0.02
+  hidden_variants: [mobile_game_v2]

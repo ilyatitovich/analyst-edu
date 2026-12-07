@@ -1,0 +1,18 @@
+id: proj-ecommerce-funnel
+skill: product-analytics
+kind: project
+difficulty: 4
+dataset: ecommerce
+dialects: [postgres, clickhouse]
+title: "E-commerce funnel drop-off analysis"
+prompt: ./prompt.md
+theory_refs: [product-analytics/funnels]
+hints:
+  - "Keep every step a subset of the previous one \u2014 count distinct users, not rows"
+  - "Finish the four step katas first; the written conclusion should quote their numbers"
+  - "Compare step-to-step conversion rates, not just absolute counts, to find the biggest drop"
+check:
+  mode: rubric
+  order_sensitive: false
+  float_epsilon: 0.01
+  hidden_variants: []

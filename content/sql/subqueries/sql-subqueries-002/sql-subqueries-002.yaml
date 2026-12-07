@@ -1,0 +1,19 @@
+id: sql-subqueries-002
+skill: subqueries
+difficulty: 2
+dataset: ecommerce
+dialects: [postgres, clickhouse]
+title: "Users with a completed order"
+prompt: ./prompt.md
+theory_refs: [subqueries/in]
+hints:
+  - "Build the list of buyer ids in a subquery, then keep users whose id is IN that list"
+  - "Only orders with status = 'completed' count"
+solution:
+  postgres: ./solution.pg.sql
+  clickhouse: ./solution.ch.sql
+check:
+  mode: resultset
+  order_sensitive: false
+  float_epsilon: 0.01
+  hidden_variants: [ecommerce_v2]

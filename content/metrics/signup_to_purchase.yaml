@@ -1,0 +1,48 @@
+slug: signup_to_purchase
+title: Signup-to-Purchase Rate
+domain: growth
+dataset: ecommerce
+definition: Share of registered users who have placed at least one completed order.
+formula: "signup_to_purchase = users_with_completed_order / all_users"
+interpretation: |
+  This is the headline activation-to-revenue conversion for an ecommerce
+  funnel. Cohort it by signup month because newer users have had less time to
+  buy. A low rate with high traffic points to merchandising or price problems
+  rather than reach.
+pitfalls:
+  - Mixing old and new signup cohorts hides that recent users have not had time to convert.
+  - Counting any order status inflates conversion — cancelled orders are not purchases.
+  - Users who purchased before the observation window start are misclassified as non-buyers if orders are truncated.
+tags: [growth, funnel, conversion]
+related: [channel_conversion, conversion_rate, new_buyer_share]
+sql:
+  postgres: |
+    SELECT DATE_TRUNC('month', u.signup_at)::date AS signup_month,
+           COUNT(*) AS users,
+           COUNT(*) FILTER (
+             WHERE u.user_id IN (SELECT user_id FROM orders WHERE status = 'completed')
+           ) AS buyers,
+           ROUND(
+             COUNT(*) FILTER (
+               WHERE u.user_id IN (SELECT user_id FROM orders WHERE status = 'completed')
+             )::numeric / NULLIF(COUNT(*), 0),
+             4
+           ) AS signup_to_purchase
+    FROM users u
+    GROUP BY 1
+    ORDER BY 1;
+  clickhouse: |
+    SELECT toStartOfMonth(u.signup_at) AS signup_month,
+           count() AS users,
+           countIf(u.user_id IN (SELECT user_id FROM orders WHERE status = 'completed'))
+             AS buyers,
+           round(
+             countIf(u.user_id IN (SELECT user_id FROM orders WHERE status = 'completed'))
+               / nullIf(count(), 0),
+             4
+           ) AS signup_to_purchase
+    FROM users u
+    GROUP BY signup_month
+    ORDER BY signup_month;
+tasks:
+  - sql-subqueries-002

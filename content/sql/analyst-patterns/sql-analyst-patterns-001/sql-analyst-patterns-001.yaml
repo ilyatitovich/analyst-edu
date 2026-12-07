@@ -1,0 +1,21 @@
+id: sql-analyst-patterns-001
+skill: analyst-patterns
+kind: kata
+difficulty: 3
+dataset: ecommerce
+dialects: [postgres, clickhouse]
+title: "Top 3 most expensive items per category"
+prompt: ./prompt.md
+theory_refs: [analyst-patterns/top-n-per-group]
+hints:
+  - "Rank items inside each category with ROW_NUMBER() OVER (PARTITION BY category ORDER BY ...)"
+  - "Break price ties with item_id so the ranking is deterministic"
+  - "Filter on the rank in an outer query \u2014 window results cannot be used in WHERE directly"
+solution:
+  postgres: ./solution.pg.sql
+  clickhouse: ./solution.ch.sql
+check:
+  mode: resultset
+  order_sensitive: false
+  float_epsilon: 0.01
+  hidden_variants: [ecommerce_v2]

@@ -1,0 +1,21 @@
+id: sql-dates-timeseries-004
+skill: dates-timeseries
+kind: kata
+difficulty: 3
+dataset: ecommerce
+dialects: [postgres, clickhouse]
+title: "Average sessions per day of week"
+prompt: ./prompt.md
+theory_refs: [dates-timeseries/day-of-week]
+hints:
+  - "First count sessions per calendar day in a CTE or subquery"
+  - "Then group those daily counts by weekday and average them (average of daily counts, not a plain count)"
+  - "Use ISO weekdays: Monday = 1 ... Sunday = 7"
+solution:
+  postgres: ./solution.pg.sql
+  clickhouse: ./solution.ch.sql
+check:
+  mode: resultset
+  order_sensitive: false
+  float_epsilon: 0.02
+  hidden_variants: [ecommerce_v2]

@@ -1,0 +1,21 @@
+id: sql-ab-test-sql-002
+skill: ab-test-sql
+kind: kata
+difficulty: 3
+dataset: mobile_game
+dialects: [postgres, clickhouse]
+title: "Purchasers per variant"
+prompt: ./prompt.md
+theory_refs: [ab-test-sql/conversion]
+hints:
+  - "A purchaser is an assigned install with at least one non-refunded purchase"
+  - "Build the set of purchasing installs first (DISTINCT install_id where the purchase is not refunded)"
+  - "Join assignments to that set and count per variant \u2014 never count purchase rows"
+solution:
+  postgres: ./solution.pg.sql
+  clickhouse: ./solution.ch.sql
+check:
+  mode: resultset
+  order_sensitive: false
+  float_epsilon: 0.01
+  hidden_variants: [mobile_game_v2]

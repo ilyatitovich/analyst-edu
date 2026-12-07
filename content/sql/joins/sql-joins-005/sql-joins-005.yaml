@@ -1,0 +1,19 @@
+id: sql-joins-005
+skill: joins
+difficulty: 3
+dataset: ecommerce
+dialects: [postgres, clickhouse]
+title: "Items never ordered"
+prompt: ./prompt.md
+theory_refs: [joins/anti-join]
+hints:
+  - "Start from items (the side you want to keep) and LEFT JOIN order_items"
+  - "Keep rows where the right side did not match"
+solution:
+  postgres: ./solution.pg.sql
+  clickhouse: ./solution.ch.sql
+check:
+  mode: resultset
+  order_sensitive: false
+  float_epsilon: 0.01
+  hidden_variants: [ecommerce_v2]

@@ -1,0 +1,71 @@
+slug: relative_lift
+title: Relative Lift
+domain: ab_testing
+dataset: mobile_game
+definition: Treatment-minus-control difference expressed as a percentage of the control rate, here for payer rate.
+formula: "relative_lift = (rate_treatment - rate_control) / rate_control"
+interpretation: |
+  Relative lift is easy to communicate ("+8% more payers") and comparable across
+  metrics with different scales. It can look dramatic when the baseline is tiny,
+  so always show it next to the absolute lift and the control rate.
+pitfalls:
+  - A large relative lift on a very small baseline may be just a handful of users.
+  - It is undefined when the control rate is zero.
+  - Do not compare relative lifts across metrics with different baselines without absolute context.
+tags: [ab_testing, effect_size]
+related: [absolute_lift, assignment_share, srm, experiment_revenue_per_variant]
+sql:
+  postgres: |
+    WITH per_variant AS (
+      SELECT a.experiment_id,
+             a.variant,
+             COUNT(*) AS units,
+             COUNT(*) FILTER (
+               WHERE a.install_id IN (SELECT install_id FROM purchases WHERE NOT is_refunded)
+             ) AS payers
+      FROM ab_assignments a
+      GROUP BY a.experiment_id, a.variant
+    ),
+    rates AS (
+      SELECT experiment_id, variant, payers::numeric / NULLIF(units, 0) AS rate
+      FROM per_variant
+    )
+    SELECT experiment_id,
+           ROUND(MAX(rate) FILTER (WHERE variant = 'control'), 4) AS control_rate,
+           ROUND(MAX(rate) FILTER (WHERE variant = 'treatment'), 4) AS treatment_rate,
+           ROUND(
+             (MAX(rate) FILTER (WHERE variant = 'treatment')
+               - MAX(rate) FILTER (WHERE variant = 'control'))
+               / NULLIF(MAX(rate) FILTER (WHERE variant = 'control'), 0),
+             4
+           ) AS relative_lift
+    FROM rates
+    GROUP BY experiment_id
+    ORDER BY experiment_id;
+  clickhouse: |
+    WITH per_variant AS (
+      SELECT a.experiment_id AS experiment_id,
+             a.variant AS variant,
+             count() AS units,
+             countIf(a.install_id IN (SELECT install_id FROM purchases WHERE is_refunded = 0))
+               AS payers
+      FROM ab_assignments a
+      GROUP BY experiment_id, variant
+    ),
+    rates AS (
+      SELECT experiment_id, variant, payers / nullIf(units, 0) AS rate
+      FROM per_variant
+    )
+    SELECT experiment_id,
+           round(maxIf(rate, variant = 'control'), 4) AS control_rate,
+           round(maxIf(rate, variant = 'treatment'), 4) AS treatment_rate,
+           round(
+             (maxIf(rate, variant = 'treatment') - maxIf(rate, variant = 'control'))
+               / nullIf(maxIf(rate, variant = 'control'), 0),
+             4
+           ) AS relative_lift
+    FROM rates
+    GROUP BY experiment_id
+    ORDER BY experiment_id;
+tasks:
+  - proj-ab-readout-s4

@@ -1,0 +1,20 @@
+id: sql-group-by-007
+skill: group-by
+difficulty: 4
+dataset: saas
+dialects: [postgres, clickhouse]
+title: "Active MRR by plan"
+prompt: ./prompt.md
+theory_refs: [group-by/join-then-group]
+hints:
+  - "plan_code lives on plans, mrr on subscriptions - join them"
+  - "Filter to active rows with WHERE, before grouping"
+  - "The free plan has mrr 0 but should still appear"
+solution:
+  postgres: ./solution.pg.sql
+  clickhouse: ./solution.ch.sql
+check:
+  mode: resultset
+  order_sensitive: false
+  float_epsilon: 0.01
+  hidden_variants: [saas_v2]

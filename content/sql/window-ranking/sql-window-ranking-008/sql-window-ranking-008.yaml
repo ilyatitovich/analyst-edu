@@ -1,0 +1,20 @@
+id: sql-window-ranking-008
+skill: window-ranking
+difficulty: 4
+dataset: ecommerce
+dialects: [postgres, clickhouse]
+title: "Top 3 countries per acquisition channel"
+prompt: ./prompt.md
+theory_refs: [window-ranking/row-number, window-ranking/top-n]
+hints:
+  - "Count users per (acquisition_channel, country) first"
+  - "ROW_NUMBER() OVER (PARTITION BY acquisition_channel ORDER BY user_count DESC, country)"
+  - "Filter country_rank <= 3 in an outer query"
+solution:
+  postgres: ./solution.pg.sql
+  clickhouse: ./solution.ch.sql
+check:
+  mode: resultset
+  order_sensitive: false
+  float_epsilon: 0.01
+  hidden_variants: [ecommerce_v2]

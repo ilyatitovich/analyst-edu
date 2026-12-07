@@ -1,0 +1,37 @@
+slug: sessions_per_user
+title: Sessions per Active User
+domain: product
+dataset: ecommerce
+definition: Average number of sessions per distinct active user in a period.
+formula: "sessions_per_user = COUNT(sessions) / COUNT(DISTINCT user_id)"
+interpretation: |
+  Sessions per user measures visit frequency among people who showed up at all.
+  Rising frequency with flat DAU suggests deeper habit; falling frequency with
+  rising user counts often means you are acquiring lighter-touch users. Read it
+  together with session duration.
+pitfalls:
+  - Session definitions (inactivity timeout, app foreground) change the count dramatically.
+  - Heavy users and bots skew the mean — consider the median or a capped version.
+  - Dividing by all registered users instead of active users measures reach, not frequency.
+tags: [engagement, product]
+related: [dau, wau, avg_session_duration]
+sql:
+  postgres: |
+    SELECT DATE_TRUNC('month', started_at)::date AS month,
+           COUNT(*) AS sessions,
+           COUNT(DISTINCT user_id) AS active_users,
+           ROUND(COUNT(*)::numeric / NULLIF(COUNT(DISTINCT user_id), 0), 2)
+             AS sessions_per_user
+    FROM sessions
+    GROUP BY 1
+    ORDER BY 1;
+  clickhouse: |
+    SELECT toStartOfMonth(started_at) AS month,
+           count() AS sessions,
+           uniqExact(user_id) AS active_users,
+           round(count() / nullIf(uniqExact(user_id), 0), 2) AS sessions_per_user
+    FROM sessions
+    GROUP BY month
+    ORDER BY month;
+tasks:
+  - sql-analyst-patterns-005

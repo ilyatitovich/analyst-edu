@@ -1,0 +1,36 @@
+slug: paid_invoice_rate
+title: Paid Invoice Rate
+domain: saas
+dataset: saas
+definition: Share of issued invoices that were successfully paid.
+formula: "paid_invoice_rate = paid_invoices / (paid_invoices + failed_invoices)"
+interpretation: |
+  A falling paid invoice rate signals involuntary churn risk from expired cards,
+  insufficient funds or billing bugs. Fixing dunning is often cheaper than
+  winning new customers. Check the rate by month and plan to catch regressions.
+pitfalls:
+  - Failed invoices can be retried and later succeed — a snapshot understates the eventual collection rate.
+  - Weighting by count vs by amount gives different answers when large invoices fail more often.
+  - Recent invoices have had less time to be retried and recovered.
+tags: [billing, saas, quality]
+related: [mrr, churn_rate, logo_churn]
+sql:
+  postgres: |
+    SELECT DATE_TRUNC('month', issued_at)::date AS month,
+           COUNT(*) AS invoices,
+           COUNT(*) FILTER (WHERE status = 'paid') AS paid_invoices,
+           ROUND(COUNT(*) FILTER (WHERE status = 'paid')::numeric / NULLIF(COUNT(*), 0), 4)
+             AS paid_invoice_rate
+    FROM invoices
+    GROUP BY 1
+    ORDER BY 1;
+  clickhouse: |
+    SELECT toStartOfMonth(issued_at) AS month,
+           count() AS invoices,
+           countIf(status = 'paid') AS paid_invoices,
+           round(countIf(status = 'paid') / nullIf(count(), 0), 4) AS paid_invoice_rate
+    FROM invoices
+    GROUP BY month
+    ORDER BY month;
+tasks:
+  - sql-window-frames-006

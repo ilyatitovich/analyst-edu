@@ -1,0 +1,36 @@
+slug: net_revenue
+title: Net Revenue
+domain: ecommerce
+dataset: ecommerce
+definition: Merchandise value of completed orders only, excluding cancelled and refunded orders.
+formula: "net_revenue = SUM(quantity * unit_price) WHERE order.status = 'completed'"
+interpretation: |
+  Net revenue is the value you actually keep from placed orders, so it is the
+  figure finance cares about. The gap between GMV and net revenue shows how much
+  leaks through cancellations and refunds. Track both and explain the delta.
+pitfalls:
+  - Refunds that happen months after the sale are attributed to the original order month here — cash-basis views differ.
+  - Taxes, shipping and discounts are not modelled in this dataset, so this is merchandise value only.
+  - Joining orders to order_items and then summing an order-level column inflates totals.
+tags: [revenue, ecommerce]
+related: [gmv, aov, refund_rate, cancel_rate]
+sql:
+  postgres: |
+    SELECT DATE_TRUNC('month', o.ordered_at)::date AS month,
+           SUM(oi.quantity * oi.unit_price) AS net_revenue
+    FROM orders o
+    JOIN order_items oi ON oi.order_id = o.order_id
+    WHERE o.status = 'completed'
+    GROUP BY 1
+    ORDER BY 1;
+  clickhouse: |
+    SELECT toStartOfMonth(o.ordered_at) AS month,
+           sum(oi.quantity * oi.unit_price) AS net_revenue
+    FROM orders o
+    INNER JOIN order_items oi ON oi.order_id = o.order_id
+    WHERE o.status = 'completed'
+    GROUP BY month
+    ORDER BY month;
+tasks:
+  - sql-case-conditional-004
+  - sql-window-frames-008

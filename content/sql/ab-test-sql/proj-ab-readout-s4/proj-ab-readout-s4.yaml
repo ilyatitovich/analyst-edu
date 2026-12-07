@@ -1,0 +1,21 @@
+id: proj-ab-readout-s4
+skill: ab-test-sql
+kind: kata
+difficulty: 4
+dataset: mobile_game
+dialects: [postgres, clickhouse]
+title: "A/B readout step 4: absolute and relative lift"
+prompt: ./prompt.md
+theory_refs: [ab-test-sql/lift]
+hints:
+  - "Compute each variant's conversion rate unrounded in a CTE, then pivot control and treatment into one row"
+  - "Absolute lift is in percentage points: treatment_pct - control_pct"
+  - "Relative lift = 100 * (treatment - control) / control"
+solution:
+  postgres: ./solution.pg.sql
+  clickhouse: ./solution.ch.sql
+check:
+  mode: resultset
+  order_sensitive: false
+  float_epsilon: 0.02
+  hidden_variants: [mobile_game_v2]

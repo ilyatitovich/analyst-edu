@@ -1,0 +1,19 @@
+id: sql-case-conditional-007
+skill: case-conditional
+difficulty: 3
+dataset: mobile_game
+dialects: [postgres, clickhouse]
+title: "Gross, refunded, and net purchase revenue"
+prompt: ./prompt.md
+theory_refs: [case-conditional/conditional-aggregation]
+hints:
+  - "Postgres: is_refunded is boolean; ClickHouse: UInt8 (compare to 0 / 1)"
+  - "gross = refunded + net, which is a handy sanity check"
+solution:
+  postgres: ./solution.pg.sql
+  clickhouse: ./solution.ch.sql
+check:
+  mode: resultset
+  order_sensitive: false
+  float_epsilon: 0.01
+  hidden_variants: [mobile_game_v2]

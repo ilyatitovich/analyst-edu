@@ -1,0 +1,20 @@
+id: sql-nulls-quality-005
+skill: nulls-quality
+kind: kata
+difficulty: 3
+dataset: saas
+dialects: [postgres, clickhouse]
+title: "Open-ended subscriptions by status"
+prompt: ./prompt.md
+theory_refs: [nulls-quality/expected-nulls]
+hints:
+  - "NULL `ended_at` is expected for active subscriptions and suspicious for churned ones"
+  - "Compute total and open-ended counts in the same GROUP BY with conditional aggregation"
+solution:
+  postgres: ./solution.pg.sql
+  clickhouse: ./solution.ch.sql
+check:
+  mode: resultset
+  order_sensitive: false
+  float_epsilon: 0.01
+  hidden_variants: [saas_v2]

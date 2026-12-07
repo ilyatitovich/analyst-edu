@@ -1,0 +1,20 @@
+id: proj-ab-readout-s1
+skill: ab-test-sql
+kind: kata
+difficulty: 2
+dataset: mobile_game
+dialects: [postgres, clickhouse]
+title: "A/B readout step 1: assignment balance"
+prompt: ./prompt.md
+theory_refs: [ab-test-sql/srm, ab-test-sql/assignment-checks]
+hints:
+  - "Share = variant count / total count; use SUM(COUNT(*)) OVER () for the total"
+  - "Multiply by 100.0 and round to 2 decimals"
+solution:
+  postgres: ./solution.pg.sql
+  clickhouse: ./solution.ch.sql
+check:
+  mode: resultset
+  order_sensitive: false
+  float_epsilon: 0.02
+  hidden_variants: [mobile_game_v2]

@@ -1,0 +1,48 @@
+slug: channel_conversion
+title: Channel Conversion
+domain: growth
+dataset: ecommerce
+definition: Share of users acquired through each channel who have placed at least one completed order.
+formula: "channel_conversion = buyers_in_channel / users_in_channel"
+interpretation: |
+  Channel conversion shows which acquisition sources bring buyers rather than
+  just sign-ups. Use it to reallocate budget, but pair it with cost per
+  acquisition and LTV. Channels with small user counts need confidence
+  intervals before conclusions.
+pitfalls:
+  - Last-touch acquisition_channel ignores multi-touch journeys and can over-credit bottom-funnel channels.
+  - Small channels produce unstable rates — report the user count next to the rate.
+  - Channels differ in user age, so compare within the same signup cohorts when possible.
+tags: [growth, acquisition, conversion]
+related: [signup_to_purchase, conversion_rate, ltv, new_buyer_share]
+sql:
+  postgres: |
+    SELECT u.acquisition_channel,
+           COUNT(*) AS users,
+           COUNT(*) FILTER (
+             WHERE u.user_id IN (SELECT user_id FROM orders WHERE status = 'completed')
+           ) AS buyers,
+           ROUND(
+             COUNT(*) FILTER (
+               WHERE u.user_id IN (SELECT user_id FROM orders WHERE status = 'completed')
+             )::numeric / NULLIF(COUNT(*), 0),
+             4
+           ) AS channel_conversion
+    FROM users u
+    GROUP BY u.acquisition_channel
+    ORDER BY channel_conversion DESC;
+  clickhouse: |
+    SELECT u.acquisition_channel AS acquisition_channel,
+           count() AS users,
+           countIf(u.user_id IN (SELECT user_id FROM orders WHERE status = 'completed'))
+             AS buyers,
+           round(
+             countIf(u.user_id IN (SELECT user_id FROM orders WHERE status = 'completed'))
+               / nullIf(count(), 0),
+             4
+           ) AS channel_conversion
+    FROM users u
+    GROUP BY acquisition_channel
+    ORDER BY channel_conversion DESC;
+tasks:
+  - sql-group-by-003

@@ -1,0 +1,47 @@
+slug: category_revenue_share
+title: Category Revenue Share
+domain: ecommerce
+dataset: ecommerce
+definition: Each item category's share of net revenue from completed orders.
+formula: "category_share = category_net_revenue / total_net_revenue"
+interpretation: |
+  Category mix reveals concentration risk and merchandising opportunities. A
+  shifting mix can change blended AOV and margin even when total revenue is
+  flat. Combine it with items per order to see which categories drive baskets.
+pitfalls:
+  - Revenue share ignores margin — a low-share category can be the most profitable.
+  - Uses the current item category, so recategorisations rewrite history.
+  - Shares must be computed over the same filtered population as the total, or they will not sum to 1.
+tags: [revenue, ecommerce, mix]
+related: [net_revenue, items_per_order, aov]
+sql:
+  postgres: |
+    WITH by_category AS (
+      SELECT i.category, SUM(oi.quantity * oi.unit_price) AS revenue
+      FROM orders o
+      JOIN order_items oi ON oi.order_id = o.order_id
+      JOIN items i ON i.item_id = oi.item_id
+      WHERE o.status = 'completed'
+      GROUP BY i.category
+    )
+    SELECT category,
+           revenue,
+           ROUND(revenue / NULLIF(SUM(revenue) OVER (), 0), 4) AS revenue_share
+    FROM by_category
+    ORDER BY revenue DESC;
+  clickhouse: |
+    SELECT category,
+           revenue,
+           round(revenue / nullIf(sum(revenue) OVER (), 0), 4) AS revenue_share
+    FROM (
+      SELECT i.category AS category,
+             toFloat64(sum(oi.quantity * oi.unit_price)) AS revenue
+      FROM orders o
+      INNER JOIN order_items oi ON oi.order_id = o.order_id
+      INNER JOIN items i ON i.item_id = oi.item_id
+      WHERE o.status = 'completed'
+      GROUP BY category
+    )
+    ORDER BY revenue DESC;
+tasks:
+  - sql-ctes-002

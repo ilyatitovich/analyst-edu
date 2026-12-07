@@ -1,0 +1,21 @@
+id: sql-product-analytics-003
+skill: product-analytics
+kind: kata
+difficulty: 4
+dataset: ecommerce
+dialects: [postgres, clickhouse]
+title: "Stickiness (DAU/MAU) for March 2025"
+prompt: ./prompt.md
+theory_refs: [product-analytics/dau-mau, product-analytics/stickiness]
+hints:
+  - "Compute DAU for each day of March 2025 in one CTE, MAU for the month in another"
+  - "Average daily DAU over the days of the month, then divide by MAU"
+  - "Report as a percentage rounded to 2 decimals"
+solution:
+  postgres: ./solution.pg.sql
+  clickhouse: ./solution.ch.sql
+check:
+  mode: scalar
+  order_sensitive: false
+  float_epsilon: 0.02
+  hidden_variants: [ecommerce_v2]

@@ -1,0 +1,20 @@
+id: sql-window-frames-002
+skill: window-frames
+difficulty: 3
+dataset: ecommerce
+dialects: [postgres, clickhouse]
+title: "Seconds until the user's next session (LEAD)"
+prompt: ./prompt.md
+theory_refs: [window-frames/lag-lead]
+hints:
+  - "PARTITION BY user_id, ORDER BY started_at, session_id"
+  - "LEAD(session_id, 1, 0) is 0 for a user's last session: use it to drop rows with no next session"
+  - "Subtract started_at from the next started_at; Postgres: EXTRACT(EPOCH FROM ...), ClickHouse: dateDiff('second', ...)"
+solution:
+  postgres: ./solution.pg.sql
+  clickhouse: ./solution.ch.sql
+check:
+  mode: resultset
+  order_sensitive: false
+  float_epsilon: 0.01
+  hidden_variants: [ecommerce_v2]

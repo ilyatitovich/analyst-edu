@@ -1,0 +1,52 @@
+slug: payer_rate
+title: Payer Rate
+domain: product
+dataset: mobile_game
+definition: Share of installs that have made at least one non-refunded purchase.
+formula: "payer_rate = installs_with_purchase / installs"
+interpretation: |
+  Payer rate (paying-user conversion) measures how well a free-to-play game
+  turns players into spenders. Most games monetise a small minority, so even
+  small rate changes matter. Break it down by platform and campaign and read it
+  with revenue per payer.
+pitfalls:
+  - Including refunded purchases counts players who got their money back as payers.
+  - Younger installs have had less time to pay — compare equal-age cohorts.
+  - "A rate by itself hides price: pair it with average revenue per paying user."
+tags: [monetization, product, conversion]
+related: [revenue_per_install, arpdau, experiment_revenue_per_variant]
+sql:
+  postgres: |
+    SELECT i.platform,
+           COUNT(*) AS installs,
+           COUNT(*) FILTER (
+             WHERE i.install_id IN (
+               SELECT install_id FROM purchases WHERE NOT is_refunded
+             )
+           ) AS payers,
+           ROUND(
+             COUNT(*) FILTER (
+               WHERE i.install_id IN (
+                 SELECT install_id FROM purchases WHERE NOT is_refunded
+               )
+             )::numeric / NULLIF(COUNT(*), 0),
+             4
+           ) AS payer_rate
+    FROM installs i
+    GROUP BY i.platform
+    ORDER BY i.platform;
+  clickhouse: |
+    SELECT i.platform AS platform,
+           count() AS installs,
+           countIf(i.install_id IN (SELECT install_id FROM purchases WHERE is_refunded = 0))
+             AS payers,
+           round(
+             countIf(i.install_id IN (SELECT install_id FROM purchases WHERE is_refunded = 0))
+               / nullIf(count(), 0),
+             4
+           ) AS payer_rate
+    FROM installs i
+    GROUP BY platform
+    ORDER BY platform;
+tasks:
+  - proj-ab-readout-s2

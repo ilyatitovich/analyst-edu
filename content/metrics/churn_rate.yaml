@@ -11,7 +11,7 @@ pitfalls:
   - Denominator must be start-of-period actives, not end-of-period.
   - Downgrades are contraction, not logo churn, unless the account fully cancels.
 tags: [saas, retention]
-related: [mrr]
+related: [mrr, logo_churn, net_dollar_retention, paid_invoice_rate]
 sql:
   postgres: |
     WITH bounds AS (
@@ -56,4 +56,5 @@ sql:
            c.n AS cancelled,
            round(c.n / nullIf(sa.n, 0), 4) AS churn_rate
     FROM start_active sa, cancelled c;
-tasks: []
+tasks:
+  - sql-group-by-006

@@ -1,0 +1,60 @@
+slug: revenue_per_session
+title: Revenue per Session
+domain: ecommerce
+dataset: ecommerce
+definition: Net revenue from completed orders divided by the number of sessions on the same day.
+formula: "revenue_per_session(day) = net_revenue(day) / COUNT(sessions on day)"
+interpretation: |
+  Revenue per session folds traffic volume, conversion and basket value into one
+  efficiency number. It is useful for judging channels or landing pages, because
+  more traffic only helps if each visit earns. Decompose changes into
+  conversion and AOV to find the driver.
+pitfalls:
+  - Orders and sessions are matched by calendar day, not by the originating session, so it is an aggregate ratio, not true attribution.
+  - Bot traffic inflates the denominator and depresses the metric.
+  - Days with very few sessions produce erratic values — aggregate to week or month for decisions.
+tags: [revenue, ecommerce, efficiency]
+related: [session_to_order_rate, conversion_rate, aov, net_revenue]
+sql:
+  postgres: |
+    WITH sessions_day AS (
+      SELECT DATE(started_at) AS day, COUNT(*) AS sessions
+      FROM sessions
+      GROUP BY 1
+    ),
+    revenue_day AS (
+      SELECT DATE(o.ordered_at) AS day, SUM(oi.quantity * oi.unit_price) AS revenue
+      FROM orders o
+      JOIN order_items oi ON oi.order_id = o.order_id
+      WHERE o.status = 'completed'
+      GROUP BY 1
+    )
+    SELECT s.day,
+           s.sessions,
+           COALESCE(r.revenue, 0) AS revenue,
+           ROUND(COALESCE(r.revenue, 0) / NULLIF(s.sessions, 0), 4) AS revenue_per_session
+    FROM sessions_day s
+    LEFT JOIN revenue_day r ON r.day = s.day
+    ORDER BY s.day;
+  clickhouse: |
+    WITH sessions_day AS (
+      SELECT toDate(started_at) AS day, count() AS sessions
+      FROM sessions
+      GROUP BY day
+    ),
+    revenue_day AS (
+      SELECT toDate(o.ordered_at) AS day,
+             toFloat64(sum(oi.quantity * oi.unit_price)) AS revenue
+      FROM orders o
+      INNER JOIN order_items oi ON oi.order_id = o.order_id
+      WHERE o.status = 'completed'
+      GROUP BY day
+    )
+    SELECT s.day AS day,
+           s.sessions AS sessions,
+           r.revenue AS revenue,
+           round(r.revenue / nullIf(s.sessions, 0), 4) AS revenue_per_session
+    FROM sessions_day s
+    LEFT JOIN revenue_day r ON r.day = s.day
+    ORDER BY day;
+tasks: []

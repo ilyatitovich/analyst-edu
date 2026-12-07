@@ -1,0 +1,20 @@
+id: sql-ctes-007
+skill: ctes
+difficulty: 3
+dataset: ecommerce
+dialects: [postgres, clickhouse]
+title: "Recursive CTE: counter with running total"
+prompt: ./prompt.md
+theory_refs: [ctes/recursive]
+hints:
+  - "A recursive CTE has an anchor SELECT, UNION ALL, and a recursive SELECT that reads the CTE itself"
+  - "Stop with a WHERE condition in the recursive part (n < 10)"
+  - "Carry the running total as a second column, updating it on every step"
+solution:
+  postgres: ./solution.pg.sql
+  clickhouse: ./solution.ch.sql
+check:
+  mode: resultset
+  order_sensitive: false
+  float_epsilon: 0.01
+  hidden_variants: [ecommerce_v2]

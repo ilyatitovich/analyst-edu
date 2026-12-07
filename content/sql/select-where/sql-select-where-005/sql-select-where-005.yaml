@@ -1,0 +1,19 @@
+id: sql-select-where-005
+skill: select-where
+difficulty: 3
+dataset: ecommerce
+dialects: [postgres, clickhouse]
+title: "Active items priced above 50"
+prompt: ./prompt.md
+theory_refs: [select-where/filtering]
+hints:
+  - "In Postgres is_active is a boolean; in ClickHouse it is UInt8 (compare with = 1)"
+  - "Strictly greater means > 50, not >= 50"
+solution:
+  postgres: ./solution.pg.sql
+  clickhouse: ./solution.ch.sql
+check:
+  mode: resultset
+  order_sensitive: false
+  float_epsilon: 0.01
+  hidden_variants: [ecommerce_v2]

@@ -1,0 +1,20 @@
+id: sql-dates-timeseries-008
+skill: dates-timeseries
+kind: kata
+difficulty: 2
+dataset: ecommerce
+dialects: [postgres, clickhouse]
+title: "Orders by hour of day"
+prompt: ./prompt.md
+theory_refs: [dates-timeseries/extract-parts]
+hints:
+  - "Extract the hour (0-23) from `ordered_at`"
+  - "Group by that hour and count orders"
+solution:
+  postgres: ./solution.pg.sql
+  clickhouse: ./solution.ch.sql
+check:
+  mode: resultset
+  order_sensitive: false
+  float_epsilon: 0.01
+  hidden_variants: [ecommerce_v2]

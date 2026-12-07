@@ -1,0 +1,20 @@
+id: proj-ecommerce-funnel-s1
+skill: product-analytics
+kind: kata
+difficulty: 2
+dataset: ecommerce
+dialects: [postgres, clickhouse]
+title: "Funnel step 1: users with a session"
+prompt: ./prompt.md
+theory_refs: [product-analytics/funnels]
+hints:
+  - "A funnel counts distinct users, not events"
+  - "COUNT(DISTINCT user_id) over sessions"
+solution:
+  postgres: ./solution.pg.sql
+  clickhouse: ./solution.ch.sql
+check:
+  mode: scalar
+  order_sensitive: false
+  float_epsilon: 0.01
+  hidden_variants: [ecommerce_v2]

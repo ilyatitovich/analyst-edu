@@ -1,0 +1,20 @@
+id: sql-ab-test-sql-001
+skill: ab-test-sql
+kind: kata
+difficulty: 1
+dataset: mobile_game
+dialects: [postgres, clickhouse]
+title: "Assignment counts by variant"
+prompt: ./prompt.md
+theory_refs: [ab-test-sql/assignment-checks]
+hints:
+  - "Filter ab_assignments to experiment_id = 'paywall_v3'"
+  - "GROUP BY variant and count rows"
+solution:
+  postgres: ./solution.pg.sql
+  clickhouse: ./solution.ch.sql
+check:
+  mode: resultset
+  order_sensitive: false
+  float_epsilon: 0.01
+  hidden_variants: [mobile_game_v2]

@@ -1,0 +1,19 @@
+id: sql-ctes-005
+skill: ctes
+difficulty: 3
+dataset: ecommerce
+dialects: [postgres, clickhouse]
+title: "Session users that also buy"
+prompt: ./prompt.md
+theory_refs: [ctes/multiple, joins/inner]
+hints:
+  - "Two independent CTEs: session_user_ids (distinct user_id from sessions) and buyer_ids (distinct user_id from completed orders)"
+  - "Intersect them with a join, and count each CTE with scalar subqueries"
+solution:
+  postgres: ./solution.pg.sql
+  clickhouse: ./solution.ch.sql
+check:
+  mode: resultset
+  order_sensitive: false
+  float_epsilon: 0.01
+  hidden_variants: [ecommerce_v2]

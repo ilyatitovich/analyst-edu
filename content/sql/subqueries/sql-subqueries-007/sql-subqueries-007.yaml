@@ -1,0 +1,20 @@
+id: sql-subqueries-007
+skill: subqueries
+difficulty: 3
+dataset: ecommerce
+dialects: [postgres, clickhouse]
+title: "Items never ordered (NOT EXISTS)"
+prompt: ./prompt.md
+theory_refs: [subqueries/exists, subqueries/not-exists]
+hints:
+  - "An item never ordered has no matching row in order_items"
+  - "NOT EXISTS (correlated) or NOT IN both express an anti-join"
+  - "ClickHouse 24.8: use NOT IN (SELECT item_id FROM order_items); item_id is never NULL there"
+solution:
+  postgres: ./solution.pg.sql
+  clickhouse: ./solution.ch.sql
+check:
+  mode: resultset
+  order_sensitive: false
+  float_epsilon: 0.01
+  hidden_variants: [ecommerce_v2]

@@ -1,0 +1,69 @@
+slug: absolute_lift
+title: Absolute Lift
+domain: ab_testing
+dataset: mobile_game
+definition: Difference between the treatment and control rate of a metric, here the payer rate, in percentage points.
+formula: "absolute_lift = rate_treatment - rate_control"
+interpretation: |
+  Absolute lift expresses the effect in the metric's own units, which is what
+  matters for business impact (extra payers per 100 players). Report it with a
+  confidence interval and the baseline rate. It is the quantity used in
+  sample-size and power calculations.
+pitfalls:
+  - A statistically significant lift can still be too small to matter commercially.
+  - Without an interval, point estimates from small samples are misleading.
+  - Run an SRM check first — a broken split invalidates the lift.
+tags: [ab_testing, effect_size]
+related: [relative_lift, assignment_share, srm, experiment_revenue_per_variant]
+sql:
+  postgres: |
+    WITH per_variant AS (
+      SELECT a.experiment_id,
+             a.variant,
+             COUNT(*) AS units,
+             COUNT(*) FILTER (
+               WHERE a.install_id IN (SELECT install_id FROM purchases WHERE NOT is_refunded)
+             ) AS payers
+      FROM ab_assignments a
+      GROUP BY a.experiment_id, a.variant
+    ),
+    rates AS (
+      SELECT experiment_id, variant, payers::numeric / NULLIF(units, 0) AS rate
+      FROM per_variant
+    )
+    SELECT experiment_id,
+           ROUND(MAX(rate) FILTER (WHERE variant = 'control'), 4) AS control_rate,
+           ROUND(MAX(rate) FILTER (WHERE variant = 'treatment'), 4) AS treatment_rate,
+           ROUND(
+             MAX(rate) FILTER (WHERE variant = 'treatment')
+               - MAX(rate) FILTER (WHERE variant = 'control'),
+             4
+           ) AS absolute_lift
+    FROM rates
+    GROUP BY experiment_id
+    ORDER BY experiment_id;
+  clickhouse: |
+    WITH per_variant AS (
+      SELECT a.experiment_id AS experiment_id,
+             a.variant AS variant,
+             count() AS units,
+             countIf(a.install_id IN (SELECT install_id FROM purchases WHERE is_refunded = 0))
+               AS payers
+      FROM ab_assignments a
+      GROUP BY experiment_id, variant
+    ),
+    rates AS (
+      SELECT experiment_id, variant, payers / nullIf(units, 0) AS rate
+      FROM per_variant
+    )
+    SELECT experiment_id,
+           round(maxIf(rate, variant = 'control'), 4) AS control_rate,
+           round(maxIf(rate, variant = 'treatment'), 4) AS treatment_rate,
+           round(maxIf(rate, variant = 'treatment') - maxIf(rate, variant = 'control'), 4)
+             AS absolute_lift
+    FROM rates
+    GROUP BY experiment_id
+    ORDER BY experiment_id;
+tasks:
+  - proj-ab-readout-s4
+  - sql-ab-test-sql-003

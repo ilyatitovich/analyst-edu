@@ -1,0 +1,20 @@
+id: sql-window-frames-004
+skill: window-frames
+difficulty: 4
+dataset: ecommerce
+dialects: [postgres, clickhouse]
+title: "7-day moving average of daily orders"
+prompt: ./prompt.md
+theory_refs: [window-frames/moving-average]
+hints:
+  - "The frame is ROWS BETWEEN 6 PRECEDING AND CURRENT ROW (7 rows including today)"
+  - "For the first dates the frame is shorter: AVG simply uses the rows it has"
+  - "Do not round: the checker tolerates small float differences"
+solution:
+  postgres: ./solution.pg.sql
+  clickhouse: ./solution.ch.sql
+check:
+  mode: resultset
+  order_sensitive: false
+  float_epsilon: 0.01
+  hidden_variants: [ecommerce_v2]
