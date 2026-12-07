@@ -161,8 +161,12 @@
   --color-amber-50: var(--ds-amber-100);
   --color-amber-100: var(--ds-amber-200);
   --color-amber-200: var(--ds-amber-300);
+  --color-amber-300: var(--ds-amber-400);
+  --color-amber-500: var(--ds-amber-600);
+  --color-amber-600: var(--ds-amber-700);
   --color-amber-700: var(--ds-amber-900);
   --color-amber-800: var(--ds-amber-1000);
+  --color-amber-900: var(--ds-amber-1000);
 
   --color-blue-50: var(--ds-blue-100);
   --color-blue-100: var(--ds-blue-200);
@@ -170,21 +174,25 @@
   --color-blue-700: var(--ds-blue-700);
   --color-blue-800: var(--ds-blue-800);
 
-  --color-green-50: var(--ds-gray-100);
-  --color-green-100: var(--ds-gray-100);
-  --color-green-600: var(--ds-gray-1000);
-  --color-green-700: var(--ds-gray-1000);
-  --color-green-800: #000000;
+  /* Semantic success — distinct from brand teal (mapped to black) */
+  --color-green-50: var(--ds-green-100);
+  --color-green-100: var(--ds-green-200);
+  --color-green-200: var(--ds-green-300);
+  --color-green-500: var(--ds-green-600);
+  --color-green-600: var(--ds-green-700);
+  --color-green-700: var(--ds-green-800);
+  --color-green-800: var(--ds-green-900);
+  --color-green-900: var(--ds-green-1000);
 
-  --color-emerald-50: var(--ds-gray-100);
-  --color-emerald-100: var(--ds-gray-100);
-  --color-emerald-200: var(--ds-gray-200);
-  --color-emerald-400: var(--ds-gray-600);
-  --color-emerald-500: var(--ds-gray-700);
-  --color-emerald-600: var(--ds-gray-1000);
-  --color-emerald-700: var(--ds-gray-1000);
-  --color-emerald-800: #000000;
-  --color-emerald-900: var(--ds-gray-1000);
+  --color-emerald-50: var(--ds-green-100);
+  --color-emerald-100: var(--ds-green-200);
+  --color-emerald-200: var(--ds-green-300);
+  --color-emerald-400: var(--ds-green-500);
+  --color-emerald-500: var(--ds-green-600);
+  --color-emerald-600: var(--ds-green-700);
+  --color-emerald-700: var(--ds-green-800);
+  --color-emerald-800: var(--ds-green-900);
+  --color-emerald-900: var(--ds-green-1000);
 
   --shadow-sm: var(--ds-shadow-sm);
   --shadow-md: var(--ds-shadow-md);

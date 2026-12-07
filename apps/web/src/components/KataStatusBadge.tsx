@@ -9,7 +9,7 @@ const LABELS: Record<KataStatus, string> = {
 const STYLES: Record<KataStatus, string> = {
   todo: 'bg-slate-100 text-slate-600',
   attempted: 'bg-amber-100 text-amber-900',
-  solved: 'bg-teal-100 text-teal-900',
+  solved: 'bg-green-100 text-green-900',
 };
 
 export function KataStatusBadge({
@@ -46,7 +46,7 @@ export function KataStatusMark({
   if (status === 'solved') {
     return (
       <span
-        className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full border border-teal-600 bg-teal-600 text-[11px] font-semibold text-white"
+        className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full border border-green-600 bg-green-600 text-[11px] font-semibold text-white"
         aria-label="Solved"
       >
         ✓
@@ -75,7 +75,7 @@ export function KataStatusMark({
       className={[
         'mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full border text-[11px] font-semibold',
         current
-          ? 'border-teal-700 text-teal-800'
+          ? 'border-slate-500 bg-slate-100 text-slate-700'
           : 'border-slate-300 text-slate-500',
       ].join(' ')}
       aria-label="Todo"
