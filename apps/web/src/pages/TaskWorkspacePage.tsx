@@ -14,6 +14,7 @@ import { Markdown } from '../components/Markdown';
 import { ResultsGrid } from '../components/ResultsGrid';
 import { SchemaExplorer } from '../components/SchemaExplorer';
 import { SqlEditor } from '../components/SqlEditor';
+import { ChevronLeftIcon, ChevronRightIcon } from '../components/icons';
 import { ApiError, api, type PublicTaskDetail } from '../lib/api';
 import {
   kataStatusMap,
@@ -21,7 +22,7 @@ import {
 } from '../lib/kata-status';
 import { insertAtCursor } from '../lib/sql-insert';
 
-type LeftTab = 'prompt' | 'hints' | 'solutions';
+type LeftTab = 'prompt' | 'hints' | 'schema' | 'solutions';
 
 export function TaskWorkspacePage() {
   const { taskId = '' } = useParams();
@@ -186,6 +187,7 @@ function TaskWorkspace({ task }: { task: PublicTaskDetail }) {
       [
         { id: 'prompt' as const, label: 'Prompt' },
         { id: 'hints' as const, label: 'Hints' },
+        { id: 'schema' as const, label: 'Schema' },
         { id: 'solutions' as const, label: 'Solutions' },
       ] as const,
     [],
@@ -229,7 +231,7 @@ function TaskWorkspace({ task }: { task: PublicTaskDetail }) {
             to={prevTask ? `/tasks/${prevTask.id}` : '#'}
             aria-disabled={!prevTask}
             className={[
-              'rounded-md border px-3 py-1.5 text-sm font-medium',
+              'inline-flex items-center gap-1.5 rounded-md border px-3 py-1.5 text-sm font-medium',
               prevTask
                 ? 'border-slate-300 bg-white text-slate-700 hover:bg-slate-50'
                 : 'pointer-events-none border-slate-200 text-slate-400',
@@ -239,13 +241,14 @@ function TaskWorkspace({ task }: { task: PublicTaskDetail }) {
             }}
             title={prevTask ? prevTask.title : 'No previous kata'}
           >
-            ← Prev
+            <ChevronLeftIcon className="h-4 w-4" />
+            Prev
           </Link>
           <Link
             to={nextTask ? `/tasks/${nextTask.id}` : '#'}
             aria-disabled={!nextTask}
             className={[
-              'rounded-md border px-3 py-1.5 text-sm font-medium',
+              'inline-flex items-center gap-1.5 rounded-md border px-3 py-1.5 text-sm font-medium',
               nextTask
                 ? 'border-slate-300 bg-white text-slate-700 hover:bg-slate-50'
                 : 'pointer-events-none border-slate-200 text-slate-400',
@@ -255,7 +258,8 @@ function TaskWorkspace({ task }: { task: PublicTaskDetail }) {
             }}
             title={nextTask ? nextTask.title : 'No next kata'}
           >
-            Next →
+            Next
+            <ChevronRightIcon className="h-4 w-4" />
           </Link>
         </div>
       </div>
@@ -330,6 +334,15 @@ function TaskWorkspace({ task }: { task: PublicTaskDetail }) {
                 )}
               </ul>
             ) : null}
+            {leftTab === 'schema' ? (
+              <SchemaExplorer
+                dataset={dataset}
+                dialect={dialect}
+                onInsert={(snippet) =>
+                  setSql((current) => insertAtCursor(current, snippet))
+                }
+              />
+            ) : null}
             {leftTab === 'solutions' ? (
               <SolutionsPanel
                 loggedIn={loggedIn}
@@ -395,23 +408,6 @@ function TaskWorkspace({ task }: { task: PublicTaskDetail }) {
               masteredSkill={masteredSkill}
             />
           ) : null}
-          <details
-            className="rounded-xl border border-slate-200 bg-white/90 open:shadow-sm"
-            open
-          >
-            <summary className="cursor-pointer px-4 py-3 text-sm font-semibold text-slate-800">
-              Schema explorer
-            </summary>
-            <div className="border-t border-slate-200 px-4 py-3">
-              <SchemaExplorer
-                dataset={dataset}
-                dialect={dialect}
-                onInsert={(snippet) =>
-                  setSql((current) => insertAtCursor(current, snippet))
-                }
-              />
-            </div>
-          </details>
           <div className="rounded-xl border border-slate-200 bg-white/90 p-3">
             <p className="mb-2 text-sm font-semibold text-slate-800">Results</p>
             <ResultsGrid result={result} />
