@@ -1,0 +1,20 @@
+id: sql-select-where-017
+skill: select-where
+difficulty: 3
+dataset: mobile_game
+dialects: [postgres, clickhouse]
+title: "Non-refunded purchase revenue"
+prompt: ./prompt.md
+theory_refs: [select-where/basics]
+hints:
+  - "Filter out refunds first, then sum amount_usd"
+  - "In Postgres is_refunded is a boolean; in ClickHouse it is UInt8 (compare with = 0)"
+  - "Round the total to 2 decimal places"
+solution:
+  postgres: ./solution.pg.sql
+  clickhouse: ./solution.ch.sql
+check:
+  mode: scalar
+  order_sensitive: false
+  float_epsilon: 0.01
+  hidden_variants: [mobile_game_v2]

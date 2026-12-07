@@ -1,0 +1,19 @@
+id: sql-select-where-014
+skill: select-where
+difficulty: 2
+dataset: saas
+dialects: [postgres, clickhouse]
+title: "Paid plans with aliased price"
+prompt: ./prompt.md
+theory_refs: [select-where/basics]
+hints:
+  - "Rename a column in the SELECT list with AS"
+  - "Filter with WHERE monthly_price > 0 to drop the free plan"
+solution:
+  postgres: ./solution.pg.sql
+  clickhouse: ./solution.ch.sql
+check:
+  mode: resultset
+  order_sensitive: false
+  float_epsilon: 0.01
+  hidden_variants: [saas_v2]

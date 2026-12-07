@@ -1,0 +1,19 @@
+id: sql-select-where-016
+skill: select-where
+difficulty: 4
+dataset: mobile_game
+dialects: [postgres, clickhouse]
+title: "iOS installs from UA campaigns"
+prompt: ./prompt.md
+theory_refs: [select-where/filtering]
+hints:
+  - "LIKE 'ua%' matches campaign values that start with ua"
+  - "Combine the platform filter with AND"
+solution:
+  postgres: ./solution.pg.sql
+  clickhouse: ./solution.ch.sql
+check:
+  mode: scalar
+  order_sensitive: false
+  float_epsilon: 0.01
+  hidden_variants: [mobile_game_v2]

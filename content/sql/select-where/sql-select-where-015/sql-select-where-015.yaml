@@ -1,0 +1,19 @@
+id: sql-select-where-015
+skill: select-where
+difficulty: 4
+dataset: ecommerce
+dialects: [postgres, clickhouse]
+title: "Cancelled or refunded orders in Q4 2025"
+prompt: ./prompt.md
+theory_refs: [select-where/filtering]
+hints:
+  - "Use IN for the two statuses"
+  - "Q4 2025 is >= 2025-10-01 and < 2026-01-01"
+solution:
+  postgres: ./solution.pg.sql
+  clickhouse: ./solution.ch.sql
+check:
+  mode: scalar
+  order_sensitive: false
+  float_epsilon: 0.01
+  hidden_variants: [ecommerce_v2]

@@ -1,0 +1,18 @@
+id: sql-select-where-013
+skill: select-where
+difficulty: 3
+dataset: saas
+dialects: [postgres, clickhouse]
+title: "Accounts outside media and other"
+prompt: ./prompt.md
+theory_refs: [select-where/filtering]
+hints:
+  - "NOT IN (...) excludes every value in the list"
+solution:
+  postgres: ./solution.pg.sql
+  clickhouse: ./solution.ch.sql
+check:
+  mode: scalar
+  order_sensitive: false
+  float_epsilon: 0.01
+  hidden_variants: [saas_v2]

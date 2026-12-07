@@ -1,0 +1,19 @@
+id: sql-select-where-012
+skill: select-where
+difficulty: 3
+dataset: ecommerce
+dialects: [postgres, clickhouse]
+title: "Category landing-page sessions"
+prompt: ./prompt.md
+theory_refs: [select-where/filtering]
+hints:
+  - "LIKE '/category/%' matches any landing page that starts with /category/"
+  - "NULL landing pages do not match LIKE"
+solution:
+  postgres: ./solution.pg.sql
+  clickhouse: ./solution.ch.sql
+check:
+  mode: scalar
+  order_sensitive: false
+  float_epsilon: 0.01
+  hidden_variants: [ecommerce_v2]

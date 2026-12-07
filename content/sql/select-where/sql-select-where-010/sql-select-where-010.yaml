@@ -1,0 +1,19 @@
+id: sql-select-where-010
+skill: select-where
+difficulty: 2
+dataset: ecommerce
+dialects: [postgres, clickhouse]
+title: "Items priced between 20 and 40"
+prompt: ./prompt.md
+theory_refs: [select-where/filtering]
+hints:
+  - "BETWEEN a AND b is inclusive on both ends"
+  - "In Postgres is_active is a boolean; in ClickHouse compare with = 1"
+solution:
+  postgres: ./solution.pg.sql
+  clickhouse: ./solution.ch.sql
+check:
+  mode: resultset
+  order_sensitive: false
+  float_epsilon: 0.01
+  hidden_variants: [ecommerce_v2]

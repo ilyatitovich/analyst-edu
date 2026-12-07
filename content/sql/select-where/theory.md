@@ -33,6 +33,13 @@ WHERE platform = 'android'
 
 Handy operators: `=`, `<>` / `!=`, `<`, `<=`, `>`, `>=`, `IN (...)`, `BETWEEN a AND b` (inclusive on both ends), `LIKE 'abc%'`.
 
+```sql
+WHERE country IN ('US', 'GB', 'CA')
+WHERE price BETWEEN 20 AND 40          -- 20 and 40 included
+WHERE landing_page LIKE '/category/%'  -- % = any sequence of characters
+WHERE industry NOT IN ('media', 'other')
+```
+
 For timestamps prefer a half-open range - it never misses or double-counts the boundary:
 
 ```sql
