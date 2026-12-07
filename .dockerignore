@@ -1,0 +1,13 @@
+**/node_modules
+**/dist
+**/build
+**/.venv
+**/__pycache__
+datasets/out
+.git
+.cursor
+.claude
+*.log
+.env
+.env.*
+!.env.example

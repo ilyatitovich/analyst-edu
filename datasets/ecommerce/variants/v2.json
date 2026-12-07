@@ -1,0 +1,12 @@
+{
+  "name": "ecommerce_v2",
+  "seed": 1042,
+  "start": "2024-01-01T00:00:00+00:00",
+  "end": "2026-01-01T00:00:00+00:00",
+  "effects": {
+    "q4_order_uplift": 0.22,
+    "electronics_price_bias": 0.95,
+    "cancel_rate": 0.11,
+    "refund_rate": 0.05
+  }
+}

@@ -21,6 +21,8 @@ Codewars-style skill trainer with Kaggle-style datasets for data analysts.
 ```bash
 cp .env.example .env
 docker compose up -d
+# After sandboxes are healthy, load synthetic datasets (one-shot):
+docker compose run --rm dataset-loader
 pnpm install
 pnpm --filter @analyst-edu/shared build
 pnpm dev
@@ -44,6 +46,7 @@ docker compose --profile full up -d
 | `pg-sandbox` | Read-only Postgres SQL sandbox | 5433 |
 | `clickhouse` | Read-only ClickHouse SQL sandbox | 8123 / 9000 |
 | `mysql` | Read-only MySQL SQL sandbox (`full` profile) | 3306 |
+| `dataset-loader` | One-shot generator + load into sandboxes | — |
 
 Sandbox hardening lives under `infra/`:
 
@@ -52,6 +55,8 @@ Sandbox hardening lives under `infra/`:
 - MySQL: `learner_ro` with `SELECT` only and `max_execution_time=5000` ms
 
 Host-published sandbox ports are for local development only. Do not expose them in production.
+
+Synthetic domains live under `datasets/` (ecommerce, saas, mobile_game), each with a hidden `*_v2` variant. See `datasets/README.md`.
 
 ## Scripts
 
@@ -62,3 +67,6 @@ Host-published sandbox ports are for local development only. Do not expose them 
 | `pnpm lint` | Lint all packages |
 | `pnpm typecheck` | Typecheck all packages |
 | `pnpm test` | Run unit tests |
+| `pnpm datasets:generate` | Generate CSV datasets locally |
+| `pnpm datasets:test` | Determinism / variant divergence tests |
+| `pnpm datasets:load` | Run the compose dataset-loader one-shot |

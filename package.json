@@ -10,7 +10,10 @@
     "build": "pnpm --filter @analyst-edu/shared build && pnpm -r --filter '!@analyst-edu/shared' run build",
     "lint": "pnpm -r run lint",
     "test": "pnpm -r run test",
-    "typecheck": "pnpm --filter @analyst-edu/shared build && pnpm -r run typecheck"
+    "typecheck": "pnpm --filter @analyst-edu/shared build && pnpm -r run typecheck",
+    "datasets:generate": "datasets/with-python.sh datasets/generate_all.py --scale dev --out datasets/out",
+    "datasets:test": "datasets/with-python.sh datasets/tests/test_determinism.py",
+    "datasets:load": "docker compose run --rm dataset-loader"
   },
   "devDependencies": {
     "typescript": "^5.9.2"

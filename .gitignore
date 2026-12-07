@@ -15,3 +15,7 @@ apps/api/tmp
 .pnpm-store
 .cursor
 .claude
+datasets/.venv
+datasets/out
+datasets/**/__pycache__
+*.pyc

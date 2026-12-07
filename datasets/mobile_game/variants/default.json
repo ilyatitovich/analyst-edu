@@ -1,0 +1,13 @@
+{
+  "name": "mobile_game",
+  "seed": 2025,
+  "start": "2024-01-01T00:00:00+00:00",
+  "end": "2026-01-01T00:00:00+00:00",
+  "effects": {
+    "experiment_id": "paywall_v3",
+    "treatment_share": 0.5,
+    "control_convert_rate": 0.08,
+    "treatment_lift": 0.08,
+    "srm": false
+  }
+}

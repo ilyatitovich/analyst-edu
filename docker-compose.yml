@@ -1,6 +1,7 @@
 # Analyst Edu local infrastructure.
-# Default: app-db, redis, pg-sandbox, clickhouse
+# Default: app-db, redis, pg-sandbox, clickhouse (+ dataset-loader one-shot)
 # Full (adds MySQL sandbox for phase 2): docker compose --profile full up -d
+# Reload datasets: docker compose run --rm dataset-loader
 #
 # Sandbox databases are intended for an internal network. Host ports are published
 # for local development only — do not expose them in production.
@@ -152,6 +153,35 @@ services:
       retries: 20
       start_period: 30s
 
+  # One-shot: generate CSV datasets and load into pg-sandbox + clickhouse.
+  # Re-run with: docker compose run --rm dataset-loader
+  dataset-loader:
+    build:
+      context: .
+      dockerfile: datasets/Dockerfile
+    restart: "no"
+    environment:
+      DATASET_SCALE: ${DATASET_SCALE:-dev}
+      DATASET_OUT: /data
+      PG_SANDBOX_HOST: pg-sandbox
+      PG_SANDBOX_PORT: "5432"
+      PG_SANDBOX_DB: ${PG_SANDBOX_DB:-sandbox}
+      PG_SANDBOX_LOADER_USER: loader
+      PG_SANDBOX_LOADER_PASSWORD: ${PG_SANDBOX_LOADER_PASSWORD:-loader}
+      CLICKHOUSE_HOST: clickhouse
+      CLICKHOUSE_HTTP_PORT: "8123"
+      CLICKHOUSE_LOADER_USER: loader
+      CLICKHOUSE_LOADER_PASSWORD: ${CLICKHOUSE_LOADER_PASSWORD:-loader}
+    volumes:
+      - dataset_out:/data
+    depends_on:
+      pg-sandbox:
+        condition: service_healthy
+      clickhouse:
+        condition: service_healthy
+    networks:
+      - sandbox
+
 networks:
   app:
     driver: bridge
@@ -166,3 +196,4 @@ volumes:
   clickhouse_data:
   clickhouse_logs:
   mysql_sandbox_data:
+  dataset_out:

@@ -1,0 +1,11 @@
+{
+  "name": "saas_v2",
+  "seed": 1777,
+  "start": "2024-01-01T00:00:00+00:00",
+  "end": "2026-01-01T00:00:00+00:00",
+  "effects": {
+    "churn_spike_month": "2025-08",
+    "churn_spike_multiplier": 1.8,
+    "enterprise_share": 0.18
+  }
+}

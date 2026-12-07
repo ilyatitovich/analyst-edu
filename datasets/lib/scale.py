@@ -1,0 +1,81 @@
+"""Row-count profiles. `dev` stays fast for local compose; `full` is production-like."""
+
+from __future__ import annotations
+
+from typing import TypedDict
+
+
+class EcommerceScale(TypedDict):
+    users: int
+    items: int
+    orders: int
+    sessions: int
+
+
+class SaasScale(TypedDict):
+    accounts: int
+    invoices: int
+    events: int
+
+
+class MobileScale(TypedDict):
+    installs: int
+    sessions: int
+    purchases: int
+    ab_assignments: int
+
+
+class ScaleProfile(TypedDict):
+    ecommerce: EcommerceScale
+    saas: SaasScale
+    mobile_game: MobileScale
+
+
+SCALES: dict[str, ScaleProfile] = {
+    "dev": {
+        "ecommerce": {
+            "users": 2_000,
+            "items": 250,
+            "orders": 8_000,
+            "sessions": 40_000,
+        },
+        "saas": {
+            "accounts": 1_500,
+            "invoices": 12_000,
+            "events": 60_000,
+        },
+        "mobile_game": {
+            "installs": 5_000,
+            "sessions": 80_000,
+            "purchases": 6_000,
+            "ab_assignments": 5_000,
+        },
+    },
+    "full": {
+        "ecommerce": {
+            "users": 50_000,
+            "items": 2_000,
+            "orders": 250_000,
+            "sessions": 2_000_000,
+        },
+        "saas": {
+            "accounts": 25_000,
+            "invoices": 200_000,
+            "events": 1_500_000,
+        },
+        "mobile_game": {
+            "installs": 100_000,
+            "sessions": 3_000_000,
+            "purchases": 120_000,
+            "ab_assignments": 100_000,
+        },
+    },
+}
+
+
+def get_scale(name: str) -> ScaleProfile:
+    try:
+        return SCALES[name]
+    except KeyError as exc:
+        known = ", ".join(sorted(SCALES))
+        raise SystemExit(f"Unknown scale {name!r}. Expected one of: {known}") from exc
