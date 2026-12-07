@@ -36,6 +36,83 @@ body {
   border: 0;
 }
 
+.prose-lite {
+  line-height: 1.65;
+  color: #334155;
+}
+
+.prose-lite > :first-child {
+  margin-block-start: 0;
+}
+
+.prose-lite > :last-child {
+  margin-block-end: 0;
+}
+
+.prose-lite :where(h1, h2, h3, h4) {
+  color: #0f172a;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  line-height: 1.3;
+  margin-block: 1.25em 0.5em;
+}
+
+.prose-lite h1 {
+  font-size: 1.5rem;
+}
+
+.prose-lite h2 {
+  font-size: 1.2rem;
+}
+
+.prose-lite h3 {
+  font-size: 1.05rem;
+}
+
+.prose-lite :where(p, ul, ol, table, pre, blockquote) {
+  margin-block: 0.85em;
+}
+
+.prose-lite :where(ul, ol) {
+  padding-inline-start: 1.25rem;
+}
+
+.prose-lite ul {
+  list-style: disc;
+}
+
+.prose-lite ol {
+  list-style: decimal;
+}
+
+.prose-lite li + li {
+  margin-block-start: 0.35em;
+}
+
+.prose-lite :where(strong) {
+  color: #0f172a;
+  font-weight: 600;
+}
+
+.prose-lite :where(blockquote) {
+  border-inline-start: 3px solid #99f6e4;
+  color: #475569;
+  padding-inline-start: 0.9rem;
+}
+
+.prose-lite :where(hr) {
+  border: 0;
+  border-block-start: 1px solid #e2e8f0;
+  margin-block: 1.5em;
+}
+
+.prose-lite pre code {
+  background: transparent;
+  color: inherit;
+  font-size: inherit;
+  padding: 0;
+}
+
 .results-table-wrapper {
   container-type: inline-size;
   max-inline-size: 100%;

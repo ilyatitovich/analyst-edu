@@ -1,5 +1,6 @@
 import { Link, useParams } from 'react-router';
 import { useQuery } from '@tanstack/react-query';
+import { Markdown } from '../components/Markdown';
 import { ApiError, api } from '../lib/api';
 
 export function SkillDetailPage() {
@@ -50,8 +51,12 @@ export function SkillDetailPage() {
 
       <section className="mt-8">
         <h2 className="text-lg font-semibold text-slate-900">Theory</h2>
-        <article className="prose-lite mt-3 whitespace-pre-wrap rounded-xl border border-slate-200 bg-white/90 p-5 text-sm leading-relaxed text-slate-700">
-          {skill.data.theoryMd || 'Theory notes will appear here.'}
+        <article className="mt-3 rounded-xl border border-slate-200 bg-white/90 p-5 text-sm leading-relaxed text-slate-700">
+          {skill.data.theoryMd ? (
+            <Markdown>{skill.data.theoryMd}</Markdown>
+          ) : (
+            <p>Theory notes will appear here.</p>
+          )}
         </article>
       </section>
 

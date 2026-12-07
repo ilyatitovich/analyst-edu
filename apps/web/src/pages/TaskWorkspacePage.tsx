@@ -8,6 +8,7 @@ import type {
 } from '@analyst-edu/shared';
 import { CheckDiff } from '../components/CheckDiff';
 import { DialectDatasetPicker } from '../components/DialectDatasetPicker';
+import { Markdown } from '../components/Markdown';
 import { ResultsGrid } from '../components/ResultsGrid';
 import { SchemaExplorer } from '../components/SchemaExplorer';
 import { SqlEditor } from '../components/SqlEditor';
@@ -198,9 +199,7 @@ function TaskWorkspace({ task }: { task: PublicTaskDetail }) {
           <div className="flex-1 overflow-auto p-4 text-sm text-slate-700">
             {leftTab === 'prompt' ? (
               <div className="space-y-4">
-                <article className="whitespace-pre-wrap leading-relaxed">
-                  {task.prompt}
-                </article>
+                <Markdown>{task.prompt}</Markdown>
                 {task.theoryRefs.length ? (
                   <p className="text-xs text-slate-500">
                     Theory: {task.theoryRefs.join(', ')}

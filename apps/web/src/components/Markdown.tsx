@@ -1,0 +1,77 @@
+import type { Components } from 'react-markdown';
+import ReactMarkdown from 'react-markdown';
+import remarkGfm from 'remark-gfm';
+
+const components: Components = {
+  a({ href, children }) {
+    const external = href?.startsWith('http');
+    return (
+      <a
+        href={href}
+        className="font-medium text-teal-700 underline-offset-2 hover:underline"
+        {...(external
+          ? { target: '_blank', rel: 'noreferrer noopener' }
+          : {})}
+      >
+        {children}
+      </a>
+    );
+  },
+  pre({ children }) {
+    return (
+      <pre className="overflow-x-auto rounded-lg bg-slate-900 p-3 font-mono text-[0.8125rem] leading-relaxed text-slate-100">
+        {children}
+      </pre>
+    );
+  },
+  code({ className, children }) {
+    const isBlock = Boolean(className?.includes('language-'));
+    if (isBlock) {
+      return <code className={className}>{children}</code>;
+    }
+    return (
+      <code className="rounded bg-slate-100 px-1 py-0.5 font-mono text-[0.9em] text-slate-800">
+        {children}
+      </code>
+    );
+  },
+  table({ children }) {
+    return (
+      <div className="overflow-x-auto">
+        <table className="w-full border-collapse text-left text-sm">
+          {children}
+        </table>
+      </div>
+    );
+  },
+  th({ children }) {
+    return (
+      <th className="border-b border-slate-300 bg-slate-50 px-3 py-2 font-semibold text-slate-800">
+        {children}
+      </th>
+    );
+  },
+  td({ children }) {
+    return (
+      <td className="border-b border-slate-200 px-3 py-2 align-top text-slate-700">
+        {children}
+      </td>
+    );
+  },
+};
+
+export function Markdown({
+  children,
+  className,
+}: {
+  children: string;
+  className?: string;
+}) {
+  return (
+    <div className={['prose-lite', className].filter(Boolean).join(' ')}>
+      <ReactMarkdown remarkPlugins={[remarkGfm]} components={components}>
+        {children}
+      </ReactMarkdown>
+    </div>
+  );
+}
