@@ -14,12 +14,18 @@ import {
   runPython,
 } from '../lib/pyodide-client';
 
+type CellDisplay =
+  | { type: 'dataframe'; data: Record<string, unknown>[]; columns: string[] }
+  | { type: 'json'; data: unknown };
+
 type CellOutput = {
   stdout?: string;
   error?: string;
   images?: string[];
   charts?: Record<string, unknown>[];
+  displays?: CellDisplay[];
   result?: import('@analyst-edu/shared').QueryResult;
+  empty?: boolean;
 };
 
 function newCell(type: NotebookCell['type']): NotebookCell {
@@ -203,12 +209,22 @@ export function NotebookPage() {
         tables,
         persistGlobals: true,
       });
+      const displays = (result.displays as CellDisplay[] | undefined) ?? [];
+      const charts = (result.charts as Record<string, unknown>[]) ?? [];
+      const images = result.images ?? [];
+      const stdout = result.stdout ?? '';
       setOutputs((prev) => ({
         ...prev,
         [cell.id]: {
-          stdout: result.stdout,
-          images: result.images,
-          charts: (result.charts as Record<string, unknown>[]) ?? [],
+          stdout,
+          images,
+          charts,
+          displays,
+          empty:
+            !stdout &&
+            displays.length === 0 &&
+            charts.length === 0 &&
+            images.length === 0,
         },
       }));
       setCells((prev) =>
@@ -446,6 +462,40 @@ export function NotebookPage() {
               <pre className="mt-2 max-h-40 overflow-auto rounded bg-slate-950 p-2 text-xs text-slate-100">
                 {outputs[cell.id]?.stdout}
               </pre>
+            ) : null}
+            {(outputs[cell.id]?.displays ?? []).map((item, i) => (
+              <div key={i} className="mt-2">
+                {item.type === 'dataframe' ? (
+                  <ResultsGrid
+                    result={{
+                      columns: item.columns.map((name) => ({
+                        name,
+                        type: 'text',
+                      })),
+                      rows: item.data.map((row) =>
+                        item.columns.map((name) => row[name] ?? null),
+                      ),
+                      rowCount: item.data.length,
+                      truncated: false,
+                      durationMs: 0,
+                    }}
+                  />
+                ) : (
+                  <pre className="max-h-60 overflow-auto rounded bg-slate-950 p-2 text-xs text-slate-100">
+                    {typeof item.data === 'string'
+                      ? item.data
+                      : JSON.stringify(item.data, null, 2)}
+                  </pre>
+                )}
+              </div>
+            ))}
+            {outputs[cell.id]?.empty ? (
+              <p className="mt-2 text-xs text-slate-500">
+                Ran with no visible output. End the cell with an expression
+                (e.g. <code className="font-mono">orders.head()</code>), or use{' '}
+                <code className="font-mono">print(...)</code> /{' '}
+                <code className="font-mono">edu.display(...)</code>.
+              </p>
             ) : null}
             {outputs[cell.id]?.result ? (
               <div className="mt-2">

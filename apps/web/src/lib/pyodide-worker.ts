@@ -87,13 +87,47 @@ def load(name: str):
         raise KeyError(f"Table {name!r} is not available. Available: {sorted(_tables)}")
     return pd.read_csv(io.StringIO(_tables[name]))
 
+def _jsonable(obj: Any) -> Any:
+    """Convert pandas / numpy values into JSON-serializable plain data."""
+    import math
+    import pandas as pd
+    if obj is None or isinstance(obj, (str, bool, int)):
+        return obj
+    if isinstance(obj, float):
+        return None if math.isnan(obj) or math.isinf(obj) else obj
+    if isinstance(obj, pd.Timestamp):
+        return None if pd.isna(obj) else obj.isoformat()
+    if isinstance(obj, pd.Timedelta):
+        return str(obj)
+    if isinstance(obj, dict):
+        return {str(k): _jsonable(v) for k, v in obj.items()}
+    if isinstance(obj, (list, tuple)):
+        return [_jsonable(v) for v in obj]
+    if hasattr(obj, "item"):
+        try:
+            return _jsonable(obj.item())
+        except Exception:
+            pass
+    try:
+        if pd.isna(obj):
+            return None
+    except Exception:
+        pass
+    return str(obj)
+
 def display(obj: Any):
     """Capture a DataFrame / list / dict for the notebook UI."""
     import pandas as pd
     if isinstance(obj, pd.DataFrame):
-        _displays.append({"type": "dataframe", "data": obj.head(200).to_dict(orient="records"), "columns": list(obj.columns)})
+        head = obj.head(200)
+        records = head.astype(object).where(pd.notnull(head), None).to_dict(orient="records")
+        _displays.append({
+            "type": "dataframe",
+            "data": _jsonable(records),
+            "columns": [str(c) for c in obj.columns],
+        })
     else:
-        _displays.append({"type": "json", "data": obj})
+        _displays.append({"type": "json", "data": _jsonable(obj)})
     return obj
 
 def chart(obj: Any):
@@ -272,9 +306,36 @@ function toJsValue(handle: unknown): unknown {
   ) {
     return (handle as { toJs: (o?: object) => unknown }).toJs({
       dict_converter: Object.fromEntries,
+      create_pyproxies: false,
     });
   }
   return handle;
+}
+
+/** structuredClone / worker postMessage require plain JSON-like data. */
+function toCloneable(value: unknown): unknown {
+  const js = toJsValue(value);
+  try {
+    return JSON.parse(
+      JSON.stringify(js, (_key, current) => {
+        if (typeof current === 'bigint') return current.toString();
+        if (typeof current === 'number' && !Number.isFinite(current)) return null;
+        if (
+          current &&
+          typeof current === 'object' &&
+          'toJs' in current &&
+          typeof (current as { toJs: unknown }).toJs === 'function'
+        ) {
+          return toJsValue(current);
+        }
+        return current;
+      }),
+    );
+  } catch {
+    if (js === undefined) return null;
+    if (js === null || typeof js !== 'object') return js;
+    return String(js);
+  }
 }
 
 self.onmessage = async (event: MessageEvent<PyodideRequest>) => {
@@ -352,7 +413,10 @@ edu.register_tables(${JSON.stringify(tableMap)})
         globals ? { globals } : undefined,
       );
 
-      await runtime.runPythonAsync(msg.code, globals ? { globals } : undefined);
+      const lastHandle = await runtime.runPythonAsync(
+        msg.code,
+        globals ? { globals } : undefined,
+      );
 
       // Capture open matplotlib figures.
       await runtime.runPythonAsync(
@@ -360,11 +424,39 @@ edu.register_tables(${JSON.stringify(tableMap)})
         globals ? { globals } : undefined,
       );
 
+      // Notebook mode: if the cell ended in an expression (e.g. orders.head())
+      // and nothing was edu.display()'d yet, show that value like Jupyter.
+      if (
+        persist &&
+        lastHandle !== undefined &&
+        lastHandle !== null &&
+        !msg.expectedVariable &&
+        !msg.expectedFunction &&
+        globals &&
+        typeof (globals as { set?: unknown }).set === 'function'
+      ) {
+        const preview = toJsValue(
+          await runtime.runPythonAsync('import edu; len(edu._displays)', {
+            globals,
+          }),
+        );
+        if (Number(preview) === 0) {
+          (globals as { set: (k: string, v: unknown) => void }).set(
+            '_notebook_last',
+            lastHandle,
+          );
+          await runtime.runPythonAsync(
+            'import edu\nedu.display(_notebook_last)\ndel _notebook_last\n',
+            { globals },
+          );
+        }
+      }
+
       const outputsHandle = await runtime.runPythonAsync(
         'import edu; edu.pop_outputs()',
         globals ? { globals } : undefined,
       );
-      const outputs = toJsValue(outputsHandle) as {
+      const outputs = toCloneable(outputsHandle) as {
         displays?: unknown[];
         charts?: unknown[];
         images?: string[];
@@ -382,7 +474,7 @@ edu.register_tables(${JSON.stringify(tableMap)})
             `Variable "${msg.expectedVariable}" was not defined after running the code`,
           );
         }
-        answer = toJsValue(handle);
+        answer = toCloneable(handle);
       }
 
       let functionResults: unknown[] | undefined;
@@ -393,7 +485,7 @@ edu.register_tables(${JSON.stringify(tableMap)})
             `${msg.expectedFunction}(${JSON.stringify(input)})`,
             globals ? { globals } : undefined,
           );
-          functionResults.push(toJsValue(call));
+          functionResults.push(toCloneable(call));
         }
       }
 
@@ -410,7 +502,7 @@ edu.register_tables(${JSON.stringify(tableMap)})
       const response: PyodideResponse = {
         id: msg.id,
         type: 'result',
-        answer,
+        answer: toCloneable(answer),
         stdout: stdout.join(''),
         displays: outputs.displays,
         charts: outputs.charts,
