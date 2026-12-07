@@ -13,7 +13,8 @@
     "typecheck": "pnpm --filter @analyst-edu/shared build && pnpm -r run typecheck",
     "datasets:generate": "datasets/with-python.sh datasets/generate_all.py --scale dev --out datasets/out",
     "datasets:test": "datasets/with-python.sh datasets/tests/test_determinism.py",
-    "datasets:load": "docker compose run --rm dataset-loader"
+    "datasets:load": "docker compose run --rm dataset-loader",
+    "content:validate-solutions": "pnpm --filter @analyst-edu/shared build && pnpm --filter @analyst-edu/api validate:solutions"
   },
   "devDependencies": {
     "typescript": "^5.9.2"

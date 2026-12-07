@@ -1,0 +1,18 @@
+id: sql-select-where-001
+skill: select-where
+difficulty: 1
+dataset: ecommerce
+dialects: [postgres, clickhouse]
+title: Count all users
+prompt: ./prompt.md
+theory_refs: [select-where/count]
+hints:
+  - Use an aggregate with no GROUP BY to count every row
+solution:
+  postgres: ./solution.pg.sql
+  clickhouse: ./solution.ch.sql
+check:
+  mode: scalar
+  order_sensitive: false
+  float_epsilon: 0.01
+  hidden_variants: [ecommerce_v2]

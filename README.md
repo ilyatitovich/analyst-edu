@@ -70,3 +70,6 @@ Synthetic domains live under `datasets/` (ecommerce, saas, mobile_game), each wi
 | `pnpm datasets:generate` | Generate CSV datasets locally |
 | `pnpm datasets:test` | Determinism / variant divergence tests |
 | `pnpm datasets:load` | Run the compose dataset-loader one-shot |
+| `pnpm content:validate-solutions` | Run every content reference solution through the checker |
+
+Curriculum YAML lives under `content/`. CI runs `content:validate-solutions` against the Postgres and ClickHouse sandboxes (including hidden `*_v2` variants) so reference solutions cannot regress.

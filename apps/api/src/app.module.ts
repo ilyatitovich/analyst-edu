@@ -7,6 +7,7 @@ import configuration from './config/configuration.js';
 import type { AppConfig } from './config/configuration.js';
 import { AppController } from './app.controller.js';
 import { AppService } from './app.service.js';
+import { CheckerModule } from './checker/checker.module.js';
 import { ExecutionModule } from './execution/execution.module.js';
 
 const here = fileURLToPath(new URL('.', import.meta.url));
@@ -34,6 +35,7 @@ const cwdEnv = join(process.cwd(), '.env');
       },
     }),
     ExecutionModule,
+    CheckerModule,
   ],
   controllers: [AppController],
   providers: [AppService],

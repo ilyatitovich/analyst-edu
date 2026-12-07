@@ -47,3 +47,59 @@ jobs:
 
       - name: Build
         run: pnpm build
+
+  validate-solutions:
+    name: Validate reference solutions
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    needs: build-test
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: 12.16.1
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Build shared package
+        run: pnpm --filter @analyst-edu/shared build
+
+      - name: Prepare env file
+        run: cp .env.example .env
+
+      - name: Start sandboxes
+        run: docker compose up -d pg-sandbox clickhouse
+
+      - name: Wait for sandbox health
+        run: |
+          set -euo pipefail
+          for i in $(seq 1 60); do
+            if docker compose exec -T pg-sandbox pg_isready -U sandbox -d sandbox \
+              && curl -fsS "http://localhost:8123/ping" >/dev/null; then
+              echo "Sandboxes healthy"
+              exit 0
+            fi
+            sleep 2
+          done
+          echo "Sandboxes failed to become healthy"
+          docker compose ps
+          exit 1
+
+      - name: Load datasets
+        run: docker compose run --rm dataset-loader
+
+      - name: Validate reference solutions
+        run: pnpm content:validate-solutions
+        env:
+          CONTENT_ROOT: ${{ github.workspace }}/content
