@@ -1,0 +1,168 @@
+# Analyst Edu local infrastructure.
+# Default: app-db, redis, pg-sandbox, clickhouse
+# Full (adds MySQL sandbox for phase 2): docker compose --profile full up -d
+#
+# Sandbox databases are intended for an internal network. Host ports are published
+# for local development only — do not expose them in production.
+
+name: analyst-edu
+
+services:
+  app-db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${APP_DB_USER:-analyst}
+      POSTGRES_PASSWORD: ${APP_DB_PASSWORD:-analyst}
+      POSTGRES_DB: ${APP_DB_NAME:-analyst_edu}
+    ports:
+      - "${APP_DB_PORT:-5432}:5432"
+    volumes:
+      - app_db_data:/var/lib/postgresql/data
+    networks:
+      - app
+    healthcheck:
+      test:
+        [
+          "CMD-SHELL",
+          "pg_isready -U ${APP_DB_USER:-analyst} -d ${APP_DB_NAME:-analyst_edu}",
+        ]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+      start_period: 10s
+
+  redis:
+    image: redis:7-alpine
+    restart: unless-stopped
+    command: ["redis-server", "--appendonly", "yes", "--maxmemory-policy", "noeviction"]
+    ports:
+      - "${REDIS_PORT:-6379}:6379"
+    volumes:
+      - redis_data:/data
+    networks:
+      - app
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+      start_period: 5s
+
+  pg-sandbox:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${PG_SANDBOX_USER:-sandbox}
+      POSTGRES_PASSWORD: ${PG_SANDBOX_PASSWORD:-sandbox}
+      POSTGRES_DB: ${PG_SANDBOX_DB:-sandbox}
+      PG_SANDBOX_LEARNER_PASSWORD: ${PG_SANDBOX_LEARNER_PASSWORD:-learner}
+      PG_SANDBOX_LOADER_PASSWORD: ${PG_SANDBOX_LOADER_PASSWORD:-loader}
+    ports:
+      - "${PG_SANDBOX_PORT:-5433}:5432"
+    volumes:
+      - pg_sandbox_data:/var/lib/postgresql/data
+      - ./infra/pg-sandbox/init:/docker-entrypoint-initdb.d:ro
+    command:
+      - postgres
+      - -c
+      - listen_addresses=*
+      - -c
+      - statement_timeout=30s
+      - -c
+      - idle_in_transaction_session_timeout=15s
+      - -c
+      - lock_timeout=5s
+      - -c
+      - work_mem=16MB
+      - -c
+      - temp_file_limit=256MB
+    networks:
+      - sandbox
+    healthcheck:
+      test:
+        [
+          "CMD-SHELL",
+          "pg_isready -U ${PG_SANDBOX_USER:-sandbox} -d ${PG_SANDBOX_DB:-sandbox}",
+        ]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+      start_period: 10s
+
+  clickhouse:
+    image: clickhouse/clickhouse-server:24.8
+    restart: unless-stopped
+    environment:
+      CLICKHOUSE_USER: ${CLICKHOUSE_USER:-default}
+      CLICKHOUSE_PASSWORD: ${CLICKHOUSE_PASSWORD:-clickhouse}
+      CLICKHOUSE_DB: default
+      CLICKHOUSE_DEFAULT_ACCESS_MANAGEMENT: 1
+    ports:
+      - "${CLICKHOUSE_HTTP_PORT:-8123}:8123"
+      - "${CLICKHOUSE_NATIVE_PORT:-9000}:9000"
+    volumes:
+      - clickhouse_data:/var/lib/clickhouse
+      - clickhouse_logs:/var/log/clickhouse-server
+      - ./infra/clickhouse/users.d/readonly.xml:/etc/clickhouse-server/users.d/readonly.xml:ro
+      - ./infra/clickhouse/init:/docker-entrypoint-initdb.d:ro
+    ulimits:
+      nofile:
+        soft: 262144
+        hard: 262144
+    networks:
+      - sandbox
+    healthcheck:
+      test:
+        [
+          "CMD-SHELL",
+          "clickhouse-client --user $${CLICKHOUSE_USER} --password $${CLICKHOUSE_PASSWORD} --query 'SELECT 1'",
+        ]
+      interval: 5s
+      timeout: 5s
+      retries: 15
+      start_period: 20s
+
+  mysql:
+    profiles: ["full"]
+    image: mysql:8.4
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:-root}
+      MYSQL_LEARNER_PASSWORD: ${MYSQL_LEARNER_PASSWORD:-learner}
+      MYSQL_LOADER_PASSWORD: ${MYSQL_LOADER_PASSWORD:-loader}
+    ports:
+      - "${MYSQL_SANDBOX_PORT:-3306}:3306"
+    volumes:
+      - mysql_sandbox_data:/var/lib/mysql
+      - ./infra/mysql-sandbox/init:/docker-entrypoint-initdb.d:ro
+      - ./infra/mysql-sandbox/conf.d:/etc/mysql/conf.d:ro
+    command:
+      - --max_execution_time=5000
+    networks:
+      - sandbox
+    healthcheck:
+      test:
+        [
+          "CMD-SHELL",
+          "mysqladmin ping -h 127.0.0.1 -uroot -p$$MYSQL_ROOT_PASSWORD --silent",
+        ]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+      start_period: 30s
+
+networks:
+  app:
+    driver: bridge
+  sandbox:
+    driver: bridge
+    internal: false
+
+volumes:
+  app_db_data:
+  redis_data:
+  pg_sandbox_data:
+  clickhouse_data:
+  clickhouse_logs:
+  mysql_sandbox_data:

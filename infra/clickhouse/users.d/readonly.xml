@@ -1,0 +1,61 @@
+<clickhouse>
+    <!-- Read-only learner profile: matches plan (readonly=1, timeouts, row caps). -->
+    <profiles>
+        <readonly>
+            <readonly>1</readonly>
+            <max_execution_time>5</max_execution_time>
+            <max_result_rows>1000</max_result_rows>
+            <max_result_bytes>10485760</max_result_bytes>
+            <result_overflow_mode>throw</result_overflow_mode>
+            <max_memory_usage>1073741824</max_memory_usage>
+            <max_rows_to_read>100000000</max_rows_to_read>
+            <max_bytes_to_read>10737418240</max_bytes_to_read>
+            <constraints>
+                <readonly>
+                    <readonly />
+                </readonly>
+                <max_execution_time>
+                    <readonly />
+                </max_execution_time>
+                <max_result_rows>
+                    <max>1000</max>
+                    <readonly />
+                </max_result_rows>
+            </constraints>
+        </readonly>
+
+        <!-- Loader profile used by dataset-loader; not exposed to learners. -->
+        <loader>
+            <readonly>0</readonly>
+            <max_execution_time>120</max_execution_time>
+            <max_memory_usage>4294967296</max_memory_usage>
+        </loader>
+    </profiles>
+
+    <users>
+        <!-- Password overridden at boot by init/01-users.sh from env. -->
+        <learner_ro>
+            <password>learner</password>
+            <profile>readonly</profile>
+            <quota>default</quota>
+            <networks>
+                <ip>::/0</ip>
+            </networks>
+            <grants>
+                <query>GRANT SELECT ON *.*</query>
+            </grants>
+        </learner_ro>
+
+        <loader>
+            <password>loader</password>
+            <profile>loader</profile>
+            <quota>default</quota>
+            <networks>
+                <ip>::/0</ip>
+            </networks>
+            <grants>
+                <query>GRANT SELECT, INSERT, CREATE, DROP, ALTER, TRUNCATE ON *.*</query>
+            </grants>
+        </loader>
+    </users>
+</clickhouse>

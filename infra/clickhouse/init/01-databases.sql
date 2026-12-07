@@ -1,0 +1,7 @@
+-- Domain databases for MVP datasets + hidden-test variants.
+CREATE DATABASE IF NOT EXISTS ecommerce;
+CREATE DATABASE IF NOT EXISTS ecommerce_v2;
+CREATE DATABASE IF NOT EXISTS saas;
+CREATE DATABASE IF NOT EXISTS saas_v2;
+CREATE DATABASE IF NOT EXISTS mobile_game;
+CREATE DATABASE IF NOT EXISTS mobile_game_v2;

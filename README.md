@@ -14,10 +14,13 @@ Codewars-style skill trainer with Kaggle-style datasets for data analysts.
 
 - Node.js 20+
 - pnpm 12+
+- Docker and Docker Compose
 
 ## Getting started
 
 ```bash
+cp .env.example .env
+docker compose up -d
 pnpm install
 pnpm --filter @analyst-edu/shared build
 pnpm dev
@@ -25,6 +28,30 @@ pnpm dev
 
 - Web: http://localhost:5173
 - API: http://localhost:3001
+
+To include the MySQL sandbox (phase 2 dialect):
+
+```bash
+docker compose --profile full up -d
+```
+
+### Local infrastructure
+
+| Service | Purpose | Default host port |
+| --- | --- | --- |
+| `app-db` | App Postgres (Prisma) | 5432 |
+| `redis` | BullMQ queue and rate limits | 6379 |
+| `pg-sandbox` | Read-only Postgres SQL sandbox | 5433 |
+| `clickhouse` | Read-only ClickHouse SQL sandbox | 8123 / 9000 |
+| `mysql` | Read-only MySQL SQL sandbox (`full` profile) | 3306 |
+
+Sandbox hardening lives under `infra/`:
+
+- Postgres: `learner_ro` role with `default_transaction_read_only=on` and `statement_timeout=5s`
+- ClickHouse: `readonly` profile (`readonly=1`, `max_execution_time=5`, `max_result_rows=1000`)
+- MySQL: `learner_ro` with `SELECT` only and `max_execution_time=5000` ms
+
+Host-published sandbox ports are for local development only. Do not expose them in production.
 
 ## Scripts
 

@@ -1,0 +1,35 @@
+#!/usr/bin/env bash
+# Create domain databases plus loader / learner_ro users for the MySQL sandbox.
+set -euo pipefail
+
+mysql -uroot -p"${MYSQL_ROOT_PASSWORD}" <<-EOSQL
+  CREATE DATABASE IF NOT EXISTS ecommerce;
+  CREATE DATABASE IF NOT EXISTS ecommerce_v2;
+  CREATE DATABASE IF NOT EXISTS saas;
+  CREATE DATABASE IF NOT EXISTS saas_v2;
+  CREATE DATABASE IF NOT EXISTS mobile_game;
+  CREATE DATABASE IF NOT EXISTS mobile_game_v2;
+
+  CREATE USER IF NOT EXISTS 'loader'@'%' IDENTIFIED BY '${MYSQL_LOADER_PASSWORD}';
+  ALTER USER 'loader'@'%' IDENTIFIED BY '${MYSQL_LOADER_PASSWORD}';
+  GRANT ALL PRIVILEGES ON ecommerce.* TO 'loader'@'%';
+  GRANT ALL PRIVILEGES ON ecommerce_v2.* TO 'loader'@'%';
+  GRANT ALL PRIVILEGES ON saas.* TO 'loader'@'%';
+  GRANT ALL PRIVILEGES ON saas_v2.* TO 'loader'@'%';
+  GRANT ALL PRIVILEGES ON mobile_game.* TO 'loader'@'%';
+  GRANT ALL PRIVILEGES ON mobile_game_v2.* TO 'loader'@'%';
+
+  CREATE USER IF NOT EXISTS 'learner_ro'@'%' IDENTIFIED BY '${MYSQL_LEARNER_PASSWORD}';
+  ALTER USER 'learner_ro'@'%' IDENTIFIED BY '${MYSQL_LEARNER_PASSWORD}';
+  -- Query time limit is enforced server-wide via conf.d/readonly.cnf
+  -- (max_execution_time=5000 ms) and the compose command flag.
+
+  GRANT SELECT ON ecommerce.* TO 'learner_ro'@'%';
+  GRANT SELECT ON ecommerce_v2.* TO 'learner_ro'@'%';
+  GRANT SELECT ON saas.* TO 'learner_ro'@'%';
+  GRANT SELECT ON saas_v2.* TO 'learner_ro'@'%';
+  GRANT SELECT ON mobile_game.* TO 'learner_ro'@'%';
+  GRANT SELECT ON mobile_game_v2.* TO 'learner_ro'@'%';
+
+  FLUSH PRIVILEGES;
+EOSQL
