@@ -7,8 +7,13 @@ import configuration from './config/configuration.js';
 import type { AppConfig } from './config/configuration.js';
 import { AppController } from './app.controller.js';
 import { AppService } from './app.service.js';
+import { AuthModule } from './auth/auth.module.js';
 import { CheckerModule } from './checker/checker.module.js';
+import { ContentSyncModule } from './content/content-sync.module.js';
+import { CurriculumModule } from './curriculum/curriculum.module.js';
 import { ExecutionModule } from './execution/execution.module.js';
+import { PrismaModule } from './prisma/prisma.module.js';
+import { ProgressModule } from './progress/progress.module.js';
 
 const here = fileURLToPath(new URL('.', import.meta.url));
 const repoRootEnv = join(here, '../../../.env');
@@ -34,6 +39,11 @@ const cwdEnv = join(process.cwd(), '.env');
         };
       },
     }),
+    PrismaModule,
+    AuthModule,
+    CurriculumModule,
+    ProgressModule,
+    ContentSyncModule,
     ExecutionModule,
     CheckerModule,
   ],

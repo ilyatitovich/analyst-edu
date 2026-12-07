@@ -19,3 +19,5 @@ datasets/.venv
 datasets/out
 datasets/**/__pycache__
 *.pyc
+apps/api/src/generated
+

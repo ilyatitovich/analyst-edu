@@ -36,6 +36,9 @@ jobs:
       - name: Build shared package
         run: pnpm --filter @analyst-edu/shared build
 
+      - name: Generate Prisma client
+        run: pnpm --filter @analyst-edu/api prisma:generate
+
       - name: Lint
         run: pnpm lint
 

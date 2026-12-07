@@ -1,0 +1,295 @@
+import { Injectable, Logger } from '@nestjs/common';
+import type { Task } from '@analyst-edu/shared';
+import { PrismaService } from '../prisma/prisma.service.js';
+import { DATASET_CATALOG } from './dataset-catalog.js';
+import { loadContentTasks } from './load-content-tasks.js';
+import { loadMetrics } from './load-metrics.js';
+import { loadTracks } from './load-tracks.js';
+import { resolveContentRoot } from './resolve-content-root.js';
+import type {
+  CheckMode,
+  Dialect as PrismaDialect,
+  TaskKind,
+} from '../generated/prisma/client.js';
+
+export interface ContentSyncSummary {
+  contentRoot: string;
+  tracks: number;
+  skills: number;
+  tasks: number;
+  metrics: number;
+  datasets: number;
+}
+
+@Injectable()
+export class ContentSyncService {
+  private readonly logger = new Logger(ContentSyncService.name);
+
+  constructor(private readonly prisma: PrismaService) {}
+
+  async sync(contentRoot?: string): Promise<ContentSyncSummary> {
+    const root = contentRoot ?? (await resolveContentRoot());
+    this.logger.log(`Syncing content from ${root}`);
+
+    const [{ tracks }, tasks, metrics] = await Promise.all([
+      loadTracks(root),
+      loadContentTasks(root),
+      loadMetrics(root),
+    ]);
+
+    await this.syncDatasets();
+
+    const skillIdBySlug = new Map<string, string>();
+    let skillCount = 0;
+
+    for (const track of tracks) {
+      const dbTrack = await this.prisma.track.upsert({
+        where: { slug: track.slug },
+        create: {
+          slug: track.slug,
+          title: track.title,
+          description: track.description,
+          sortOrder: track.order,
+          unlocked: track.unlocked,
+        },
+        update: {
+          title: track.title,
+          description: track.description,
+          sortOrder: track.order,
+          unlocked: track.unlocked,
+        },
+      });
+
+      for (const skill of track.skills) {
+        const dbSkill = await this.prisma.skill.upsert({
+          where: { slug: skill.slug },
+          create: {
+            slug: skill.slug,
+            title: skill.title,
+            description: skill.description,
+            theoryMd: skill.theory,
+            sortOrder: skill.order,
+            masteryKataCount: skill.mastery_kata_count,
+            hardDifficultyMin: skill.hard_difficulty_min,
+            trackId: dbTrack.id,
+          },
+          update: {
+            title: skill.title,
+            description: skill.description,
+            theoryMd: skill.theory,
+            sortOrder: skill.order,
+            masteryKataCount: skill.mastery_kata_count,
+            hardDifficultyMin: skill.hard_difficulty_min,
+            trackId: dbTrack.id,
+          },
+        });
+        skillIdBySlug.set(skill.slug, dbSkill.id);
+        skillCount += 1;
+      }
+    }
+
+    for (const track of tracks) {
+      for (const skill of track.skills) {
+        const skillId = skillIdBySlug.get(skill.slug);
+        if (!skillId) {
+          continue;
+        }
+        await this.prisma.skillPrereq.deleteMany({ where: { skillId } });
+        for (const prereqSlug of skill.prerequisites) {
+          const prerequisiteId = skillIdBySlug.get(prereqSlug);
+          if (!prerequisiteId) {
+            throw new Error(
+              `Unknown prerequisite "${prereqSlug}" for skill "${skill.slug}"`,
+            );
+          }
+          await this.prisma.skillPrereq.create({
+            data: { skillId, prerequisiteId },
+          });
+        }
+      }
+    }
+
+    const datasetIdBySlug = new Map(
+      (
+        await this.prisma.dataset.findMany({ select: { id: true, slug: true } })
+      ).map((row) => [row.slug, row.id] as const),
+    );
+
+    let taskCount = 0;
+    for (const { task } of tasks) {
+      await this.upsertTask(task, skillIdBySlug, datasetIdBySlug);
+      taskCount += 1;
+    }
+
+    const domainIdBySlug = new Map<string, string>();
+    let metricCount = 0;
+    for (const { metric } of metrics) {
+      let domainId = domainIdBySlug.get(metric.domain);
+      if (!domainId) {
+        const domain = await this.prisma.metricDomain.upsert({
+          where: { slug: metric.domain },
+          create: {
+            slug: metric.domain,
+            title: titleCase(metric.domain),
+          },
+          update: {},
+        });
+        domainId = domain.id;
+        domainIdBySlug.set(metric.domain, domainId);
+      }
+
+      const dbMetric = await this.prisma.metric.upsert({
+        where: { slug: metric.slug },
+        create: {
+          slug: metric.slug,
+          title: metric.title,
+          definition: metric.definition,
+          formula: metric.formula,
+          pitfalls: metric.pitfalls,
+          tags: metric.tags,
+          relatedSlugs: metric.related,
+          sqlByDialect: metric.sql,
+          domainId,
+        },
+        update: {
+          title: metric.title,
+          definition: metric.definition,
+          formula: metric.formula,
+          pitfalls: metric.pitfalls,
+          tags: metric.tags,
+          relatedSlugs: metric.related,
+          sqlByDialect: metric.sql,
+          domainId,
+        },
+      });
+
+      await this.prisma.metricTaskLink.deleteMany({
+        where: { metricId: dbMetric.id },
+      });
+      for (const taskSlug of metric.tasks) {
+        const task = await this.prisma.task.findUnique({
+          where: { slug: taskSlug },
+        });
+        if (!task) {
+          this.logger.warn(
+            `Metric ${metric.slug} references unknown task ${taskSlug}`,
+          );
+          continue;
+        }
+        await this.prisma.metricTaskLink.create({
+          data: { metricId: dbMetric.id, taskId: task.id },
+        });
+      }
+      metricCount += 1;
+    }
+
+    return {
+      contentRoot: root,
+      tracks: tracks.length,
+      skills: skillCount,
+      tasks: taskCount,
+      metrics: metricCount,
+      datasets: DATASET_CATALOG.length,
+    };
+  }
+
+  private async syncDatasets(): Promise<void> {
+    for (const dataset of DATASET_CATALOG) {
+      const dbDataset = await this.prisma.dataset.upsert({
+        where: { slug: dataset.slug },
+        create: {
+          slug: dataset.slug,
+          title: dataset.title,
+          description: dataset.description,
+          domain: dataset.domain,
+        },
+        update: {
+          title: dataset.title,
+          description: dataset.description,
+          domain: dataset.domain,
+        },
+      });
+
+      for (const variant of dataset.variants) {
+        await this.prisma.datasetVariant.upsert({
+          where: { slug: variant.slug },
+          create: {
+            slug: variant.slug,
+            title: variant.title,
+            isHidden: variant.isHidden,
+            datasetId: dbDataset.id,
+          },
+          update: {
+            title: variant.title,
+            isHidden: variant.isHidden,
+            datasetId: dbDataset.id,
+          },
+        });
+      }
+    }
+  }
+
+  private async upsertTask(
+    task: Task,
+    skillIdBySlug: Map<string, string>,
+    datasetIdBySlug: Map<string, string>,
+  ): Promise<void> {
+    const skillId = skillIdBySlug.get(task.skill);
+    if (!skillId) {
+      throw new Error(
+        `Task ${task.id} references unknown skill "${task.skill}"`,
+      );
+    }
+    const datasetId = datasetIdBySlug.get(task.dataset);
+    if (!datasetId) {
+      throw new Error(
+        `Task ${task.id} references unknown dataset "${task.dataset}"`,
+      );
+    }
+
+    await this.prisma.task.upsert({
+      where: { slug: task.id },
+      create: {
+        slug: task.id,
+        title: task.title,
+        kind: task.kind as TaskKind,
+        difficulty: task.difficulty,
+        promptMd: task.prompt,
+        hints: task.hints,
+        theoryRefs: task.theory_refs,
+        dialects: task.dialects as PrismaDialect[],
+        solutions: task.solution ?? {},
+        checkMode: task.check.mode as CheckMode,
+        orderSensitive: task.check.order_sensitive,
+        floatEpsilon: task.check.float_epsilon,
+        hiddenVariants: task.check.hidden_variants,
+        skillId,
+        datasetId,
+      },
+      update: {
+        title: task.title,
+        kind: task.kind as TaskKind,
+        difficulty: task.difficulty,
+        promptMd: task.prompt,
+        hints: task.hints,
+        theoryRefs: task.theory_refs,
+        dialects: task.dialects as PrismaDialect[],
+        solutions: task.solution ?? {},
+        checkMode: task.check.mode as CheckMode,
+        orderSensitive: task.check.order_sensitive,
+        floatEpsilon: task.check.float_epsilon,
+        hiddenVariants: task.check.hidden_variants,
+        skillId,
+        datasetId,
+      },
+    });
+  }
+}
+
+function titleCase(value: string): string {
+  return value
+    .split(/[-_]/)
+    .filter(Boolean)
+    .map((part) => part.charAt(0).toUpperCase() + part.slice(1))
+    .join(' ');
+}

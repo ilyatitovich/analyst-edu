@@ -9,3 +9,7 @@ allowBuilds:
 permissions:
   '@clickhouse/client':
     skills: true
+  '@prisma/engines':
+    build: true
+  prisma:
+    build: true

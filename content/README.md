@@ -9,4 +9,7 @@ content/
   tracks.yaml                  # skill graph (CurriculumModule)
 ```
 
-Each SQL task YAML may point at relative files for `prompt` and per-dialect `solution` entries. Running `pnpm content:validate-solutions` executes every reference solution through the checker (visible dataset + `hidden_variants`).
+Each SQL task YAML may point at relative files for `prompt` and per-dialect `solution` entries.
+
+- `pnpm content:sync` validates YAML with Zod and upserts tracks, skills, tasks, datasets, and metrics into app-db.
+- `pnpm content:validate-solutions` executes every reference solution through the checker (visible dataset + `hidden_variants`).

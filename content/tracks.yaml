@@ -1,0 +1,137 @@
+tracks:
+  - slug: sql
+    title: Learn SQL
+    description: From SELECT to product analytics and A/B SQL — short katas with automatic checks on Postgres and ClickHouse.
+    order: 1
+    unlocked: true
+    skills:
+      - slug: select-where
+        title: SELECT and WHERE
+        description: Filter and project rows with SELECT, WHERE, and basic aggregates.
+        theory: ./sql/select-where/theory.md
+        order: 1
+        mastery_kata_count: 5
+        hard_difficulty_min: 4
+        prerequisites: []
+
+      - slug: group-by
+        title: GROUP BY and HAVING
+        description: Aggregate with GROUP BY and filter groups with HAVING.
+        theory: ./sql/group-by/theory.md
+        order: 2
+        mastery_kata_count: 5
+        hard_difficulty_min: 4
+        prerequisites: [select-where]
+
+      - slug: joins
+        title: JOINs
+        description: Inner, outer, anti-joins, and self-joins.
+        theory: ./sql/joins/theory.md
+        order: 3
+        mastery_kata_count: 5
+        hard_difficulty_min: 4
+        prerequisites: [group-by]
+
+      - slug: case-conditional
+        title: CASE and conditional aggregation
+        description: Branching logic and counting or summing with CASE.
+        theory: ./sql/case-conditional/theory.md
+        order: 4
+        mastery_kata_count: 5
+        hard_difficulty_min: 4
+        prerequisites: [joins]
+
+      - slug: subqueries
+        title: Subqueries
+        description: Scalar, IN, EXISTS, and correlated subqueries.
+        theory: ./sql/subqueries/theory.md
+        order: 5
+        mastery_kata_count: 5
+        hard_difficulty_min: 4
+        prerequisites: [case-conditional]
+
+      - slug: ctes
+        title: CTEs
+        description: Common table expressions, including recursive CTEs.
+        theory: ./sql/ctes/theory.md
+        order: 6
+        mastery_kata_count: 5
+        hard_difficulty_min: 4
+        prerequisites: [subqueries]
+
+      - slug: window-ranking
+        title: Window functions — ranking
+        description: ROW_NUMBER, RANK, DENSE_RANK, and NTILE.
+        theory: ./sql/window-ranking/theory.md
+        order: 7
+        mastery_kata_count: 5
+        hard_difficulty_min: 4
+        prerequisites: [ctes]
+
+      - slug: window-frames
+        title: Window functions — LAG/LEAD and frames
+        description: Offset windows and running aggregates with frames.
+        theory: ./sql/window-frames/theory.md
+        order: 8
+        mastery_kata_count: 5
+        hard_difficulty_min: 4
+        prerequisites: [window-ranking]
+
+      - slug: dates-timeseries
+        title: Dates and time series
+        description: Truncation, ranges, and calendar-aware analytics.
+        theory: ./sql/dates-timeseries/theory.md
+        order: 9
+        mastery_kata_count: 5
+        hard_difficulty_min: 4
+        prerequisites: [window-frames]
+
+      - slug: nulls-quality
+        title: NULLs and data quality
+        description: NULL semantics, coalescing, and quality checks.
+        theory: ./sql/nulls-quality/theory.md
+        order: 10
+        mastery_kata_count: 5
+        hard_difficulty_min: 4
+        prerequisites: [dates-timeseries]
+
+      - slug: analyst-patterns
+        title: Analyst patterns
+        description: Top-N per group, deduplication, running totals, gaps and islands, sessionization.
+        theory: ./sql/analyst-patterns/theory.md
+        order: 11
+        mastery_kata_count: 5
+        hard_difficulty_min: 4
+        prerequisites: [nulls-quality]
+
+      - slug: product-analytics
+        title: Product analytics SQL
+        description: DAU/MAU, cohorts and retention, funnels, ARPU/LTV.
+        theory: ./sql/product-analytics/theory.md
+        order: 12
+        mastery_kata_count: 5
+        hard_difficulty_min: 4
+        prerequisites: [analyst-patterns]
+
+      - slug: ab-test-sql
+        title: A/B test SQL
+        description: Assignment sanity checks, sample ratio mismatch, conversion per variant.
+        theory: ./sql/ab-test-sql/theory.md
+        order: 13
+        mastery_kata_count: 5
+        hard_difficulty_min: 4
+        prerequisites: [product-analytics]
+
+  - slug: python
+    title: Learn Python
+    description: Pandas and scipy in the browser (phase 2).
+    order: 2
+    unlocked: false
+    skills: []
+
+  - slug: statistics
+    title: Statistics
+    description: Probability, inference, and A/B testing theory (phase 2).
+    order: 3
+    unlocked: false
+    skills: []

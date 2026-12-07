@@ -1,0 +1,253 @@
+generator client {
+  provider     = "prisma-client"
+  output       = "../src/generated/prisma"
+  moduleFormat = "esm"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum TaskKind {
+  kata
+  project
+}
+
+enum CheckMode {
+  resultset
+  scalar
+  rubric
+}
+
+enum Dialect {
+  postgres
+  clickhouse
+  mysql
+}
+
+enum SubmissionStatus {
+  queued
+  running
+  passed
+  failed
+  error
+}
+
+enum ProjectStepKind {
+  query
+  chart
+  written
+}
+
+model User {
+  id           String    @id @default(cuid())
+  email        String?   @unique
+  passwordHash String?
+  githubId     String?   @unique
+  displayName  String
+  avatarUrl    String?
+  xp           Int       @default(0)
+  rank         String    @default("Novice")
+  streakDays   Int       @default(0)
+  lastActiveOn DateTime? @db.Date
+  createdAt    DateTime  @default(now())
+  updatedAt    DateTime  @updatedAt
+
+  submissions   Submission[]
+  skillProgress UserSkillProgress[]
+}
+
+model Track {
+  id          String   @id @default(cuid())
+  slug        String   @unique
+  title       String
+  description String   @default("")
+  sortOrder   Int      @default(0)
+  unlocked    Boolean  @default(true)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  skills Skill[]
+}
+
+model Skill {
+  id                String   @id @default(cuid())
+  slug              String   @unique
+  title             String
+  description       String   @default("")
+  theoryMd          String   @default("")
+  sortOrder         Int      @default(0)
+  masteryKataCount  Int      @default(5)
+  hardDifficultyMin Int      @default(4)
+  trackId           String
+  track             Track    @relation(fields: [trackId], references: [id], onDelete: Cascade)
+  createdAt         DateTime @default(now())
+  updatedAt         DateTime @updatedAt
+
+  tasks           Task[]
+  prerequisitesOf SkillPrereq[]      @relation("SkillPrereqOf")
+  requiredBy      SkillPrereq[]      @relation("SkillRequiredBy")
+  progress        UserSkillProgress[]
+
+  @@index([trackId])
+}
+
+model SkillPrereq {
+  skillId        String
+  prerequisiteId String
+  skill          Skill  @relation("SkillPrereqOf", fields: [skillId], references: [id], onDelete: Cascade)
+  prerequisite   Skill  @relation("SkillRequiredBy", fields: [prerequisiteId], references: [id], onDelete: Cascade)
+
+  @@id([skillId, prerequisiteId])
+  @@index([prerequisiteId])
+}
+
+model Dataset {
+  id          String   @id @default(cuid())
+  slug        String   @unique
+  title       String
+  description String   @default("")
+  domain      String
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  variants DatasetVariant[]
+  tasks    Task[]
+}
+
+model DatasetVariant {
+  id          String  @id @default(cuid())
+  slug        String  @unique
+  title       String
+  isHidden    Boolean @default(false)
+  datasetId   String
+  dataset     Dataset @relation(fields: [datasetId], references: [id], onDelete: Cascade)
+
+  @@index([datasetId])
+}
+
+model Task {
+  id             String    @id @default(cuid())
+  slug           String    @unique
+  title          String
+  kind           TaskKind  @default(kata)
+  difficulty     Int
+  promptMd       String
+  hints          String[]  @default([])
+  theoryRefs     String[]  @default([])
+  dialects       Dialect[]
+  solutions      Json      @default("{}")
+  checkMode      CheckMode @default(resultset)
+  orderSensitive Boolean   @default(false)
+  floatEpsilon   Float     @default(0.01)
+  hiddenVariants String[]  @default([])
+  skillId        String
+  skill          Skill     @relation(fields: [skillId], references: [id], onDelete: Cascade)
+  datasetId      String
+  dataset        Dataset   @relation(fields: [datasetId], references: [id])
+  sortOrder      Int       @default(0)
+  createdAt      DateTime  @default(now())
+  updatedAt      DateTime  @updatedAt
+
+  steps            ProjectStep[]
+  submissions      Submission[]
+  metricLinks      MetricTaskLink[]
+
+  @@index([skillId])
+  @@index([datasetId])
+  @@index([kind])
+}
+
+model ProjectStep {
+  id         String          @id @default(cuid())
+  slug       String
+  title      String
+  kind       ProjectStepKind @default(query)
+  promptMd   String          @default("")
+  sortOrder  Int             @default(0)
+  checkMode  CheckMode?
+  checkJson  Json?
+  taskId     String
+  task       Task            @relation(fields: [taskId], references: [id], onDelete: Cascade)
+
+  @@unique([taskId, slug])
+  @@index([taskId])
+}
+
+model Submission {
+  id        String           @id @default(cuid())
+  userId    String
+  user      User             @relation(fields: [userId], references: [id], onDelete: Cascade)
+  taskId    String
+  task      Task             @relation(fields: [taskId], references: [id], onDelete: Cascade)
+  dialect   Dialect
+  sql       String
+  status    SubmissionStatus @default(queued)
+  message   String?
+  diffJson  Json?
+  xpAwarded Int              @default(0)
+  createdAt DateTime         @default(now())
+  checkedAt DateTime?
+
+  @@index([userId, taskId])
+  @@index([taskId, status])
+  @@index([userId, createdAt])
+}
+
+model UserSkillProgress {
+  id               String    @id @default(cuid())
+  userId           String
+  user             User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  skillId          String
+  skill            Skill     @relation(fields: [skillId], references: [id], onDelete: Cascade)
+  solvedKataCount  Int       @default(0)
+  solvedHardCount  Int       @default(0)
+  mastered         Boolean   @default(false)
+  masteredAt       DateTime?
+  updatedAt        DateTime  @updatedAt
+
+  @@unique([userId, skillId])
+  @@index([skillId])
+}
+
+model MetricDomain {
+  id          String   @id @default(cuid())
+  slug        String   @unique
+  title       String
+  description String   @default("")
+  sortOrder   Int      @default(0)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  metrics Metric[]
+}
+
+model Metric {
+  id            String   @id @default(cuid())
+  slug          String   @unique
+  title         String
+  definition    String
+  formula       String   @default("")
+  pitfalls      String[] @default([])
+  tags          String[] @default([])
+  relatedSlugs  String[] @default([])
+  sqlByDialect  Json     @default("{}")
+  domainId      String
+  domain        MetricDomain @relation(fields: [domainId], references: [id], onDelete: Cascade)
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  taskLinks MetricTaskLink[]
+
+  @@index([domainId])
+}
+
+model MetricTaskLink {
+  metricId String
+  taskId   String
+  metric   Metric @relation(fields: [metricId], references: [id], onDelete: Cascade)
+  task     Task   @relation(fields: [taskId], references: [id], onDelete: Cascade)
+
+  @@id([metricId, taskId])
+  @@index([taskId])
+}

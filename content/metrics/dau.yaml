@@ -1,0 +1,22 @@
+slug: dau
+title: Daily Active Users
+domain: product
+definition: Count of distinct users who performed a qualifying activity on a given calendar day.
+formula: "DAU(day) = COUNT(DISTINCT user_id) WHERE activity_date = day"
+pitfalls:
+  - Define "active" explicitly (session start, event, login) and keep it stable.
+  - Timezone truncation changes the day boundary and can shift DAU by double digits.
+tags: [engagement, product]
+related: [mau]
+sql:
+  postgres: |
+    SELECT DATE(started_at) AS day, COUNT(DISTINCT user_id) AS dau
+    FROM ecommerce.sessions
+    GROUP BY 1
+    ORDER BY 1;
+  clickhouse: |
+    SELECT toDate(started_at) AS day, uniqExact(user_id) AS dau
+    FROM ecommerce.sessions
+    GROUP BY day
+    ORDER BY day;
+tasks: []

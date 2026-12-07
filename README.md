@@ -25,6 +25,8 @@ docker compose up -d
 docker compose run --rm dataset-loader
 pnpm install
 pnpm --filter @analyst-edu/shared build
+pnpm db:deploy          # apply Prisma migrations to app-db
+pnpm content:sync       # upsert curriculum YAML into app-db
 pnpm dev
 ```
 
@@ -70,6 +72,9 @@ Synthetic domains live under `datasets/` (ecommerce, saas, mobile_game), each wi
 | `pnpm datasets:generate` | Generate CSV datasets locally |
 | `pnpm datasets:test` | Determinism / variant divergence tests |
 | `pnpm datasets:load` | Run the compose dataset-loader one-shot |
+| `pnpm content:sync` | Validate curriculum YAML and upsert into app-db |
 | `pnpm content:validate-solutions` | Run every content reference solution through the checker |
+| `pnpm db:migrate` | Create/apply Prisma migrations (dev) |
+| `pnpm db:deploy` | Apply Prisma migrations (CI/prod) |
 
-Curriculum YAML lives under `content/`. CI runs `content:validate-solutions` against the Postgres and ClickHouse sandboxes (including hidden `*_v2` variants) so reference solutions cannot regress.
+Curriculum YAML lives under `content/`. Auth uses email/password plus optional GitHub OAuth; the API sets a JWT in an httpOnly cookie. CI runs `content:validate-solutions` against the Postgres and ClickHouse sandboxes (including hidden `*_v2` variants) so reference solutions cannot regress.
