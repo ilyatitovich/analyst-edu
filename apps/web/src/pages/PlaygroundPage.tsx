@@ -31,17 +31,11 @@ LIMIT 20;
 
 const DATASET_SLUGS = new Set<DatasetSlug>([
   'ecommerce',
-  'ecommerce_v2',
   'saas',
-  'saas_v2',
   'mobile_game',
-  'mobile_game_v2',
   'interview',
-  'interview_v2',
   'marketing',
-  'marketing_v2',
   'finance',
-  'finance_v2',
   'ecommerce_incident',
 ]);
 

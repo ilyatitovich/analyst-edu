@@ -1,25 +1,80 @@
+import { lazy, Suspense } from 'react';
 import { createBrowserRouter, Link, RouterProvider } from 'react-router';
 import { AppShell } from './components/AppShell';
+import { RouteErrorBoundary } from './components/RouteErrorBoundary';
 import { DashboardPage } from './pages/DashboardPage';
-import { KeyboardSettingsPage } from './pages/KeyboardSettingsPage';
 import { LoginPage } from './pages/LoginPage';
-import { CheatsheetDetailPage } from './pages/CheatsheetDetailPage';
-import { CheatsheetsListPage } from './pages/CheatsheetsListPage';
-import { MetricDetailPage } from './pages/MetricDetailPage';
-import { MetricsListPage } from './pages/MetricsListPage';
-import { PlaygroundPage } from './pages/PlaygroundPage';
-import { SkillDetailPage } from './pages/SkillDetailPage';
-import { SkillTreePage } from './pages/SkillTreePage';
-import { MockAttemptPage } from './pages/MockAttemptPage';
-import {
-  NotebookPage,
-  NotebooksListPage,
-} from './pages/NotebookPage';
-import { PathDetailPage } from './pages/PathDetailPage';
-import { ProfilePage } from './pages/ProfilePage';
-import { ProfileSettingsPage } from './pages/ProfileSettingsPage';
-import { TaskWorkspacePage } from './pages/TaskWorkspacePage';
-import { UploadsPage } from './pages/UploadsPage';
+
+const KeyboardSettingsPage = lazy(() =>
+  import('./pages/KeyboardSettingsPage').then((m) => ({
+    default: m.KeyboardSettingsPage,
+  })),
+);
+const CheatsheetDetailPage = lazy(() =>
+  import('./pages/CheatsheetDetailPage').then((m) => ({
+    default: m.CheatsheetDetailPage,
+  })),
+);
+const CheatsheetsListPage = lazy(() =>
+  import('./pages/CheatsheetsListPage').then((m) => ({
+    default: m.CheatsheetsListPage,
+  })),
+);
+const MetricDetailPage = lazy(() =>
+  import('./pages/MetricDetailPage').then((m) => ({
+    default: m.MetricDetailPage,
+  })),
+);
+const MetricsListPage = lazy(() =>
+  import('./pages/MetricsListPage').then((m) => ({
+    default: m.MetricsListPage,
+  })),
+);
+const PlaygroundPage = lazy(() =>
+  import('./pages/PlaygroundPage').then((m) => ({ default: m.PlaygroundPage })),
+);
+const SkillDetailPage = lazy(() =>
+  import('./pages/SkillDetailPage').then((m) => ({
+    default: m.SkillDetailPage,
+  })),
+);
+const SkillTreePage = lazy(() =>
+  import('./pages/SkillTreePage').then((m) => ({ default: m.SkillTreePage })),
+);
+const MockAttemptPage = lazy(() =>
+  import('./pages/MockAttemptPage').then((m) => ({
+    default: m.MockAttemptPage,
+  })),
+);
+const NotebookPage = lazy(() =>
+  import('./pages/NotebookPage').then((m) => ({ default: m.NotebookPage })),
+);
+const NotebooksListPage = lazy(() =>
+  import('./pages/NotebookPage').then((m) => ({
+    default: m.NotebooksListPage,
+  })),
+);
+const PathDetailPage = lazy(() =>
+  import('./pages/PathDetailPage').then((m) => ({
+    default: m.PathDetailPage,
+  })),
+);
+const ProfilePage = lazy(() =>
+  import('./pages/ProfilePage').then((m) => ({ default: m.ProfilePage })),
+);
+const ProfileSettingsPage = lazy(() =>
+  import('./pages/ProfileSettingsPage').then((m) => ({
+    default: m.ProfileSettingsPage,
+  })),
+);
+const TaskWorkspacePage = lazy(() =>
+  import('./pages/TaskWorkspacePage').then((m) => ({
+    default: m.TaskWorkspacePage,
+  })),
+);
+const UploadsPage = lazy(() =>
+  import('./pages/UploadsPage').then((m) => ({ default: m.UploadsPage })),
+);
 
 function NotFoundPage() {
   return (
@@ -37,29 +92,50 @@ function NotFoundPage() {
   );
 }
 
+function Lazy({ children }: { children: React.ReactNode }) {
+  return (
+    <Suspense
+      fallback={
+        <p className="px-4 py-10 text-sm text-slate-500 sm:px-6">Loading…</p>
+      }
+    >
+      {children}
+    </Suspense>
+  );
+}
+
+function wrap(Component: React.ComponentType) {
+  return function LazyRoute() {
+    return (
+      <Lazy>
+        <Component />
+      </Lazy>
+    );
+  };
+}
+
 const router = createBrowserRouter([
   {
     Component: AppShell,
+    errorElement: <RouteErrorBoundary />,
     children: [
       { index: true, Component: DashboardPage },
-      { path: 'learn/:trackSlug', Component: SkillTreePage },
-      { path: 'learn/:trackSlug/:skillSlug', Component: SkillDetailPage },
-      { path: 'tasks/:taskId', Component: TaskWorkspacePage },
-      { path: 'mocks/:attemptId', Component: MockAttemptPage },
-      { path: 'metrics', Component: MetricsListPage },
-      { path: 'metrics/:slug', Component: MetricDetailPage },
-      { path: 'cheatsheets', Component: CheatsheetsListPage },
-      { path: 'cheatsheets/:slug', Component: CheatsheetDetailPage },
-      { path: 'playground', Component: PlaygroundPage },
-      { path: 'notebooks', Component: NotebooksListPage },
-      { path: 'notebooks/:id', Component: NotebookPage },
-      { path: 'paths/:slug', Component: PathDetailPage },
-      { path: 'uploads', Component: UploadsPage },
-      { path: 'u/:username', Component: ProfilePage },
-      // Flat multi-segment path — more reliable under Vite HMR than a
-      // path-only parent without its own Outlet.
-      { path: 'settings/keyboard', Component: KeyboardSettingsPage },
-      { path: 'settings/profile', Component: ProfileSettingsPage },
+      { path: 'learn/:trackSlug', Component: wrap(SkillTreePage) },
+      { path: 'learn/:trackSlug/:skillSlug', Component: wrap(SkillDetailPage) },
+      { path: 'tasks/:taskId', Component: wrap(TaskWorkspacePage) },
+      { path: 'mocks/:attemptId', Component: wrap(MockAttemptPage) },
+      { path: 'metrics', Component: wrap(MetricsListPage) },
+      { path: 'metrics/:slug', Component: wrap(MetricDetailPage) },
+      { path: 'cheatsheets', Component: wrap(CheatsheetsListPage) },
+      { path: 'cheatsheets/:slug', Component: wrap(CheatsheetDetailPage) },
+      { path: 'playground', Component: wrap(PlaygroundPage) },
+      { path: 'notebooks', Component: wrap(NotebooksListPage) },
+      { path: 'notebooks/:id', Component: wrap(NotebookPage) },
+      { path: 'paths/:slug', Component: wrap(PathDetailPage) },
+      { path: 'uploads', Component: wrap(UploadsPage) },
+      { path: 'u/:username', Component: wrap(ProfilePage) },
+      { path: 'settings/keyboard', Component: wrap(KeyboardSettingsPage) },
+      { path: 'settings/profile', Component: wrap(ProfileSettingsPage) },
       { path: 'login', Component: LoginPage },
       { path: '*', Component: NotFoundPage },
     ],

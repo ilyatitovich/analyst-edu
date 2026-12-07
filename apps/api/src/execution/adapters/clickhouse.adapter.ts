@@ -7,24 +7,31 @@ import { ConfigService } from '@nestjs/config';
 import { createClient, type ClickHouseClient } from '@clickhouse/client';
 import type { ExecutionLimits, QueryResult } from '@analyst-edu/shared';
 import type { AppConfig } from '../../config/configuration.js';
-import { serializeCell } from '../serialize-cell.js';
-import type { DialectAdapter } from './dialect-adapter.js';
+import { applyResultBudget } from '../result-budget.js';
+import type { DialectAdapter, SandboxRole } from './dialect-adapter.js';
 
 const IDENTIFIER = /^[a-z_][a-z0-9_]*$/i;
 
 @Injectable()
 export class ClickHouseAdapter implements DialectAdapter, OnModuleDestroy {
   readonly dialect = 'clickhouse' as const;
+  private readonly learnerUrl: string;
+  private readonly learnerUser: string;
+  private readonly learnerPassword: string;
+  private readonly checkerUrl: string;
+  private readonly checkerUser: string;
+  private readonly checkerPassword: string;
   private readonly clients = new Map<string, ClickHouseClient>();
-  private readonly url: string;
-  private readonly username: string;
-  private readonly password: string;
 
   constructor(config: ConfigService<AppConfig, true>) {
     const ch = config.get('clickhouse', { infer: true });
-    this.url = ch.url;
-    this.username = ch.username;
-    this.password = ch.password;
+    const checker = config.get('clickhouseChecker', { infer: true });
+    this.learnerUrl = ch.url;
+    this.learnerUser = ch.username;
+    this.learnerPassword = ch.password;
+    this.checkerUrl = checker.url;
+    this.checkerUser = checker.username;
+    this.checkerPassword = checker.password;
   }
 
   async onModuleDestroy(): Promise<void> {
@@ -40,22 +47,20 @@ export class ClickHouseAdapter implements DialectAdapter, OnModuleDestroy {
     sql: string,
     dataset: string,
     limits: ExecutionLimits,
+    role: SandboxRole = 'learner',
   ): Promise<QueryResult> {
     if (!IDENTIFIER.test(dataset)) {
       throw new ServiceUnavailableException('Invalid dataset identifier');
     }
 
-    const client = this.clientFor(dataset);
+    // Uploads are Postgres-only; owner uses learner credentials.
+    const client = this.clientFor(role === 'owner' ? 'learner' : role, dataset);
     const started = performance.now();
     const maxRows = Math.max(1, Math.floor(limits.maxRows));
-    // limits.statementTimeoutMs is enforced by the ClickHouse readonly profile
-    // (max_execution_time); the profile forbids per-query overrides.
 
     try {
-      // Profile max_result_rows is 1000 and readonly; SQL LIMIT is the API cap.
-      // Treat hitting the cap as truncated (may false-positive on exact-size results).
       const resultSet = await client.query({
-        query: wrapWithLimit(sql, maxRows),
+        query: wrapWithLimit(sql, maxRows + 1),
         format: 'JSON',
       });
 
@@ -65,35 +70,41 @@ export class ClickHouseAdapter implements DialectAdapter, OnModuleDestroy {
         type: col.type,
       }));
       const data = payload.data ?? [];
-      const truncated = data.length >= maxRows;
-      const rows = data.map((row) =>
-        columns.map((col) => serializeCell(row[col.name])),
-      );
+      const rawRows = data.map((row) => columns.map((col) => row[col.name]));
 
-      return {
+      return applyResultBudget(
         columns,
-        rows,
-        durationMs: Math.round(performance.now() - started),
-        truncated,
-        rowCount: rows.length,
-      };
+        rawRows,
+        limits,
+        Math.round(performance.now() - started),
+      );
     } catch (error) {
       throw mapClickHouseError(error);
     }
   }
 
-  private clientFor(dataset: string): ClickHouseClient {
-    const existing = this.clients.get(dataset);
+  private clientFor(role: SandboxRole, dataset: string): ClickHouseClient {
+    const key = `${role}:${dataset}`;
+    const existing = this.clients.get(key);
     if (existing) {
       return existing;
     }
+    // Bound the map: learners only use a handful of domain DBs.
+    if (this.clients.size > 64) {
+      const oldest = this.clients.keys().next().value;
+      if (oldest) {
+        const stale = this.clients.get(oldest);
+        this.clients.delete(oldest);
+        void stale?.close();
+      }
+    }
     const client = createClient({
-      url: this.url,
-      username: this.username,
-      password: this.password,
+      url: role === 'checker' ? this.checkerUrl : this.learnerUrl,
+      username: role === 'checker' ? this.checkerUser : this.learnerUser,
+      password: role === 'checker' ? this.checkerPassword : this.learnerPassword,
       database: dataset,
     });
-    this.clients.set(dataset, client);
+    this.clients.set(key, client);
     return client;
   }
 }
@@ -110,9 +121,11 @@ function mapClickHouseError(error: unknown): Error {
   if (/TIMEOUT_EXCEEDED|max_execution_time/i.test(message)) {
     return new Error('Query exceeded the statement timeout');
   }
-  if (/Cannot execute query in readonly mode|Cannot modify .* setting in readonly mode/i.test(
-    message,
-  )) {
+  if (
+    /Cannot execute query in readonly mode|Cannot modify .* setting in readonly mode/i.test(
+      message,
+    )
+  ) {
     return new Error('Write operations are not allowed in the sandbox');
   }
   return error;

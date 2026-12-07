@@ -1,31 +1,69 @@
 import { BadRequestException } from '@nestjs/common';
 
+/** DDL / DML / session-control keywords (word-boundary). */
 const BLOCKED_KEYWORD =
-  /\b(insert|update|delete|merge|truncate|drop|alter|create|grant|revoke|copy|call|do|execute|prepare|deallocate|listen|notify|load|attach|detach|optimize|system|set|reset|begin|commit|rollback|vacuum|analyze|reindex|cluster|comment|security\s+label)\b/i;
+  /\b(insert|update|delete|merge|truncate|drop|alter|create|grant|revoke|copy|call|do|execute|prepare|deallocate|listen|notify|load|attach|detach|optimize|system|set|reset|begin|commit|rollback|end|vacuum|analyze|reindex|cluster|comment|security\s+label|into|outfile|dumpfile)\b/i;
+
+/** Dangerous functions / table functions / session mutators. */
+const BLOCKED_CALL =
+  /\b(set_config|pg_sleep|pg_read_file|pg_read_binary_file|pg_ls_dir|pg_stat_file|pg_terminate_backend|pg_cancel_backend|pg_advisory_lock|pg_advisory_xact_lock|lo_import|lo_export|dblink|dblink_exec|dblink_connect|current_setting|load_file|into\s+outfile|url\s*\(|remote\s*\(|file\s*\(|s3\s*\(|hdfs\s*\(|mysql\s*\(|postgresql\s*\(|input\s*\()\b/i;
+
+/** Catalog / cross-schema probes that learners must not touch. */
+const BLOCKED_CATALOG =
+  /\b(pg_catalog|information_schema|mysql\.|performance_schema|sys\.|system\.|pg_stat_activity|pg_authid|pg_shadow|pg_roles|pg_user|pg_namespace)\b/i;
 
 /**
- * Strip SQL comments while preserving string literals so we can safely
- * enforce the single-statement rule.
+ * Strip SQL comments while preserving string literals (including E'…',
+ * dollar-quoting, and MySQL `#` comments) so single-statement checks are safe.
  */
 export function stripSqlComments(sql: string): string {
   let out = '';
   let i = 0;
   let inSingle = false;
   let inDouble = false;
+  let inEscape = false; // E'…' or standard_conforming_strings off style
+  let dollarTag: string | null = null;
 
   while (i < sql.length) {
     const ch = sql[i]!;
     const next = sql[i + 1];
 
+    if (dollarTag !== null) {
+      if (ch === '$' && sql.startsWith(dollarTag, i)) {
+        out += dollarTag;
+        i += dollarTag.length;
+        dollarTag = null;
+        continue;
+      }
+      out += ch;
+      i += 1;
+      continue;
+    }
+
     if (inSingle) {
       out += ch;
+      if (inEscape && ch === '\\') {
+        // Escaped next char (including \').
+        if (i + 1 < sql.length) {
+          out += sql[i + 1]!;
+          i += 2;
+          continue;
+        }
+      }
       if (ch === "'" && next === "'") {
         out += next;
         i += 2;
         continue;
       }
-      if (ch === "'") {
+      if (ch === "'" && !(inEscape && sql[i - 1] === '\\')) {
+        // In escape strings, \' already handled; bare ' ends the string
+        // unless doubled.
+        if (inEscape && i > 0 && sql[i - 1] === '\\') {
+          i += 1;
+          continue;
+        }
         inSingle = false;
+        inEscape = false;
       }
       i += 1;
       continue;
@@ -45,8 +83,41 @@ export function stripSqlComments(sql: string): string {
       continue;
     }
 
+    // Dollar-quoted string: $$…$$ or $tag$…$tag$
+    if (ch === '$') {
+      const tagMatch = sql.slice(i).match(/^\$([a-zA-Z_][a-zA-Z0-9_]*)?\$/);
+      if (tagMatch) {
+        dollarTag = tagMatch[0];
+        out += dollarTag;
+        i += dollarTag.length;
+        continue;
+      }
+    }
+
+    // E'…' / U&'…' escape / unicode string start
+    if ((ch === 'E' || ch === 'e') && next === "'") {
+      inSingle = true;
+      inEscape = true;
+      out += ch;
+      out += next;
+      i += 2;
+      continue;
+    }
+    if (
+      (ch === 'U' || ch === 'u') &&
+      next === '&' &&
+      sql[i + 2] === "'"
+    ) {
+      inSingle = true;
+      inEscape = false;
+      out += sql.slice(i, i + 3);
+      i += 3;
+      continue;
+    }
+
     if (ch === "'") {
       inSingle = true;
+      inEscape = false;
       out += ch;
       i += 1;
       continue;
@@ -61,6 +132,15 @@ export function stripSqlComments(sql: string): string {
 
     if (ch === '-' && next === '-') {
       i += 2;
+      while (i < sql.length && sql[i] !== '\n') {
+        i += 1;
+      }
+      continue;
+    }
+
+    // MySQL hash comment
+    if (ch === '#') {
+      i += 1;
       while (i < sql.length && sql[i] !== '\n') {
         i += 1;
       }
@@ -84,17 +164,38 @@ export function stripSqlComments(sql: string): string {
 }
 
 function splitStatements(sql: string): string[] {
+  // Reuse the same lexer rules as stripSqlComments by first stripping comments
+  // (caller already strips). Split on bare semicolons outside strings.
   const statements: string[] = [];
   let current = '';
   let inSingle = false;
   let inDouble = false;
+  let inEscape = false;
+  let dollarTag: string | null = null;
 
   for (let i = 0; i < sql.length; i += 1) {
     const ch = sql[i]!;
     const next = sql[i + 1];
 
+    if (dollarTag !== null) {
+      current += ch;
+      if (ch === '$' && sql.startsWith(dollarTag, i)) {
+        // already added first $; append rest of tag
+        const rest = dollarTag.slice(1);
+        current += rest;
+        i += rest.length;
+        dollarTag = null;
+      }
+      continue;
+    }
+
     if (inSingle) {
       current += ch;
+      if (inEscape && ch === '\\' && i + 1 < sql.length) {
+        current += sql[i + 1]!;
+        i += 1;
+        continue;
+      }
       if (ch === "'" && next === "'") {
         current += next;
         i += 1;
@@ -102,6 +203,7 @@ function splitStatements(sql: string): string[] {
       }
       if (ch === "'") {
         inSingle = false;
+        inEscape = false;
       }
       continue;
     }
@@ -119,8 +221,26 @@ function splitStatements(sql: string): string[] {
       continue;
     }
 
+    if (ch === '$') {
+      const tagMatch = sql.slice(i).match(/^\$([a-zA-Z_][a-zA-Z0-9_]*)?\$/);
+      if (tagMatch) {
+        dollarTag = tagMatch[0];
+        current += dollarTag;
+        i += dollarTag.length - 1;
+        continue;
+      }
+    }
+
+    if ((ch === 'E' || ch === 'e') && next === "'") {
+      inSingle = true;
+      inEscape = true;
+      current += ch;
+      continue;
+    }
+
     if (ch === "'") {
       inSingle = true;
+      inEscape = false;
       current += ch;
       continue;
     }
@@ -151,7 +271,92 @@ function splitStatements(sql: string): string[] {
   return statements;
 }
 
-/** Validate learner SQL: exactly one statement, no obvious write/DDL keywords. */
+function assertReadOnlyShape(statement: string): void {
+  const normalized = statement.replace(/^\(+/, '').trimStart();
+  if (!/^(with|select)\b/i.test(normalized)) {
+    throw new BadRequestException(
+      'Only read-only SELECT / WITH queries are allowed in the sandbox',
+    );
+  }
+}
+
+/** Reject unbalanced () so LIMIT wrapping cannot be escaped with trailing junk. */
+function assertBalancedParens(statement: string): void {
+  let depth = 0;
+  let inSingle = false;
+  let inDouble = false;
+  let inEscape = false;
+  let dollarTag: string | null = null;
+
+  for (let i = 0; i < statement.length; i += 1) {
+    const ch = statement[i]!;
+    const next = statement[i + 1];
+
+    if (dollarTag !== null) {
+      if (ch === '$' && statement.startsWith(dollarTag, i)) {
+        i += dollarTag.length - 1;
+        dollarTag = null;
+      }
+      continue;
+    }
+    if (inSingle) {
+      if (inEscape && ch === '\\' && i + 1 < statement.length) {
+        i += 1;
+        continue;
+      }
+      if (ch === "'" && next === "'") {
+        i += 1;
+        continue;
+      }
+      if (ch === "'") {
+        inSingle = false;
+        inEscape = false;
+      }
+      continue;
+    }
+    if (inDouble) {
+      if (ch === '"' && next === '"') {
+        i += 1;
+        continue;
+      }
+      if (ch === '"') inDouble = false;
+      continue;
+    }
+    if (ch === '$') {
+      const tagMatch = statement.slice(i).match(/^\$([a-zA-Z_][a-zA-Z0-9_]*)?\$/);
+      if (tagMatch) {
+        dollarTag = tagMatch[0];
+        i += dollarTag.length - 1;
+        continue;
+      }
+    }
+    if ((ch === 'E' || ch === 'e') && next === "'") {
+      inSingle = true;
+      inEscape = true;
+      continue;
+    }
+    if (ch === "'") {
+      inSingle = true;
+      continue;
+    }
+    if (ch === '"') {
+      inDouble = true;
+      continue;
+    }
+    if (ch === '(') depth += 1;
+    if (ch === ')') {
+      depth -= 1;
+      if (depth < 0) {
+        throw new BadRequestException('Unbalanced parentheses in SQL');
+      }
+    }
+  }
+  if (depth !== 0) {
+    throw new BadRequestException('Unbalanced parentheses in SQL');
+  }
+}
+
+/** Validate learner SQL: exactly one statement, no obvious write/DDL/exfil. */
 export function assertSafeSingleStatement(sql: string): string {
   const withoutComments = stripSqlComments(sql).trim();
   if (withoutComments.length === 0) {
@@ -172,6 +377,16 @@ export function assertSafeSingleStatement(sql: string): string {
       'Only read-only SELECT / WITH queries are allowed in the sandbox',
     );
   }
+  if (BLOCKED_CALL.test(statement)) {
+    throw new BadRequestException(
+      'Blocked function or table function in sandbox SQL',
+    );
+  }
+  if (BLOCKED_CATALOG.test(statement)) {
+    throw new BadRequestException('Catalog and system schemas are not allowed');
+  }
+  assertReadOnlyShape(statement);
+  assertBalancedParens(statement);
 
   return statement;
 }

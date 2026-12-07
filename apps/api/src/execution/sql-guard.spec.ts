@@ -19,6 +19,18 @@ describe('stripSqlComments', () => {
       `'-- not a comment'`,
     );
   });
+
+  it('strips MySQL # comments', () => {
+    expect(stripSqlComments(`SELECT 1 # comment`).trim()).toBe('SELECT 1');
+  });
+
+  it('handles E-string escaped quotes without treating the rest as code', () => {
+    const stripped = stripSqlComments(`SELECT E'\\'' AS a`);
+    expect(stripped).toContain(`E'`);
+    // The statement after a crafted breakout must still be visible to the splitter
+    // if present — here there is no second statement.
+    expect(stripped.includes('SELECT set_config')).toBe(false);
+  });
 });
 
 describe('assertSafeSingleStatement', () => {
@@ -57,5 +69,52 @@ describe('assertSafeSingleStatement', () => {
     expect(() =>
       assertSafeSingleStatement("INSERT INTO users VALUES (1)"),
     ).toThrow(BadRequestException);
+  });
+
+  it('rejects E-string multi-statement breakout attempts', () => {
+    const attack =
+      "SELECT E'\\'' AS a) q; END; SELECT set_config('statement_timeout','0',false); SELECT 1 --";
+    expect(() => assertSafeSingleStatement(attack)).toThrow(BadRequestException);
+  });
+
+  it('rejects dollar-quoted multi-statement breakout attempts', () => {
+    expect(() =>
+      assertSafeSingleStatement("SELECT $$; SELECT 1$$ AS x; SELECT 2"),
+    ).toThrow(BadRequestException);
+  });
+
+  it('rejects MySQL # comment LIMIT wrapper escape', () => {
+    expect(() =>
+      assertSafeSingleStatement('SELECT 1) q #'),
+    ).toThrow(BadRequestException);
+  });
+
+  it('rejects set_config and pg_sleep', () => {
+    expect(() =>
+      assertSafeSingleStatement(
+        "SELECT set_config('statement_timeout','0',false)",
+      ),
+    ).toThrow(BadRequestException);
+    expect(() => assertSafeSingleStatement('SELECT pg_sleep(1)')).toThrow(
+      BadRequestException,
+    );
+  });
+
+  it('rejects catalog probes', () => {
+    expect(() =>
+      assertSafeSingleStatement('SELECT * FROM pg_stat_activity'),
+    ).toThrow(BadRequestException);
+    expect(() =>
+      assertSafeSingleStatement('SELECT * FROM information_schema.tables'),
+    ).toThrow(BadRequestException);
+    expect(() =>
+      assertSafeSingleStatement('SELECT query FROM system.query_log'),
+    ).toThrow(BadRequestException);
+  });
+
+  it('rejects non-SELECT statements', () => {
+    expect(() => assertSafeSingleStatement('EXPLAIN SELECT 1')).toThrow(
+      BadRequestException,
+    );
   });
 });

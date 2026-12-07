@@ -7,19 +7,21 @@ import { ConfigService } from '@nestjs/config';
 import type { ExecutionLimits, QueryResult } from '@analyst-edu/shared';
 import mysql, { type Pool, type RowDataPacket } from 'mysql2/promise';
 import type { AppConfig } from '../../config/configuration.js';
-import { serializeCell } from '../serialize-cell.js';
-import type { DialectAdapter } from './dialect-adapter.js';
+import { applyResultBudget } from '../result-budget.js';
+import type { DialectAdapter, SandboxRole } from './dialect-adapter.js';
 
 const IDENTIFIER = /^[a-z_][a-z0-9_]*$/i;
 
 @Injectable()
 export class MySqlAdapter implements DialectAdapter, OnModuleDestroy {
   readonly dialect = 'mysql' as const;
-  private readonly pool: Pool;
+  private readonly learnerPool: Pool;
+  private readonly checkerPool: Pool;
 
   constructor(config: ConfigService<AppConfig, true>) {
     const cfg = config.get('mysqlSandbox', { infer: true });
-    this.pool = mysql.createPool({
+    const checker = config.get('mysqlSandboxChecker', { infer: true });
+    this.learnerPool = mysql.createPool({
       host: cfg.host,
       port: cfg.port,
       user: cfg.user,
@@ -29,25 +31,42 @@ export class MySqlAdapter implements DialectAdapter, OnModuleDestroy {
       maxIdle: 10,
       idleTimeout: 30_000,
       enableKeepAlive: true,
-      // Per-session query time limit (ms); complements server max_execution_time.
-      connectAttributes: {},
+      multipleStatements: false,
+    });
+    this.checkerPool = mysql.createPool({
+      host: checker.host,
+      port: checker.port,
+      user: checker.user,
+      password: checker.password,
+      waitForConnections: true,
+      connectionLimit: 6,
+      maxIdle: 6,
+      idleTimeout: 30_000,
+      enableKeepAlive: true,
+      multipleStatements: false,
     });
   }
 
   async onModuleDestroy(): Promise<void> {
-    await this.pool.end();
+    await Promise.all([this.learnerPool.end(), this.checkerPool.end()]);
   }
 
   async run(
     sql: string,
     dataset: string,
     limits: ExecutionLimits,
+    role: SandboxRole = 'learner',
   ): Promise<QueryResult> {
     if (!IDENTIFIER.test(dataset)) {
       throw new ServiceUnavailableException('Invalid dataset identifier');
     }
 
-    const connection = await this.pool.getConnection();
+    // Uploads are Postgres-only; owner falls back to learner credentials.
+    const pool =
+      role === 'checker'
+        ? this.checkerPool
+        : this.learnerPool;
+    const connection = await pool.getConnection();
     const started = performance.now();
 
     try {
@@ -60,29 +79,31 @@ export class MySqlAdapter implements DialectAdapter, OnModuleDestroy {
       const [rows, fields] = await connection.query<RowDataPacket[]>({
         sql: limitedSql,
         rowsAsArray: true,
+        values: [],
       });
-
-      const truncated = rows.length > limits.maxRows;
-      const sliced = truncated ? rows.slice(0, limits.maxRows) : rows;
-      const serialized = sliced.map((row) =>
-        (row as unknown as unknown[]).map(serializeCell),
-      );
 
       const columns = (Array.isArray(fields) ? fields : []).map((field) => ({
         name: field.name,
         type: String(field.type ?? 'unknown'),
       }));
+      const rawRows = (rows as unknown as unknown[][]).map((row) =>
+        Array.isArray(row) ? row : [],
+      );
 
-      return {
+      return applyResultBudget(
         columns,
-        rows: serialized,
-        durationMs: Math.round(performance.now() - started),
-        truncated,
-        rowCount: serialized.length,
-      };
+        rawRows,
+        limits,
+        Math.round(performance.now() - started),
+      );
     } catch (error) {
       throw mapMySqlError(error);
     } finally {
+      try {
+        await connection.query('RESET CONNECTION');
+      } catch {
+        // ignore
+      }
       connection.release();
     }
   }
@@ -100,8 +121,10 @@ function mapMySqlError(error: unknown): Error {
   if (/maximum statement execution time exceeded|max_execution_time/i.test(message)) {
     return new Error('Query exceeded the statement timeout');
   }
-  if (/INSERT|UPDATE|DELETE|DROP|CREATE|ALTER|denied/i.test(message) &&
-    /command denied|read.?only|cannot execute/i.test(message)) {
+  if (
+    /INSERT|UPDATE|DELETE|DROP|CREATE|ALTER|denied/i.test(message) &&
+    /command denied|read.?only|cannot execute/i.test(message)
+  ) {
     return new Error('Write operations are not allowed in the sandbox');
   }
   return error;

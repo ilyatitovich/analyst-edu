@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Create domain databases plus loader / learner_ro users for the MySQL sandbox.
+# Create domain databases plus loader / learner_ro / checker_ro users for the MySQL sandbox.
 set -euo pipefail
 
 mysql -uroot -p"${MYSQL_ROOT_PASSWORD}" <<-EOSQL
@@ -35,22 +35,31 @@ mysql -uroot -p"${MYSQL_ROOT_PASSWORD}" <<-EOSQL
 
   CREATE USER IF NOT EXISTS 'learner_ro'@'%' IDENTIFIED BY '${MYSQL_LEARNER_PASSWORD}';
   ALTER USER 'learner_ro'@'%' IDENTIFIED BY '${MYSQL_LEARNER_PASSWORD}';
-  -- Query time limit is enforced server-wide via conf.d/readonly.cnf
-  -- (max_execution_time=5000 ms) and the compose command flag.
 
   GRANT SELECT ON ecommerce.* TO 'learner_ro'@'%';
-  GRANT SELECT ON ecommerce_v2.* TO 'learner_ro'@'%';
   GRANT SELECT ON saas.* TO 'learner_ro'@'%';
-  GRANT SELECT ON saas_v2.* TO 'learner_ro'@'%';
   GRANT SELECT ON mobile_game.* TO 'learner_ro'@'%';
-  GRANT SELECT ON mobile_game_v2.* TO 'learner_ro'@'%';
   GRANT SELECT ON interview.* TO 'learner_ro'@'%';
-  GRANT SELECT ON interview_v2.* TO 'learner_ro'@'%';
   GRANT SELECT ON marketing.* TO 'learner_ro'@'%';
-  GRANT SELECT ON marketing_v2.* TO 'learner_ro'@'%';
   GRANT SELECT ON finance.* TO 'learner_ro'@'%';
-  GRANT SELECT ON finance_v2.* TO 'learner_ro'@'%';
   GRANT SELECT ON ecommerce_incident.* TO 'learner_ro'@'%';
+
+  CREATE USER IF NOT EXISTS 'checker_ro'@'%' IDENTIFIED BY '${MYSQL_CHECKER_PASSWORD:-checker}';
+  ALTER USER 'checker_ro'@'%' IDENTIFIED BY '${MYSQL_CHECKER_PASSWORD:-checker}';
+
+  GRANT SELECT ON ecommerce.* TO 'checker_ro'@'%';
+  GRANT SELECT ON ecommerce_v2.* TO 'checker_ro'@'%';
+  GRANT SELECT ON saas.* TO 'checker_ro'@'%';
+  GRANT SELECT ON saas_v2.* TO 'checker_ro'@'%';
+  GRANT SELECT ON mobile_game.* TO 'checker_ro'@'%';
+  GRANT SELECT ON mobile_game_v2.* TO 'checker_ro'@'%';
+  GRANT SELECT ON interview.* TO 'checker_ro'@'%';
+  GRANT SELECT ON interview_v2.* TO 'checker_ro'@'%';
+  GRANT SELECT ON marketing.* TO 'checker_ro'@'%';
+  GRANT SELECT ON marketing_v2.* TO 'checker_ro'@'%';
+  GRANT SELECT ON finance.* TO 'checker_ro'@'%';
+  GRANT SELECT ON finance_v2.* TO 'checker_ro'@'%';
+  GRANT SELECT ON ecommerce_incident.* TO 'checker_ro'@'%';
 
   FLUSH PRIVILEGES;
 EOSQL

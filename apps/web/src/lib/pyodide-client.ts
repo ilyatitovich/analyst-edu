@@ -71,7 +71,10 @@ export async function restartPyodide(): Promise<void> {
     worker.terminate();
     worker = null;
   }
-  pending.clear();
+  for (const [id, wait] of pending) {
+    pending.delete(id);
+    wait.reject(new Error('Kernel restarted'));
+  }
   interruptBuffer = null;
   const response = await call({ id: nextId++, type: 'restart' });
   if (response.type === 'error') {

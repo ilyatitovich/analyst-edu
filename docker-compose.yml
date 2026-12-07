@@ -17,7 +17,7 @@ services:
       POSTGRES_PASSWORD: ${APP_DB_PASSWORD:-analyst}
       POSTGRES_DB: ${APP_DB_NAME:-analyst_edu}
     ports:
-      - "${APP_DB_PORT:-5432}:5432"
+      - "127.0.0.1:${APP_DB_PORT:-5432}:5432"
     volumes:
       - app_db_data:/var/lib/postgresql/data
     networks:
@@ -38,7 +38,7 @@ services:
     restart: unless-stopped
     command: ["redis-server", "--appendonly", "yes", "--maxmemory-policy", "noeviction"]
     ports:
-      - "${REDIS_PORT:-6379}:6379"
+      - "127.0.0.1:${REDIS_PORT:-6379}:6379"
     volumes:
       - redis_data:/data
     networks:
@@ -59,8 +59,9 @@ services:
       POSTGRES_DB: ${PG_SANDBOX_DB:-sandbox}
       PG_SANDBOX_LEARNER_PASSWORD: ${PG_SANDBOX_LEARNER_PASSWORD:-learner}
       PG_SANDBOX_LOADER_PASSWORD: ${PG_SANDBOX_LOADER_PASSWORD:-loader}
+      PG_SANDBOX_CHECKER_PASSWORD: ${PG_SANDBOX_CHECKER_PASSWORD:-checker}
     ports:
-      - "${PG_SANDBOX_PORT:-5433}:5432"
+      - "127.0.0.1:${PG_SANDBOX_PORT:-5433}:5432"
     volumes:
       - pg_sandbox_data:/var/lib/postgresql/data
       - ./infra/pg-sandbox/init:/docker-entrypoint-initdb.d:ro
@@ -100,8 +101,8 @@ services:
       CLICKHOUSE_DB: default
       CLICKHOUSE_DEFAULT_ACCESS_MANAGEMENT: 1
     ports:
-      - "${CLICKHOUSE_HTTP_PORT:-8123}:8123"
-      - "${CLICKHOUSE_NATIVE_PORT:-9000}:9000"
+      - "127.0.0.1:${CLICKHOUSE_HTTP_PORT:-8123}:8123"
+      - "127.0.0.1:${CLICKHOUSE_NATIVE_PORT:-9000}:9000"
     volumes:
       - clickhouse_data:/var/lib/clickhouse
       - clickhouse_logs:/var/log/clickhouse-server
@@ -133,7 +134,7 @@ services:
       MYSQL_LEARNER_PASSWORD: ${MYSQL_LEARNER_PASSWORD:-learner}
       MYSQL_LOADER_PASSWORD: ${MYSQL_LOADER_PASSWORD:-loader}
     ports:
-      - "${MYSQL_SANDBOX_PORT:-3306}:3306"
+      - "127.0.0.1:${MYSQL_SANDBOX_PORT:-3306}:3306"
     volumes:
       - mysql_sandbox_data:/var/lib/mysql
       - ./infra/mysql-sandbox/init:/docker-entrypoint-initdb.d:ro

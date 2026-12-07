@@ -94,14 +94,26 @@ export class DatasetsService {
     }
 
     const dataset = DatasetSlugSchema.parse(slug);
-    const result = await this.execution.run(
+    // Trusted export path: bypass the learner 1000-row cap so Python answers match.
+    const result = await this.execution.runSync(
       {
         dialect: 'postgres',
         dataset,
         sql: `SELECT * FROM ${table} LIMIT ${EXPORT_ROW_CAP}`,
       },
-      { userKey, sync: true },
+      'checker',
+      {
+        maxRows: EXPORT_ROW_CAP,
+        maxResultBytes: 32 * 1024 * 1024,
+        statementTimeoutMs: 60_000,
+      },
     );
+
+    if (result.truncated) {
+      throw new BadRequestException(
+        `Export truncated at ${result.rowCount} rows — table exceeds the export cap`,
+      );
+    }
 
     const header = result.columns.map((c) => escapeCsv(c.name)).join(',');
     const lines = result.rows.map((row) =>

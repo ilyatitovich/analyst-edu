@@ -51,6 +51,31 @@ jobs:
       - name: Build
         run: pnpm build
 
+      - name: Start app-db for migrate/sync
+        run: docker compose up -d app-db
+
+      - name: Wait for app-db
+        run: |
+          set -euo pipefail
+          for i in $(seq 1 60); do
+            if docker compose exec -T app-db pg_isready -U analyst -d analyst_edu; then
+              exit 0
+            fi
+            sleep 2
+          done
+          exit 1
+
+      - name: Prepare env file
+        run: cp .env.example .env
+
+      - name: Apply Prisma migrations
+        run: pnpm db:deploy
+
+      - name: Sync content into app-db
+        run: pnpm content:sync
+        env:
+          CONTENT_ROOT: ${{ github.workspace }}/content
+
   validate-solutions:
     name: Validate reference solutions
     runs-on: ubuntu-latest

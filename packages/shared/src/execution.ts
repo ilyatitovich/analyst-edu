@@ -2,7 +2,7 @@ import * as z from 'zod';
 import { DialectSchema } from './task.js';
 import { QueryResultSchema } from './result.js';
 
-/** Sandbox dataset / schema names available to learners. */
+/** All sandbox datasets including hidden grading variants. */
 export const DatasetSlugSchema = z.enum([
   'ecommerce',
   'ecommerce_v2',
@@ -20,15 +20,29 @@ export const DatasetSlugSchema = z.enum([
 ]);
 export type DatasetSlug = z.infer<typeof DatasetSlugSchema>;
 
+/** Datasets learners may pick in the playground / notebook / run API. */
+export const LearnerDatasetSlugSchema = z.enum([
+  'ecommerce',
+  'saas',
+  'mobile_game',
+  'interview',
+  'marketing',
+  'finance',
+  'ecommerce_incident',
+]);
+export type LearnerDatasetSlug = z.infer<typeof LearnerDatasetSlugSchema>;
+
 export const ExecutionLimitsSchema = z.object({
   maxRows: z.number().int().positive().default(1000),
   statementTimeoutMs: z.number().int().positive().default(5000),
+  /** Hard cap on serialized result payload size (defense in depth). */
+  maxResultBytes: z.number().int().positive().default(1_048_576),
 });
 export type ExecutionLimits = z.infer<typeof ExecutionLimitsSchema>;
 
 /** Built-in edu datasets plus per-user upload schemas (`u_<userid>_<slug>`). */
 export const RunDatasetSchema = z.union([
-  DatasetSlugSchema,
+  LearnerDatasetSlugSchema,
   z.string().regex(/^u_[a-z0-9_]+$/i, 'Invalid user dataset schema'),
 ]);
 export type RunDataset = z.infer<typeof RunDatasetSchema>;

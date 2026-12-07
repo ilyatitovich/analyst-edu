@@ -91,7 +91,7 @@ export const SqlEditor = forwardRef<SqlEditorHandle, SqlEditorProps>(
         language === 'sql'
           ? monaco.languages.registerCompletionItemProvider('sql', {
               triggerCharacters: ['.', ' ', ','],
-              provideCompletionItems: (model, position) => {
+              provideCompletionItems: (model: MonacoEditor.ITextModel, position: import('monaco-editor').Position) => {
                 if (
                   model.uri.toString() !==
                   editorInstance.getModel()?.uri.toString()

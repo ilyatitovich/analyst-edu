@@ -21,10 +21,7 @@ export class PathsService {
     const rows = await this.prisma.careerPath.findMany({
       orderBy: { sortOrder: 'asc' },
     });
-    if (rows.length === 0) {
-      await this.syncFromContent();
-      return this.list();
-    }
+    // Sync only via CLI (`content:sync`) / boot — never recurse from HTTP.
     return rows.map((row) => ({
       slug: row.slug,
       title: row.title,
@@ -40,13 +37,7 @@ export class PathsService {
       include: { items: { orderBy: { sortOrder: 'asc' } } },
     });
     if (!row) {
-      await this.syncFromContent();
-      const again = await this.prisma.careerPath.findUnique({
-        where: { slug },
-        include: { items: { orderBy: { sortOrder: 'asc' } } },
-      });
-      if (!again) throw new NotFoundException(`Path ${slug} not found`);
-      return this.toDetail(again, user);
+      throw new NotFoundException(`Path ${slug} not found`);
     }
     return this.toDetail(row, user);
   }

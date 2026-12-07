@@ -22,8 +22,15 @@ import type {
   UserProfile,
   UserProgress,
 } from '@analyst-edu/shared';
+import {
+  QueryResultSchema,
+  SubmitTaskResponseSchema,
+  UserProgressSchema,
+} from '@analyst-edu/shared';
 
 const API_BASE = '/api';
+
+type Parseable<T> = { parse: (data: unknown) => T };
 
 export class ApiError extends Error {
   status: number;
@@ -37,7 +44,11 @@ export class ApiError extends Error {
   }
 }
 
-async function request<T>(path: string, init?: RequestInit): Promise<T> {
+async function request<T>(
+  path: string,
+  init?: RequestInit,
+  schema?: Parseable<T>,
+): Promise<T> {
   const response = await fetch(`${API_BASE}${path}`, {
     credentials: 'include',
     headers: {
@@ -72,7 +83,11 @@ async function request<T>(path: string, init?: RequestInit): Promise<T> {
     return undefined as T;
   }
 
-  return (await response.json()) as T;
+  const json: unknown = await response.json();
+  if (schema) {
+    return schema.parse(json);
+  }
+  return json as T;
 }
 
 export interface TrackSummary {
@@ -233,10 +248,14 @@ export const api = {
     ),
 
   runQuery: (body: RunQueryRequest) =>
-    request<QueryResult>('/execution/run', {
-      method: 'POST',
-      body: JSON.stringify(body),
-    }),
+    request<QueryResult>(
+      '/execution/run',
+      {
+        method: 'POST',
+        body: JSON.stringify(body),
+      },
+      QueryResultSchema,
+    ),
 
   listMyUploads: () => request<UserDatasetSummary[]>('/uploads/mine'),
   listPublicUploads: () => request<UserDatasetSummary[]>('/uploads/public'),
@@ -305,12 +324,17 @@ export const api = {
   logout: () =>
     request<{ ok: true }>('/auth/logout', { method: 'POST' }),
 
-  progress: () => request<UserProgress>('/progress/me'),
+  progress: () =>
+    request<UserProgress>('/progress/me', undefined, UserProgressSchema),
   submit: (body: SubmitTaskRequest) =>
-    request<SubmitTaskResponse>('/progress/submissions', {
-      method: 'POST',
-      body: JSON.stringify(body),
-    }),
+    request<SubmitTaskResponse>(
+      '/progress/submissions',
+      {
+        method: 'POST',
+        body: JSON.stringify(body),
+      },
+      SubmitTaskResponseSchema,
+    ),
   communitySolutions: (taskId: string) =>
     request<CommunitySolution[]>(
       `/progress/tasks/${encodeURIComponent(taskId)}/solutions`,

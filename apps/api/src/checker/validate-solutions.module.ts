@@ -55,6 +55,9 @@ const repoRootEnv = join(here, '../../../../.env');
           statementTimeoutMs: config.get('execution.statementTimeoutMs', {
             infer: true,
           }),
+          maxResultBytes: config.get('execution.maxResultBytes', {
+            infer: true,
+          }),
         };
         return {
           runSync: (request: {

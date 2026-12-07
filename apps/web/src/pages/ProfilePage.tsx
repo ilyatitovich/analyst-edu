@@ -49,6 +49,9 @@ export function ProfilePage() {
   }
 
   const data = profile.data;
+  if (!data) {
+    return null;
+  }
   const { user, rank, streak } = data;
   const xpProgress =
     rank.nextMinXp != null

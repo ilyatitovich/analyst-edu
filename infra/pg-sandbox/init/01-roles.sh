@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Create loader (write) and learner_ro (read-only, limited) roles for the SQL sandbox.
+# Create loader (write), learner_ro, and checker_ro roles for the SQL sandbox.
 set -euo pipefail
 
 psql -v ON_ERROR_STOP=1 --username "$POSTGRES_USER" --dbname "$POSTGRES_DB" <<-EOSQL
@@ -26,7 +26,8 @@ psql -v ON_ERROR_STOP=1 --username "$POSTGRES_USER" --dbname "$POSTGRES_DB" <<-E
   \$\$;
 
   ALTER ROLE learner_ro WITH LOGIN PASSWORD '${PG_SANDBOX_LEARNER_PASSWORD}'
-    NOSUPERUSER NOCREATEDB NOCREATEROLE NOINHERIT NOREPLICATION;
+    NOSUPERUSER NOCREATEDB NOCREATEROLE NOINHERIT NOREPLICATION
+    CONNECTION LIMIT 20;
 
   ALTER ROLE learner_ro SET default_transaction_read_only = on;
   ALTER ROLE learner_ro SET statement_timeout = '5s';
@@ -35,13 +36,40 @@ psql -v ON_ERROR_STOP=1 --username "$POSTGRES_USER" --dbname "$POSTGRES_DB" <<-E
   -- search_path is set per request by ExecutionModule; keep public empty for learners.
   ALTER ROLE learner_ro SET search_path = '';
 
+  -- Checker role: separate from learners so reference SQL is not visible via
+  -- pg_stat_activity same-role visibility, and so hidden *_v2 schemas can be
+  -- granted only here.
+  DO \$\$
+  BEGIN
+    IF NOT EXISTS (SELECT FROM pg_roles WHERE rolname = 'checker_ro') THEN
+      CREATE ROLE checker_ro LOGIN PASSWORD '${PG_SANDBOX_CHECKER_PASSWORD:-checker}';
+    END IF;
+  END
+  \$\$;
+
+  ALTER ROLE checker_ro WITH LOGIN PASSWORD '${PG_SANDBOX_CHECKER_PASSWORD:-checker}'
+    NOSUPERUSER NOCREATEDB NOCREATEROLE NOINHERIT NOREPLICATION
+    CONNECTION LIMIT 10;
+
+  ALTER ROLE checker_ro SET default_transaction_read_only = on;
+  ALTER ROLE checker_ro SET statement_timeout = '10s';
+  ALTER ROLE checker_ro SET idle_in_transaction_session_timeout = '15s';
+  ALTER ROLE checker_ro SET lock_timeout = '5s';
+  ALTER ROLE checker_ro SET search_path = '';
+
   GRANT CONNECT ON DATABASE ${POSTGRES_DB} TO loader;
   GRANT CONNECT ON DATABASE ${POSTGRES_DB} TO learner_ro;
+  GRANT CONNECT ON DATABASE ${POSTGRES_DB} TO checker_ro;
 
   -- Revoke broad public defaults so learners only see domain schemas we grant.
   REVOKE CREATE ON SCHEMA public FROM PUBLIC;
   REVOKE ALL ON DATABASE ${POSTGRES_DB} FROM PUBLIC;
-  GRANT CONNECT ON DATABASE ${POSTGRES_DB} TO loader, learner_ro;
+  GRANT CONNECT ON DATABASE ${POSTGRES_DB} TO loader, learner_ro, checker_ro;
   -- loader needs CREATE to materialize user upload schemas (u_*).
   GRANT CREATE ON DATABASE ${POSTGRES_DB} TO loader;
+
+  -- Prevent learners from cancelling each other's backends.
+  -- PG 16+: pg_terminate_backend(pid integer, timeout bigint DEFAULT 0)
+  REVOKE EXECUTE ON FUNCTION pg_terminate_backend(integer, bigint) FROM PUBLIC, learner_ro;
+  REVOKE EXECUTE ON FUNCTION pg_cancel_backend(integer) FROM PUBLIC, learner_ro;
 EOSQL

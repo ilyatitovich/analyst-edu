@@ -66,8 +66,11 @@ export class CheckerService {
       if (!outcome.passed) {
         return {
           passed: false,
+          // Never leak reference rows from hidden variants to the client.
           diff: {
-            ...outcome.diff!,
+            missingRows: [],
+            extraRows: [],
+            wrongColumns: outcome.diff?.wrongColumns ?? [],
             message:
               outcome.diff?.message ??
               `Failed on hidden variant ${dataset}`,
@@ -131,11 +134,14 @@ export class CheckerService {
   ): Promise<QueryResult> {
     const safeSql = assertSafeSingleStatement(sql);
     try {
-      return await this.execution.runSync({
-        dialect,
-        dataset,
-        sql: safeSql,
-      });
+      return await this.execution.runSync(
+        {
+          dialect,
+          dataset,
+          sql: safeSql,
+        },
+        'checker',
+      );
     } catch (error) {
       const message =
         error instanceof Error ? error.message : 'Query execution failed';

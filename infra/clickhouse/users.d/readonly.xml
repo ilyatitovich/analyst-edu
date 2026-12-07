@@ -33,7 +33,7 @@
     </profiles>
 
     <users>
-        <!-- Password overridden at boot by init/01-users.sh from env. -->
+        <!-- Learner: visible domain DBs only — no system.*, no *_v2. -->
         <learner_ro>
             <password>learner</password>
             <profile>readonly</profile>
@@ -42,9 +42,40 @@
                 <ip>::/0</ip>
             </networks>
             <grants>
-                <query>GRANT SELECT ON *.*</query>
+                <query>GRANT SELECT ON ecommerce.*</query>
+                <query>GRANT SELECT ON saas.*</query>
+                <query>GRANT SELECT ON mobile_game.*</query>
+                <query>GRANT SELECT ON interview.*</query>
+                <query>GRANT SELECT ON marketing.*</query>
+                <query>GRANT SELECT ON finance.*</query>
+                <query>GRANT SELECT ON ecommerce_incident.*</query>
             </grants>
         </learner_ro>
+
+        <!-- Checker: visible + hidden variants; still no system.*. -->
+        <checker_ro>
+            <password>checker</password>
+            <profile>readonly</profile>
+            <quota>default</quota>
+            <networks>
+                <ip>::/0</ip>
+            </networks>
+            <grants>
+                <query>GRANT SELECT ON ecommerce.*</query>
+                <query>GRANT SELECT ON ecommerce_v2.*</query>
+                <query>GRANT SELECT ON saas.*</query>
+                <query>GRANT SELECT ON saas_v2.*</query>
+                <query>GRANT SELECT ON mobile_game.*</query>
+                <query>GRANT SELECT ON mobile_game_v2.*</query>
+                <query>GRANT SELECT ON interview.*</query>
+                <query>GRANT SELECT ON interview_v2.*</query>
+                <query>GRANT SELECT ON marketing.*</query>
+                <query>GRANT SELECT ON marketing_v2.*</query>
+                <query>GRANT SELECT ON finance.*</query>
+                <query>GRANT SELECT ON finance_v2.*</query>
+                <query>GRANT SELECT ON ecommerce_incident.*</query>
+            </grants>
+        </checker_ro>
 
         <loader>
             <password>loader</password>
@@ -54,7 +85,19 @@
                 <ip>::/0</ip>
             </networks>
             <grants>
-                <query>GRANT SELECT, INSERT, CREATE, DROP, ALTER, TRUNCATE ON *.*</query>
+                <query>GRANT SELECT, INSERT, CREATE, DROP, ALTER, TRUNCATE ON ecommerce.*</query>
+                <query>GRANT SELECT, INSERT, CREATE, DROP, ALTER, TRUNCATE ON ecommerce_v2.*</query>
+                <query>GRANT SELECT, INSERT, CREATE, DROP, ALTER, TRUNCATE ON saas.*</query>
+                <query>GRANT SELECT, INSERT, CREATE, DROP, ALTER, TRUNCATE ON saas_v2.*</query>
+                <query>GRANT SELECT, INSERT, CREATE, DROP, ALTER, TRUNCATE ON mobile_game.*</query>
+                <query>GRANT SELECT, INSERT, CREATE, DROP, ALTER, TRUNCATE ON mobile_game_v2.*</query>
+                <query>GRANT SELECT, INSERT, CREATE, DROP, ALTER, TRUNCATE ON interview.*</query>
+                <query>GRANT SELECT, INSERT, CREATE, DROP, ALTER, TRUNCATE ON interview_v2.*</query>
+                <query>GRANT SELECT, INSERT, CREATE, DROP, ALTER, TRUNCATE ON marketing.*</query>
+                <query>GRANT SELECT, INSERT, CREATE, DROP, ALTER, TRUNCATE ON marketing_v2.*</query>
+                <query>GRANT SELECT, INSERT, CREATE, DROP, ALTER, TRUNCATE ON finance.*</query>
+                <query>GRANT SELECT, INSERT, CREATE, DROP, ALTER, TRUNCATE ON finance_v2.*</query>
+                <query>GRANT SELECT, INSERT, CREATE, DROP, ALTER, TRUNCATE ON ecommerce_incident.*</query>
             </grants>
         </loader>
     </users>

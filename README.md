@@ -19,6 +19,14 @@ Codewars-style skill trainer with Kaggle-style datasets for data analysts.
 ## Getting started
 
 ```bash
+# One-shot bootstrap (env, compose, datasets, install, migrate, content sync):
+pnpm bootstrap
+pnpm dev
+```
+
+Or step by step:
+
+```bash
 cp .env.example .env
 docker compose up -d
 # After sandboxes are healthy, load synthetic datasets (one-shot):
@@ -29,6 +37,8 @@ pnpm db:deploy          # apply Prisma migrations to app-db
 pnpm content:sync       # upsert curriculum YAML into app-db
 pnpm dev
 ```
+
+> After pulling sandbox role changes (`checker_ro`, tightened grants), recreate the sandbox volumes once: `docker compose down -v && docker compose up -d && docker compose run --rm dataset-loader`.
 
 - Web: http://localhost:5173
 - API: http://localhost:3001
@@ -74,6 +84,8 @@ Synthetic domains live under `datasets/` (ecommerce, saas, mobile_game), each wi
 | `pnpm datasets:test` | Determinism / variant divergence tests |
 | `pnpm datasets:load` | Run the compose dataset-loader one-shot |
 | `pnpm content:sync` | Validate curriculum YAML and upsert into app-db |
+| `pnpm content:generate` | Run platform + interview content generators |
+| `pnpm bootstrap` | Local env + compose + migrate + content sync |
 | `pnpm content:validate-solutions` | Run every content reference solution through the checker |
 | `pnpm db:migrate` | Create/apply Prisma migrations (dev) |
 | `pnpm db:deploy` | Apply Prisma migrations (CI/prod) |

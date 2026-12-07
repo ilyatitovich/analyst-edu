@@ -37,3 +37,13 @@ test('RunQueryRequestSchema rejects unknown datasets', () => {
     }),
   );
 });
+
+test('RunQueryRequestSchema rejects hidden *_v2 variants for learners', () => {
+  assert.throws(() =>
+    RunQueryRequestSchema.parse({
+      dialect: 'postgres',
+      dataset: 'ecommerce_v2',
+      sql: 'SELECT 1',
+    }),
+  );
+});

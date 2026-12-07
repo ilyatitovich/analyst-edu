@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import type { Dialect, NotebookCell } from '@analyst-edu/shared';
@@ -122,9 +122,16 @@ export function NotebookPage() {
   const [outputs, setOutputs] = useState<Record<string, CellOutput>>({});
   const [busyCell, setBusyCell] = useState<string | null>(null);
   const [execCounter, setExecCounter] = useState(1);
+  const hydratedId = useRef<string | null>(null);
+  const dirty = useRef(false);
 
   useEffect(() => {
     if (!notebook.data) return;
+    // Load server state once per notebook id — do not re-sync after saves
+    // (that caused an infinite autosave loop and overwrote in-flight edits).
+    if (hydratedId.current === notebook.data.id) return;
+    hydratedId.current = notebook.data.id;
+    dirty.current = false;
     setTitle(notebook.data.title);
     setCells(notebook.data.cells);
     setDataset(notebook.data.dataset);
@@ -134,18 +141,27 @@ export function NotebookPage() {
     mutationFn: () =>
       api.updateNotebook(id, { title, dataset, cells }),
     onSuccess: (data) => {
-      void queryClient.setQueryData(['notebooks', id], data);
+      dirty.current = false;
+      // Update cache metadata without feeding cells back into local state.
+      void queryClient.setQueryData(['notebooks', id], {
+        ...data,
+        title,
+        dataset,
+        cells,
+      });
     },
   });
 
   useEffect(() => {
-    if (!notebook.data) return;
+    if (!notebook.data || hydratedId.current !== id) return;
+    dirty.current = true;
     const handle = window.setTimeout(() => {
+      if (!dirty.current || save.isPending) return;
       save.mutate();
     }, 1200);
     return () => window.clearTimeout(handle);
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [title, cells, dataset]);
+  }, [title, cells, dataset, id]);
 
   const tablesCache = useMemo(() => new Map<string, { name: string; csv: string }[]>(), []);
 
@@ -188,8 +204,9 @@ export function NotebookPage() {
           const records = result.rows.map((row) =>
             Object.fromEntries(cols.map((name, i) => [name, row[i]])),
           );
+          // json.loads handles JSON null/true/false; raw JSON.stringify does not.
           await runPython({
-            code: `import pandas as pd\n${cell.bindAs} = pd.DataFrame(${JSON.stringify(records)})\n`,
+            code: `import json\nimport pandas as pd\n${cell.bindAs} = pd.DataFrame(json.loads(${JSON.stringify(JSON.stringify(records))}))\n`,
             persistGlobals: true,
           });
         }
@@ -473,7 +490,19 @@ export function NotebookPage() {
                         type: 'text',
                       })),
                       rows: item.data.map((row) =>
-                        item.columns.map((name) => row[name] ?? null),
+                        item.columns.map((name) => {
+                          const value = row[name];
+                          if (
+                            value === null ||
+                            value === undefined ||
+                            typeof value === 'string' ||
+                            typeof value === 'number' ||
+                            typeof value === 'boolean'
+                          ) {
+                            return value ?? null;
+                          }
+                          return JSON.stringify(value);
+                        }),
                       ),
                       rowCount: item.data.length,
                       truncated: false,

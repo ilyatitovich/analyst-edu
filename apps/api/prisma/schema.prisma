@@ -72,6 +72,7 @@ model User {
 
   submissions   Submission[]
   skillProgress UserSkillProgress[]
+  taskSolves    UserTaskSolve[]
   mockAttempts  MockAttempt[]
   datasets      UserDataset[]
   discussions   DiscussionPost[]
@@ -186,6 +187,7 @@ model Task {
 
   steps            ProjectStep[]
   submissions      Submission[]
+  solves           UserTaskSolve[]
   metricLinks      MetricTaskLink[]
   mockAttempts     MockAttempt[]
   discussions      DiscussionPost[]
@@ -196,6 +198,20 @@ model Task {
   @@index([datasetId])
   @@index([kind])
   @@index([runtime])
+}
+
+/** First successful solve — unique so XP awards are race-safe. */
+model UserTaskSolve {
+  id        String   @id @default(cuid())
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  taskId    String
+  task      Task     @relation(fields: [taskId], references: [id], onDelete: Cascade)
+  createdAt DateTime @default(now())
+
+  @@unique([userId, taskId])
+  @@index([userId, createdAt])
+  @@index([taskId])
 }
 
 model UserDataset {

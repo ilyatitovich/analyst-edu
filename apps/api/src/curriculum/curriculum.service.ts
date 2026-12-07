@@ -252,7 +252,11 @@ export class CurriculumService {
           : stripSolutionToStarter(starterCode),
       quiz:
         quizJson?.type && quizJson.options
-          ? { type: quizJson.type, options: quizJson.options }
+          ? {
+              type: quizJson.type,
+              // Shuffle so letter-position / id-order cannot leak the answer.
+              options: shuffleOptions(quizJson.options),
+            }
           : undefined,
       mock:
         mockJson?.duration_min && mockJson.tasks
@@ -261,7 +265,7 @@ export class CurriculumService {
               tasks: mockJson.tasks,
             }
           : undefined,
-      chart: (task.chartJson as Record<string, unknown> | null) ?? undefined,
+      chart: publicChartSpec(task.chartJson),
       tests: publicTests(task.testsJson),
       roles: task.roles,
       competencies: task.competencies,
@@ -270,12 +274,37 @@ export class CurriculumService {
         order_sensitive: task.orderSensitive,
         float_epsilon: task.floatEpsilon,
         match_column_names: task.matchColumnNames,
-        hidden_variants: task.hiddenVariants,
+        // Do not advertise hidden variant slugs to clients.
+        hidden_variants: [],
         expected_variable: task.expectedVariable ?? undefined,
         expected_function: task.expectedFunction ?? undefined,
       },
     };
   }
+}
+
+function shuffleOptions<T>(items: T[]): T[] {
+  const copy = [...items];
+  for (let i = copy.length - 1; i > 0; i -= 1) {
+    const j = Math.floor(Math.random() * (i + 1));
+    const tmp = copy[i]!;
+    copy[i] = copy[j]!;
+    copy[j] = tmp;
+  }
+  return copy;
+}
+
+/** Public chart shape: mark/title only — never the graded data/spec. */
+function publicChartSpec(raw: unknown): Record<string, unknown> | undefined {
+  if (!raw || typeof raw !== 'object') return undefined;
+  const chart = raw as Record<string, unknown>;
+  const out: Record<string, unknown> = {};
+  if (typeof chart.mark === 'string' || typeof chart.mark === 'object') {
+    out.mark = chart.mark;
+  }
+  if (chart.title !== undefined) out.title = chart.title;
+  if (chart.description !== undefined) out.description = chart.description;
+  return Object.keys(out).length > 0 ? out : { mark: 'point' };
 }
 
 function publicTests(raw: unknown):

@@ -582,9 +582,9 @@ function TaskWorkspace({ task }: { task: PublicTaskDetail }) {
                   {runError}
                 </p>
               ) : null}
-              {xpAwarded > 0 || masteredSkill ? (
+              {check && (xpAwarded > 0 || masteredSkill) ? (
                 <CheckDiff
-                  check={check ?? { passed: Boolean(check?.passed) }}
+                  check={check}
                   xpAwarded={xpAwarded}
                   masteredSkill={masteredSkill}
                 />

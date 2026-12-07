@@ -29,8 +29,8 @@ export class ExecutionProcessor extends WorkerHost {
   }
 
   async process(job: Job<ExecutionJobData, ExecutionJobResult>): Promise<ExecutionJobResult> {
-    const { request, limits } = job.data;
+    const { request, limits, role } = job.data;
     const adapter = this.adapters.get(request.dialect);
-    return adapter.run(request.sql, request.dataset, limits);
+    return adapter.run(request.sql, request.dataset, limits, role ?? 'learner');
   }
 }

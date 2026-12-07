@@ -135,6 +135,9 @@ def read_csv_rows(path: Path) -> tuple[list[str], list[list[Any]]]:
 def apply_postgres_schema(cur: Any, domain: str, schema: str) -> None:
     sql_path = ROOT / domain / "schema.postgres.sql"
     cur.execute(f"SET search_path TO {schema}")
+    # Idempotent reloads (compose up + compose run can race).
+    for table in TABLES[domain]:
+        cur.execute(f"DROP TABLE IF EXISTS {table} CASCADE")
     for statement in split_sql(sql_path.read_text(encoding="utf-8")):
         cur.execute(statement)
 

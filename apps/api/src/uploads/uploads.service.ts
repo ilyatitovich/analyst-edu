@@ -94,14 +94,18 @@ export class UploadsService implements OnModuleDestroy {
       );
     }
 
-    const schemaName = `u_${user.id.replace(/[^a-z0-9]/gi, '').slice(0, 20).toLowerCase()}_${meta.slug}`;
+    // Postgres identifiers truncate at 63 bytes — keep schema names unique and short.
+    const userPart = user.id.replace(/[^a-z0-9]/gi, '').slice(0, 12).toLowerCase();
+    const slugPart = meta.slug.slice(0, 24).toLowerCase();
+    const schemaName = `u_${userPart}_${slugPart}`.slice(0, 63);
     if (!/^u_[a-z0-9_]+$/i.test(schemaName)) {
       throw new BadRequestException('Could not derive a safe schema name');
     }
 
     const tableName = 'data';
+    const isPublic = Boolean(meta.isPublic);
     try {
-      await this.materializeTable(schemaName, tableName, columns, rows);
+      await this.materializeTable(schemaName, tableName, columns, rows, isPublic);
     } catch (error) {
       throwSandboxError(error);
     }
@@ -118,7 +122,7 @@ export class UploadsService implements OnModuleDestroy {
         tableName,
         columns,
         rowCount: rows.length,
-        isPublic: Boolean(meta.isPublic),
+        isPublic,
       },
       update: {
         title: meta.title,
@@ -126,7 +130,7 @@ export class UploadsService implements OnModuleDestroy {
         tableName,
         columns,
         rowCount: rows.length,
-        isPublic: Boolean(meta.isPublic),
+        isPublic,
       },
     });
 
@@ -157,6 +161,7 @@ export class UploadsService implements OnModuleDestroy {
     tableName: string,
     columns: { name: string; type: string }[],
     rows: string[][],
+    isPublic: boolean,
   ): Promise<void> {
     const client = await this.pool.connect();
     try {
@@ -179,12 +184,17 @@ export class UploadsService implements OnModuleDestroy {
         }
       }
 
-      await client.query(
-        `GRANT USAGE ON SCHEMA ${quoteIdent(schemaName)} TO learner_ro`,
-      );
-      await client.query(
-        `GRANT SELECT ON ALL TABLES IN SCHEMA ${quoteIdent(schemaName)} TO learner_ro`,
-      );
+      // Only public uploads are granted to the shared learner_ro role.
+      // Private uploads are queried by the owner via a read-only loader session
+      // (see PostgresAdapter role "owner"), gated by DatasetAccessService.
+      if (isPublic) {
+        await client.query(
+          `GRANT USAGE ON SCHEMA ${quoteIdent(schemaName)} TO learner_ro`,
+        );
+        await client.query(
+          `GRANT SELECT ON ALL TABLES IN SCHEMA ${quoteIdent(schemaName)} TO learner_ro`,
+        );
+      }
       await client.query('COMMIT');
     } catch (error) {
       try {

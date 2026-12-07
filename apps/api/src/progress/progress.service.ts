@@ -21,7 +21,8 @@ import type {
   Dialect,
   SubmissionStatus,
 } from '../generated/prisma/client.js';
-import { rankForXp, xpForDifficulty } from './rank.js';
+import { xpForDifficulty } from './rank.js';
+import { RewardsService } from './rewards.service.js';
 import { buildTagCoverage } from './tag-coverage.js';
 
 @Injectable()
@@ -29,6 +30,7 @@ export class ProgressService {
   constructor(
     private readonly prisma: PrismaService,
     private readonly checker: CheckerService,
+    private readonly rewards: RewardsService,
   ) {}
 
   async getMyProgress(user: AuthUser): Promise<UserProgress> {
@@ -219,23 +221,16 @@ export class ProgressService {
     }
 
     if (status === 'passed') {
-      const priorPass = await this.prisma.submission.findFirst({
-        where: {
-          userId: user.id,
-          taskId: task.id,
-          status: 'passed',
-          id: { not: submission.id },
-        },
-      });
-      if (!priorPass) {
+      const first = await this.claimFirstSolve(user.id, task.id);
+      if (first) {
         xpAwarded = xpForDifficulty(task.difficulty);
-        masteredSkill = await this.applyPassRewards(
+        masteredSkill = await this.rewards.applyPassRewards(
           user.id,
           task,
           xpAwarded,
         );
       } else {
-        await this.touchStreak(user.id);
+        await this.rewards.touchStreak(user.id);
       }
     }
 
@@ -334,6 +329,8 @@ export class ProgressService {
       code: input.code,
       answerPayload: { answers: actualMap },
       attemptId: input.attemptId,
+      // Client-computed answers — practice credit only (no XP / mastery).
+      awardXp: false,
     });
   }
 
@@ -391,6 +388,7 @@ export class ProgressService {
       code: input.code,
       answerPayload: { results: input.results },
       attemptId: input.attemptId,
+      awardXp: false,
     });
   }
 
@@ -435,6 +433,7 @@ export class ProgressService {
       code: input.code ?? input.sql,
       answerPayload: { chart: input.chart },
       attemptId: input.attemptId,
+      awardXp: false,
     });
   }
 
@@ -457,9 +456,19 @@ export class ProgressService {
     code?: string;
     answerPayload: object;
     attemptId?: string;
+    /** When false, record the pass but award no XP (client-trusted graders). */
+    awardXp?: boolean;
   }): Promise<SubmitTaskResponse> {
-    const { user, task, passed, message, code, answerPayload, attemptId } =
-      opts;
+    const {
+      user,
+      task,
+      passed,
+      message,
+      code,
+      answerPayload,
+      attemptId,
+      awardXp = true,
+    } = opts;
     const submission = await this.prisma.submission.create({
       data: {
         userId: user.id,
@@ -476,23 +485,16 @@ export class ProgressService {
     let xpAwarded = 0;
     let masteredSkill = false;
     if (passed) {
-      const priorPass = await this.prisma.submission.findFirst({
-        where: {
-          userId: user.id,
-          taskId: task.id,
-          status: 'passed',
-          id: { not: submission.id },
-        },
-      });
-      if (!priorPass) {
+      const first = await this.claimFirstSolve(user.id, task.id);
+      if (first && awardXp) {
         xpAwarded = xpForDifficulty(task.difficulty);
-        masteredSkill = await this.applyPassRewards(user.id, task, xpAwarded);
+        masteredSkill = await this.rewards.applyPassRewards(user.id, task, xpAwarded);
         await this.prisma.submission.update({
           where: { id: submission.id },
           data: { xpAwarded },
         });
       } else {
-        await this.touchStreak(user.id);
+        await this.rewards.touchStreak(user.id);
       }
     }
 
@@ -571,17 +573,10 @@ export class ProgressService {
     let xpAwarded = 0;
     let masteredSkill = false;
     if (passed) {
-      const priorPass = await this.prisma.submission.findFirst({
-        where: {
-          userId: user.id,
-          taskId: task.id,
-          status: 'passed',
-          id: { not: submission.id },
-        },
-      });
-      if (!priorPass) {
+      const first = await this.claimFirstSolve(user.id, task.id);
+      if (first) {
         xpAwarded = xpForDifficulty(task.difficulty);
-        masteredSkill = await this.applyPassRewards(
+        masteredSkill = await this.rewards.applyPassRewards(
           user.id,
           task,
           xpAwarded,
@@ -591,7 +586,7 @@ export class ProgressService {
           data: { xpAwarded },
         });
       } else {
-        await this.touchStreak(user.id);
+        await this.rewards.touchStreak(user.id);
       }
     }
 
@@ -608,8 +603,9 @@ export class ProgressService {
       },
       check: {
         passed,
-        explanation: quiz.explanation,
-        correct: quiz.correct,
+        explanation: passed ? quiz.explanation : undefined,
+        // Only reveal the correct option after a successful pass.
+        correct: passed ? quiz.correct : undefined,
         diff: passed
           ? undefined
           : {
@@ -623,6 +619,33 @@ export class ProgressService {
       xpAwarded,
       masteredSkill,
     };
+  }
+
+  /**
+   * Atomically claim the first solve for (user, task).
+   * Returns true only for the winner of concurrent races.
+   */
+  private async claimFirstSolve(
+    userId: string,
+    taskId: string,
+  ): Promise<boolean> {
+    try {
+      await this.prisma.userTaskSolve.create({
+        data: { userId, taskId },
+      });
+      return true;
+    } catch (error) {
+      // Unique violation → already solved.
+      if (
+        error &&
+        typeof error === 'object' &&
+        'code' in error &&
+        (error as { code?: string }).code === 'P2002'
+      ) {
+        return false;
+      }
+      throw error;
+    }
   }
 
   private async assertActiveAttempt(
@@ -694,106 +717,6 @@ export class ProgressService {
     }
     return unique;
   }
-
-  private async applyPassRewards(
-    userId: string,
-    task: {
-      id: string;
-      difficulty: number;
-      kind: string;
-      skillId: string;
-      skill: {
-        id: string;
-        masteryKataCount: number;
-        hardDifficultyMin: number;
-      };
-    },
-    xpAwarded: number,
-  ): Promise<boolean> {
-    await this.touchStreak(userId);
-
-    const user = await this.prisma.user.update({
-      where: { id: userId },
-      data: { xp: { increment: xpAwarded } },
-    });
-    const rank = rankForXp(user.xp);
-    if (rank !== user.rank) {
-      await this.prisma.user.update({
-        where: { id: userId },
-        data: { rank },
-      });
-    }
-
-    if (task.kind !== 'kata' && task.kind !== 'quiz') {
-      return false;
-    }
-
-    const isHard = task.difficulty >= task.skill.hardDifficultyMin;
-    const progress = await this.prisma.userSkillProgress.upsert({
-      where: {
-        userId_skillId: { userId, skillId: task.skillId },
-      },
-      create: {
-        userId,
-        skillId: task.skillId,
-        solvedKataCount: 1,
-        solvedHardCount: isHard ? 1 : 0,
-      },
-      update: {
-        solvedKataCount: { increment: 1 },
-        solvedHardCount: isHard ? { increment: 1 } : undefined,
-      },
-    });
-
-    if (progress.mastered) {
-      return false;
-    }
-
-    const solvedKatas = progress.solvedKataCount;
-    const solvedHard = progress.solvedHardCount;
-    const mastered =
-      solvedKatas >= task.skill.masteryKataCount && solvedHard >= 1;
-
-    if (mastered) {
-      await this.prisma.userSkillProgress.update({
-        where: { id: progress.id },
-        data: { mastered: true, masteredAt: new Date() },
-      });
-      return true;
-    }
-    return false;
-  }
-
-  private async touchStreak(userId: string): Promise<void> {
-    const user = await this.prisma.user.findUniqueOrThrow({
-      where: { id: userId },
-    });
-    const today = utcDateOnly(new Date());
-    const last = user.lastActiveOn
-      ? utcDateOnly(user.lastActiveOn)
-      : null;
-
-    let streakDays = user.streakDays;
-    if (!last) {
-      streakDays = 1;
-    } else {
-      const diffDays = Math.round(
-        (today.getTime() - last.getTime()) / (24 * 60 * 60 * 1000),
-      );
-      if (diffDays === 0) {
-        // already counted today
-      } else if (diffDays === 1) {
-        streakDays += 1;
-      } else {
-        streakDays = 1;
-      }
-    }
-
-    await this.prisma.user.update({
-      where: { id: userId },
-      data: { lastActiveOn: today, streakDays },
-    });
-  }
 }
 
 function normalizeExpectedAnswers(
@@ -850,12 +773,6 @@ function answersEqual(
   }
   // pandas DataFrame.to_dict('records') vs JSON numbers-as-strings
   return JSON.stringify(actual) === JSON.stringify(expected);
-}
-
-function utcDateOnly(date: Date): Date {
-  return new Date(
-    Date.UTC(date.getUTCFullYear(), date.getUTCMonth(), date.getUTCDate()),
-  );
 }
 
 function parseQuizJson(value: unknown): {

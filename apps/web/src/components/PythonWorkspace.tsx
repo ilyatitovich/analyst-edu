@@ -5,7 +5,12 @@ import { CheckDiff } from './CheckDiff';
 import { SqlEditor } from './SqlEditor';
 import { VegaChart } from './VegaChart';
 import { api, type PublicTaskDetail } from '../lib/api';
-import { initPyodide, restartPyodide, runPython } from '../lib/pyodide-client';
+import {
+  initPyodide,
+  interruptPyodide,
+  restartPyodide,
+  runPython,
+} from '../lib/pyodide-client';
 
 const DEFAULT_CODE = `import pandas as pd
 import edu
@@ -226,9 +231,15 @@ export function PythonWorkspace({
         </button>
         <button
           type="button"
-          disabled={busy}
+          onClick={() => interruptPyodide()}
+          className="rounded-md border border-amber-300 px-4 py-2 text-sm font-medium text-amber-900 hover:bg-amber-50"
+        >
+          Interrupt
+        </button>
+        <button
+          type="button"
           onClick={() => void restartPyodide()}
-          className="rounded-md border border-slate-300 px-4 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50 disabled:opacity-60"
+          className="rounded-md border border-slate-300 px-4 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50"
         >
           Restart kernel
         </button>

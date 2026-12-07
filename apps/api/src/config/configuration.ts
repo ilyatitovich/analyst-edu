@@ -54,6 +54,14 @@ const configuration = () => ({
     user: process.env.PG_SANDBOX_LEARNER_USER ?? 'learner_ro',
     password: process.env.PG_SANDBOX_LEARNER_PASSWORD ?? 'learner',
   },
+  /** Separate role so reference SQL is not visible via pg_stat_activity. */
+  pgSandboxChecker: {
+    host: process.env.PG_SANDBOX_HOST ?? 'localhost',
+    port: num(process.env.PG_SANDBOX_PORT, 5433),
+    database: process.env.PG_SANDBOX_DB ?? 'sandbox',
+    user: process.env.PG_SANDBOX_CHECKER_USER ?? 'checker_ro',
+    password: process.env.PG_SANDBOX_CHECKER_PASSWORD ?? 'checker',
+  },
   clickhouse: {
     url:
       process.env.CLICKHOUSE_URL ??
@@ -61,11 +69,27 @@ const configuration = () => ({
     username: process.env.CLICKHOUSE_LEARNER_USER ?? 'learner_ro',
     password: process.env.CLICKHOUSE_LEARNER_PASSWORD ?? 'learner',
   },
+  clickhouseChecker: {
+    url:
+      process.env.CLICKHOUSE_URL ??
+      `http://${process.env.CLICKHOUSE_HOST ?? 'localhost'}:${process.env.CLICKHOUSE_HTTP_PORT ?? 8123}`,
+    username: process.env.CLICKHOUSE_CHECKER_USER ?? 'checker_ro',
+    password: process.env.CLICKHOUSE_CHECKER_PASSWORD ?? 'checker',
+  },
   mysqlSandbox: {
     host: process.env.MYSQL_SANDBOX_HOST ?? 'localhost',
     port: num(process.env.MYSQL_SANDBOX_PORT, 3306),
     user: process.env.MYSQL_SANDBOX_LEARNER_USER ?? 'learner_ro',
-    password: process.env.MYSQL_SANDBOX_LEARNER_PASSWORD ?? 'learner',
+    password:
+      process.env.MYSQL_SANDBOX_LEARNER_PASSWORD ??
+      process.env.MYSQL_LEARNER_PASSWORD ??
+      'learner',
+  },
+  mysqlSandboxChecker: {
+    host: process.env.MYSQL_SANDBOX_HOST ?? 'localhost',
+    port: num(process.env.MYSQL_SANDBOX_PORT, 3306),
+    user: process.env.MYSQL_SANDBOX_CHECKER_USER ?? 'checker_ro',
+    password: process.env.MYSQL_SANDBOX_CHECKER_PASSWORD ?? 'checker',
   },
   /** Privileged pg-sandbox connection used for user CSV uploads into `u_*` schemas. */
   pgSandboxLoader: {
@@ -89,6 +113,7 @@ const configuration = () => ({
   execution: {
     maxRows: num(process.env.EXEC_MAX_ROWS, 1000),
     statementTimeoutMs: num(process.env.EXEC_STATEMENT_TIMEOUT_MS, 5000),
+    maxResultBytes: num(process.env.EXEC_MAX_RESULT_BYTES, 1_048_576),
     rateLimitPerMinute: num(process.env.EXEC_RATE_LIMIT_PER_MIN, 30),
     userConcurrency: num(process.env.EXEC_USER_CONCURRENCY, 2),
     jobTimeoutMs: num(process.env.EXEC_JOB_TIMEOUT_MS, 15_000),

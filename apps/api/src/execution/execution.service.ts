@@ -15,7 +15,9 @@ import { Queue, QueueEvents } from 'bullmq';
 import { ZodError } from 'zod';
 import type { AppConfig } from '../config/configuration.js';
 import { AdapterRegistry } from './adapters/adapter.registry.js';
+import type { SandboxRole } from './adapters/dialect-adapter.js';
 import { EXECUTION_QUEUE } from './constants.js';
+import { DatasetAccessService } from './dataset-access.service.js';
 import type { ExecutionJobData, ExecutionRunOptions } from './execution.types.js';
 import { RateLimiterService } from './limits/rate-limiter.service.js';
 import { assertSafeSingleStatement } from './sql-guard.js';
@@ -31,6 +33,7 @@ export class ExecutionService implements OnModuleInit, OnModuleDestroy {
     @InjectQueue(EXECUTION_QUEUE) private readonly queue: Queue<ExecutionJobData>,
     private readonly adapters: AdapterRegistry,
     private readonly rateLimiter: RateLimiterService,
+    private readonly datasetAccess: DatasetAccessService,
     config: ConfigService<AppConfig, true>,
   ) {
     this.limits = {
@@ -38,6 +41,7 @@ export class ExecutionService implements OnModuleInit, OnModuleDestroy {
       statementTimeoutMs: config.get('execution.statementTimeoutMs', {
         infer: true,
       }),
+      maxResultBytes: config.get('execution.maxResultBytes', { infer: true }),
     };
     this.jobTimeoutMs = config.get('execution.jobTimeoutMs', { infer: true });
     const redis = config.get('redis', { infer: true });
@@ -63,21 +67,38 @@ export class ExecutionService implements OnModuleInit, OnModuleDestroy {
     const request = this.parseRequest(rawRequest);
     request.sql = assertSafeSingleStatement(request.sql);
 
+    const role =
+      options.role ??
+      (await this.datasetAccess.resolveLearnerAccess(request.dataset, options.user))
+        .role;
+
     await this.rateLimiter.acquire(options.userKey);
     try {
       if (options.sync) {
-        return this.runSync(request);
+        return this.runSync(request, role);
       }
-      return await this.enqueueAndWait(request, options.userKey);
+      return await this.enqueueAndWait(request, options.userKey, role);
     } finally {
       await this.rateLimiter.release(options.userKey);
     }
   }
 
-  /** Direct adapter execution for trusted internal callers (tests, checker). */
-  async runSync(request: RunQueryRequest): Promise<QueryResult> {
+  /**
+   * Direct adapter execution for trusted internal callers (tests, checker).
+   * Accepts hidden `*_v2` datasets that learners cannot request over HTTP.
+   */
+  async runSync(
+    request: {
+      dialect: RunQueryRequest['dialect'];
+      dataset: string;
+      sql: string;
+    },
+    role: SandboxRole = 'learner',
+    limitsOverride?: Partial<typeof this.limits>,
+  ): Promise<QueryResult> {
     const adapter = this.adapters.get(request.dialect);
-    return adapter.run(request.sql, request.dataset, this.limits);
+    const limits = { ...this.limits, ...limitsOverride };
+    return adapter.run(request.sql, request.dataset, limits, role);
   }
 
   private parseRequest(rawRequest: unknown): RunQueryRequest {
@@ -97,6 +118,7 @@ export class ExecutionService implements OnModuleInit, OnModuleDestroy {
   private async enqueueAndWait(
     request: RunQueryRequest,
     userKey: string,
+    role: SandboxRole,
   ): Promise<QueryResult> {
     const job = await this.queue.add(
       'run',
@@ -104,6 +126,7 @@ export class ExecutionService implements OnModuleInit, OnModuleDestroy {
         request,
         userKey,
         limits: this.limits,
+        role,
       },
       {
         removeOnComplete: 100,

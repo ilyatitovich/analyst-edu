@@ -216,8 +216,10 @@ let pyodide: PyodideInterface | null = null;
 let initPromise: Promise<void> | null = null;
 let kataGlobals: unknown = null;
 let pendingInterruptBuffer: Uint8Array | null = null;
+/** Shared stdout/stderr buffer — rebound once; cleared at the start of each run. */
+const stdoutChunks: string[] = [];
 
-async function ensurePyodide(onStdout: (text: string) => void): Promise<PyodideInterface> {
+async function ensurePyodide(): Promise<PyodideInterface> {
   if (pyodide) {
     return pyodide;
   }
@@ -228,9 +230,18 @@ async function ensurePyodide(onStdout: (text: string) => void): Promise<PyodideI
         /* @vite-ignore */ `${PYODIDE_INDEX}pyodide.mjs`
       )) as { loadPyodide: LoadPyodide };
       const instance = await loadPyodide({ indexURL: PYODIDE_INDEX });
-      await instance.loadPackage(['pandas', 'numpy', 'scipy', 'micropip']);
-      instance.setStdout({ batched: onStdout });
-      instance.setStderr({ batched: onStdout });
+      // scipy is large — load on demand via loadPackagesFromImports / micropip.
+      await instance.loadPackage(['pandas', 'numpy', 'micropip']);
+      instance.setStdout({
+        batched: (text) => {
+          stdoutChunks.push(text);
+        },
+      });
+      instance.setStderr({
+        batched: (text) => {
+          stdoutChunks.push(text);
+        },
+      });
       instance.FS.mkdirTree('/data');
       instance.FS.mkdirTree('/home/pyodide/edu_pkg/edu');
       instance.FS.writeFile(
@@ -250,7 +261,11 @@ except Exception:
         instance.setInterruptBuffer(pendingInterruptBuffer);
       }
       pyodide = instance;
-    })();
+    })().catch((error) => {
+      initPromise = null;
+      pyodide = null;
+      throw error;
+    });
   }
   await initPromise;
   return pyodide!;
@@ -342,10 +357,7 @@ self.onmessage = async (event: MessageEvent<PyodideRequest>) => {
   const msg = event.data;
   try {
     if (msg.type === 'init') {
-      const chunks: string[] = [];
-      await ensurePyodide((text) => {
-        chunks.push(text);
-      });
+      await ensurePyodide();
       const response: PyodideResponse = { id: msg.id, type: 'ready' };
       self.postMessage(response);
       return;
@@ -365,20 +377,16 @@ self.onmessage = async (event: MessageEvent<PyodideRequest>) => {
       pyodide = null;
       initPromise = null;
       kataGlobals = null;
-      const chunks: string[] = [];
-      await ensurePyodide((text) => {
-        chunks.push(text);
-      });
+      stdoutChunks.length = 0;
+      await ensurePyodide();
       const response: PyodideResponse = { id: msg.id, type: 'ready' };
       self.postMessage(response);
       return;
     }
 
     if (msg.type === 'run') {
-      const stdout: string[] = [];
-      const runtime = await ensurePyodide((text) => {
-        stdout.push(text);
-      });
+      stdoutChunks.length = 0;
+      const runtime = await ensurePyodide();
       await ensurePackages(runtime, msg.code, msg.packages ?? []);
 
       runtime.FS.mkdirTree('/data');
@@ -403,12 +411,13 @@ self.onmessage = async (event: MessageEvent<PyodideRequest>) => {
         globals = dictCtor();
       }
 
-      // Register edu tables into the namespace.
+      // Register edu tables via JSON so null/bool stay valid Python.
       await runtime.runPythonAsync(
         `
+import json
 import edu
 edu._reset_outputs()
-edu.register_tables(${JSON.stringify(tableMap)})
+edu.register_tables(json.loads(${JSON.stringify(JSON.stringify(tableMap))}))
 `,
         globals ? { globals } : undefined,
       );
@@ -482,7 +491,7 @@ edu.register_tables(${JSON.stringify(tableMap)})
         functionResults = [];
         for (const input of msg.functionInputs) {
           const call = await runtime.runPythonAsync(
-            `${msg.expectedFunction}(${JSON.stringify(input)})`,
+            `import json\n${msg.expectedFunction}(json.loads(${JSON.stringify(JSON.stringify(input))}))`,
             globals ? { globals } : undefined,
           );
           functionResults.push(toCloneable(call));
@@ -503,7 +512,7 @@ edu.register_tables(${JSON.stringify(tableMap)})
         id: msg.id,
         type: 'result',
         answer: toCloneable(answer),
-        stdout: stdout.join(''),
+        stdout: stdoutChunks.join(''),
         displays: outputs.displays,
         charts: outputs.charts,
         images: outputs.images,

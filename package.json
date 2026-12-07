@@ -6,7 +6,8 @@
     "node": ">=20"
   },
   "scripts": {
-    "dev": "pnpm --filter @analyst-edu/shared build && pnpm -r --parallel --filter @analyst-edu/web --filter @analyst-edu/api run dev",
+    "bootstrap": "cp -n .env.example .env 2>/dev/null || true; docker compose up -d; docker compose run --rm dataset-loader; pnpm install; pnpm --filter @analyst-edu/shared build; pnpm db:deploy; pnpm content:sync",
+    "dev": "pnpm --filter @analyst-edu/shared build && pnpm -r --parallel --filter @analyst-edu/shared --filter @analyst-edu/web --filter @analyst-edu/api run dev",
     "build": "pnpm --filter @analyst-edu/shared build && pnpm -r --filter '!@analyst-edu/shared' run build",
     "lint": "pnpm -r run lint",
     "test": "pnpm -r run test",
@@ -18,6 +19,7 @@
     "content:build-answers": "pnpm --filter @analyst-edu/shared build && pnpm --filter @analyst-edu/api build-answers",
     "content:sync": "pnpm --filter @analyst-edu/shared build && pnpm --filter @analyst-edu/api content:sync",
     "content:generate-platform": "node scripts/platform-content/generate.mjs",
+    "content:generate": "node scripts/content-generate.mjs",
     "db:migrate": "pnpm --filter @analyst-edu/api prisma:migrate",
     "db:deploy": "pnpm --filter @analyst-edu/api prisma:deploy"
   },
