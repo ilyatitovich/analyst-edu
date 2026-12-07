@@ -17,6 +17,7 @@ import {
 } from './schema-catalog.js';
 
 const TABLE_NAME = /^[a-z_][a-z0-9_]*$/i;
+const EXPORT_ROW_CAP = 50_000;
 
 @Injectable()
 export class DatasetsService {
@@ -61,7 +62,7 @@ export class DatasetsService {
       throw new NotFoundException(`Table ${table} not found in ${slug}`);
     }
 
-    const dialect = DialectSchema.exclude(['mysql']).parse(dialectRaw);
+    const dialect = DialectSchema.parse(dialectRaw);
     const dataset = DatasetSlugSchema.parse(slug);
 
     return this.execution.run(
@@ -73,4 +74,51 @@ export class DatasetsService {
       { userKey, sync: true },
     );
   }
+
+  /**
+   * Export a table as CSV for the in-browser Pyodide Python runtime.
+   * Caps rows so browser memory stays bounded.
+   */
+  async exportCsv(
+    slug: string,
+    table: string,
+    userKey: string,
+  ): Promise<{ filename: string; csv: string; rowCount: number }> {
+    if (!TABLE_NAME.test(table)) {
+      throw new BadRequestException('Invalid table name');
+    }
+
+    const schema = this.getSchema(slug);
+    if (!schema.tables.some((t) => t.name === table)) {
+      throw new NotFoundException(`Table ${table} not found in ${slug}`);
+    }
+
+    const dataset = DatasetSlugSchema.parse(slug);
+    const result = await this.execution.run(
+      {
+        dialect: 'postgres',
+        dataset,
+        sql: `SELECT * FROM ${table} LIMIT ${EXPORT_ROW_CAP}`,
+      },
+      { userKey, sync: true },
+    );
+
+    const header = result.columns.map((c) => escapeCsv(c.name)).join(',');
+    const lines = result.rows.map((row) =>
+      row.map((cell) => escapeCsv(cell === null ? '' : String(cell))).join(','),
+    );
+
+    return {
+      filename: `${slug}_${table}.csv`,
+      csv: [header, ...lines].join('\n'),
+      rowCount: result.rowCount,
+    };
+  }
+}
+
+function escapeCsv(value: string): string {
+  if (/[",\n\r]/.test(value)) {
+    return `"${value.replaceAll('"', '""')}"`;
+  }
+  return value;
 }

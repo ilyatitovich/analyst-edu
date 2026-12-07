@@ -1,4 +1,10 @@
-import { useCallback, useMemo, useRef, useState } from 'react';
+import {
+  useCallback,
+  useMemo,
+  useRef,
+  useState,
+  type ReactNode,
+} from 'react';
 import { Link, useNavigate, useParams } from 'react-router';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import type {
@@ -7,17 +13,23 @@ import type {
   QueryResult,
 } from '@analyst-edu/shared';
 import { CheckDiff } from '../components/CheckDiff';
-import { DialectDatasetPicker } from '../components/DialectDatasetPicker';
+import {
+  DialectDatasetPicker,
+  type SqlDialect,
+} from '../components/DialectDatasetPicker';
+import { ExcelWorkspace } from '../components/ExcelWorkspace';
 import { KataListSidebar } from '../components/KataListSidebar';
 import { KataStatusBadge } from '../components/KataStatusBadge';
 import { Kbd } from '../components/Kbd';
 import { useAriaKeyshortcuts } from '../hooks/useAriaKeyshortcuts';
 import { Markdown } from '../components/Markdown';
+import { PythonWorkspace } from '../components/PythonWorkspace';
 import { QuizPanel } from '../components/QuizPanel';
 import { ResultsGrid } from '../components/ResultsGrid';
 import { SchemaExplorer } from '../components/SchemaExplorer';
 import { SqlEditor, type SqlEditorHandle } from '../components/SqlEditor';
 import { Tabs } from '../components/Tabs';
+import { WrittenFeedbackPanel } from '../components/WrittenFeedbackPanel';
 import { ChevronLeftIcon, ChevronRightIcon } from '../components/icons';
 import {
   useCommand,
@@ -59,15 +71,55 @@ export function TaskWorkspacePage() {
     );
   }
 
+  if (task.data.runtime === 'python') {
+    return (
+      <RuntimeShell task={task.data}>
+        <PythonWorkspace task={task.data} />
+      </RuntimeShell>
+    );
+  }
+  if (task.data.runtime === 'excel') {
+    return (
+      <RuntimeShell task={task.data}>
+        <ExcelWorkspace task={task.data} />
+      </RuntimeShell>
+    );
+  }
+
   return <TaskWorkspace key={task.data.id} task={task.data} />;
 }
 
-function preferredDialect(
-  dialects: string[],
-): 'postgres' | 'clickhouse' {
+function preferredDialect(dialects: string[]): SqlDialect {
   if (dialects.includes('postgres')) return 'postgres';
   if (dialects.includes('clickhouse')) return 'clickhouse';
+  if (dialects.includes('mysql')) return 'mysql';
   return 'postgres';
+}
+
+function RuntimeShell({
+  task,
+  children,
+}: {
+  task: PublicTaskDetail;
+  children: ReactNode;
+}) {
+  return (
+    <main className="mx-auto flex max-w-7xl flex-col gap-4 px-4 py-6 sm:px-6 lg:flex-row">
+      <section className="min-w-0 flex-1 space-y-4">
+        <div>
+          <p className="text-xs font-medium tracking-wide text-slate-500 uppercase">
+            {task.trackSlug} · {task.skillSlug} · {task.runtime}
+          </p>
+          <h1 className="mt-1 text-2xl font-semibold text-slate-900">
+            {task.title}
+          </h1>
+        </div>
+        <Markdown>{task.prompt}</Markdown>
+        {children}
+        <WrittenFeedbackPanel taskId={task.id} />
+      </section>
+    </main>
+  );
 }
 
 function TaskWorkspace({ task }: { task: PublicTaskDetail }) {
@@ -81,7 +133,7 @@ function TaskWorkspace({ task }: { task: PublicTaskDetail }) {
   const [sql, setSql] = useState(
     () => `-- ${task.title}\nSELECT\n  *\nFROM\n  \nLIMIT 20;\n`,
   );
-  const [dialect, setDialect] = useState<'postgres' | 'clickhouse'>(() =>
+  const [dialect, setDialect] = useState<SqlDialect>(() =>
     preferredDialect(task.dialects),
   );
   const [result, setResult] = useState<QueryResult | null>(null);

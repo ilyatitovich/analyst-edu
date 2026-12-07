@@ -61,6 +61,31 @@ const configuration = () => ({
     username: process.env.CLICKHOUSE_LEARNER_USER ?? 'learner_ro',
     password: process.env.CLICKHOUSE_LEARNER_PASSWORD ?? 'learner',
   },
+  mysqlSandbox: {
+    host: process.env.MYSQL_SANDBOX_HOST ?? 'localhost',
+    port: num(process.env.MYSQL_SANDBOX_PORT, 3306),
+    user: process.env.MYSQL_SANDBOX_LEARNER_USER ?? 'learner_ro',
+    password: process.env.MYSQL_SANDBOX_LEARNER_PASSWORD ?? 'learner',
+  },
+  /** Privileged pg-sandbox connection used for user CSV uploads into `u_*` schemas. */
+  pgSandboxLoader: {
+    host: process.env.PG_SANDBOX_HOST ?? 'localhost',
+    port: num(process.env.PG_SANDBOX_PORT, 5433),
+    database: process.env.PG_SANDBOX_DB ?? 'sandbox',
+    user: process.env.PG_SANDBOX_LOADER_USER ?? 'loader',
+    password: process.env.PG_SANDBOX_LOADER_PASSWORD ?? 'loader',
+  },
+  uploads: {
+    maxBytes: num(process.env.UPLOAD_MAX_BYTES, 2 * 1024 * 1024),
+    maxRows: num(process.env.UPLOAD_MAX_ROWS, 50_000),
+    maxDatasetsPerUser: num(process.env.UPLOAD_MAX_DATASETS, 10),
+  },
+  llm: {
+    enabled: bool(process.env.LLM_FEEDBACK_ENABLED, false),
+    baseUrl: process.env.LLM_BASE_URL ?? 'https://api.openai.com/v1',
+    apiKey: process.env.LLM_API_KEY ?? '',
+    model: process.env.LLM_MODEL ?? 'gpt-4o-mini',
+  },
   execution: {
     maxRows: num(process.env.EXEC_MAX_ROWS, 1000),
     statementTimeoutMs: num(process.env.EXEC_STATEMENT_TIMEOUT_MS, 5000),

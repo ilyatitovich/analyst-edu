@@ -44,6 +44,6 @@ export function looksLikeRelativePath(value: string): boolean {
   return (
     value.startsWith('./') ||
     value.startsWith('../') ||
-    /\.(md|sql|txt|ya?ml)$/i.test(value)
+    /\.(md|sql|txt|py|json|ya?ml)$/i.test(value)
   );
 }

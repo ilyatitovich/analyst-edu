@@ -12,7 +12,11 @@ import { CheckerService } from './checker.service.js';
 import { loadContentTasks } from '../content/load-content-tasks.js';
 import { ValidateSolutionsModule } from './validate-solutions.module.js';
 
-const SUPPORTED_DIALECTS = new Set<Dialect>(['postgres', 'clickhouse']);
+const SUPPORTED_DIALECTS = new Set<Dialect>(
+  process.env.MYSQL_VALIDATE === '1'
+    ? ['postgres', 'clickhouse', 'mysql']
+    : ['postgres', 'clickhouse'],
+);
 
 async function main(): Promise<void> {
   const logger = new Logger('ValidateSolutions');
@@ -56,6 +60,21 @@ async function main(): Promise<void> {
 
       if (task.check.mode === 'rubric') {
         logger.log(`skip ${task.id} (rubric)`);
+        continue;
+      }
+
+      if (task.runtime === 'python' || task.runtime === 'excel') {
+        if (task.answer === undefined) {
+          failures += 1;
+          logger.error(`FAIL ${task.id}: missing answer (${sourcePath})`);
+        } else {
+          logger.log(`ok   ${task.id} (${task.runtime} variable answer present)`);
+        }
+        continue;
+      }
+
+      if (task.check.mode === 'variable') {
+        logger.log(`skip ${task.id} (variable)`);
         continue;
       }
 

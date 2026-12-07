@@ -1,0 +1,22 @@
+id: ab-design-001
+skill: ab-design
+kind: quiz
+difficulty: 2
+title: "Why power matters"
+prompt: ./prompt.md
+theory_refs: [ab-design/power]
+hints: []
+quiz:
+  type: single
+  options:
+    - { id: "a", text: "It is the Type I error rate" }
+    - { id: "b", text: "It is P(reject H0 | H1 is true) for a planned effect size" }
+    - { id: "c", text: "It equals 1 - p-value" }
+    - { id: "d", text: "It removes the need for a primary metric" }
+  correct: ["b"]
+  explanation: "Power is the probability of detecting a true effect of a given size with the chosen design."
+check:
+  mode: choice
+  order_sensitive: false
+  float_epsilon: 0.01
+  hidden_variants: []

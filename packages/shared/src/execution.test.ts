@@ -12,14 +12,23 @@ test('RunQueryRequestSchema accepts postgres run payload', () => {
   assert.equal(parsed.dataset, 'ecommerce');
 });
 
-test('RunQueryRequestSchema rejects mysql and unknown datasets', () => {
-  assert.throws(() =>
-    RunQueryRequestSchema.parse({
-      dialect: 'mysql',
-      dataset: 'ecommerce',
-      sql: 'SELECT 1',
-    }),
-  );
+test('RunQueryRequestSchema accepts mysql and user upload schemas', () => {
+  const mysql = RunQueryRequestSchema.parse({
+    dialect: 'mysql',
+    dataset: 'ecommerce',
+    sql: 'SELECT 1',
+  });
+  assert.equal(mysql.dialect, 'mysql');
+
+  const userDs = RunQueryRequestSchema.parse({
+    dialect: 'postgres',
+    dataset: 'u_abc123',
+    sql: 'SELECT 1',
+  });
+  assert.equal(userDs.dataset, 'u_abc123');
+});
+
+test('RunQueryRequestSchema rejects unknown datasets', () => {
   assert.throws(() =>
     RunQueryRequestSchema.parse({
       dialect: 'postgres',

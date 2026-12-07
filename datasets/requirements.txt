@@ -1,3 +1,4 @@
 numpy>=1.26,<3
 psycopg2-binary>=2.9,<3
 clickhouse-connect>=0.7,<1
+PyMySQL>=1.1,<2

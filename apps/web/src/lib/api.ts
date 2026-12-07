@@ -119,6 +119,7 @@ export interface PublicTaskDetail {
   id: string;
   title: string;
   kind: string;
+  runtime?: string;
   difficulty: number;
   dataset: string | null;
   dialects: string[];
@@ -128,6 +129,7 @@ export interface PublicTaskDetail {
   tags?: string[];
   skillSlug: string;
   trackSlug: string;
+  starterCode?: string;
   quiz?: {
     type: 'single' | 'multiple';
     options: { id: string; text: string }[];
@@ -142,7 +144,20 @@ export interface PublicTaskDetail {
     float_epsilon: number;
     match_column_names?: boolean;
     hidden_variants: string[];
+    expected_variable?: string;
   };
+}
+
+export interface UserDatasetSummary {
+  id: string;
+  slug: string;
+  title: string;
+  schemaName: string;
+  tableName: string;
+  rowCount: number;
+  isPublic: boolean;
+  columns: { name: string; type: string }[];
+  createdAt: string;
 }
 
 export interface DatasetSummary {
@@ -194,11 +209,68 @@ export const api = {
     request<QueryResult>(
       `/datasets/${encodeURIComponent(slug)}/tables/${encodeURIComponent(table)}/sample?dialect=${encodeURIComponent(dialect)}`,
     ),
+  exportTableCsv: (slug: string, table: string) =>
+    request<{ filename: string; csv: string; rowCount: number }>(
+      `/datasets/${encodeURIComponent(slug)}/tables/${encodeURIComponent(table)}/export.csv`,
+    ),
 
   runQuery: (body: RunQueryRequest) =>
     request<QueryResult>('/execution/run', {
       method: 'POST',
       body: JSON.stringify(body),
+    }),
+
+  listMyUploads: () => request<UserDatasetSummary[]>('/uploads/mine'),
+  listPublicUploads: () => request<UserDatasetSummary[]>('/uploads/public'),
+  uploadCsv: (body: {
+    title: string;
+    slug: string;
+    isPublic?: boolean;
+    csv: string;
+  }) =>
+    request<UserDatasetSummary>('/uploads/csv', {
+      method: 'POST',
+      body: JSON.stringify(body),
+    }),
+  deleteUpload: (id: string) =>
+    request<{ ok: true }>(`/uploads/${encodeURIComponent(id)}`, {
+      method: 'DELETE',
+    }),
+
+  writtenFeedback: (body: {
+    taskId: string;
+    text: string;
+    checklist?: string[];
+  }) =>
+    request<{
+      provider: string;
+      score: number;
+      summary: string;
+      checklist: { item: string; passed: boolean; note?: string }[];
+      suggestions: string[];
+    }>('/feedback/written', {
+      method: 'POST',
+      body: JSON.stringify(body),
+    }),
+
+  listDiscussions: (taskId: string) =>
+    request<
+      {
+        id: string;
+        body: string;
+        createdAt: string;
+        author: { displayName: string; avatarUrl: string | null };
+      }[]
+    >(`/discussions/tasks/${encodeURIComponent(taskId)}`),
+  postDiscussion: (taskId: string, body: string) =>
+    request<{
+      id: string;
+      body: string;
+      createdAt: string;
+      author: { displayName: string; avatarUrl: string | null };
+    }>(`/discussions/tasks/${encodeURIComponent(taskId)}`, {
+      method: 'POST',
+      body: JSON.stringify({ body }),
     }),
 
   me: () => request<PublicUser>('/auth/me'),

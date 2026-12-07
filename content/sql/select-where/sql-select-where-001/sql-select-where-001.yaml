@@ -2,7 +2,7 @@ id: sql-select-where-001
 skill: select-where
 difficulty: 1
 dataset: ecommerce
-dialects: [postgres, clickhouse]
+dialects: [postgres, clickhouse, mysql]
 title: "Count all users"
 prompt: ./prompt.md
 theory_refs: [select-where/basics]
@@ -11,6 +11,7 @@ hints:
 solution:
   postgres: ./solution.pg.sql
   clickhouse: ./solution.ch.sql
+  mysql: ./solution.mysql.sql
 check:
   mode: scalar
   order_sensitive: false

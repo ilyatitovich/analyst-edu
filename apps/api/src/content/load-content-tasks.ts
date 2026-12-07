@@ -1,9 +1,10 @@
 import { readdir, readFile } from 'node:fs/promises';
 import { dirname, join } from 'node:path';
 import {
-  DialectSchema,
+  SolutionKeySchema,
+  TaskRuntimeSchema,
   TaskSchema,
-  type Dialect,
+  type SolutionKey,
   type Task,
 } from '@analyst-edu/shared';
 import { parse as parseYaml } from 'yaml';
@@ -11,7 +12,7 @@ import * as z from 'zod';
 import { resolveMaybePath } from './path-utils.js';
 import { resolveContentRoot } from './resolve-content-root.js';
 
-const ContentSolutionSchema = z.partialRecord(DialectSchema, z.string());
+const ContentSolutionSchema = z.partialRecord(SolutionKeySchema, z.string());
 
 const QuizOptionYamlSchema = z.object({
   id: z.string().min(1),
@@ -30,28 +31,31 @@ const MockYamlSchema = z.object({
   tasks: z.array(z.string().min(1)).min(1),
 });
 
-/** On-disk YAML shape: prompt/solution/explanation may be relative file paths. */
+/** On-disk YAML shape: prompt/solution/explanation/answer may be relative paths. */
 const ContentTaskYamlSchema = z.object({
   id: z.string().min(1),
   skill: z.string().min(1),
   kind: z.enum(['kata', 'project', 'quiz', 'mock']).default('kata'),
+  runtime: TaskRuntimeSchema.default('sql'),
   difficulty: z.number().int().min(1).max(5),
   dataset: z.string().min(1).optional(),
-  dialects: z.array(DialectSchema).default([]),
+  dialects: z.array(z.enum(['postgres', 'clickhouse', 'mysql'])).default([]),
   title: z.string().min(1),
   prompt: z.string().min(1),
   theory_refs: z.array(z.string()).default([]),
   hints: z.array(z.string()).default([]),
   tags: z.array(z.string()).default([]),
   solution: ContentSolutionSchema.optional(),
+  answer: z.unknown().optional(),
   quiz: QuizYamlSchema.optional(),
   mock: MockYamlSchema.optional(),
   check: z.object({
-    mode: z.enum(['resultset', 'scalar', 'rubric', 'choice']),
+    mode: z.enum(['resultset', 'scalar', 'rubric', 'choice', 'variable']),
     order_sensitive: z.boolean().default(false),
     float_epsilon: z.number().positive().default(0.01),
     match_column_names: z.boolean().default(true),
     hidden_variants: z.array(z.string()).default([]),
+    expected_variable: z.string().min(1).optional(),
   }),
 });
 
@@ -60,7 +64,14 @@ export interface LoadedContentTask {
   sourcePath: string;
 }
 
-const CONTENT_TASK_DIRS = ['sql', 'sql-interview'] as const;
+const CONTENT_TASK_DIRS = [
+  'sql',
+  'sql-interview',
+  'python',
+  'statistics',
+  'ab-testing',
+  'excel',
+] as const;
 
 /** Load and resolve every kata/project/quiz/mock YAML under content/. */
 export async function loadContentTasks(
@@ -87,14 +98,22 @@ async function loadTaskFile(filePath: string): Promise<LoadedContentTask> {
   const baseDir = dirname(filePath);
 
   const prompt = await resolveMaybePath(baseDir, parsed.prompt);
-  const solution: Partial<Record<Dialect, string>> = {};
+  const solution: Partial<Record<SolutionKey, string>> = {};
   if (parsed.solution) {
-    for (const [dialect, value] of Object.entries(parsed.solution) as [
-      Dialect,
+    for (const [key, value] of Object.entries(parsed.solution) as [
+      SolutionKey,
       string,
     ][]) {
-      solution[dialect] = await resolveMaybePath(baseDir, value);
+      solution[key] = await resolveMaybePath(baseDir, value);
     }
+  }
+
+  let answer = parsed.answer;
+  if (typeof answer === 'string' && /\.(json|ya?ml)$/i.test(answer)) {
+    const answerText = await resolveMaybePath(baseDir, answer);
+    answer = /\.ya?ml$/i.test(answer)
+      ? parseYaml(answerText)
+      : JSON.parse(answerText);
   }
 
   let quiz = parsed.quiz;
@@ -107,6 +126,7 @@ async function loadTaskFile(filePath: string): Promise<LoadedContentTask> {
     ...parsed,
     prompt,
     quiz,
+    answer,
     solution: Object.keys(solution).length > 0 ? solution : undefined,
   });
 

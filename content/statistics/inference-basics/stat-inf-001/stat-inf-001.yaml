@@ -1,0 +1,22 @@
+id: stat-inf-001
+skill: inference-basics
+kind: quiz
+difficulty: 2
+title: "What a p-value is"
+prompt: ./prompt.md
+theory_refs: [inference-basics/p-values]
+hints: []
+quiz:
+  type: single
+  options:
+    - { id: "a", text: "The probability that H0 is true" }
+    - { id: "b", text: "The probability of data at least as extreme as observed, assuming H0" }
+    - { id: "c", text: "The false discovery rate" }
+    - { id: "d", text: "1 minus statistical power" }
+  correct: ["b"]
+  explanation: "A p-value is computed under the null; it is not P(H0 | data)."
+check:
+  mode: choice
+  order_sensitive: false
+  float_epsilon: 0.01
+  hidden_variants: []

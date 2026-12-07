@@ -11,7 +11,7 @@ export class AdapterRegistry {
     this.byDialect = new Map(adapters.map((adapter) => [adapter.dialect, adapter]));
   }
 
-  get(dialect: Exclude<Dialect, 'mysql'>): DialectAdapter {
+  get(dialect: Dialect): DialectAdapter {
     const adapter = this.byDialect.get(dialect);
     if (!adapter) {
       throw new BadRequestException(`Unsupported dialect: ${dialect}`);

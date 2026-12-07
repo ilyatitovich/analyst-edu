@@ -31,6 +31,15 @@ export class DatasetsController {
   ): Promise<QueryResult> {
     return this.datasets.sampleRows(slug, table, dialect, resolveUserKey(req));
   }
+
+  @Get(':slug/tables/:table/export.csv')
+  async exportCsv(
+    @Param('slug') slug: string,
+    @Param('table') table: string,
+    @Req() req: Request,
+  ) {
+    return this.datasets.exportCsv(slug, table, resolveUserKey(req));
+  }
 }
 
 function resolveUserKey(req: Request): string {

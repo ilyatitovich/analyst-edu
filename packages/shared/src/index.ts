@@ -6,3 +6,5 @@ export * from './curriculum.js';
 export * from './metrics.js';
 export * from './auth.js';
 export * from './progress.js';
+export * from './uploads.js';
+export * from './feedback.js';

@@ -10,6 +10,7 @@ import type {
   CheckMode,
   Dialect as PrismaDialect,
   TaskKind,
+  TaskRuntime,
 } from '../generated/prisma/client.js';
 
 export interface ContentSyncSummary {
@@ -422,6 +423,7 @@ export class ContentSyncService {
         slug: task.id,
         title: task.title,
         kind: task.kind as TaskKind,
+        runtime: task.runtime as TaskRuntime,
         difficulty: task.difficulty,
         promptMd: task.prompt,
         hints: task.hints,
@@ -429,6 +431,11 @@ export class ContentSyncService {
         tags: task.tags,
         dialects: task.dialects as PrismaDialect[],
         solutions: task.solution ?? {},
+        answerJson:
+          task.answer === undefined
+            ? undefined
+            : (JSON.parse(JSON.stringify(task.answer)) as object),
+        expectedVariable: task.check.expected_variable,
         quizJson,
         mockJson,
         checkMode: task.check.mode as CheckMode,
@@ -442,6 +449,7 @@ export class ContentSyncService {
       update: {
         title: task.title,
         kind: task.kind as TaskKind,
+        runtime: task.runtime as TaskRuntime,
         difficulty: task.difficulty,
         promptMd: task.prompt,
         hints: task.hints,
@@ -449,6 +457,11 @@ export class ContentSyncService {
         tags: task.tags,
         dialects: task.dialects as PrismaDialect[],
         solutions: task.solution ?? {},
+        answerJson:
+          task.answer === undefined
+            ? undefined
+            : (JSON.parse(JSON.stringify(task.answer)) as object),
+        expectedVariable: task.check.expected_variable ?? null,
         quizJson,
         mockJson,
         checkMode: task.check.mode as CheckMode,

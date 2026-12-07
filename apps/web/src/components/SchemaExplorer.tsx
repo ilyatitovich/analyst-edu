@@ -6,7 +6,7 @@ import { ResultsGrid } from './ResultsGrid';
 
 interface SchemaExplorerProps {
   dataset: string;
-  dialect: 'postgres' | 'clickhouse';
+  dialect: 'postgres' | 'clickhouse' | 'mysql';
   onInsert?: (snippet: string) => void;
 }
 

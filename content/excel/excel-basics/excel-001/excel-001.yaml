@@ -1,0 +1,19 @@
+id: excel-001
+skill: excel-basics
+kind: kata
+runtime: excel
+difficulty: 1
+title: "SUM of a column"
+prompt: ./prompt.md
+theory_refs: [excel-basics/sum]
+hints:
+  - "Put =SUM(B2:B5) in the answer cell"
+solution:
+  excel: ./solution.txt
+answer: ./answer.json
+check:
+  mode: variable
+  expected_variable: B6
+  float_epsilon: 0.01
+  order_sensitive: false
+  hidden_variants: []

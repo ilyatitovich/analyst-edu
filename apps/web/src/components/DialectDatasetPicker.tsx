@@ -3,7 +3,10 @@ import type { DatasetSlug } from '@analyst-edu/shared';
 const DIALECTS = [
   { value: 'postgres', label: 'Postgres' },
   { value: 'clickhouse', label: 'ClickHouse' },
+  { value: 'mysql', label: 'MySQL' },
 ] as const;
+
+export type SqlDialect = (typeof DIALECTS)[number]['value'];
 
 const DATASETS: { value: DatasetSlug; label: string }[] = [
   { value: 'ecommerce', label: 'E-commerce' },
@@ -13,11 +16,11 @@ const DATASETS: { value: DatasetSlug; label: string }[] = [
 ];
 
 interface DialectDatasetPickerProps {
-  dialect: 'postgres' | 'clickhouse';
+  dialect: SqlDialect;
   dataset: DatasetSlug;
   dialects?: string[];
   datasets?: { value: DatasetSlug; label: string }[];
-  onDialectChange: (dialect: 'postgres' | 'clickhouse') => void;
+  onDialectChange: (dialect: SqlDialect) => void;
   onDatasetChange: (dataset: DatasetSlug) => void;
   datasetLocked?: boolean;
 }
@@ -43,7 +46,7 @@ export function DialectDatasetPicker({
           className="rounded-md border border-slate-300 bg-white px-2.5 py-1.5 text-sm text-slate-900"
           value={dialect}
           onChange={(event) =>
-            onDialectChange(event.target.value as 'postgres' | 'clickhouse')
+            onDialectChange(event.target.value as SqlDialect)
           }
         >
           {dialectOptions.map((option) => (

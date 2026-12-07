@@ -2,19 +2,6 @@ import { Link } from 'react-router';
 import { useQuery } from '@tanstack/react-query';
 import { ApiError, api } from '../lib/api';
 
-const PHASE2_TRACKS = [
-  {
-    slug: 'python',
-    title: 'Learn Python',
-    description: 'Pandas and scipy in the browser — coming in phase 2.',
-  },
-  {
-    slug: 'statistics',
-    title: 'Statistics',
-    description: 'Probability, inference, and A/B testing — coming in phase 2.',
-  },
-];
-
 export function DashboardPage() {
   const tracks = useQuery({
     queryKey: ['curriculum', 'tracks'],
@@ -91,9 +78,9 @@ export function DashboardPage() {
               meta={
                 track.unlocked
                   ? `${track.skillCount} skills`
-                  : 'Locked until phase 2'
+                  : 'Soft-locked'
               }
-              to={track.unlocked ? `/learn/${track.slug}` : undefined}
+              to={`/learn/${track.slug}`}
             />
           ))}
           <TrackCard
@@ -103,17 +90,13 @@ export function DashboardPage() {
             meta="Browse metrics"
             to="/metrics"
           />
-          {PHASE2_TRACKS.filter(
-            (extra) => !(tracks.data ?? []).some((t) => t.slug === extra.slug),
-          ).map((track) => (
-            <TrackCard
-              key={track.slug}
-              title={track.title}
-              description={track.description}
-              unlocked={false}
-              meta="Locked until phase 2"
-            />
-          ))}
+          <TrackCard
+            title="Dataset uploads"
+            description="Load your own CSV into a private sandbox schema for playground queries."
+            unlocked
+            meta="Bring your data"
+            to="/uploads"
+          />
         </div>
         {tracks.isError ? (
           <p className="mt-4 text-sm text-rose-700">
@@ -151,11 +134,16 @@ function TrackCard({
     </>
   );
 
-  if (to && unlocked) {
+  if (to) {
     return (
       <Link
         to={to}
-        className="block rounded-xl border border-slate-200 bg-white/90 p-5 shadow-sm transition hover:border-teal-300 hover:shadow-md"
+        className={[
+          'block rounded-xl border p-5 shadow-sm transition hover:border-teal-300 hover:shadow-md',
+          unlocked
+            ? 'border-slate-200 bg-white/90'
+            : 'border-amber-200/80 bg-amber-50/50',
+        ].join(' ')}
       >
         {body}
       </Link>

@@ -12,11 +12,14 @@ import { CheckerModule } from './checker/checker.module.js';
 import { ContentSyncModule } from './content/content-sync.module.js';
 import { CurriculumModule } from './curriculum/curriculum.module.js';
 import { DatasetsModule } from './datasets/datasets.module.js';
+import { DiscussionsModule } from './discussions/discussions.module.js';
 import { ExecutionModule } from './execution/execution.module.js';
+import { FeedbackModule } from './feedback/feedback.module.js';
 import { MetricsModule } from './metrics/metrics.module.js';
 import { MocksModule } from './mocks/mocks.module.js';
 import { PrismaModule } from './prisma/prisma.module.js';
 import { ProgressModule } from './progress/progress.module.js';
+import { UploadsModule } from './uploads/uploads.module.js';
 
 const here = fileURLToPath(new URL('.', import.meta.url));
 const repoRootEnv = join(here, '../../../.env');
@@ -52,6 +55,9 @@ const cwdEnv = join(process.cwd(), '.env');
     CheckerModule,
     MetricsModule,
     MocksModule,
+    UploadsModule,
+    FeedbackModule,
+    DiscussionsModule,
   ],
   controllers: [AppController],
   providers: [AppService],

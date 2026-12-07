@@ -137,6 +137,10 @@ export class ProgressService {
       return this.submitQuiz(user, task, input);
     }
 
+    if (input.kind === 'python' || input.kind === 'excel') {
+      return this.submitVariable(user, task, input);
+    }
+
     if (!('dialect' in input) || !('sql' in input)) {
       throw new BadRequestException('SQL submission requires dialect and sql');
     }
@@ -145,9 +149,6 @@ export class ProgressService {
       throw new BadRequestException(
         `Dialect ${input.dialect} is not supported for this task`,
       );
-    }
-    if (input.dialect === 'mysql') {
-      throw new BadRequestException('MySQL submissions are not available yet');
     }
     if (!task.dataset) {
       throw new BadRequestException(`Task ${task.slug} has no dataset`);
@@ -253,6 +254,113 @@ export class ProgressService {
         message: updated.message ?? undefined,
       },
       check,
+      xpAwarded,
+      masteredSkill,
+    };
+  }
+
+  private async submitVariable(
+    user: AuthUser,
+    task: {
+      id: string;
+      slug: string;
+      kind: string;
+      runtime: string;
+      difficulty: number;
+      answerJson: unknown;
+      expectedVariable: string | null;
+      floatEpsilon: number;
+      skillId: string;
+      skill: {
+        id: string;
+        masteryKataCount: number;
+        hardDifficultyMin: number;
+      };
+    },
+    input: {
+      kind: 'python' | 'excel';
+      answer: unknown;
+      code?: string;
+      attemptId?: string;
+    },
+  ): Promise<SubmitTaskResponse> {
+    if (task.runtime !== input.kind) {
+      throw new BadRequestException(
+        `Task ${task.slug} expects runtime ${task.runtime}`,
+      );
+    }
+    if (task.answerJson === null || task.answerJson === undefined) {
+      throw new BadRequestException(`Task ${task.slug} has no expected answer`);
+    }
+
+    const passed = answersEqual(
+      input.answer,
+      task.answerJson,
+      task.floatEpsilon,
+    );
+    const message = passed
+      ? 'Correct'
+      : `Expected value of ${task.expectedVariable ?? 'answer'} did not match`;
+
+    const submission = await this.prisma.submission.create({
+      data: {
+        userId: user.id,
+        taskId: task.id,
+        sql: input.code ?? '',
+        answerJson: JSON.parse(JSON.stringify({ answer: input.answer })) as object,
+        status: passed ? 'passed' : 'failed',
+        message,
+        attemptId: input.attemptId,
+        checkedAt: new Date(),
+      },
+    });
+
+    let xpAwarded = 0;
+    let masteredSkill = false;
+    if (passed) {
+      const priorPass = await this.prisma.submission.findFirst({
+        where: {
+          userId: user.id,
+          taskId: task.id,
+          status: 'passed',
+          id: { not: submission.id },
+        },
+      });
+      if (!priorPass) {
+        xpAwarded = xpForDifficulty(task.difficulty);
+        masteredSkill = await this.applyPassRewards(user.id, task, xpAwarded);
+        await this.prisma.submission.update({
+          where: { id: submission.id },
+          data: { xpAwarded },
+        });
+      } else {
+        await this.touchStreak(user.id);
+      }
+    }
+
+    return {
+      submission: {
+        id: submission.id,
+        userId: submission.userId,
+        taskId: task.slug,
+        sql: submission.sql,
+        status: submission.status,
+        createdAt: submission.createdAt.toISOString(),
+        checkedAt: submission.checkedAt?.toISOString(),
+        message: submission.message ?? undefined,
+      },
+      check: {
+        passed,
+        diff: passed
+          ? undefined
+          : {
+              missingRows: [],
+              extraRows: [],
+              wrongColumns: [],
+              message,
+            },
+        durationMs: 0,
+      },
       xpAwarded,
       masteredSkill,
     };
@@ -553,6 +661,47 @@ export class ProgressService {
       data: { lastActiveOn: today, streakDays },
     });
   }
+}
+
+function answersEqual(
+  actual: unknown,
+  expected: unknown,
+  epsilon: number,
+): boolean {
+  if (actual === expected) {
+    return true;
+  }
+  if (typeof actual === 'number' && typeof expected === 'number') {
+    return Math.abs(actual - expected) <= epsilon;
+  }
+  if (Array.isArray(actual) && Array.isArray(expected)) {
+    if (actual.length !== expected.length) {
+      return false;
+    }
+    return actual.every((item, index) =>
+      answersEqual(item, expected[index], epsilon),
+    );
+  }
+  if (
+    actual &&
+    expected &&
+    typeof actual === 'object' &&
+    typeof expected === 'object' &&
+    !Array.isArray(actual) &&
+    !Array.isArray(expected)
+  ) {
+    const a = actual as Record<string, unknown>;
+    const b = expected as Record<string, unknown>;
+    const keys = new Set([...Object.keys(a), ...Object.keys(b)]);
+    for (const key of keys) {
+      if (!answersEqual(a[key], b[key], epsilon)) {
+        return false;
+      }
+    }
+    return true;
+  }
+  // pandas DataFrame.to_dict('records') vs JSON numbers-as-strings
+  return JSON.stringify(actual) === JSON.stringify(expected);
 }
 
 function utcDateOnly(date: Date): Date {

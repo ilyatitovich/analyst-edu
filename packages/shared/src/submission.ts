@@ -27,12 +27,25 @@ export const CreateQuizSubmissionSchema = z.object({
 });
 export type CreateQuizSubmission = z.infer<typeof CreateQuizSubmissionSchema>;
 
+/** Browser-evaluated Python / Excel answer (value of expected_variable). */
+export const CreateVariableSubmissionSchema = z.object({
+  kind: z.enum(['python', 'excel']),
+  taskId: z.string().min(1),
+  answer: z.unknown(),
+  code: z.string().max(100_000).optional(),
+  attemptId: z.string().min(1).optional(),
+});
+export type CreateVariableSubmission = z.infer<
+  typeof CreateVariableSubmissionSchema
+>;
+
 /**
- * Accepts either a SQL submission (default when `kind` is omitted) or a quiz
- * answer (`kind: "quiz"`).
+ * Accepts a SQL submission (default when `kind` is omitted), a quiz answer,
+ * or a browser-checked Python/Excel variable answer.
  */
 export const CreateSubmissionSchema = z.union([
   CreateQuizSubmissionSchema,
+  CreateVariableSubmissionSchema,
   CreateSqlSubmissionSchema,
 ]);
 export type CreateSubmission = z.infer<typeof CreateSubmissionSchema>;

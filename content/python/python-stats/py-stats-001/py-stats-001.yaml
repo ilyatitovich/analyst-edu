@@ -1,0 +1,20 @@
+id: py-stats-001
+skill: python-stats
+kind: kata
+runtime: python
+difficulty: 2
+dataset: mobile_game
+title: "Two-proportion z intuition"
+prompt: ./prompt.md
+theory_refs: [python-stats/proportions]
+hints:
+  - "Use scipy.stats.norm.sf for a one-sided p-value from a z statistic"
+solution:
+  python: ./solution.py
+answer: ./answer.json
+check:
+  mode: variable
+  expected_variable: result
+  float_epsilon: 0.001
+  order_sensitive: false
+  hidden_variants: []

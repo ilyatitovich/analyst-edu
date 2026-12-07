@@ -1,0 +1,20 @@
+id: py-pandas-002
+skill: pandas-basics
+kind: kata
+runtime: python
+difficulty: 2
+dataset: ecommerce
+title: "Orders per status with pandas"
+prompt: ./prompt.md
+theory_refs: [pandas-basics/groupby]
+hints:
+  - "groupby('status').size() then reset_index"
+solution:
+  python: ./solution.py
+answer: ./answer.json
+check:
+  mode: variable
+  expected_variable: result
+  float_epsilon: 0.01
+  order_sensitive: false
+  hidden_variants: []

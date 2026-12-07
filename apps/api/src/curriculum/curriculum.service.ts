@@ -41,6 +41,7 @@ export interface PublicTaskDetail {
   id: string;
   title: string;
   kind: string;
+  runtime: string;
   difficulty: number;
   dataset: string | null;
   dialects: string[];
@@ -50,6 +51,7 @@ export interface PublicTaskDetail {
   tags: string[];
   skillSlug: string;
   trackSlug: string;
+  starterCode?: string;
   quiz?: {
     type: 'single' | 'multiple';
     options: { id: string; text: string }[];
@@ -64,6 +66,7 @@ export interface PublicTaskDetail {
     float_epsilon: number;
     match_column_names: boolean;
     hidden_variants: string[];
+    expected_variable?: string;
   };
 }
 
@@ -213,10 +216,19 @@ export class CurriculumService {
       | { duration_min?: number; tasks?: string[] }
       | null;
 
+    const solutions = task.solutions as Record<string, string>;
+    const starterCode =
+      task.runtime === 'python'
+        ? solutions.python
+        : task.runtime === 'excel'
+          ? solutions.excel
+          : undefined;
+
     return {
       id: task.slug,
       title: task.title,
       kind: task.kind,
+      runtime: task.runtime,
       difficulty: task.difficulty,
       dataset: task.dataset?.slug ?? null,
       dialects: task.dialects,
@@ -226,6 +238,11 @@ export class CurriculumService {
       tags: task.tags,
       skillSlug: task.skill.slug,
       trackSlug: task.skill.track.slug,
+      // Starter / reference templates for non-SQL runtimes (solutions stay hidden for SQL).
+      starterCode:
+        task.runtime === 'sql'
+          ? undefined
+          : stripSolutionToStarter(starterCode),
       quiz:
         quizJson?.type && quizJson.options
           ? { type: quizJson.type, options: quizJson.options }
@@ -243,7 +260,31 @@ export class CurriculumService {
         float_epsilon: task.floatEpsilon,
         match_column_names: task.matchColumnNames,
         hidden_variants: task.hiddenVariants,
+        expected_variable: task.expectedVariable ?? undefined,
       },
     };
   }
+}
+
+/** Prefer an explicit `# starter` section; otherwise omit the solution body. */
+function stripSolutionToStarter(code: string | undefined): string | undefined {
+  if (!code) {
+    return undefined;
+  }
+  const marker = /^#\s*starter\b/im;
+  if (!marker.test(code)) {
+    // Provide a minimal scaffold, not the full reference solution.
+    if (code.includes('import pandas')) {
+      return [
+        'import pandas as pd',
+        '',
+        "# Load tables from /data/<table>.csv (already provided).",
+        '# Assign your answer to the expected variable, e.g. result = ...',
+        '',
+      ].join('\n');
+    }
+    return '';
+  }
+  const parts = code.split(/^#\s*solution\b/im);
+  return parts[0]?.trim() ?? '';
 }

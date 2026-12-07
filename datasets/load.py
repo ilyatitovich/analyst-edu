@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Load generated CSV datasets into Postgres and ClickHouse sandboxes."""
+"""Load generated CSV datasets into Postgres, ClickHouse, and optional MySQL sandboxes."""
 
 from __future__ import annotations
 
@@ -15,6 +15,11 @@ from typing import Any
 
 import clickhouse_connect
 import psycopg2
+
+try:
+    import pymysql
+except ImportError:  # pragma: no cover - optional until phase 2 profile
+    pymysql = None  # type: ignore[assignment]
 
 ROOT = Path(__file__).resolve().parent
 if str(ROOT) not in sys.path:
@@ -204,6 +209,57 @@ def load_clickhouse_variant(client: Any, data_dir: Path, variant: str, domain: s
         print(f"  ch {variant}.{table}: {count} rows")
 
 
+def wait_mysql(host: str, port: int, user: str, password: str, attempts: int = 40) -> None:
+    if pymysql is None:
+        raise RuntimeError("PyMySQL is required to load MySQL sandboxes")
+    last: Exception | None = None
+    for _ in range(attempts):
+        try:
+            conn = pymysql.connect(host=host, port=port, user=user, password=password)
+            conn.close()
+            return
+        except Exception as exc:  # noqa: BLE001
+            last = exc
+            time.sleep(2)
+    raise RuntimeError(f"MySQL not ready: {last}")
+
+
+def apply_mysql_schema(cur: Any, domain: str, database: str) -> None:
+    sql_path = ROOT / domain / "schema.mysql.sql"
+    if not sql_path.exists():
+        raise FileNotFoundError(sql_path)
+    cur.execute(f"CREATE DATABASE IF NOT EXISTS `{database}`")
+    cur.execute(f"USE `{database}`")
+    for statement in split_sql(sql_path.read_text(encoding="utf-8")):
+        cur.execute(statement)
+
+
+def load_mysql_variant(conn: Any, data_dir: Path, variant: str, domain: str) -> None:
+    with conn.cursor() as cur:
+        apply_mysql_schema(cur, domain, variant)
+        for table in TABLES[domain]:
+            csv_path = data_dir / variant / f"{table}.csv"
+            cols, rows = read_csv_rows(csv_path)
+            cur.execute(f"DELETE FROM `{table}`")
+            if not rows:
+                print(f"  mysql {variant}.{table}: 0 rows")
+                continue
+            placeholders = ", ".join(["%s"] * len(cols))
+            col_list = ", ".join(f"`{c}`" for c in cols)
+            cur.executemany(
+                f"INSERT INTO `{table}` ({col_list}) VALUES ({placeholders})",
+                rows,
+            )
+            cur.execute(f"SELECT COUNT(*) FROM `{table}`")
+            count = cur.fetchone()[0]
+            print(f"  mysql {variant}.{table}: {count} rows")
+    conn.commit()
+
+
+def mysql_enabled() -> bool:
+    return env("MYSQL_LOAD", "0").lower() in {"1", "true", "yes", "on"}
+
+
 def load_all(data_dir: Path) -> None:
     pg_dsn = (
         f"host={env('PG_SANDBOX_HOST', 'pg-sandbox')} "
@@ -226,6 +282,24 @@ def load_all(data_dir: Path) -> None:
     ch_client = clickhouse_connect.get_client(
         host=ch_host, port=ch_port, username=ch_user, password=ch_password
     )
+    mysql_conn = None
+    if mysql_enabled():
+        if pymysql is None:
+            raise RuntimeError("MYSQL_LOAD is set but PyMySQL is not installed")
+        mysql_host = env("MYSQL_SANDBOX_HOST", "mysql")
+        mysql_port = int(env("MYSQL_SANDBOX_PORT", "3306"))
+        mysql_user = env("MYSQL_LOADER_USER", "loader")
+        mysql_password = env("MYSQL_LOADER_PASSWORD", "loader")
+        print("Waiting for MySQL...")
+        wait_mysql(mysql_host, mysql_port, mysql_user, mysql_password)
+        mysql_conn = pymysql.connect(
+            host=mysql_host,
+            port=mysql_port,
+            user=mysql_user,
+            password=mysql_password,
+            autocommit=False,
+            charset="utf8mb4",
+        )
 
     try:
         for variant, domain in VARIANT_DOMAIN.items():
@@ -235,9 +309,13 @@ def load_all(data_dir: Path) -> None:
             print(f"Loading {variant}...")
             load_postgres_variant(pg_conn, data_dir, variant, domain)
             load_clickhouse_variant(ch_client, data_dir, variant, domain)
+            if mysql_conn is not None:
+                load_mysql_variant(mysql_conn, data_dir, variant, domain)
         print("Load complete.")
     finally:
         pg_conn.close()
+        if mysql_conn is not None:
+            mysql_conn.close()
 
 
 def main() -> None:

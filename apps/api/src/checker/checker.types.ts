@@ -6,7 +6,7 @@ import type {
 } from '@analyst-edu/shared';
 
 export interface CheckSubmissionInput {
-  dialect: Exclude<Dialect, 'mysql'>;
+  dialect: Dialect;
   /** Visible dataset the learner queries against. */
   dataset: DatasetSlug;
   userSql: string;

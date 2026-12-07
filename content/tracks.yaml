@@ -247,14 +247,87 @@ tracks:
 
   - slug: python
     title: Learn Python
-    description: Pandas and scipy in the browser (phase 2).
+    description: Pandas, numpy, and scipy in the browser via Pyodide — same edu datasets as SQL.
     order: 3
-    unlocked: false
-    skills: []
+    unlocked: true
+    skills:
+      - slug: pandas-basics
+        title: Pandas basics
+        description: Load tables, filter, group, and join with pandas.
+        theory: ./python/pandas-basics/theory.md
+        order: 1
+        mastery_kata_count: 2
+        hard_difficulty_min: 4
+        prerequisites: []
+
+      - slug: python-stats
+        title: Stats with scipy
+        description: t-tests, proportions, and confidence intervals in Python.
+        theory: ./python/python-stats/theory.md
+        order: 2
+        mastery_kata_count: 2
+        hard_difficulty_min: 4
+        prerequisites: [pandas-basics]
 
   - slug: statistics
     title: Statistics
-    description: Probability, inference, and A/B testing theory (phase 2).
+    description: Probability, inference, and experiment design — quiz-first theory track.
     order: 4
-    unlocked: false
-    skills: []
+    unlocked: true
+    skills:
+      - slug: probability-fundamentals
+        title: Probability fundamentals
+        description: Distributions, expectation, and sampling intuition.
+        theory: ./statistics/probability-fundamentals/theory.md
+        order: 1
+        mastery_kata_count: 2
+        hard_difficulty_min: 4
+        prerequisites: []
+
+      - slug: inference-basics
+        title: Inference basics
+        description: Confidence intervals, p-values, and hypothesis tests.
+        theory: ./statistics/inference-basics/theory.md
+        order: 2
+        mastery_kata_count: 2
+        hard_difficulty_min: 4
+        prerequisites: [probability-fundamentals]
+
+  - slug: ab-testing
+    title: A/B testing
+    description: Power, SRM, CUPED, peeking, and deciding from experiment readouts.
+    order: 5
+    unlocked: true
+    skills:
+      - slug: ab-design
+        title: Experiment design
+        description: Metrics, assignment, power, and peeking risks.
+        theory: ./ab-testing/ab-design/theory.md
+        order: 1
+        mastery_kata_count: 2
+        hard_difficulty_min: 4
+        prerequisites: []
+
+      - slug: ab-analysis
+        title: Experiment analysis
+        description: SRM, CUPED, and interpreting lifts.
+        theory: ./ab-testing/ab-analysis/theory.md
+        order: 2
+        mastery_kata_count: 2
+        hard_difficulty_min: 4
+        prerequisites: [ab-design]
+
+  - slug: excel
+    title: Excel / Sheets
+    description: Spreadsheet formulas for analyst workflows (HyperFormula in the browser).
+    order: 6
+    unlocked: true
+    skills:
+      - slug: excel-basics
+        title: Spreadsheet basics
+        description: References, SUMIFS, and lookup-style formulas.
+        theory: ./excel/excel-basics/theory.md
+        order: 1
+        mastery_kata_count: 2
+        hard_difficulty_min: 4
+        prerequisites: []

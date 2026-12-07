@@ -33,18 +33,22 @@ function asDataset(value: string | null): DatasetSlug {
   return 'ecommerce';
 }
 
-function asDialect(value: string | null): 'postgres' | 'clickhouse' {
-  return value === 'clickhouse' ? 'clickhouse' : 'postgres';
+function asDialect(value: string | null): 'postgres' | 'clickhouse' | 'mysql' {
+  if (value === 'clickhouse' || value === 'mysql' || value === 'postgres') {
+    return value;
+  }
+  return 'postgres';
 }
 
 function sqlFromMetric(
   sqlByDialect: Record<string, string>,
-  dialect: 'postgres' | 'clickhouse',
+  dialect: 'postgres' | 'clickhouse' | 'mysql',
 ): string {
   return (
     sqlByDialect[dialect] ??
     sqlByDialect.postgres ??
     sqlByDialect.clickhouse ??
+    sqlByDialect.mysql ??
     ''
   );
 }
@@ -106,7 +110,7 @@ function PlaygroundEditor({
   metricSqlByDialect,
 }: {
   initialSql: string;
-  initialDialect: 'postgres' | 'clickhouse';
+  initialDialect: 'postgres' | 'clickhouse' | 'mysql';
   initialDataset: DatasetSlug;
   metricSlug: string | null;
   metricTitle?: string;

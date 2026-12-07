@@ -44,6 +44,7 @@
     "cookie-parser": "^1.4.7",
     "dotenv": "^18.0.10",
     "ioredis": "^6.1.1",
+    "mysql2": "^3.26.1",
     "passport": "^0.7.0",
     "passport-github2": "^0.1.12",
     "passport-jwt": "^4.0.1",

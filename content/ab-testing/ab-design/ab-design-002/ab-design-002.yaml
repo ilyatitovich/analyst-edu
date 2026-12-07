@@ -1,0 +1,22 @@
+id: ab-design-002
+skill: ab-design
+kind: quiz
+difficulty: 3
+title: "Peeking risk"
+prompt: ./prompt.md
+theory_refs: [ab-design/peeking]
+hints: []
+quiz:
+  type: single
+  options:
+    - { id: "a", text: "It has no effect if you use the same alpha each look" }
+    - { id: "b", text: "Optional stopping without correction inflates Type I error" }
+    - { id: "c", text: "It only affects power, never false positives" }
+    - { id: "d", text: "It is solved by always using one-sided tests" }
+  correct: ["b"]
+  explanation: "Repeated looks at the same experiment without alpha spending / sequential methods inflate false positives."
+check:
+  mode: choice
+  order_sensitive: false
+  float_epsilon: 0.01
+  hidden_variants: []

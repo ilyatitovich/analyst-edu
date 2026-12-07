@@ -172,6 +172,11 @@ services:
       CLICKHOUSE_HTTP_PORT: "8123"
       CLICKHOUSE_LOADER_USER: loader
       CLICKHOUSE_LOADER_PASSWORD: ${CLICKHOUSE_LOADER_PASSWORD:-loader}
+      MYSQL_LOAD: ${MYSQL_LOAD:-0}
+      MYSQL_SANDBOX_HOST: mysql
+      MYSQL_SANDBOX_PORT: "3306"
+      MYSQL_LOADER_USER: loader
+      MYSQL_LOADER_PASSWORD: ${MYSQL_LOADER_PASSWORD:-loader}
     volumes:
       - dataset_out:/data
     depends_on:

@@ -1,0 +1,22 @@
+id: stat-prob-002
+skill: probability-fundamentals
+kind: quiz
+difficulty: 2
+title: "Binomial variance"
+prompt: ./prompt.md
+theory_refs: [probability-fundamentals/binomial]
+hints: []
+quiz:
+  type: single
+  options:
+    - { id: "a", text: "np" }
+    - { id: "b", text: "np(1-p)" }
+    - { id: "c", text: "p(1-p)" }
+    - { id: "d", text: "n^2 p" }
+  correct: ["b"]
+  explanation: "For X ~ Binomial(n, p), Var(X) = np(1-p)."
+check:
+  mode: choice
+  order_sensitive: false
+  float_epsilon: 0.01
+  hidden_variants: []

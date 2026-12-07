@@ -1,0 +1,22 @@
+id: ab-analysis-002
+skill: ab-analysis
+kind: quiz
+difficulty: 3
+title: "CUPED purpose"
+prompt: ./prompt.md
+theory_refs: [ab-analysis/cuped]
+hints: []
+quiz:
+  type: single
+  options:
+    - { id: "a", text: "It replaces randomization with matching" }
+    - { id: "b", text: "It reduces variance using a pre-period covariate" }
+    - { id: "c", text: "It corrects SRM after the fact" }
+    - { id: "d", text: "It makes p-values two-sided automatically" }
+  correct: ["b"]
+  explanation: "CUPED adjusts the outcome with a correlated pre-experiment metric to shrink variance and increase power."
+check:
+  mode: choice
+  order_sensitive: false
+  float_epsilon: 0.01
+  hidden_variants: []

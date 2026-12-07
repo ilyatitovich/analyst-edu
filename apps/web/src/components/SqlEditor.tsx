@@ -20,14 +20,22 @@ export interface SqlEditorHandle {
 interface SqlEditorProps {
   value: string;
   onChange: (value: string) => void;
-  dataset: string;
+  dataset?: string;
+  language?: string;
   height?: string;
   path?: string;
 }
 
 export const SqlEditor = forwardRef<SqlEditorHandle, SqlEditorProps>(
   function SqlEditor(
-    { value, onChange, dataset, height = '280px', path = 'query.sql' },
+    {
+      value,
+      onChange,
+      dataset = '',
+      language = 'sql',
+      height = '280px',
+      path = 'query.sql',
+    },
     ref,
   ) {
     const tablesRef = useRef<SchemaTable[]>([]);
@@ -38,6 +46,7 @@ export const SqlEditor = forwardRef<SqlEditorHandle, SqlEditorProps>(
     const schema = useQuery({
       queryKey: ['datasets', dataset, 'schema'],
       queryFn: () => api.getDatasetSchema(dataset),
+      enabled: Boolean(dataset) && language === 'sql',
     });
 
     useEffect(() => {
@@ -78,43 +87,49 @@ export const SqlEditor = forwardRef<SqlEditorHandle, SqlEditorProps>(
     const handleMount: OnMount = (editorInstance, monaco) => {
       editorRef.current = editorInstance;
 
-      const disposable = monaco.languages.registerCompletionItemProvider('sql', {
-        triggerCharacters: ['.', ' ', ','],
-        provideCompletionItems: (model, position) => {
-          if (model.uri.toString() !== editorInstance.getModel()?.uri.toString()) {
-            return { suggestions: [] };
-          }
-          const tables = tablesRef.current;
-          const word = model.getWordUntilPosition(position);
-          const range = {
-            startLineNumber: position.lineNumber,
-            endLineNumber: position.lineNumber,
-            startColumn: word.startColumn,
-            endColumn: word.endColumn,
-          };
+      const disposable =
+        language === 'sql'
+          ? monaco.languages.registerCompletionItemProvider('sql', {
+              triggerCharacters: ['.', ' ', ','],
+              provideCompletionItems: (model, position) => {
+                if (
+                  model.uri.toString() !==
+                  editorInstance.getModel()?.uri.toString()
+                ) {
+                  return { suggestions: [] };
+                }
+                const tables = tablesRef.current;
+                const word = model.getWordUntilPosition(position);
+                const range = {
+                  startLineNumber: position.lineNumber,
+                  endLineNumber: position.lineNumber,
+                  startColumn: word.startColumn,
+                  endColumn: word.endColumn,
+                };
 
-          const suggestions = [
-            ...tables.map((table) => ({
-              label: table.name,
-              kind: monaco.languages.CompletionItemKind.Class,
-              insertText: table.name,
-              detail: 'table',
-              range,
-            })),
-            ...tables.flatMap((table) =>
-              table.columns.map((col) => ({
-                label: `${table.name}.${col.name}`,
-                kind: monaco.languages.CompletionItemKind.Field,
-                insertText: col.name,
-                detail: `${table.name} · ${col.type}`,
-                range,
-              })),
-            ),
-          ];
+                const suggestions = [
+                  ...tables.map((table) => ({
+                    label: table.name,
+                    kind: monaco.languages.CompletionItemKind.Class,
+                    insertText: table.name,
+                    detail: 'table',
+                    range,
+                  })),
+                  ...tables.flatMap((table) =>
+                    table.columns.map((col) => ({
+                      label: `${table.name}.${col.name}`,
+                      kind: monaco.languages.CompletionItemKind.Field,
+                      insertText: col.name,
+                      detail: `${table.name} · ${col.type}`,
+                      range,
+                    })),
+                  ),
+                ];
 
-          return { suggestions };
-        },
-      });
+                return { suggestions };
+              },
+            })
+          : { dispose: () => undefined };
 
       const bind = () => {
         bindingsDisposeRef.current?.();
@@ -162,7 +177,7 @@ export const SqlEditor = forwardRef<SqlEditorHandle, SqlEditorProps>(
       <div className="overflow-hidden rounded-lg border border-slate-200 bg-white">
         <Editor
           height={height}
-          language="sql"
+          language={language}
           path={path}
           theme="light"
           value={value}

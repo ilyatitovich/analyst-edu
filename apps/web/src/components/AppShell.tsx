@@ -74,6 +74,9 @@ function AppShellInner() {
             <NavLink to="/playground" className={navClass}>
               Playground
             </NavLink>
+            <NavLink to="/uploads" className={navClass}>
+              Uploads
+            </NavLink>
           </nav>
           <div className="ms-auto flex items-center gap-3 text-sm text-slate-600">
             <ShortcutsButton />

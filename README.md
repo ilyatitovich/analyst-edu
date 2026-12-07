@@ -33,10 +33,11 @@ pnpm dev
 - Web: http://localhost:5173
 - API: http://localhost:3001
 
-To include the MySQL sandbox (phase 2 dialect):
+To include the MySQL sandbox (phase 2+ dialect) and load data into it:
 
 ```bash
 docker compose --profile full up -d
+MYSQL_LOAD=1 docker compose --profile full run --rm dataset-loader
 ```
 
 ### Local infrastructure

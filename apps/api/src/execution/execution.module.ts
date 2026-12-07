@@ -7,6 +7,7 @@ import type { AppConfig } from '../config/configuration.js';
 import { AdapterRegistry } from './adapters/adapter.registry.js';
 import { ClickHouseAdapter } from './adapters/clickhouse.adapter.js';
 import type { DialectAdapter } from './adapters/dialect-adapter.js';
+import { MySqlAdapter } from './adapters/mysql.adapter.js';
 import { PostgresAdapter } from './adapters/postgres.adapter.js';
 import { DIALECT_ADAPTERS, EXECUTION_QUEUE, REDIS_CLIENT } from './constants.js';
 import { ExecutionController } from './execution.controller.js';
@@ -32,13 +33,15 @@ import { RateLimiterService } from './limits/rate-limiter.service.js';
   providers: [
     PostgresAdapter,
     ClickHouseAdapter,
+    MySqlAdapter,
     {
       provide: DIALECT_ADAPTERS,
       useFactory: (
         postgres: PostgresAdapter,
         clickhouse: ClickHouseAdapter,
-      ): DialectAdapter[] => [postgres, clickhouse],
-      inject: [PostgresAdapter, ClickHouseAdapter],
+        mysql: MySqlAdapter,
+      ): DialectAdapter[] => [postgres, clickhouse, mysql],
+      inject: [PostgresAdapter, ClickHouseAdapter, MySqlAdapter],
     },
     AdapterRegistry,
     {

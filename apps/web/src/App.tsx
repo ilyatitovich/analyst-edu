@@ -10,6 +10,7 @@ import { SkillDetailPage } from './pages/SkillDetailPage';
 import { SkillTreePage } from './pages/SkillTreePage';
 import { MockAttemptPage } from './pages/MockAttemptPage';
 import { TaskWorkspacePage } from './pages/TaskWorkspacePage';
+import { UploadsPage } from './pages/UploadsPage';
 
 function NotFoundPage() {
   return (
@@ -39,6 +40,7 @@ const router = createBrowserRouter([
       { path: 'metrics', Component: MetricsListPage },
       { path: 'metrics/:slug', Component: MetricDetailPage },
       { path: 'playground', Component: PlaygroundPage },
+      { path: 'uploads', Component: UploadsPage },
       // Flat multi-segment path — more reliable under Vite HMR than a
       // path-only parent without its own Outlet.
       { path: 'settings/keyboard', Component: KeyboardSettingsPage },

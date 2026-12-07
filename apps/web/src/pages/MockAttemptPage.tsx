@@ -231,7 +231,9 @@ function MockStep({
     queryFn: () => api.getTask(sourceTaskId),
   });
   const [sql, setSql] = useState('SELECT\n  *\nFROM\n  \nLIMIT 20;\n');
-  const [dialect, setDialect] = useState<'postgres' | 'clickhouse'>('postgres');
+  const [dialect, setDialect] = useState<'postgres' | 'clickhouse' | 'mysql'>(
+    'postgres',
+  );
   const [result, setResult] = useState<QueryResult | null>(null);
   const [check, setCheck] = useState<
     (CheckResult & { explanation?: string; correct?: string[] }) | null
@@ -343,8 +345,8 @@ function MockStep({
             onDatasetChange={() => undefined}
             datasetLocked
             dialects={data.dialects.filter(
-              (d): d is 'postgres' | 'clickhouse' =>
-                d === 'postgres' || d === 'clickhouse',
+              (d): d is 'postgres' | 'clickhouse' | 'mysql' =>
+                d === 'postgres' || d === 'clickhouse' || d === 'mysql',
             )}
             datasets={
               data.dataset

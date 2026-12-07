@@ -1,0 +1,22 @@
+id: stat-prob-001
+skill: probability-fundamentals
+kind: quiz
+difficulty: 1
+title: "Expectation of a fair coin"
+prompt: ./prompt.md
+theory_refs: [probability-fundamentals/expectation]
+hints: []
+quiz:
+  type: single
+  options:
+    - { id: "a", text: "0" }
+    - { id: "b", text: "0.5" }
+    - { id: "c", text: "1" }
+    - { id: "d", text: "2" }
+  correct: ["b"]
+  explanation: "E[X] = 0*0.5 + 1*0.5 = 0.5 for a Bernoulli(0.5) indicator of heads."
+check:
+  mode: choice
+  order_sensitive: false
+  float_epsilon: 0.01
+  hidden_variants: []

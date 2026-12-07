@@ -1,0 +1,22 @@
+id: ab-analysis-001
+skill: ab-analysis
+kind: quiz
+difficulty: 2
+title: "SRM meaning"
+prompt: ./prompt.md
+theory_refs: [ab-analysis/srm]
+hints: []
+quiz:
+  type: single
+  options:
+    - { id: "a", text: "A significant primary metric lift" }
+    - { id: "b", text: "Observed assignment shares differ from the planned split" }
+    - { id: "c", text: "Users converting more than once" }
+    - { id: "d", text: "A CUPED covariate with R² > 0.5" }
+  correct: ["b"]
+  explanation: "Sample ratio mismatch means traffic shares diverge from the intended randomization ratio."
+check:
+  mode: choice
+  order_sensitive: false
+  float_epsilon: 0.01
+  hidden_variants: []

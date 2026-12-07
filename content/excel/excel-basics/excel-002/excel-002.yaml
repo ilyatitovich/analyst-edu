@@ -1,0 +1,19 @@
+id: excel-002
+skill: excel-basics
+kind: kata
+runtime: excel
+difficulty: 2
+title: "SUMIF for a category"
+prompt: ./prompt.md
+theory_refs: [excel-basics/sumif]
+hints:
+  - "SUMIF(range, criteria, sum_range)"
+solution:
+  excel: ./solution.txt
+answer: ./answer.json
+check:
+  mode: variable
+  expected_variable: C6
+  float_epsilon: 0.01
+  order_sensitive: false
+  hidden_variants: []

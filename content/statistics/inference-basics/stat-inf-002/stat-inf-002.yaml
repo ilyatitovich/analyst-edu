@@ -1,0 +1,22 @@
+id: stat-inf-002
+skill: inference-basics
+kind: quiz
+difficulty: 2
+title: "CI interpretation"
+prompt: ./prompt.md
+theory_refs: [inference-basics/confidence-intervals]
+hints: []
+quiz:
+  type: single
+  options:
+    - { id: "a", text: "There is a 95% chance the true mean is in this particular interval" }
+    - { id: "b", text: "95% of individual observations fall in the interval" }
+    - { id: "c", text: "In repeated sampling, 95% of such intervals cover the true parameter" }
+    - { id: "d", text: "The interval is twice as wide as a 90% CI by definition" }
+  correct: ["c"]
+  explanation: "Frequentist CIs are justified by long-run coverage across repeated samples."
+check:
+  mode: choice
+  order_sensitive: false
+  float_epsilon: 0.01
+  hidden_variants: []
