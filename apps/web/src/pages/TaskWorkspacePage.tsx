@@ -108,7 +108,7 @@ function RuntimeShell({
       <section className="min-w-0 flex-1 space-y-4">
         <div>
           <p className="text-xs font-medium tracking-wide text-slate-500 uppercase">
-            {task.trackSlug} · {task.skillSlug} · {task.runtime}
+            {task.trackSlug} · {task.skillSlug}
           </p>
           <h1 className="mt-1 text-2xl font-semibold text-slate-900">
             {task.title}

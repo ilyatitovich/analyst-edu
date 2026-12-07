@@ -4,11 +4,11 @@ kind: kata
 runtime: python
 difficulty: 1
 dataset: ecommerce
-title: "Count users with pandas"
+title: "List users columns with pandas"
 prompt: ./prompt.md
 theory_refs: [pandas-basics/load]
 hints:
-  - "Read /data/users.csv then use len(df) or shape[0]"
+  - "Read /data/users.csv, then use columns.tolist() (and sort the names)"
 solution:
   python: ./solution.py
 answer: ./answer.json

@@ -101,15 +101,13 @@ export function PythonWorkspace({ task }: { task: PublicTaskDetail }) {
           </>
         ) : null}
       </p>
-      <div className="min-h-[280px] flex-1 overflow-hidden rounded-lg border border-slate-200">
-        <SqlEditor
-          value={code}
-          onChange={setCode}
-          language="python"
-          path="solution.py"
-          height="100%"
-        />
-      </div>
+      <SqlEditor
+        value={code}
+        onChange={setCode}
+        language="python"
+        path="solution.py"
+        height="320px"
+      />
       <div className="flex flex-wrap gap-2">
         <button
           type="button"
