@@ -35,9 +35,7 @@ export type PyodideResponse =
     }
   | { id: number; type: 'error'; message: string };
 
-declare const loadPyodide: (opts: {
-  indexURL: string;
-}) => Promise<PyodideInterface>;
+type LoadPyodide = (opts?: { indexURL?: string }) => Promise<PyodideInterface>;
 
 interface PyodideInterface {
   loadPackage: (names: string | string[]) => Promise<void>;
@@ -191,7 +189,10 @@ async function ensurePyodide(onStdout: (text: string) => void): Promise<PyodideI
   }
   if (!initPromise) {
     initPromise = (async () => {
-      importScripts(`${PYODIDE_INDEX}pyodide.js`);
+      // Module workers cannot use importScripts(); load the ESM build instead.
+      const { loadPyodide } = (await import(
+        /* @vite-ignore */ `${PYODIDE_INDEX}pyodide.mjs`
+      )) as { loadPyodide: LoadPyodide };
       const instance = await loadPyodide({ indexURL: PYODIDE_INDEX });
       await instance.loadPackage(['pandas', 'numpy', 'scipy', 'micropip']);
       instance.setStdout({ batched: onStdout });

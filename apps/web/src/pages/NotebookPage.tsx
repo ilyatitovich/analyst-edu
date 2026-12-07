@@ -23,10 +23,16 @@ type CellOutput = {
 };
 
 function newCell(type: NotebookCell['type']): NotebookCell {
+  const source =
+    type === 'sql'
+      ? 'SELECT 1;'
+      : type === 'markdown'
+        ? '## Note'
+        : 'import edu\nimport pandas as pd\n';
   return {
     id: `c-${crypto.randomUUID().slice(0, 8)}`,
     type,
-    source: type === 'sql' ? 'SELECT 1;' : type === 'markdown' ? '## Note' : 'import edu\n',
+    source,
     dialect: type === 'sql' ? 'postgres' : undefined,
     bindAs: type === 'sql' ? 'df' : undefined,
   };
@@ -44,10 +50,7 @@ export function NotebooksListPage() {
       api.createNotebook({
         title: 'Untitled notebook',
         dataset: 'ecommerce',
-        cells: [
-          newCell('markdown'),
-          { ...newCell('python'), source: 'import edu\nimport pandas as pd\n' },
-        ],
+        cells: [newCell('markdown'), newCell('python')],
       }),
     onSuccess: (nb) => {
       void queryClient.invalidateQueries({ queryKey: ['notebooks'] });
@@ -420,6 +423,7 @@ export function NotebookPage() {
               </div>
             ) : (
               <SqlEditor
+                key={cell.id}
                 value={cell.source}
                 onChange={(source) =>
                   setCells((prev) =>
@@ -429,6 +433,7 @@ export function NotebookPage() {
                   )
                 }
                 language={cell.type === 'python' ? 'python' : 'sql'}
+                path={`${cell.id}.${cell.type === 'python' ? 'py' : 'sql'}`}
                 height="180px"
               />
             )}
