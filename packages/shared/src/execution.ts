@@ -26,10 +26,10 @@ export const ExecutionLimitsSchema = z.object({
 });
 export type ExecutionLimits = z.infer<typeof ExecutionLimitsSchema>;
 
-/** Built-in edu datasets plus per-user upload schemas (`u_<id>`). */
+/** Built-in edu datasets plus per-user upload schemas (`u_<userid>_<slug>`). */
 export const RunDatasetSchema = z.union([
   DatasetSlugSchema,
-  z.string().regex(/^u_[a-z0-9]+$/i, 'Invalid user dataset schema'),
+  z.string().regex(/^u_[a-z0-9_]+$/i, 'Invalid user dataset schema'),
 ]);
 export type RunDataset = z.infer<typeof RunDatasetSchema>;
 

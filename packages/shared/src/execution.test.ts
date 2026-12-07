@@ -22,10 +22,10 @@ test('RunQueryRequestSchema accepts mysql and user upload schemas', () => {
 
   const userDs = RunQueryRequestSchema.parse({
     dialect: 'postgres',
-    dataset: 'u_abc123',
+    dataset: 'u_abc123_train',
     sql: 'SELECT 1',
   });
-  assert.equal(userDs.dataset, 'u_abc123');
+  assert.equal(userDs.dataset, 'u_abc123_train');
 });
 
 test('RunQueryRequestSchema rejects unknown datasets', () => {

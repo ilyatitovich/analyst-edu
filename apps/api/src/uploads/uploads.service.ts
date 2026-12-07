@@ -4,6 +4,7 @@ import {
   Injectable,
   NotFoundException,
   OnModuleDestroy,
+  ServiceUnavailableException,
 } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import type { UserDatasetSummary } from '@analyst-edu/shared';
@@ -99,7 +100,11 @@ export class UploadsService implements OnModuleDestroy {
     }
 
     const tableName = 'data';
-    await this.materializeTable(schemaName, tableName, columns, rows);
+    try {
+      await this.materializeTable(schemaName, tableName, columns, rows);
+    } catch (error) {
+      throwSandboxError(error);
+    }
 
     const record = await this.prisma.userDataset.upsert({
       where: {
@@ -196,6 +201,22 @@ export class UploadsService implements OnModuleDestroy {
 
 function quoteIdent(ident: string): string {
   return `"${ident.replaceAll('"', '""')}"`;
+}
+
+function throwSandboxError(error: unknown): never {
+  const message =
+    error instanceof Error ? error.message : 'Unknown sandbox error';
+  if (/permission denied/i.test(message)) {
+    throw new ServiceUnavailableException(
+      'Sandbox loader cannot create upload schemas. Grant CREATE on the sandbox database to role loader (see infra/pg-sandbox/init/01-roles.sh).',
+    );
+  }
+  if (/ECONNREFUSED|timeout|connect/i.test(message)) {
+    throw new ServiceUnavailableException(
+      'Postgres sandbox is unreachable. Is pg-sandbox running?',
+    );
+  }
+  throw error;
 }
 
 function parseCsv(

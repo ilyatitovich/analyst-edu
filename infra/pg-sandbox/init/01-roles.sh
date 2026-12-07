@@ -42,4 +42,6 @@ psql -v ON_ERROR_STOP=1 --username "$POSTGRES_USER" --dbname "$POSTGRES_DB" <<-E
   REVOKE CREATE ON SCHEMA public FROM PUBLIC;
   REVOKE ALL ON DATABASE ${POSTGRES_DB} FROM PUBLIC;
   GRANT CONNECT ON DATABASE ${POSTGRES_DB} TO loader, learner_ro;
+  -- loader needs CREATE to materialize user upload schemas (u_*).
+  GRANT CREATE ON DATABASE ${POSTGRES_DB} TO loader;
 EOSQL

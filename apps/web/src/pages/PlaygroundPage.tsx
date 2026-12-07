@@ -1,7 +1,12 @@
 import { useMemo, useRef, useState } from 'react';
 import { Link, useSearchParams } from 'react-router';
 import { useMutation, useQuery } from '@tanstack/react-query';
-import type { DatasetSlug, QueryResult } from '@analyst-edu/shared';
+import type {
+  DatasetSlug,
+  QueryResult,
+  RunDataset,
+  UserDatasetSummary,
+} from '@analyst-edu/shared';
 import { ChartBuilder } from '../components/ChartBuilder';
 import { DialectDatasetPicker } from '../components/DialectDatasetPicker';
 import { Kbd } from '../components/Kbd';
@@ -15,6 +20,12 @@ import { ApiError, api } from '../lib/api';
 const DEFAULT_SQL = `-- Playground: explore any edu dataset
 SELECT *
 FROM users
+LIMIT 20;
+`;
+
+const UPLOAD_SQL = `-- Your uploaded CSV lives in table "data"
+SELECT *
+FROM data
 LIMIT 20;
 `;
 
@@ -34,9 +45,16 @@ const DATASET_SLUGS = new Set<DatasetSlug>([
   'ecommerce_incident',
 ]);
 
-function asDataset(value: string | null): DatasetSlug {
+function isUploadSchema(value: string): boolean {
+  return /^u_[a-z0-9_]+$/i.test(value);
+}
+
+function asDataset(value: string | null): RunDataset {
   if (value && DATASET_SLUGS.has(value as DatasetSlug)) {
     return value as DatasetSlug;
+  }
+  if (value && isUploadSchema(value)) {
+    return value;
   }
   return 'ecommerce';
 }
@@ -59,6 +77,14 @@ function sqlFromMetric(
     sqlByDialect.mysql ??
     ''
   );
+}
+
+function pickerDataset(dataset: RunDataset): RunDataset {
+  if (isUploadSchema(dataset)) return dataset;
+  if (dataset.endsWith('_v2')) {
+    return dataset.replace(/_v2$/, '') as DatasetSlug;
+  }
+  return dataset;
 }
 
 export function PlaygroundPage() {
@@ -91,10 +117,14 @@ export function PlaygroundPage() {
   const metricSql = metric.data
     ? sqlFromMetric(metric.data.sqlByDialect, dialect)
     : '';
-  const initialSql = sqlParam ?? (metricSql || DEFAULT_SQL);
+  const paramDataset = params.get('dataset');
   const initialDataset = asDataset(
-    params.get('dataset') ?? metric.data?.dataset ?? null,
+    paramDataset ?? metric.data?.dataset ?? null,
   );
+  const initialSql =
+    sqlParam ??
+    (metricSql ||
+      (isUploadSchema(initialDataset) ? UPLOAD_SQL : DEFAULT_SQL));
 
   return (
     <PlaygroundEditor
@@ -119,7 +149,7 @@ function PlaygroundEditor({
 }: {
   initialSql: string;
   initialDialect: 'postgres' | 'clickhouse' | 'mysql';
-  initialDataset: DatasetSlug;
+  initialDataset: RunDataset;
   metricSlug: string | null;
   metricTitle?: string;
   metricSqlByDialect?: Record<string, string>;
@@ -133,19 +163,45 @@ function PlaygroundEditor({
   const [result, setResult] = useState<QueryResult | null>(null);
   const [error, setError] = useState<string | null>(null);
   const runKeys = useAriaKeyshortcuts('playground.run');
+  const isUpload = isUploadSchema(dataset);
 
-  const visibleDatasets = useMemo(
+  const me = useQuery({
+    queryKey: ['auth', 'me'],
+    queryFn: api.me,
+    retry: false,
+  });
+  const loggedIn = !(
+    me.isError &&
+    me.error instanceof ApiError &&
+    me.error.status === 401
+  );
+  const uploads = useQuery({
+    queryKey: ['uploads', 'mine'],
+    queryFn: api.listMyUploads,
+    enabled: loggedIn && Boolean(me.data),
+  });
+
+  const visibleDatasets = useMemo(() => {
+    const builtIn: { value: RunDataset; label: string }[] = [
+      { value: 'ecommerce', label: 'E-commerce' },
+      { value: 'saas', label: 'SaaS' },
+      { value: 'mobile_game', label: 'Mobile game' },
+      { value: 'interview', label: 'Interview' },
+      { value: 'marketing', label: 'Marketing' },
+      { value: 'finance', label: 'Finance' },
+      { value: 'ecommerce_incident', label: 'E-com incident' },
+    ];
+    const mine = (uploads.data ?? []).map((ds) => ({
+      value: ds.schemaName as RunDataset,
+      label: `Upload · ${ds.title}`,
+    }));
+    return [...builtIn, ...mine];
+  }, [uploads.data]);
+
+  const activeUpload = useMemo(
     () =>
-      [
-        { value: 'ecommerce' as const, label: 'E-commerce' },
-        { value: 'saas' as const, label: 'SaaS' },
-        { value: 'mobile_game' as const, label: 'Mobile game' },
-        { value: 'interview' as const, label: 'Interview' },
-        { value: 'marketing' as const, label: 'Marketing' },
-        { value: 'finance' as const, label: 'Finance' },
-        { value: 'ecommerce_incident' as const, label: 'E-com incident' },
-      ],
-    [],
+      (uploads.data ?? []).find((ds) => ds.schemaName === dataset) ?? null,
+    [uploads.data, dataset],
   );
 
   const chartRows = useMemo(() => {
@@ -161,7 +217,12 @@ function PlaygroundEditor({
   );
 
   const runMutation = useMutation({
-    mutationFn: () => api.runQuery({ dialect, dataset, sql }),
+    mutationFn: () =>
+      api.runQuery({
+        dialect: isUpload ? 'postgres' : dialect,
+        dataset,
+        sql,
+      }),
     onSuccess: (data) => {
       setResult(data);
       setError(null);
@@ -197,19 +258,21 @@ function PlaygroundEditor({
             </Link>
             .
           </>
-        ) : null}
+        ) : null}{' '}
+        <Link to="/uploads" className="font-medium text-teal-700 hover:underline">
+          Upload a CSV
+        </Link>{' '}
+        to query your own data (Postgres only).
       </p>
 
       <div className="mt-6 flex flex-wrap items-end justify-between gap-3">
         <DialectDatasetPicker
-          dialect={dialect}
-          dataset={
-            dataset.endsWith('_v2')
-              ? (dataset.replace(/_v2$/, '') as DatasetSlug)
-              : dataset
-          }
+          dialect={isUpload ? 'postgres' : dialect}
+          dataset={pickerDataset(dataset)}
+          dialects={isUpload ? ['postgres'] : undefined}
           datasets={visibleDatasets}
           onDialectChange={(next) => {
+            if (isUpload) return;
             const nextParams = new URLSearchParams(params);
             nextParams.set('dialect', next);
             setParams(nextParams, { replace: true });
@@ -223,6 +286,12 @@ function PlaygroundEditor({
           onDatasetChange={(next) => {
             const nextParams = new URLSearchParams(params);
             nextParams.set('dataset', next);
+            if (isUploadSchema(next)) {
+              nextParams.set('dialect', 'postgres');
+              if (!params.get('sql')) {
+                setSql(UPLOAD_SQL);
+              }
+            }
             setParams(nextParams, { replace: true });
           }}
         />
@@ -247,7 +316,11 @@ function PlaygroundEditor({
             ref={editorRef}
             value={sql}
             onChange={setSql}
-            dataset={dataset.replace(/_v2$/, '')}
+            dataset={
+              isUpload
+                ? 'ecommerce'
+                : dataset.replace(/_v2$/, '')
+            }
             path="playground.sql"
             height="360px"
           />
@@ -273,13 +346,51 @@ function PlaygroundEditor({
           <p className="mb-3 text-sm font-semibold text-slate-800">
             Schema explorer
           </p>
-          <SchemaExplorer
-            dataset={dataset.replace(/_v2$/, '').replace(/_incident$/, '')}
-            dialect={dialect}
-            onInsert={(snippet) => editorRef.current?.insertAtCursor(snippet)}
-          />
+          {isUpload ? (
+            <UploadSchemaPanel upload={activeUpload} dataset={dataset} />
+          ) : (
+            <SchemaExplorer
+              dataset={dataset.replace(/_v2$/, '').replace(/_incident$/, '')}
+              dialect={dialect}
+              onInsert={(snippet) => editorRef.current?.insertAtCursor(snippet)}
+            />
+          )}
         </aside>
       </div>
     </main>
+  );
+}
+
+function UploadSchemaPanel({
+  upload,
+  dataset,
+}: {
+  upload: UserDatasetSummary | null;
+  dataset: string;
+}) {
+  if (!upload) {
+    return (
+      <p className="text-sm text-slate-500">
+        Uploaded schema <code className="font-mono text-xs">{dataset}</code>.
+        Table is always <code className="font-mono text-xs">data</code>.
+      </p>
+    );
+  }
+
+  return (
+    <div className="space-y-2 text-sm">
+      <p className="font-medium text-slate-900">{upload.title}</p>
+      <p className="font-mono text-xs text-slate-500">
+        {upload.schemaName}.{upload.tableName} · {upload.rowCount} rows
+      </p>
+      <ul className="mt-2 space-y-1">
+        {upload.columns.map((col) => (
+          <li key={col.name} className="font-mono text-xs text-slate-700">
+            {col.name}{' '}
+            <span className="text-slate-500">{col.type}</span>
+          </li>
+        ))}
+      </ul>
+    </div>
   );
 }

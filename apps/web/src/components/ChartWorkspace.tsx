@@ -99,7 +99,11 @@ export function ChartWorkspace({
         dataset={dataset}
         dialects={dialectOptions}
         onDialectChange={setDialect}
-        onDatasetChange={setDataset}
+        onDatasetChange={(next) => {
+          if (!next.startsWith('u_')) {
+            setDataset(next as DatasetSlug);
+          }
+        }}
       />
       <SqlEditor value={sql} onChange={setSql} height="200px" />
       <div className="flex flex-wrap gap-2">

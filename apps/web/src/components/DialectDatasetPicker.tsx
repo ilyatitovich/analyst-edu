@@ -1,4 +1,4 @@
-import type { DatasetSlug } from '@analyst-edu/shared';
+import type { DatasetSlug, RunDataset } from '@analyst-edu/shared';
 
 const DIALECTS = [
   { value: 'postgres', label: 'Postgres' },
@@ -19,11 +19,11 @@ const DATASETS: { value: DatasetSlug; label: string }[] = [
 
 interface DialectDatasetPickerProps {
   dialect: SqlDialect;
-  dataset: DatasetSlug;
+  dataset: RunDataset;
   dialects?: string[];
-  datasets?: { value: DatasetSlug; label: string }[];
+  datasets?: { value: RunDataset; label: string }[];
   onDialectChange: (dialect: SqlDialect) => void;
-  onDatasetChange: (dataset: DatasetSlug) => void;
+  onDatasetChange: (dataset: RunDataset) => void;
   datasetLocked?: boolean;
 }
 
@@ -65,7 +65,7 @@ export function DialectDatasetPicker({
           value={dataset}
           disabled={datasetLocked}
           onChange={(event) =>
-            onDatasetChange(event.target.value as DatasetSlug)
+            onDatasetChange(event.target.value as RunDataset)
           }
         >
           {datasets.map((option) => (

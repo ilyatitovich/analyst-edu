@@ -92,13 +92,48 @@ export function UploadsPage() {
             />
           </label>
           <label className="block text-sm">
-            <span className="font-medium text-slate-700">CSV</span>
+            <span className="font-medium text-slate-700">CSV file</span>
+            <input
+              type="file"
+              accept=".csv,text/csv"
+              className="mt-1 block w-full text-sm text-slate-700 file:me-3 file:rounded-md file:border-0 file:bg-slate-900 file:px-3 file:py-1.5 file:text-sm file:font-medium file:text-white"
+              onChange={(e) => {
+                const file = e.target.files?.[0];
+                if (!file) return;
+                setError(null);
+                if (!slug) {
+                  const base = file.name
+                    .replace(/\.csv$/i, '')
+                    .toLowerCase()
+                    .replace(/[^a-z0-9_]+/g, '_')
+                    .replace(/^([^a-z])/, 'd$1');
+                  setSlug(base || 'train');
+                }
+                if (!title) {
+                  setTitle(file.name.replace(/\.csv$/i, '') || 'train');
+                }
+                const reader = new FileReader();
+                reader.onload = () => {
+                  setCsv(String(reader.result ?? ''));
+                };
+                reader.onerror = () => {
+                  setError('Could not read that file');
+                };
+                reader.readAsText(file);
+              }}
+            />
+          </label>
+          <label className="block text-sm">
+            <span className="font-medium text-slate-700">
+              CSV text {csv ? `(${csv.length.toLocaleString()} chars loaded)` : ''}
+            </span>
             <textarea
               className="mt-1 w-full rounded-md border border-slate-300 px-3 py-2 font-mono text-xs"
               rows={8}
               value={csv}
               onChange={(e) => setCsv(e.target.value)}
               required
+              placeholder="Or paste CSV here (header row + data rows)"
             />
           </label>
           <label className="flex items-center gap-2 text-sm text-slate-700">
