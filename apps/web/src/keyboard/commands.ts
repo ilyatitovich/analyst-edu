@@ -3,6 +3,7 @@ export type CommandScope =
   | 'workspace'
   | 'playground'
   | 'metrics'
+  | 'cheatsheets'
   | 'list'
   | 'modal';
 
@@ -12,6 +13,7 @@ export type CommandGroup =
   | 'Workspace'
   | 'Playground'
   | 'Metrics'
+  | 'Cheat sheets'
   | 'Lists'
   | 'System';
 
@@ -78,6 +80,13 @@ export const COMMANDS: CommandDefinition[] = [
     group: 'Navigation',
     scope: 'global',
     defaultBindings: ['g m'],
+  },
+  {
+    id: 'nav.cheatsheets',
+    title: 'Go to cheat sheets',
+    group: 'Navigation',
+    scope: 'global',
+    defaultBindings: ['g c'],
   },
   {
     id: 'nav.playground',
@@ -204,6 +213,15 @@ export const COMMANDS: CommandDefinition[] = [
     title: 'Focus metrics search',
     group: 'Metrics',
     scope: 'metrics',
+    defaultBindings: ['/'],
+  },
+
+  // Cheat sheets
+  {
+    id: 'cheatsheets.focusSearch',
+    title: 'Focus cheat sheets search',
+    group: 'Cheat sheets',
+    scope: 'cheatsheets',
     defaultBindings: ['/'],
   },
 ];

@@ -112,6 +112,13 @@ export function DashboardPage() {
             to="/metrics"
           />
           <TrackCard
+            title="Cheat sheets"
+            description="Dense SQL, Python, stats, and spreadsheet formulas for interviews."
+            unlocked
+            meta="Quick reference"
+            to="/cheatsheets"
+          />
+          <TrackCard
             title="Notebooks"
             description="Kaggle-style notebooks mixing SQL and Python on edu datasets."
             unlocked

@@ -3,6 +3,8 @@ import { AppShell } from './components/AppShell';
 import { DashboardPage } from './pages/DashboardPage';
 import { KeyboardSettingsPage } from './pages/KeyboardSettingsPage';
 import { LoginPage } from './pages/LoginPage';
+import { CheatsheetDetailPage } from './pages/CheatsheetDetailPage';
+import { CheatsheetsListPage } from './pages/CheatsheetsListPage';
 import { MetricDetailPage } from './pages/MetricDetailPage';
 import { MetricsListPage } from './pages/MetricsListPage';
 import { PlaygroundPage } from './pages/PlaygroundPage';
@@ -46,6 +48,8 @@ const router = createBrowserRouter([
       { path: 'mocks/:attemptId', Component: MockAttemptPage },
       { path: 'metrics', Component: MetricsListPage },
       { path: 'metrics/:slug', Component: MetricDetailPage },
+      { path: 'cheatsheets', Component: CheatsheetsListPage },
+      { path: 'cheatsheets/:slug', Component: CheatsheetDetailPage },
       { path: 'playground', Component: PlaygroundPage },
       { path: 'notebooks', Component: NotebooksListPage },
       { path: 'notebooks/:id', Component: NotebookPage },

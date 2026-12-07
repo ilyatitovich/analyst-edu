@@ -15,6 +15,7 @@ import { DatasetsModule } from './datasets/datasets.module.js';
 import { DiscussionsModule } from './discussions/discussions.module.js';
 import { ExecutionModule } from './execution/execution.module.js';
 import { FeedbackModule } from './feedback/feedback.module.js';
+import { CheatsheetsModule } from './cheatsheets/cheatsheets.module.js';
 import { MetricsModule } from './metrics/metrics.module.js';
 import { MocksModule } from './mocks/mocks.module.js';
 import { NotebooksModule } from './notebooks/notebooks.module.js';
@@ -58,6 +59,7 @@ const cwdEnv = join(process.cwd(), '.env');
     ExecutionModule,
     CheckerModule,
     MetricsModule,
+    CheatsheetsModule,
     MocksModule,
     NotebooksModule,
     PathsModule,

@@ -1,0 +1,21 @@
+sheets:
+  - slug: sql
+    title: SQL
+    description: SELECT through windows, CTEs, and dialect notes for analyst interviews.
+    trackSlug: sql
+    tags: [joins, windows, ctes, aggregates, nulls]
+  - slug: python
+    title: Python
+    description: Core Python plus pandas, NumPy, and plotting patterns for data work.
+    trackSlug: python
+    tags: [pandas, numpy, groupby, merge, cleaning]
+  - slug: statistics-probability
+    title: Statistics & Probability
+    description: Descriptive stats, distributions, inference, and A/B formulas.
+    trackSlug: statistics
+    tags: [probability, distributions, hypothesis, confidence, ab]
+  - slug: excel-sheets
+    title: Excel / Sheets
+    description: Cell refs, lookups, conditional aggregates, and spreadsheet formulas.
+    trackSlug: excel
+    tags: [xlookup, sumif, pivot, dates, references]

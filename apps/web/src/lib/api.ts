@@ -3,6 +3,8 @@ import type {
   CareerPathReadiness,
   CareerPathSummary,
   CommunitySolution,
+  CheatsheetDetail,
+  CheatsheetSummary,
   MetricDetail,
   MetricDomainSummary,
   MetricSummary,
@@ -358,6 +360,10 @@ export const api = {
   },
   getMetric: (slug: string) =>
     request<MetricDetail>(`/metrics/${encodeURIComponent(slug)}`),
+
+  listCheatsheets: () => request<CheatsheetSummary[]>('/cheatsheets'),
+  getCheatsheet: (slug: string) =>
+    request<CheatsheetDetail>(`/cheatsheets/${encodeURIComponent(slug)}`),
 
   listNotebooks: () => request<NotebookSummary[]>('/notebooks'),
   getNotebook: (id: string) =>

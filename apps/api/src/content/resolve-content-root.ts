@@ -28,6 +28,7 @@ export async function resolveContentRoot(
       if (
         entries.includes('sql') ||
         entries.includes('metrics') ||
+        entries.includes('cheatsheets') ||
         entries.includes('tracks.yaml')
       ) {
         return root;

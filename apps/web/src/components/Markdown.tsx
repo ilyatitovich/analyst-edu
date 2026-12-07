@@ -1,6 +1,30 @@
 import type { Components } from 'react-markdown';
+import type { ReactNode } from 'react';
 import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
+
+export function flattenText(node: ReactNode): string {
+  if (typeof node === 'string' || typeof node === 'number') {
+    return String(node);
+  }
+  if (Array.isArray(node)) {
+    return node.map(flattenText).join('');
+  }
+  if (node && typeof node === 'object' && 'props' in node) {
+    return flattenText(
+      (node as { props: { children?: ReactNode } }).props.children,
+    );
+  }
+  return '';
+}
+
+export function slugifyHeading(text: string): string {
+  return text
+    .toLowerCase()
+    .trim()
+    .replace(/[^\w\s-]/g, '')
+    .replace(/\s+/g, '-');
+}
 
 const components: Components = {
   a({ href, children }) {
@@ -15,6 +39,22 @@ const components: Components = {
       >
         {children}
       </a>
+    );
+  },
+  h2({ children }) {
+    const id = slugifyHeading(flattenText(children));
+    return (
+      <h2 id={id || undefined} className="scroll-mt-24">
+        {children}
+      </h2>
+    );
+  },
+  h3({ children }) {
+    const id = slugifyHeading(flattenText(children));
+    return (
+      <h3 id={id || undefined} className="scroll-mt-24">
+        {children}
+      </h3>
     );
   },
   pre({ children }) {

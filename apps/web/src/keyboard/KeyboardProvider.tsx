@@ -144,6 +144,7 @@ export function KeyboardProvider({ children }: { children: ReactNode }) {
       registerHandler('nav.dashboard', () => navigate('/'), true),
       registerHandler('nav.learn', () => navigate('/learn/sql'), true),
       registerHandler('nav.metrics', () => navigate('/metrics'), true),
+      registerHandler('nav.cheatsheets', () => navigate('/cheatsheets'), true),
       registerHandler('nav.playground', () => navigate('/playground'), true),
       registerHandler(
         'nav.keyboard',

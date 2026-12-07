@@ -71,6 +71,9 @@ function AppShellInner() {
             <NavLink to="/metrics" className={navClass}>
               Metrics
             </NavLink>
+            <NavLink to="/cheatsheets" className={navClass}>
+              Cheat sheets
+            </NavLink>
             <NavLink to="/notebooks" className={navClass}>
               Notebooks
             </NavLink>

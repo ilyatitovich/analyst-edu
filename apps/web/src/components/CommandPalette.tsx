@@ -57,6 +57,10 @@ function PaletteBody({ onClose }: { onClose: () => void }) {
     queryKey: ['metrics', 'list', '', '', ''],
     queryFn: () => api.listMetrics(),
   });
+  const cheatsheets = useQuery({
+    queryKey: ['cheatsheets', 'list'],
+    queryFn: api.listCheatsheets,
+  });
   const tasks = useQuery({
     queryKey: ['curriculum', 'tasks', 'sql'],
     queryFn: () => api.listTasks('sql'),
@@ -96,6 +100,7 @@ function PaletteBody({ onClose }: { onClose: () => void }) {
     go('/', 'Dashboard');
     go('/learn/sql', 'Learn SQL');
     go('/metrics', 'Metrics dictionary');
+    go('/cheatsheets', 'Cheat sheets');
     go('/playground', 'SQL playground');
     go('/settings/keyboard', 'Keyboard settings');
 
@@ -135,8 +140,21 @@ function PaletteBody({ onClose }: { onClose: () => void }) {
       });
     }
 
+    for (const sheet of cheatsheets.data ?? []) {
+      result.push({
+        id: `cheatsheet:${sheet.slug}`,
+        label: sheet.title,
+        group: 'Cheat sheets',
+        run: () => {
+          onClose();
+          void navigate(`/cheatsheets/${sheet.slug}`);
+        },
+      });
+    }
+
     return fuzzyFilter(result, query, (item) => `${item.label} ${item.group}`);
   }, [
+    cheatsheets.data,
     getBindings,
     metrics.data,
     navigate,
@@ -184,7 +202,7 @@ function PaletteBody({ onClose }: { onClose: () => void }) {
           aria-controls={listId}
           aria-activedescendant={activeId}
           aria-autocomplete="list"
-          placeholder="Search commands, skills, katas, metrics…"
+          placeholder="Search commands, skills, katas, metrics, cheat sheets…"
           value={query}
           onChange={(event) => {
             setQuery(event.target.value);
