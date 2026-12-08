@@ -901,7 +901,7 @@ tracks:
         prerequisites: []
       - slug: domain-igaming
         title: iGaming metrics
-        description: FTD, GGR, NGR, and player-value judgment for online casino and sportsbook analytics.
+        description: FTD, GGR, NGR, and player-value judgment for online casino and sportsbook analytics — quizzes plus SQL on the igaming sandbox.
         theory: ./domains/domain-igaming/theory.md
         order: 3
         mastery_kata_count: 3

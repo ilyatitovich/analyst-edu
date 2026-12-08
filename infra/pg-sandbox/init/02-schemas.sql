@@ -15,6 +15,8 @@ CREATE SCHEMA IF NOT EXISTS marketing_v2 AUTHORIZATION loader;
 CREATE SCHEMA IF NOT EXISTS finance AUTHORIZATION loader;
 CREATE SCHEMA IF NOT EXISTS finance_v2 AUTHORIZATION loader;
 CREATE SCHEMA IF NOT EXISTS ecommerce_incident AUTHORIZATION loader;
+CREATE SCHEMA IF NOT EXISTS igaming AUTHORIZATION loader;
+CREATE SCHEMA IF NOT EXISTS igaming_v2 AUTHORIZATION loader;
 
 -- Loader owns the schemas and can create objects.
 GRANT USAGE, CREATE ON SCHEMA ecommerce TO loader;
@@ -30,6 +32,8 @@ GRANT USAGE, CREATE ON SCHEMA marketing_v2 TO loader;
 GRANT USAGE, CREATE ON SCHEMA finance TO loader;
 GRANT USAGE, CREATE ON SCHEMA finance_v2 TO loader;
 GRANT USAGE, CREATE ON SCHEMA ecommerce_incident TO loader;
+GRANT USAGE, CREATE ON SCHEMA igaming TO loader;
+GRANT USAGE, CREATE ON SCHEMA igaming_v2 TO loader;
 
 -- Visible schemas: learners + checker
 GRANT USAGE ON SCHEMA ecommerce TO learner_ro, checker_ro;
@@ -39,6 +43,7 @@ GRANT USAGE ON SCHEMA interview TO learner_ro, checker_ro;
 GRANT USAGE ON SCHEMA marketing TO learner_ro, checker_ro;
 GRANT USAGE ON SCHEMA finance TO learner_ro, checker_ro;
 GRANT USAGE ON SCHEMA ecommerce_incident TO learner_ro, checker_ro;
+GRANT USAGE ON SCHEMA igaming TO learner_ro, checker_ro;
 
 -- Hidden variants: checker only
 GRANT USAGE ON SCHEMA ecommerce_v2 TO checker_ro;
@@ -47,6 +52,7 @@ GRANT USAGE ON SCHEMA mobile_game_v2 TO checker_ro;
 GRANT USAGE ON SCHEMA interview_v2 TO checker_ro;
 GRANT USAGE ON SCHEMA marketing_v2 TO checker_ro;
 GRANT USAGE ON SCHEMA finance_v2 TO checker_ro;
+GRANT USAGE ON SCHEMA igaming_v2 TO checker_ro;
 
 -- Default privileges for future tables
 ALTER DEFAULT PRIVILEGES FOR ROLE loader IN SCHEMA ecommerce
@@ -63,6 +69,8 @@ ALTER DEFAULT PRIVILEGES FOR ROLE loader IN SCHEMA finance
   GRANT SELECT ON TABLES TO learner_ro, checker_ro;
 ALTER DEFAULT PRIVILEGES FOR ROLE loader IN SCHEMA ecommerce_incident
   GRANT SELECT ON TABLES TO learner_ro, checker_ro;
+ALTER DEFAULT PRIVILEGES FOR ROLE loader IN SCHEMA igaming
+  GRANT SELECT ON TABLES TO learner_ro, checker_ro;
 
 ALTER DEFAULT PRIVILEGES FOR ROLE loader IN SCHEMA ecommerce_v2
   GRANT SELECT ON TABLES TO checker_ro;
@@ -75,4 +83,6 @@ ALTER DEFAULT PRIVILEGES FOR ROLE loader IN SCHEMA interview_v2
 ALTER DEFAULT PRIVILEGES FOR ROLE loader IN SCHEMA marketing_v2
   GRANT SELECT ON TABLES TO checker_ro;
 ALTER DEFAULT PRIVILEGES FOR ROLE loader IN SCHEMA finance_v2
+  GRANT SELECT ON TABLES TO checker_ro;
+ALTER DEFAULT PRIVILEGES FOR ROLE loader IN SCHEMA igaming_v2
   GRANT SELECT ON TABLES TO checker_ro;

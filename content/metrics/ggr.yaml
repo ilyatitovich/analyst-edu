@@ -1,9 +1,9 @@
 slug: ggr
 title: Gross Gaming Revenue
 domain: igaming
-dataset: mobile_game
+dataset: igaming
 definition: Player stakes minus player winnings in the period, before bonuses, rebates, and payment costs — the house edge view of gaming activity.
-formula: "GGR = SUM(stakes) - SUM(winnings)"
+formula: "GGR = SUM(stake_usd) - SUM(winnings_usd)"
 interpretation: |
   GGR shows how much value the house retained from play before promotional cost.
   It is not cash profit — bonuses and payment fees still sit below GGR in NGR and contribution views.
@@ -14,5 +14,18 @@ pitfalls:
 tags: [igaming, revenue, monetization]
 roles: [product, financial]
 related: [ngr, ftd, active_players]
-sql: {}
-tasks: []
+sql:
+  postgres: |
+    SELECT DATE(placed_at) AS day,
+           ROUND(SUM(stake_usd - winnings_usd)::numeric, 2) AS ggr
+    FROM bets
+    GROUP BY 1
+    ORDER BY 1;
+  clickhouse: |
+    SELECT toDate(placed_at) AS day,
+           round(sum(stake_usd - winnings_usd), 2) AS ggr
+    FROM bets
+    GROUP BY day
+    ORDER BY day;
+tasks:
+  - domain-igaming-001

@@ -53,6 +53,7 @@ TABLES: dict[str, list[str]] = {
         "budgets",
         "monthly_revenue",
     ],
+    "igaming": ["players", "deposits", "bets", "bonuses"],
 }
 
 VARIANT_DOMAIN = {
@@ -69,11 +70,15 @@ VARIANT_DOMAIN = {
     "marketing_v2": "marketing",
     "finance": "finance",
     "finance_v2": "finance",
+    "igaming": "igaming",
+    "igaming_v2": "igaming",
 }
 
 BOOL_COLUMNS = {
     "items": {"is_active"},
     "purchases": {"is_refunded"},
+    "players": {"is_self_excluded"},
+    "deposits": {"is_first_deposit"},
 }
 
 

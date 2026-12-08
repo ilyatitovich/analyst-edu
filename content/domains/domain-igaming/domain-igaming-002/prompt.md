@@ -1,0 +1,1 @@
+Count completed first-time deposits by acquisition `channel`. Return columns `channel` and `ftd_count`, ordered by `channel`. Only include rows where `is_first_deposit` is true and `status = 'completed'`.

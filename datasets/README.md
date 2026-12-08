@@ -7,6 +7,7 @@ Deterministic synthetic generators for the Analyst Edu sandboxes.
 | `ecommerce` | users, items, orders, order_items, sessions | Q4 order uplift, Electronics price bias |
 | `saas` | plans, accounts, subscriptions, invoices, events | Churn spike month, enterprise mix |
 | `mobile_game` | installs, ab_assignments, sessions, purchases | A/B lift; `v2` also injects SRM |
+| `igaming` | players, deposits, bets, bonuses | House edge + bonus cost share; `v2` raises bonus burn / FTD rate |
 
 Each domain has a visible variant and a hidden `*_v2` variant (different seed + effect params) so hardcoded answers fail checker tests.
 

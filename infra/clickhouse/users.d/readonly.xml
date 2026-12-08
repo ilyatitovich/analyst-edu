@@ -49,6 +49,7 @@
                 <query>GRANT SELECT ON marketing.*</query>
                 <query>GRANT SELECT ON finance.*</query>
                 <query>GRANT SELECT ON ecommerce_incident.*</query>
+                <query>GRANT SELECT ON igaming.*</query>
             </grants>
         </learner_ro>
 
@@ -74,6 +75,8 @@
                 <query>GRANT SELECT ON finance.*</query>
                 <query>GRANT SELECT ON finance_v2.*</query>
                 <query>GRANT SELECT ON ecommerce_incident.*</query>
+                <query>GRANT SELECT ON igaming.*</query>
+                <query>GRANT SELECT ON igaming_v2.*</query>
             </grants>
         </checker_ro>
 
@@ -98,6 +101,8 @@
                 <query>GRANT SELECT, INSERT, CREATE, DROP, ALTER, TRUNCATE ON finance.*</query>
                 <query>GRANT SELECT, INSERT, CREATE, DROP, ALTER, TRUNCATE ON finance_v2.*</query>
                 <query>GRANT SELECT, INSERT, CREATE, DROP, ALTER, TRUNCATE ON ecommerce_incident.*</query>
+                <query>GRANT SELECT, INSERT, CREATE, DROP, ALTER, TRUNCATE ON igaming.*</query>
+                <query>GRANT SELECT, INSERT, CREATE, DROP, ALTER, TRUNCATE ON igaming_v2.*</query>
             </grants>
         </loader>
     </users>

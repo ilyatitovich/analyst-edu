@@ -36,6 +36,7 @@ const DATASET_SLUGS = new Set<DatasetSlug>([
   'interview',
   'marketing',
   'finance',
+  'igaming',
   'ecommerce_incident',
 ]);
 
@@ -183,6 +184,7 @@ function PlaygroundEditor({
       { value: 'interview', label: 'Interview' },
       { value: 'marketing', label: 'Marketing' },
       { value: 'finance', label: 'Finance' },
+      { value: 'igaming', label: 'iGaming' },
       { value: 'ecommerce_incident', label: 'E-com incident' },
     ];
     const mine = (uploads.data ?? []).map((ds) => ({

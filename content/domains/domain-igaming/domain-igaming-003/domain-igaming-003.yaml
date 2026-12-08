@@ -1,0 +1,27 @@
+id: domain-igaming-003
+skill: domain-igaming
+kind: kata
+difficulty: 3
+dataset: igaming
+dialects: [postgres, clickhouse]
+title: "Overall NGR"
+prompt: ./prompt.md
+roles:
+  - product
+competencies:
+  - product-sense
+tags:
+  - domain
+  - igaming
+  - metrics
+hints:
+  - "NGR = GGR - bonus cost"
+  - "Aggregate bets and bonuses separately, then subtract"
+solution:
+  postgres: ./solution.pg.sql
+  clickhouse: ./solution.ch.sql
+check:
+  mode: resultset
+  order_sensitive: false
+  float_epsilon: 0.05
+  hidden_variants: [igaming_v2]

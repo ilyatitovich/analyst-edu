@@ -313,6 +313,53 @@ const MARKETING_TABLES: SchemaTable[] = [
   },
 ];
 
+const IGAMING_TABLES: SchemaTable[] = [
+  {
+    name: 'players',
+    columns: [
+      { name: 'player_id', type: 'bigint' },
+      { name: 'registered_at', type: 'timestamptz' },
+      { name: 'country', type: 'char(2)' },
+      { name: 'channel', type: 'text' },
+      { name: 'jurisdiction', type: 'text' },
+      { name: 'is_self_excluded', type: 'boolean' },
+    ],
+  },
+  {
+    name: 'deposits',
+    columns: [
+      { name: 'deposit_id', type: 'bigint' },
+      { name: 'player_id', type: 'bigint' },
+      { name: 'deposited_at', type: 'timestamptz' },
+      { name: 'amount_usd', type: 'numeric' },
+      { name: 'status', type: 'text' },
+      { name: 'is_first_deposit', type: 'boolean' },
+    ],
+  },
+  {
+    name: 'bets',
+    columns: [
+      { name: 'bet_id', type: 'bigint' },
+      { name: 'player_id', type: 'bigint' },
+      { name: 'placed_at', type: 'timestamptz' },
+      { name: 'product', type: 'text' },
+      { name: 'stake_usd', type: 'numeric' },
+      { name: 'winnings_usd', type: 'numeric' },
+      { name: 'jurisdiction', type: 'text' },
+    ],
+  },
+  {
+    name: 'bonuses',
+    columns: [
+      { name: 'bonus_id', type: 'bigint' },
+      { name: 'player_id', type: 'bigint' },
+      { name: 'granted_at', type: 'timestamptz' },
+      { name: 'bonus_type', type: 'text' },
+      { name: 'bonus_cost_usd', type: 'numeric' },
+    ],
+  },
+];
+
 const FINANCE_TABLES: SchemaTable[] = [
   {
     name: 'accounts',
@@ -401,6 +448,12 @@ export const DATASET_SCHEMAS: DatasetSchema[] = [
     title: 'Finance / GL',
     description: 'Accounts, journal entries, budgets, and monthly revenue.',
     tables: FINANCE_TABLES,
+  },
+  {
+    slug: 'igaming',
+    title: 'iGaming',
+    description: 'Players, deposits, bets, and bonuses for casino/sportsbook KPIs.',
+    tables: IGAMING_TABLES,
   },
 ];
 

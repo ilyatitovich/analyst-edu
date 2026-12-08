@@ -17,6 +17,8 @@ export const DatasetSlugSchema = z.enum([
   'finance',
   'finance_v2',
   'ecommerce_incident',
+  'igaming',
+  'igaming_v2',
 ]);
 export type DatasetSlug = z.infer<typeof DatasetSlugSchema>;
 
@@ -29,6 +31,7 @@ export const LearnerDatasetSlugSchema = z.enum([
   'marketing',
   'finance',
   'ecommerce_incident',
+  'igaming',
 ]);
 export type LearnerDatasetSlug = z.infer<typeof LearnerDatasetSlugSchema>;
 

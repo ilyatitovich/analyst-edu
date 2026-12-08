@@ -3,7 +3,7 @@ title: iGaming
 description: Online casino and sportsbook analytics — FTD, GGR, NGR, and player value.
 roles:
   - product
-dataset: mobile_game
+dataset: igaming
 metric_slugs:
   - ggr
   - ngr

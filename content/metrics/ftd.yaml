@@ -1,9 +1,9 @@
 slug: ftd
 title: First-Time Depositors
 domain: igaming
-dataset: mobile_game
+dataset: igaming
 definition: Count of players who complete their first qualifying deposit in the period (registration alone does not count).
-formula: "FTD(period) = COUNT(DISTINCT player_id with first_deposit_at in period)"
+formula: "FTD(period) = COUNT(DISTINCT player_id WHERE is_first_deposit AND status = 'completed')"
 interpretation: |
   FTDs measure acquisition quality beyond signups. Pair with CPA, deposit size, and early NGR to judge channel health.
 pitfalls:
@@ -13,5 +13,24 @@ pitfalls:
 tags: [igaming, acquisition, growth]
 roles: [product, marketing]
 related: [deposit_conversion, ngr, active_players]
-sql: {}
-tasks: []
+sql:
+  postgres: |
+    SELECT p.channel,
+           COUNT(*) AS ftd_count
+    FROM deposits d
+    JOIN players p ON p.player_id = d.player_id
+    WHERE d.is_first_deposit
+      AND d.status = 'completed'
+    GROUP BY 1
+    ORDER BY 1;
+  clickhouse: |
+    SELECT p.channel AS channel,
+           count() AS ftd_count
+    FROM deposits d
+    INNER JOIN players p ON p.player_id = d.player_id
+    WHERE d.is_first_deposit = 1
+      AND d.status = 'completed'
+    GROUP BY channel
+    ORDER BY channel;
+tasks:
+  - domain-igaming-002

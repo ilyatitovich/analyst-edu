@@ -1,9 +1,9 @@
 slug: active_players
 title: Active Players
 domain: igaming
-dataset: mobile_game
-definition: Distinct players with a qualifying bet or login activity in the reporting window (operator-defined activity rule).
-formula: "ActivePlayers(period) = COUNT(DISTINCT player_id with qualifying activity in period)"
+dataset: igaming
+definition: Distinct players with a qualifying bet in the reporting window, typically excluding self-excluded accounts.
+formula: "ActivePlayers = COUNT(DISTINCT player_id WITH a bet) filtered by responsible-gaming rules"
 interpretation: |
   Active players are the engagement base for GGR/NGR and retention. Document whether login-only counts or a real-money bet is required.
 pitfalls:
@@ -13,5 +13,15 @@ pitfalls:
 tags: [igaming, engagement]
 roles: [product]
 related: [ftd, ggr, ngr]
-sql: {}
+sql:
+  postgres: |
+    SELECT COUNT(DISTINCT b.player_id) AS active_players
+    FROM bets b
+    JOIN players p ON p.player_id = b.player_id
+    WHERE NOT p.is_self_excluded;
+  clickhouse: |
+    SELECT uniqExact(b.player_id) AS active_players
+    FROM bets b
+    INNER JOIN players p ON p.player_id = b.player_id
+    WHERE p.is_self_excluded = 0;
 tasks: []

@@ -313,6 +313,7 @@ export function NotebookPage() {
             'interview',
             'marketing',
             'finance',
+            'igaming',
           ].map((d) => (
             <option key={d} value={d}>
               {d}

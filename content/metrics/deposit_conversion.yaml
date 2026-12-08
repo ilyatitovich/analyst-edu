@@ -1,9 +1,9 @@
 slug: deposit_conversion
 title: Deposit Conversion
 domain: igaming
-dataset: mobile_game
-definition: Share of registered (or visited) players who complete at least one deposit in the period — funnel definition must be stated.
-formula: "DepositConversion = depositors / eligible_players"
+dataset: igaming
+definition: Share of registered players who complete at least one deposit (status completed) — funnel definition must be stated.
+formula: "DepositConversion = depositors / registered_players"
 interpretation: |
   Deposit conversion diagnoses onboarding and payment friction between registration and first money-in.
   Segment by channel and device before changing KYC or cashier UX.
@@ -14,5 +14,23 @@ pitfalls:
 tags: [igaming, acquisition, funnel]
 roles: [product, marketing]
 related: [ftd, ngr]
-sql: {}
+sql:
+  postgres: |
+    WITH depositors AS (
+      SELECT COUNT(DISTINCT player_id) AS n
+      FROM deposits
+      WHERE status = 'completed'
+    ),
+    regs AS (
+      SELECT COUNT(*) AS n FROM players
+    )
+    SELECT ROUND(d.n::numeric / NULLIF(r.n, 0), 4) AS deposit_conversion
+    FROM depositors d
+    CROSS JOIN regs r;
+  clickhouse: |
+    SELECT round(
+             (SELECT uniqExact(player_id) FROM deposits WHERE status = 'completed')
+             / nullIf((SELECT count() FROM players), 0),
+             4
+           ) AS deposit_conversion;
 tasks: []

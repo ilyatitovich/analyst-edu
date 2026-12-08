@@ -84,4 +84,15 @@ export const DATASET_CATALOG = [
       { slug: 'finance_v2', title: 'Finance hidden variant', isHidden: true },
     ],
   },
+  {
+    slug: 'igaming',
+    title: 'iGaming',
+    description:
+      'Players, deposits, bets, and bonuses for casino/sportsbook analytics (FTD, GGR, NGR).',
+    domain: 'igaming',
+    variants: [
+      { slug: 'igaming', title: 'iGaming (visible)', isHidden: false },
+      { slug: 'igaming_v2', title: 'iGaming hidden variant', isHidden: true },
+    ],
+  },
 ] as const;

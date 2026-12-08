@@ -49,6 +49,13 @@ class FinanceScale(TypedDict):
     gl_entries: int
 
 
+class IgamingScale(TypedDict):
+    players: int
+    deposits: int
+    bets: int
+    bonuses: int
+
+
 class ScaleProfile(TypedDict):
     ecommerce: EcommerceScale
     saas: SaasScale
@@ -56,6 +63,7 @@ class ScaleProfile(TypedDict):
     interview: InterviewScale
     marketing: MarketingScale
     finance: FinanceScale
+    igaming: IgamingScale
 
 
 SCALES: dict[str, ScaleProfile] = {
@@ -98,6 +106,12 @@ SCALES: dict[str, ScaleProfile] = {
             "cost_centres": 12,
             "gl_entries": 8_000,
         },
+        "igaming": {
+            "players": 4_000,
+            "deposits": 8_000,
+            "bets": 40_000,
+            "bonuses": 5_000,
+        },
     },
     "full": {
         "ecommerce": {
@@ -137,6 +151,12 @@ SCALES: dict[str, ScaleProfile] = {
         "finance": {
             "cost_centres": 40,
             "gl_entries": 200_000,
+        },
+        "igaming": {
+            "players": 50_000,
+            "deposits": 120_000,
+            "bets": 1_000_000,
+            "bonuses": 80_000,
         },
     },
 }

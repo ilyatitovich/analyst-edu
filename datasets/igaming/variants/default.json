@@ -1,0 +1,12 @@
+{
+  "name": "igaming",
+  "seed": 71001,
+  "start": "2024-01-01T00:00:00Z",
+  "end": "2025-06-30T00:00:00Z",
+  "effects": {
+    "house_edge": 0.04,
+    "bonus_cost_share": 0.18,
+    "ftd_rate": 0.22,
+    "self_exclusion_rate": 0.02
+  }
+}

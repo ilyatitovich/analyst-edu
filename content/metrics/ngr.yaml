@@ -1,9 +1,9 @@
 slug: ngr
 title: Net Gaming Revenue
 domain: igaming
-dataset: mobile_game
+dataset: igaming
 definition: Gross gaming revenue after subtracting bonuses, rebates, and similar player incentives allocated to the period.
-formula: "NGR = GGR - bonuses - rebates (operator-defined promo cost)"
+formula: "NGR = GGR - SUM(bonus_cost_usd)"
 interpretation: |
   NGR is the closer commercial view of gaming revenue after promotional spend.
   Product and growth teams should prefer NGR when judging acquisition or bonus campaigns.
@@ -14,5 +14,24 @@ pitfalls:
 tags: [igaming, revenue, monetization]
 roles: [product, financial]
 related: [ggr, ftd, deposit_conversion]
-sql: {}
-tasks: []
+sql:
+  postgres: |
+    WITH ggr AS (
+      SELECT COALESCE(SUM(stake_usd - winnings_usd), 0) AS ggr
+      FROM bets
+    ),
+    bonus AS (
+      SELECT COALESCE(SUM(bonus_cost_usd), 0) AS bonus_cost
+      FROM bonuses
+    )
+    SELECT ROUND((g.ggr - b.bonus_cost)::numeric, 2) AS ngr
+    FROM ggr g
+    CROSS JOIN bonus b;
+  clickhouse: |
+    SELECT round(
+             (SELECT sum(stake_usd - winnings_usd) FROM bets)
+             - (SELECT sum(bonus_cost_usd) FROM bonuses),
+             2
+           ) AS ngr;
+tasks:
+  - domain-igaming-003
