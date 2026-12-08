@@ -1,0 +1,28 @@
+id: unit-economics-001
+skill: unit-economics
+kind: quiz
+difficulty: 1
+title: "Unit economics: starting point"
+prompt: ./prompt.md
+roles:
+  - financial
+  - marketing
+  - product
+competencies:
+  - financial-analysis
+tags:
+  - unit-economics
+quiz:
+  type: single
+  options:
+    - id: a
+      text: GAAP net income alone
+    - id: b
+      text: Contribution margin at a clear unit grain
+    - id: c
+      text: Headcount budget variance
+  correct:
+    - b
+  explanation: ./explanation.md
+check:
+  mode: choice

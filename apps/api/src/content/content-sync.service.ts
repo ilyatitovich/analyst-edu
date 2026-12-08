@@ -587,7 +587,7 @@ const DOMAIN_META: Record<
   },
   finance: {
     title: 'Finance',
-    description: 'Margins, burn, runway, and variance.',
+    description: 'Margins, burn, runway, variance, and unit economics (LTV:CAC, payback).',
     sortOrder: 9,
   },
   data_quality: {

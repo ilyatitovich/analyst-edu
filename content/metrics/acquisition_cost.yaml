@@ -12,6 +12,13 @@ pitfalls:
   - Align attribution windows and deduplicate people across channels.
 tags:
   - marketing
+  - unit_economics
+related:
+  - marketing_efficiency
+  - ltv
+  - ltv_cac_ratio
+  - payback_period
+  - contribution_margin
 parent: marketing_efficiency
 interview_questions:
   - How would you calculate customer acquisition cost for a single reporting period?

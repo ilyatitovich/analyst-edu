@@ -1,0 +1,28 @@
+id: unit-economics-004
+skill: unit-economics
+kind: quiz
+difficulty: 3
+title: "LTV:CAC vs payback tension"
+prompt: ./prompt.md
+roles:
+  - financial
+  - marketing
+  - product
+competencies:
+  - financial-analysis
+tags:
+  - unit-economics
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Cash runway versus slow CAC recovery
+    - id: b
+      text: Whether day-1 retention is above 40%
+    - id: c
+      text: Whether the chart uses a dual axis
+  correct:
+    - a
+  explanation: ./explanation.md
+check:
+  mode: choice

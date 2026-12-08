@@ -819,6 +819,14 @@ tracks:
         mastery_kata_count: 1
         hard_difficulty_min: 4
         prerequisites: []
+      - slug: unit-economics
+        title: Unit economics
+        description: Contribution, CAC, LTV, LTV:CAC, and payback — judge one more customer with matched definitions and cash timing.
+        theory: ./roles/financial/unit-economics/theory.md
+        order: 6
+        mastery_kata_count: 3
+        hard_difficulty_min: 3
+        prerequisites: []
 
   - slug: modeling
     title: Modeling

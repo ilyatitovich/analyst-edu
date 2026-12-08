@@ -1,0 +1,26 @@
+id: path-financial-exam-craft-q06
+skill: unit-economics
+kind: quiz
+difficulty: 2
+title: "craft exam: Payback vs LTV:CAC"
+prompt: ./prompt.md
+roles:
+  - financial
+competencies:
+  - financial-analysis
+tags:
+  - path-exam
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Cash timing / runway versus slow CAC recovery
+    - id: b
+      text: Whether the North Star is a vanity metric
+    - id: c
+      text: Whether dual-axis charts are banned
+  correct:
+    - a
+  explanation: ./explanation.md
+check:
+  mode: choice

@@ -12,12 +12,13 @@ tags:
   - path-exam
   - block-assessment
 mock:
-  duration_min: 25
+  duration_min: 30
   tasks:
     - path-financial-exam-craft-q01
     - path-financial-exam-craft-q02
     - path-financial-exam-craft-q03
     - path-financial-exam-craft-q04
     - path-financial-exam-craft-q05
+    - path-financial-exam-craft-q06
 check:
   mode: rubric

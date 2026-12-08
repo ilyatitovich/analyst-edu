@@ -1,0 +1,28 @@
+id: unit-economics-005
+skill: unit-economics
+kind: quiz
+difficulty: 3
+title: "Payback: denominator"
+prompt: ./prompt.md
+roles:
+  - financial
+  - marketing
+  - product
+competencies:
+  - financial-analysis
+tags:
+  - unit-economics
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Monthly contribution margin per customer
+    - id: b
+      text: Monthly page views per visitor
+    - id: c
+      text: Undiscounted GAAP equity value
+  correct:
+    - a
+  explanation: ./explanation.md
+check:
+  mode: choice

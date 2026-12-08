@@ -1,0 +1,52 @@
+slug: ltv_cac_ratio
+title: LTV to CAC ratio
+domain: finance
+dataset: marketing
+roles:
+  - financial
+  - marketing
+  - product
+definition: Customer lifetime value divided by customer acquisition cost for the same population, window, and attribution rules.
+formula: "LTV:CAC = LTV / CAC"
+interpretation: >
+  LTV:CAC summarises whether acquired customers return enough value to justify
+  acquisition spend. State the LTV window and CAC scope. A ratio above a
+  company target is not enough if payback is longer than cash runway allows.
+pitfalls:
+  - Pairing mature-cohort LTV with current-period CAC mixes different eras.
+  - Using revenue LTV without margin overstates the ratio versus economic LTV.
+  - Blended CAC with channel LTV (or the reverse) breaks the comparison.
+tags: [finance, unit_economics, marketing]
+related: [ltv, acquisition_cost, payback_period, contribution_margin, arpu]
+interview_questions:
+  - What must match between the LTV and CAC sides of the ratio?
+  - When can a healthy LTV:CAC still be a bad investment?
+sql:
+  postgres: |
+    WITH spend AS (
+      SELECT SUM(spend_usd) AS acquisition_expense
+      FROM ad_spend
+    ),
+    buyers AS (
+      SELECT COUNT(DISTINCT user_id) AS customers,
+             SUM(revenue_usd) AS revenue
+      FROM conversions
+    )
+    SELECT ROUND(
+             (b.revenue / NULLIF(b.customers, 0))
+             / NULLIF(s.acquisition_expense / NULLIF(b.customers, 0), 0),
+             2
+           ) AS ltv_cac_ratio
+    FROM spend s
+    CROSS JOIN buyers b;
+  clickhouse: |
+    WITH
+      (SELECT sum(spend_usd) FROM ad_spend) AS acquisition_expense,
+      (SELECT uniqExact(user_id) FROM conversions) AS customers,
+      (SELECT sum(revenue_usd) FROM conversions) AS revenue
+    SELECT round(
+             (revenue / nullIf(customers, 0))
+             / nullIf(acquisition_expense / nullIf(customers, 0), 0),
+             2
+           ) AS ltv_cac_ratio;
+tasks: []

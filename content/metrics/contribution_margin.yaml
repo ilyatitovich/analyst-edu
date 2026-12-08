@@ -12,6 +12,13 @@ pitfalls:
   - Match the reporting period, accounting basis and currency before comparing values.
 tags:
   - finance
+  - unit_economics
+related:
+  - operating_margin
+  - gross_margin
+  - ltv_cac_ratio
+  - payback_period
+  - acquisition_cost
 parent: operating_margin
 interview_questions:
   - How would you calculate contribution margin ratio for a single reporting period?

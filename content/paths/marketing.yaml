@@ -122,6 +122,7 @@ blocks:
     order: 8
     skills:
       - role-marketing
+      - unit-economics
     mastery_required: 1
     assessment: path-marketing-exam-craft
   - slug: portfolio

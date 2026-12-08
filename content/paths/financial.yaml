@@ -121,6 +121,7 @@ blocks:
     order: 8
     skills:
       - role-financial
+      - unit-economics
     mastery_required: 1
     assessment: path-financial-exam-craft
   - slug: portfolio

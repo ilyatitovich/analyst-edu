@@ -1,0 +1,54 @@
+slug: payback_period
+title: CAC payback period
+domain: finance
+dataset: marketing
+roles:
+  - financial
+  - marketing
+  - product
+definition: Months of contribution margin per customer required to recover customer acquisition cost.
+formula: "PaybackMonths ≈ CAC / monthly_contribution_per_customer"
+interpretation: >
+  Payback answers the cash-timing question that LTV:CAC hides. Shorter payback
+  reduces funding risk. Always use contribution (or another stated margin), not
+  revenue alone, and keep CAC scope identical to the acquisition program under review.
+pitfalls:
+  - Dividing CAC by revenue instead of contribution ignores variable costs.
+  - Using peak-month contribution understates typical payback.
+  - Comparing payback across products with different billing cycles without normalisation.
+tags: [finance, unit_economics, marketing, cash]
+related: [acquisition_cost, ltv_cac_ratio, contribution_margin, ltv, cash_runway_months]
+interview_questions:
+  - Why can LTV:CAC look strong while payback is unacceptably long?
+  - Which margin belongs in the payback denominator — revenue, gross, or contribution?
+sql:
+  postgres: |
+    -- Illustrative proxy: treat average conversion revenue as one-month contribution.
+    -- Replace revenue with true monthly contribution when COGS/variable costs are available.
+    WITH spend AS (
+      SELECT SUM(spend_usd) AS acquisition_expense
+      FROM ad_spend
+    ),
+    buyers AS (
+      SELECT COUNT(DISTINCT user_id) AS customers,
+             SUM(revenue_usd) AS revenue
+      FROM conversions
+    )
+    SELECT ROUND(
+             (s.acquisition_expense / NULLIF(b.customers, 0))
+             / NULLIF(b.revenue / NULLIF(b.customers, 0), 0),
+             2
+           ) AS payback_months_proxy
+    FROM spend s
+    CROSS JOIN buyers b;
+  clickhouse: |
+    WITH
+      (SELECT sum(spend_usd) FROM ad_spend) AS acquisition_expense,
+      (SELECT uniqExact(user_id) FROM conversions) AS customers,
+      (SELECT sum(revenue_usd) FROM conversions) AS revenue
+    SELECT round(
+             (acquisition_expense / nullIf(customers, 0))
+             / nullIf(revenue / nullIf(customers, 0), 0),
+             2
+           ) AS payback_months_proxy;
+tasks: []
