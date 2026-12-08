@@ -57,7 +57,7 @@ export function SkillTreePage() {
 
   if (track.isLoading) {
     return (
-      <main className="mx-auto max-w-5xl px-4 py-10 sm:px-6">
+      <main className="mx-auto max-w-7xl px-4 py-10 sm:px-6">
         <p className="text-slate-500">Loading skill tree…</p>
       </main>
     );
@@ -69,14 +69,14 @@ export function SkillTreePage() {
         ? track.error.message
         : 'Track not found.';
     return (
-      <main className="mx-auto max-w-5xl px-4 py-10 sm:px-6">
+      <main className="mx-auto max-w-7xl px-4 py-10 sm:px-6">
         <p className="text-rose-700">{message}</p>
       </main>
     );
   }
 
   return (
-    <main className="mx-auto max-w-5xl px-4 py-10 sm:px-6">
+    <main className="mx-auto max-w-7xl px-4 py-10 sm:px-6">
       <p className="text-sm font-medium text-teal-700">
         <Link to="/" className="hover:underline">
           Dashboard

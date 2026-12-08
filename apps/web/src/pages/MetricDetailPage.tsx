@@ -38,7 +38,7 @@ export function MetricDetailPage() {
 
   if (metric.isLoading) {
     return (
-      <main className="mx-auto max-w-4xl px-4 py-10 sm:px-6">
+      <main className="mx-auto max-w-7xl px-4 py-10 sm:px-6">
         <p className="text-slate-500">Loading metric…</p>
       </main>
     );
@@ -46,7 +46,7 @@ export function MetricDetailPage() {
 
   if (metric.isError || !metric.data) {
     return (
-      <main className="mx-auto max-w-4xl px-4 py-10 sm:px-6">
+      <main className="mx-auto max-w-7xl px-4 py-10 sm:px-6">
         <p className="text-rose-700">
           {metric.error instanceof ApiError
             ? metric.error.message
@@ -63,7 +63,7 @@ export function MetricDetailPage() {
   const playgroundTo = `/playground?metric=${encodeURIComponent(data.slug)}&dialect=${encodeURIComponent(activeDialect)}&dataset=${encodeURIComponent(data.dataset)}`;
 
   return (
-    <main className="mx-auto max-w-4xl px-4 py-10 sm:px-6">
+    <main className="mx-auto max-w-7xl px-4 py-10 sm:px-6">
       <p className="text-sm font-medium text-teal-700">
         <Link to="/metrics" className="hover:underline">
           Metrics

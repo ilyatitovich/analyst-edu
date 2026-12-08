@@ -26,7 +26,7 @@ export function PathDetailPage() {
 
   if (path.isLoading) {
     return (
-      <main className="mx-auto max-w-5xl px-4 py-10">
+      <main className="mx-auto max-w-7xl px-4 py-10">
         <p className="text-slate-500">Loading path…</p>
       </main>
     );
@@ -34,7 +34,7 @@ export function PathDetailPage() {
 
   if (path.isError || !path.data) {
     return (
-      <main className="mx-auto max-w-5xl px-4 py-10">
+      <main className="mx-auto max-w-7xl px-4 py-10">
         <p className="text-rose-700">
           {path.error instanceof ApiError
             ? path.error.message
@@ -54,7 +54,7 @@ export function PathDetailPage() {
     ) ?? data.blocks?.[0];
 
   return (
-    <main className="mx-auto max-w-5xl px-4 py-10 sm:px-6">
+    <main className="mx-auto max-w-7xl px-4 py-10 sm:px-6">
       <p className="text-sm font-semibold tracking-[0.2em] text-teal-700 uppercase">
         Career path
       </p>

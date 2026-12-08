@@ -48,7 +48,7 @@ export function SkillDetailPage() {
 
   if (skill.isLoading) {
     return (
-      <main className="mx-auto max-w-4xl px-4 py-10 sm:px-6">
+      <main className="mx-auto max-w-7xl px-4 py-10 sm:px-6">
         <p className="text-slate-500">Loading skill…</p>
       </main>
     );
@@ -56,7 +56,7 @@ export function SkillDetailPage() {
 
   if (skill.isError || !skill.data) {
     return (
-      <main className="mx-auto max-w-4xl px-4 py-10 sm:px-6">
+      <main className="mx-auto max-w-7xl px-4 py-10 sm:px-6">
         <p className="text-rose-700">
           {skill.error instanceof ApiError
             ? skill.error.message
@@ -71,7 +71,7 @@ export function SkillDetailPage() {
   ).length;
 
   return (
-    <main className="mx-auto max-w-4xl px-4 py-10 sm:px-6">
+    <main className="mx-auto max-w-7xl px-4 py-10 sm:px-6">
       <p className="text-sm font-medium text-teal-700">
         <Link to="/" className="hover:underline">
           Dashboard
