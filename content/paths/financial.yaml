@@ -1,6 +1,6 @@
 slug: financial
 title: Financial analyst
-description: A Karpov-style career track — SQL, Python, spreadsheets, statistics, visualization, financial craft, portfolio cases, and a capstone mock.
+description: A full career track — SQL, Python, spreadsheets, statistics, visualization, financial craft, portfolio cases, and a capstone mock.
 order: 5
 competencies:
   - slug: financial-analysis

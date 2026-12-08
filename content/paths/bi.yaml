@@ -1,6 +1,6 @@
 slug: bi
 title: Business intelligence analyst
-description: A Karpov-style career track — SQL, Python, spreadsheets, statistics, visualization, BI craft, portfolio cases, and a capstone mock.
+description: A full career track — SQL, Python, spreadsheets, statistics, visualization, BI craft, portfolio cases, and a capstone mock.
 order: 2
 competencies:
   - slug: business-intelligence

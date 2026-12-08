@@ -17,9 +17,8 @@ export function PathsListPage() {
         Choose your role
       </h1>
       <p className="mt-4 max-w-2xl text-lg leading-relaxed text-[var(--ds-gray-900)]">
-        Pick a Karpov-style track — block curriculum, exit exams, portfolio
-        cases, and a capstone mock for Product, BI, Data, Marketing, or Finance
-        interviews.
+        Pick a role track — block curriculum, exit exams, portfolio cases, and a
+        capstone mock for Product, BI, Data, Marketing, or Finance interviews.
       </p>
 
       <section className="mt-10">
