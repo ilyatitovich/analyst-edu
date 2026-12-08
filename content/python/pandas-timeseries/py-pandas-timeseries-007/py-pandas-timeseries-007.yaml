@@ -1,0 +1,22 @@
+id: py-pandas-timeseries-007
+skill: pandas-timeseries
+kind: kata
+difficulty: 3
+title: "Rolling vs EWM gap: logins"
+prompt: ./prompt.md
+runtime: python
+dataset: interview
+roles: []
+competencies:
+  - python
+hints:
+  - When recent points matter more, EWM and rolling diverge; report which smoother you chose.
+check:
+  mode: variable
+  expected_variable: result
+  float_epsilon: 0.01
+  hidden_variants:
+    - interview_v2
+solution:
+  python: ./solution.py
+answer: ./answers.json

@@ -2,7 +2,7 @@ id: pyiv-theory-pandas-032
 skill: pyiv-theory-pandas
 kind: quiz
 difficulty: 4
-title: "Repeated pairs: explain the decision"
+title: "Equal-width bins: when to use it"
 prompt: ./prompt.md
 runtime: python
 roles: []
@@ -12,11 +12,11 @@ quiz:
   type: single
   options:
     - id: a
-      text: Normalization puts all offsets on a common timeline.
+      text: Daily logins must become week totals including empty weeks.
     - id: b
-      text: Pivot tables aggregate repeated index-column pairs.
+      text: Bucket ages into fixed 10-year widths.
     - id: c
-      text: The missing label is retained as a grouping key.
+      text: You need counts of plan by region including a totals margin.
   correct:
     - b
   explanation: ./explanation.md

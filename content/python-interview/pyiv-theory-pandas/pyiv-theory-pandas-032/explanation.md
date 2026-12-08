@@ -1,1 +1,1 @@
-Use pivot_table with aggfunc="sum". Pivot tables aggregate repeated index-column pairs.
+cut places values into equal-width (or custom-edge) intervals.

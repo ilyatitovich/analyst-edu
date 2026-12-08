@@ -1,0 +1,22 @@
+id: py-pandas-timeseries-001
+skill: pandas-timeseries
+kind: kata
+difficulty: 1
+title: "Salary step: salary_history"
+prompt: ./prompt.md
+runtime: python
+dataset: interview
+roles: []
+competencies:
+  - python
+hints:
+  - Sort by entity and time before shift; the first observation in each group has no lag.
+check:
+  mode: variable
+  expected_variable: result
+  float_epsilon: 0.01
+  hidden_variants:
+    - interview_v2
+solution:
+  python: ./solution.py
+answer: ./answers.json

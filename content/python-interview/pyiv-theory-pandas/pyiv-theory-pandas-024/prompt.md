@@ -1,1 +1,1 @@
-A colleague recommends: “Concatenate the frames along rows.” Which requirement does this directly address?
+A colleague recommends: “Sort by event time and use drop_duplicates on customer ID.” Which requirement does this directly address?

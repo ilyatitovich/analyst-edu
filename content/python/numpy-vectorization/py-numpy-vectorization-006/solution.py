@@ -1,5 +1,5 @@
 import pandas as pd
-d = pd.read_csv("/data/employees.csv")
 import numpy as np
+d = pd.read_csv("/data/employees.csv")
 a = d.salary.dropna().to_numpy()
-result = float(((a-a.mean())/a.std()).max())
+result = float(np.minimum(a, np.quantile(a, .9)).mean())

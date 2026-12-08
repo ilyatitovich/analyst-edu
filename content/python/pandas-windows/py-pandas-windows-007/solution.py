@@ -1,4 +1,4 @@
 import pandas as pd
 d = pd.read_csv("/data/employees.csv")
 s = d.sort_values("emp_id").salary.dropna()
-result = float(s.eq(s.cummax()).sum())
+result = float(s.diff().min())

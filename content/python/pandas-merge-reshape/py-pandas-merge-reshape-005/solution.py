@@ -1,5 +1,7 @@
 import pandas as pd
-d = pd.read_csv("/data/employees.csv")
-lookup = d.groupby("dept_id").salary.median().rename("benchmark")
-j = d.join(lookup, on="dept_id", validate="many_to_one")
-result = float((j.salary > j.benchmark).sum())
+d = pd.read_csv("/data/items.csv")
+lookup = d.groupby("category")["price"].median().reset_index().rename(columns={"price": "benchmark"})
+first = lookup["category"].iloc[0]
+lookup = lookup.loc[lookup["category"] != first]
+m = d.merge(lookup, on="category", how="left")
+result = float(m.benchmark.isna().sum())

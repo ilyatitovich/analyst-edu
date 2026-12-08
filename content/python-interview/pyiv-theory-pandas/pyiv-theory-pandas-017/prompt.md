@@ -1,1 +1,1 @@
-A colleague recommends: “Use groupby(...).transform("mean").” Which requirement does this directly address?
+A CSV timestamp column will be filtered by month repeatedly. Which action best addresses this requirement?

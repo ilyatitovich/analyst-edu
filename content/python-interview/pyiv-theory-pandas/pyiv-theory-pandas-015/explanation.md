@@ -1,1 +1,1 @@
-Size counts rows without inspecting a value column.
+crosstab summarizes two categorical axes.

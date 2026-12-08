@@ -1,3 +1,3 @@
 import pandas as pd
-d = pd.read_csv("/data/employees.csv")
-result = float(d.salary.count())
+d = pd.read_csv("/data/items.csv")
+result = float(d.category.value_counts().iloc[0])

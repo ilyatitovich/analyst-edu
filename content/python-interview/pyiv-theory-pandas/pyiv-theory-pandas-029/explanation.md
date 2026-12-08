@@ -1,1 +1,1 @@
-Use groupby(...).transform("mean"). Transform broadcasts a group statistic to the original rows.
+Shift uses the existing row order inside each group.

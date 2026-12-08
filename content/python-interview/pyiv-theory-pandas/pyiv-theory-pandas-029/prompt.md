@@ -1,1 +1,1 @@
-Each record needs its department average without changing the row count. The proposed solution is: “Use groupby(...).transform("mean").” Why does it work here?
+A colleague recommends: “Sort by account and issue time before grouped shift.” Which requirement does this directly address?

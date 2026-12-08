@@ -2,7 +2,7 @@ id: pyiv-theory-pandas-026
 skill: pyiv-theory-pandas
 kind: quiz
 difficulty: 2
-title: "Validated lookup: explain the decision"
+title: "Repeated pairs: when to use it"
 prompt: ./prompt.md
 runtime: python
 roles: []
@@ -12,11 +12,11 @@ quiz:
   type: single
   options:
     - id: a
-      text: Count excludes missing measurements.
+      text: Timestamp strings use explicit offsets from several time zones.
     - id: b
-      text: Validation rejects duplicate keys in the lookup table.
+      text: A customer can have several purchases in a month; build monthly customer totals in wide form.
     - id: c
-      text: Size counts rows without inspecting a value column.
+      text: Revenue from unknown channels must appear as its own group.
   correct:
     - b
   explanation: ./explanation.md

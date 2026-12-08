@@ -2,7 +2,7 @@ id: pyiv-theory-pandas-022
 skill: pyiv-theory-pandas
 kind: quiz
 difficulty: 2
-title: "Date slicing: when to use it"
+title: "Known amounts: when to use it"
 prompt: ./prompt.md
 runtime: python
 roles: []
@@ -12,11 +12,11 @@ quiz:
   type: single
   options:
     - id: a
-      text: Timestamp strings use explicit offsets from several time zones.
+      text: You need the number of measured amounts per group.
     - id: b
-      text: Find the previous invoice amount within each account.
+      text: Each record needs its department average without changing the row count.
     - id: c
-      text: You need to stack equally shaped monthly extracts vertically.
+      text: You need the exact earliest record per customer, including its missing fields.
   correct:
     - a
   explanation: ./explanation.md

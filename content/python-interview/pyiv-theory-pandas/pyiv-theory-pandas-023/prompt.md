@@ -1,1 +1,1 @@
-A colleague recommends: “Sort by account and issue time before grouped shift.” Which requirement does this directly address?
+A colleague recommends: “Use groupby(...).transform("mean").” Which requirement does this directly address?

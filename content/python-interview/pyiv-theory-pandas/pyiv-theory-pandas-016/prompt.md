@@ -1,1 +1,1 @@
-A colleague recommends: “Count the amount Series within each group.” Which requirement does this directly address?
+Daily logins must become week totals including empty weeks. Which action best addresses this requirement?

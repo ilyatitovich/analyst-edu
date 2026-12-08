@@ -2,7 +2,7 @@ id: py-pandas-windows-007
 skill: pandas-windows
 kind: kata
 difficulty: 3
-title: "Running highs: employees"
+title: "Largest decline: employees"
 prompt: ./prompt.md
 runtime: python
 dataset: interview

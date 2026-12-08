@@ -50,6 +50,9 @@ const examBanks = {
     ['Merge check', 'Before merging, verify:', 'Key uniqueness on the lookup side', ['That both frames are sorted', 'Identical column counts'], 'Non-unique keys explode the detail table.'],
     ['Transform vs agg', 'transform returns:', 'A value aligned to each original row', ['One row per group', 'A pivoted matrix'], 'transform broadcasts group stats back to rows.'],
     ['SEM', 'Standard error of the mean scales with:', 's / sqrt(n)', ['s * n', 's^2'], 'More independent observations shrink mean uncertainty.'],
+    ['Group fillna', 'Fill missing amounts while preserving segment structure:', 'Fill with each segment median via groupby.transform', ['Always fill with the global mean', 'Drop every row with any null first'], 'A group-wise fill keeps within-segment levels that a global constant erases.'],
+    ['Wide to long', 'Four quarterly revenue columns must become quarter-value rows:', 'melt with the entity id as id_vars', ['pivot_table without aggregation', 'concat along columns'], 'melt moves column labels into a variable column; concat stacks whole frames.'],
+    ['Resample vs period group', 'Daily events need calendar-week totals including quiet days:', 'Set a DatetimeIndex and resample to weeks', ['groupby period labels alone without reindexing empty weeks', 'rolling(7) on unsorted rows'], 'resample fills the calendar; entity shift needs sort by entity and time first.'],
   ],
   // Statistics exam expanded in practical-stats-exams.mjs — keep a short bank here
   // only if this file is run alone; prefer node scripts/platform-content/practical-stats-exams.mjs

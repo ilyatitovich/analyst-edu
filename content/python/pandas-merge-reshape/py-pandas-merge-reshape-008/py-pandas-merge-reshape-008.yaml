@@ -2,7 +2,7 @@ id: py-pandas-merge-reshape-008
 skill: pandas-merge-reshape
 kind: kata
 difficulty: 4
-title: "Pivot counts: employees"
+title: "Join a benchmark: employees"
 prompt: ./prompt.md
 runtime: python
 dataset: interview
@@ -10,7 +10,7 @@ roles: []
 competencies:
   - python
 hints:
-  - Check key uniqueness before joining. Joining a one-row-per-group lookup to many detail rows should not multiply the details.
+  - Check key uniqueness before joining. Joining a one-row-per-group lookup to many detail rows should not multiply the details. Use merge how=, concat to stack frames, and melt to move column labels into rows.
 check:
   mode: variable
   expected_variable: result

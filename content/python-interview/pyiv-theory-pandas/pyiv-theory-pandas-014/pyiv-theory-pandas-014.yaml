@@ -2,7 +2,7 @@ id: pyiv-theory-pandas-014
 skill: pyiv-theory-pandas
 kind: quiz
 difficulty: 2
-title: "Validated lookup: when to use it"
+title: "Equal-width bins: next step"
 prompt: ./prompt.md
 runtime: python
 roles: []
@@ -12,11 +12,11 @@ quiz:
   type: single
   options:
     - id: a
-      text: You need the number of measured amounts per group.
+      text: Set a DatetimeIndex and resample to weeks.
     - id: b
-      text: A sales line should match at most one product record.
+      text: Use cut with explicit bin edges.
     - id: c
-      text: You need group sizes including rows whose amount is missing.
+      text: Use crosstab with margins=True.
   correct:
     - b
   explanation: ./explanation.md

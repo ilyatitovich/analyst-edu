@@ -1,1 +1,1 @@
-Pivot tables aggregate repeated index-column pairs.
+Validation rejects duplicate keys in the lookup table.

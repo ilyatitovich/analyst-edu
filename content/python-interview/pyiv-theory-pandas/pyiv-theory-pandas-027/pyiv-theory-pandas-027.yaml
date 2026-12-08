@@ -2,7 +2,7 @@ id: pyiv-theory-pandas-027
 skill: pyiv-theory-pandas
 kind: quiz
 difficulty: 3
-title: "Count all rows: explain the decision"
+title: "Missing group keys: when to use it"
 prompt: ./prompt.md
 runtime: python
 roles: []
@@ -12,11 +12,11 @@ quiz:
   type: single
   options:
     - id: a
-      text: Count excludes missing measurements.
+      text: Timestamp strings use explicit offsets from several time zones.
     - id: b
-      text: Transform broadcasts a group statistic to the original rows.
+      text: Find the previous invoice amount within each account.
     - id: c
-      text: Size counts rows without inspecting a value column.
+      text: Revenue from unknown channels must appear as its own group.
   correct:
     - c
   explanation: ./explanation.md

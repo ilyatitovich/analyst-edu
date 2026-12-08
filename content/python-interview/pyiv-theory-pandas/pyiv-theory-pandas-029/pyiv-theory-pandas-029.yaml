@@ -2,7 +2,7 @@ id: pyiv-theory-pandas-029
 skill: pyiv-theory-pandas
 kind: quiz
 difficulty: 1
-title: "Peer benchmark: explain the decision"
+title: "Window order: when to use it"
 prompt: ./prompt.md
 runtime: python
 roles: []
@@ -12,11 +12,11 @@ quiz:
   type: single
   options:
     - id: a
-      text: Unpivoting turns column labels into values of a new variable.
+      text: Price tiers should each contain about the same number of SKUs.
     - id: b
-      text: Transform broadcasts a group statistic to the original rows.
+      text: Find the previous invoice amount within each account.
     - id: c
-      text: Keeping a whole row cannot splice values from different records.
+      text: You need to stack equally shaped monthly extracts vertically.
   correct:
     - b
   explanation: ./explanation.md

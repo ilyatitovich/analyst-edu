@@ -10,7 +10,7 @@ roles: []
 competencies:
   - python
 hints:
-  - Inspect the grain and column types before applying a mask. Use nunique for entities and count for nonmissing observations.
+  - Inspect the grain and column types before applying a mask. Use nunique for entities and count for nonmissing observations. Prefer value_counts for label frequency and rank for order within a filtered set.
 check:
   mode: variable
   expected_variable: result

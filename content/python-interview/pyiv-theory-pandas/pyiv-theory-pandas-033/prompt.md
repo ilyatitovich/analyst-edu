@@ -1,1 +1,1 @@
-Revenue from unknown channels must appear as its own group. The proposed solution is: “Pass dropna=False when grouping by channel.” Why does it work here?
+A colleague recommends: “Use crosstab with margins=True.” Which requirement does this directly address?

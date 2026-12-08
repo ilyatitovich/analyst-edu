@@ -2,7 +2,7 @@ id: py-pandas-basics-008
 skill: pandas-basics
 kind: kata
 difficulty: 4
-title: "Upper tail: employees"
+title: "Complete rows: employees"
 prompt: ./prompt.md
 runtime: python
 dataset: interview
@@ -10,7 +10,7 @@ roles: []
 competencies:
   - python
 hints:
-  - Inspect the grain and column types before applying a mask. Use nunique for entities and count for nonmissing observations.
+  - Inspect the grain and column types before applying a mask. Use nunique for entities and count for nonmissing observations. Prefer value_counts for label frequency and rank for order within a filtered set.
 check:
   mode: variable
   expected_variable: result

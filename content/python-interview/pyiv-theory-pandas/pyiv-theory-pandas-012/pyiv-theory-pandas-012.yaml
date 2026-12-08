@@ -12,9 +12,9 @@ quiz:
   type: single
   options:
     - id: a
-      text: Add the Series indexed by customer ID.
+      text: Use qcut on price.
     - id: b
-      text: Merge on product_id with validate="many_to_one".
+      text: Use cut with explicit bin edges.
     - id: c
       text: Concatenate the frames along rows.
   correct:

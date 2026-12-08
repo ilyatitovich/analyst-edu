@@ -1,1 +1,1 @@
-A sales line should match at most one product record. The proposed solution is: “Merge on product_id with validate="many_to_one".” Why does it work here?
+A colleague recommends: “Use pivot_table with aggfunc="sum".” Which requirement does this directly address?

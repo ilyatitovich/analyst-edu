@@ -1,1 +1,1 @@
-A colleague recommends: “Merge on product_id with validate="many_to_one".” Which requirement does this directly address?
+Bucket ages into fixed 10-year widths. Which action best addresses this requirement?

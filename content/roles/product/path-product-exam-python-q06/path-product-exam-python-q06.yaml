@@ -1,0 +1,26 @@
+id: path-product-exam-python-q06
+skill: role-product
+kind: quiz
+difficulty: 2
+title: "python exam: Group fillna"
+prompt: ./prompt.md
+roles:
+  - product
+competencies:
+  - python
+tags:
+  - path-exam
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Fill with each segment median via groupby.transform
+    - id: b
+      text: Always fill with the global mean
+    - id: c
+      text: Drop every row with any null first
+  correct:
+    - a
+  explanation: ./explanation.md
+check:
+  mode: choice

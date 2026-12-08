@@ -2,7 +2,7 @@ id: pyiv-theory-pandas-033
 skill: pyiv-theory-pandas
 kind: quiz
 difficulty: 1
-title: "Missing group keys: explain the decision"
+title: "Cross tab counts: when to use it"
 prompt: ./prompt.md
 runtime: python
 roles: []
@@ -12,11 +12,11 @@ quiz:
   type: single
   options:
     - id: a
-      text: Normalization puts all offsets on a common timeline.
+      text: Daily logins must become week totals including empty weeks.
     - id: b
-      text: Shift uses the existing row order inside each group.
+      text: A CSV timestamp column will be filtered by month repeatedly.
     - id: c
-      text: The missing label is retained as a grouping key.
+      text: You need counts of plan by region including a totals margin.
   correct:
     - c
   explanation: ./explanation.md

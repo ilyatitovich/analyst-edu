@@ -1,1 +1,1 @@
-Unpivoting turns column labels into values of a new variable.
+Series arithmetic matches index labels rather than physical positions.

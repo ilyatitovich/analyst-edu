@@ -1,5 +1,5 @@
 import pandas as pd
-d = pd.read_csv("/data/employees.csv")
 import numpy as np
+d = pd.read_csv("/data/employees.csv")
 a = d.salary.dropna().to_numpy()
-result = float(np.square(a-np.median(a)).mean())
+result = float(np.count_nonzero((a>=np.quantile(a,.25)) & (a<=np.quantile(a,.75))))

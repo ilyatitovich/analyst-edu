@@ -1,1 +1,1 @@
-Normalization puts all offsets on a common timeline.
+Count excludes missing measurements.

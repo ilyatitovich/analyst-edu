@@ -1,0 +1,22 @@
+id: py-pandas-timeseries-004
+skill: pandas-timeseries
+kind: kata
+difficulty: 4
+title: "Daily login mean: logins"
+prompt: ./prompt.md
+runtime: python
+dataset: interview
+roles: []
+competencies:
+  - python
+hints:
+  - Downsampling to days fills the calendar so averages are not biased toward busy days only if you keep empty bins.
+check:
+  mode: variable
+  expected_variable: result
+  float_epsilon: 0.01
+  hidden_variants:
+    - interview_v2
+solution:
+  python: ./solution.py
+answer: ./answers.json

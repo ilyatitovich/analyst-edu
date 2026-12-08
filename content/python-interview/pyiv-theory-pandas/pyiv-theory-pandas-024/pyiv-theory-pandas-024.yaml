@@ -2,7 +2,7 @@ id: pyiv-theory-pandas-024
 skill: pyiv-theory-pandas
 kind: quiz
 difficulty: 4
-title: "Disjoint sources: when to use it"
+title: "First observed row: when to use it"
 prompt: ./prompt.md
 runtime: python
 roles: []
@@ -12,11 +12,11 @@ quiz:
   type: single
   options:
     - id: a
-      text: Two Series represent the same customers in different row orders.
+      text: Four quarterly revenue columns must become quarter-value records.
     - id: b
-      text: A sales line should match at most one product record.
+      text: A customer can have several purchases in a month; build monthly customer totals in wide form.
     - id: c
-      text: You need to stack equally shaped monthly extracts vertically.
+      text: You need the exact earliest record per customer, including its missing fields.
   correct:
     - c
   explanation: ./explanation.md

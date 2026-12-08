@@ -1,0 +1,22 @@
+id: py-pandas-windows-009
+skill: pandas-windows
+kind: kata
+difficulty: 1
+title: "Ten-row volatility: employees"
+prompt: ./prompt.md
+runtime: python
+dataset: interview
+roles: []
+competencies:
+  - python
+hints:
+  - A rolling window measures neighboring observations, so sort by a stable key first. Set the minimum observations explicitly when partial windows are meaningful.
+check:
+  mode: variable
+  expected_variable: result
+  float_epsilon: 0.01
+  hidden_variants:
+    - interview_v2
+solution:
+  python: ./solution.py
+answer: ./answers.json

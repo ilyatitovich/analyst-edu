@@ -2,7 +2,7 @@ id: pyiv-theory-pandas-019
 skill: pyiv-theory-pandas
 kind: quiz
 difficulty: 3
-title: "Long format: when to use it"
+title: "Aligned arithmetic: when to use it"
 prompt: ./prompt.md
 runtime: python
 roles: []
@@ -12,11 +12,11 @@ quiz:
   type: single
   options:
     - id: a
-      text: Four quarterly revenue columns must become quarter-value records.
+      text: Two Series represent the same customers in different row orders.
     - id: b
-      text: A customer can have several purchases in a month; build monthly customer totals in wide form.
+      text: A sales line should match at most one product record.
     - id: c
-      text: Revenue from unknown channels must appear as its own group.
+      text: You need group sizes including rows whose amount is missing.
   correct:
     - a
   explanation: ./explanation.md

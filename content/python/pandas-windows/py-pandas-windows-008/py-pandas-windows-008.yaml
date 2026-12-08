@@ -2,7 +2,7 @@ id: py-pandas-windows-008
 skill: pandas-windows
 kind: kata
 difficulty: 4
-title: "Ten-row volatility: employees"
+title: "Running highs: employees"
 prompt: ./prompt.md
 runtime: python
 dataset: interview

@@ -1,1 +1,1 @@
-Keeping a whole row cannot splice values from different records.
+json_normalize flattens nested objects into columns.

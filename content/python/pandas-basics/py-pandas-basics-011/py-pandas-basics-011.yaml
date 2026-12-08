@@ -1,0 +1,22 @@
+id: py-pandas-basics-011
+skill: pandas-basics
+kind: kata
+difficulty: 3
+title: "Upper tail: employees"
+prompt: ./prompt.md
+runtime: python
+dataset: interview
+roles: []
+competencies:
+  - python
+hints:
+  - Inspect the grain and column types before applying a mask. Use nunique for entities and count for nonmissing observations. Prefer value_counts for label frequency and rank for order within a filtered set.
+check:
+  mode: variable
+  expected_variable: result
+  float_epsilon: 0.01
+  hidden_variants:
+    - interview_v2
+solution:
+  python: ./solution.py
+answer: ./answers.json

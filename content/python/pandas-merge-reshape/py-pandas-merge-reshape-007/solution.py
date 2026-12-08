@@ -1,3 +1,5 @@
 import pandas as pd
-d = pd.read_csv("/data/employees.csv")
-result = float(d.pivot_table(index="dept_id", values="salary", aggfunc="sum").iloc[:,0].max())
+d = pd.read_csv("/data/items.csv")
+wide = d.groupby("category")["price"].agg(["min", "max"]).reset_index()
+long = wide.melt(id_vars=["category"], value_vars=["min", "max"], var_name="stat", value_name="value")
+result = float(long["value"].mean())

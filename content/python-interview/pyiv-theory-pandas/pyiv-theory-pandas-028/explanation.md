@@ -1,1 +1,1 @@
-Count the amount Series within each group. Count excludes missing measurements.
+Normalization puts all offsets on a common timeline.

@@ -2,7 +2,7 @@ id: pyiv-theory-pandas-015
 skill: pyiv-theory-pandas
 kind: quiz
 difficulty: 3
-title: "Count all rows: when to use it"
+title: "Cross tab counts: next step"
 prompt: ./prompt.md
 runtime: python
 roles: []
@@ -12,11 +12,11 @@ quiz:
   type: single
   options:
     - id: a
-      text: You need the number of measured amounts per group.
+      text: Set a DatetimeIndex and resample to weeks.
     - id: b
-      text: Each record needs its department average without changing the row count.
+      text: Pass parse_dates for that column in read_csv.
     - id: c
-      text: You need group sizes including rows whose amount is missing.
+      text: Use crosstab with margins=True.
   correct:
     - c
   explanation: ./explanation.md

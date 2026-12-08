@@ -2,21 +2,21 @@ id: py-pandas-groupby-005
 skill: pandas-groupby
 kind: kata
 difficulty: 1
-title: "Largest group: employees"
+title: "Named multi-agg: items"
 prompt: ./prompt.md
 runtime: python
-dataset: interview
+dataset: ecommerce
 roles: []
 competencies:
   - python
 hints:
-  - A grouped reduction yields one row per key. A transform broadcasts each group statistic to the rows that contributed to it.
+  - A grouped reduction yields one row per key. A transform broadcasts each group statistic to the rows that contributed to it. Named aggregation and crosstab make multi-summary and cross-tabs explicit.
 check:
   mode: variable
   expected_variable: result
   float_epsilon: 0.01
   hidden_variants:
-    - interview_v2
+    - ecommerce_v2
 solution:
   python: ./solution.py
 answer: ./answers.json

@@ -2,7 +2,7 @@ id: pyiv-theory-pandas-013
 skill: pyiv-theory-pandas
 kind: quiz
 difficulty: 1
-title: "Aligned arithmetic: when to use it"
+title: "Equal-count bins: next step"
 prompt: ./prompt.md
 runtime: python
 roles: []
@@ -12,11 +12,11 @@ quiz:
   type: single
   options:
     - id: a
-      text: Two Series represent the same customers in different row orders.
+      text: Use qcut on price.
     - id: b
-      text: A sales line should match at most one product record.
+      text: Use cut with explicit bin edges.
     - id: c
-      text: You need group sizes including rows whose amount is missing.
+      text: Use crosstab with margins=True.
   correct:
     - a
   explanation: ./explanation.md

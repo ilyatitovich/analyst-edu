@@ -1,5 +1,5 @@
 {
-  "fingerprint": "a3f4a964a2729c1a59ffaf0057f8930b75b4f4188b3fc1205b46fc84dce38388",
+  "fingerprint": "ad93214333be1643e926082e65c39f5a4252d61b9414ccfc6392c878a2ec0bf2",
   "answers": {
     "md-classification-basics-029": {
       "default": 0.5,
@@ -54,8 +54,8 @@
       "v2": 5.977058149578969
     },
     "md-regression-basics-032": {
-      "default": 0.8924239760185044,
-      "v2": 0.9219846965711997
+      "default": 0.8924239760185051,
+      "v2": 0.9219846965711993
     },
     "md-regression-basics-033": {
       "default": 1.0040160642570282,
@@ -74,8 +74,8 @@
       "v2": 2.87457378055759
     },
     "md-regression-basics-037": {
-      "default": 0.9843697669708431,
-      "v2": 0.9840513047861129
+      "default": 0.9843697669708427,
+      "v2": 0.9840513047861131
     },
     "md-regression-basics-038": {
       "default": 1.0025906735751295,
@@ -178,20 +178,28 @@
       "v2": 664.7897545999999
     },
     "py-numpy-vectorization-005": {
+      "default": 24.73364,
+      "v2": 22.932599999999997
+    },
+    "py-numpy-vectorization-006": {
       "default": 99040.35400516796,
       "v2": 99996.8492063492
     },
-    "py-numpy-vectorization-006": {
+    "py-numpy-vectorization-007": {
       "default": 3.15899332726482,
       "v2": 2.8783836878367373
     },
-    "py-numpy-vectorization-007": {
+    "py-numpy-vectorization-008": {
       "default": 193,
       "v2": 188
     },
-    "py-numpy-vectorization-008": {
+    "py-numpy-vectorization-009": {
       "default": 1205337400.5710595,
       "v2": 1255141239.7116401
+    },
+    "py-numpy-vectorization-010": {
+      "default": 64793.1007751938,
+      "v2": 65473.15873015873
     },
     "py-pandas-basics-001": {
       "default": 250,
@@ -210,20 +218,44 @@
       "v2": 114.724
     },
     "py-pandas-basics-005": {
+      "default": 53,
+      "v2": 51
+    },
+    "py-pandas-basics-006": {
+      "default": 1,
+      "v2": 1
+    },
+    "py-pandas-basics-007": {
+      "default": 64.65976,
+      "v2": 60.41072
+    },
+    "py-pandas-basics-008": {
       "default": 387,
       "v2": 378
     },
-    "py-pandas-basics-006": {
+    "py-pandas-basics-009": {
       "default": 193,
       "v2": 189
     },
-    "py-pandas-basics-007": {
+    "py-pandas-basics-010": {
       "default": 8,
       "v2": 8
     },
-    "py-pandas-basics-008": {
+    "py-pandas-basics-011": {
       "default": 171608.6,
       "v2": 174728.9
+    },
+    "py-pandas-basics-012": {
+      "default": 58,
+      "v2": 67
+    },
+    "py-pandas-basics-013": {
+      "default": 1,
+      "v2": 1
+    },
+    "py-pandas-basics-014": {
+      "default": 199985.90697674418,
+      "v2": 201848.11111111112
     },
     "py-pandas-cleaning-001": {
       "default": 4,
@@ -256,6 +288,42 @@
     "py-pandas-cleaning-008": {
       "default": 125,
       "v2": 130
+    },
+    "py-pandas-cleaning-009": {
+      "default": 32.32988,
+      "v2": 30.20536
+    },
+    "py-pandas-cleaning-010": {
+      "default": 63,
+      "v2": 63
+    },
+    "py-pandas-cleaning-011": {
+      "default": 6,
+      "v2": 6
+    },
+    "py-pandas-cleaning-012": {
+      "default": 226,
+      "v2": 224
+    },
+    "py-pandas-cleaning-013": {
+      "default": 99904.45375,
+      "v2": 100845.51625
+    },
+    "py-pandas-cleaning-014": {
+      "default": 97,
+      "v2": 95
+    },
+    "py-pandas-cleaning-015": {
+      "default": 8,
+      "v2": 8
+    },
+    "py-pandas-cleaning-016": {
+      "default": 347,
+      "v2": 340
+    },
+    "py-pandas-cleaning-017": {
+      "default": 0,
+      "v2": 0
     },
     "py-pandas-dates-001": {
       "default": 0.28,
@@ -306,20 +374,44 @@
       "v2": 170.48
     },
     "py-pandas-groupby-005": {
+      "default": 42.27323529411765,
+      "v2": 35.3890909090909
+    },
+    "py-pandas-groupby-006": {
+      "default": 28,
+      "v2": 28
+    },
+    "py-pandas-groupby-007": {
+      "default": 0.1416007597017887,
+      "v2": 0.14846289472144927
+    },
+    "py-pandas-groupby-008": {
       "default": 58,
       "v2": 67
     },
-    "py-pandas-groupby-006": {
+    "py-pandas-groupby-009": {
       "default": 100487.28841607565,
       "v2": 101440.88521634616
     },
-    "py-pandas-groupby-007": {
+    "py-pandas-groupby-010": {
       "default": 182,
       "v2": 179
     },
-    "py-pandas-groupby-008": {
+    "py-pandas-groupby-011": {
       "default": 167562,
       "v2": 161568
+    },
+    "py-pandas-groupby-012": {
+      "default": 105168.92727272728,
+      "v2": 105393.95238095238
+    },
+    "py-pandas-groupby-013": {
+      "default": 35,
+      "v2": 35
+    },
+    "py-pandas-groupby-014": {
+      "default": 0.052258412048686996,
+      "v2": 0.0489680265941372
     },
     "py-pandas-merge-reshape-001": {
       "default": 124,
@@ -338,20 +430,76 @@
       "v2": 31
     },
     "py-pandas-merge-reshape-005": {
+      "default": 40,
+      "v2": 36
+    },
+    "py-pandas-merge-reshape-006": {
+      "default": 20,
+      "v2": 20
+    },
+    "py-pandas-merge-reshape-007": {
+      "default": 72.18166666666667,
+      "v2": 62.56833333333333
+    },
+    "py-pandas-merge-reshape-008": {
       "default": 191,
       "v2": 188
     },
-    "py-pandas-merge-reshape-006": {
+    "py-pandas-merge-reshape-009": {
       "default": 28838.49354005168,
       "v2": 29652.539682539682
     },
-    "py-pandas-merge-reshape-007": {
+    "py-pandas-merge-reshape-010": {
       "default": 5784291,
       "v2": 6458565
     },
-    "py-pandas-merge-reshape-008": {
+    "py-pandas-merge-reshape-011": {
       "default": 36,
       "v2": 41
+    },
+    "py-pandas-merge-reshape-012": {
+      "default": 49,
+      "v2": 43
+    },
+    "py-pandas-merge-reshape-013": {
+      "default": 20,
+      "v2": 20
+    },
+    "py-pandas-merge-reshape-014": {
+      "default": 108626.4375,
+      "v2": 110955.625
+    },
+    "py-pandas-timeseries-001": {
+      "default": 533,
+      "v2": 560
+    },
+    "py-pandas-timeseries-002": {
+      "default": 18751.74000000002,
+      "v2": 18827.72
+    },
+    "py-pandas-timeseries-003": {
+      "default": 75,
+      "v2": 77
+    },
+    "py-pandas-timeseries-004": {
+      "default": 7.312614259597806,
+      "v2": 7.312614259597806
+    },
+    "py-pandas-timeseries-005": {
+      "default": 11.308698827771309,
+      "v2": 10.199462890625
+    },
+    "py-pandas-timeseries-006": {
+      "default": 547,
+      "v2": 547
+    },
+    "py-pandas-timeseries-007": {
+      "default": 0.4251362996470865,
+      "v2": 0.44081538860098185
+    },
+    "py-pandas-timeseries-008": {
+      "default": 24,
+      "v2": 27
     },
     "py-pandas-windows-001": {
       "default": 82.10799999999999,
@@ -370,20 +518,28 @@
       "v2": 52.89668924737478
     },
     "py-pandas-windows-005": {
+      "default": 107.97666666666665,
+      "v2": 115.38666666666666
+    },
+    "py-pandas-windows-006": {
       "default": 179523,
       "v2": 172344.8
     },
-    "py-pandas-windows-006": {
+    "py-pandas-windows-007": {
       "default": -116950,
       "v2": -130421
     },
-    "py-pandas-windows-007": {
+    "py-pandas-windows-008": {
       "default": 3,
       "v2": 3
     },
-    "py-pandas-windows-008": {
+    "py-pandas-windows-009": {
       "default": 50133.219183823945,
       "v2": 51007.32003676858
+    },
+    "py-pandas-windows-010": {
+      "default": 197401,
+      "v2": 201264.33333333334
     },
     "py-python-core-001": {
       "default": 6,

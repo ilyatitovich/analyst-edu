@@ -1,0 +1,24 @@
+id: pyiv-theory-pandas-034
+skill: pyiv-theory-pandas
+kind: quiz
+difficulty: 2
+title: "Calendar weeks: when to use it"
+prompt: ./prompt.md
+runtime: python
+roles: []
+competencies:
+  - python
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Daily logins must become week totals including empty weeks.
+    - id: b
+      text: A CSV timestamp column will be filtered by month repeatedly.
+    - id: c
+      text: API payloads are JSON lines with a nested user object.
+  correct:
+    - a
+  explanation: ./explanation.md
+check:
+  mode: choice

@@ -33,7 +33,9 @@ const tracks=[
 ];
 const skillSlugs=new Set(), tasksById=new Map(), meta=[];
 const oldTheory=new Set([
-  'pandas-basics','python-stats','ab-design','ab-analysis','excel-basics','metrics-fundamentals',
+  'pandas-basics','pandas-cleaning','pandas-groupby','pandas-merge-reshape','pandas-dates',
+  'pandas-windows','numpy-vectorization','pandas-timeseries','python-stats',
+  'ab-design','ab-analysis','excel-basics','metrics-fundamentals',
   'probability-fundamentals','inference-basics','eda-fundamentals','distributions-sampling',
   'hypothesis-confidence','classical-tests','regression-basics','regression-diagnostics',
   'classification-basics','supervised-ml-basics','unsupervised-basics',
@@ -55,10 +57,9 @@ for(const [i,[slug,title,description,skills,competency,folder=slug]] of tracks.e
       tasksById.set(t.id,t);
     }
     const sequential = sequentialTracks.has(slug) && j>0 ? [skills[j-1].slug] : [];
-    const pythonChain = slug==='python' && j>0 && j<5 ? [skills[j-1].slug] : [];
     const legacy = ['inference-basics','ab-analysis'].includes(s.slug) ? [skills[0].slug] : [];
     const prerequisites = s.prerequisites
-      ?? (sequential.length ? sequential : pythonChain.length ? pythonChain : legacy);
+      ?? (sequential.length ? sequential : legacy);
     const kataCount = s.tasks.filter(t=>t.kind!=='quiz' && t.kind!=='mock').length;
     skillRows.push({slug:s.slug,title:s.title,description:s.description,theory:`./${section}/theory.md`,
       order:j+1,mastery_kata_count:Math.min(5, kataCount || 5),hard_difficulty_min:Math.min(4,Math.max(...s.tasks.map(t=>t.difficulty))),

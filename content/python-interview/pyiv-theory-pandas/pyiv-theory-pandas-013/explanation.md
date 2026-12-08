@@ -1,1 +1,1 @@
-Series arithmetic matches index labels rather than physical positions.
+qcut targets equal counts; cut targets equal widths.

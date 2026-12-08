@@ -2,7 +2,7 @@ id: pyiv-theory-pandas-030
 skill: pyiv-theory-pandas
 kind: quiz
 difficulty: 2
-title: "First observed row: explain the decision"
+title: "Disjoint sources: when to use it"
 prompt: ./prompt.md
 runtime: python
 roles: []
@@ -12,11 +12,11 @@ quiz:
   type: single
   options:
     - id: a
-      text: Unpivoting turns column labels into values of a new variable.
+      text: Price tiers should each contain about the same number of SKUs.
     - id: b
-      text: Pivot tables aggregate repeated index-column pairs.
+      text: Bucket ages into fixed 10-year widths.
     - id: c
-      text: Keeping a whole row cannot splice values from different records.
+      text: You need to stack equally shaped monthly extracts vertically.
   correct:
     - c
   explanation: ./explanation.md

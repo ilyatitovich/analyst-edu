@@ -1,1 +1,1 @@
-Concatenation stacks observations without matching join keys.
+Keeping a whole row cannot splice values from different records.

@@ -2,7 +2,7 @@ id: pyiv-theory-pandas-020
 skill: pyiv-theory-pandas
 kind: quiz
 difficulty: 4
-title: "Repeated pairs: when to use it"
+title: "Validated lookup: when to use it"
 prompt: ./prompt.md
 runtime: python
 roles: []
@@ -12,11 +12,11 @@ quiz:
   type: single
   options:
     - id: a
-      text: Timestamp strings use explicit offsets from several time zones.
+      text: You need the number of measured amounts per group.
     - id: b
-      text: A customer can have several purchases in a month; build monthly customer totals in wide form.
+      text: A sales line should match at most one product record.
     - id: c
-      text: Revenue from unknown channels must appear as its own group.
+      text: You need group sizes including rows whose amount is missing.
   correct:
     - b
   explanation: ./explanation.md

@@ -1,3 +1,3 @@
 import pandas as pd
-d = pd.read_csv("/data/employees.csv")
-result = float((d.salary > d.groupby("dept_id").salary.transform("mean")).sum())
+d = pd.read_csv("/data/items.csv")
+result = float((d["price"] / d.groupby("category")["price"].transform("sum")).max())

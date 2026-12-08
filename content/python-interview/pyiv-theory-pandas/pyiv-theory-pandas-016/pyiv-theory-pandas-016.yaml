@@ -2,7 +2,7 @@ id: pyiv-theory-pandas-016
 skill: pyiv-theory-pandas
 kind: quiz
 difficulty: 4
-title: "Known amounts: when to use it"
+title: "Calendar weeks: next step"
 prompt: ./prompt.md
 runtime: python
 roles: []
@@ -12,11 +12,11 @@ quiz:
   type: single
   options:
     - id: a
-      text: You need the number of measured amounts per group.
+      text: Set a DatetimeIndex and resample to weeks.
     - id: b
-      text: Each record needs its department average without changing the row count.
+      text: Pass parse_dates for that column in read_csv.
     - id: c
-      text: You need the exact earliest record per customer, including its missing fields.
+      text: Normalize nested records before analysis.
   correct:
     - a
   explanation: ./explanation.md

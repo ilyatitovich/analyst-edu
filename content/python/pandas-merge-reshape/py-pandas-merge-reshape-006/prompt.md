@@ -1,3 +1,3 @@
-Using `employees`, join the median salary by dept_id to each record and compute the mean absolute deviation from that lookup.
+Using `items`, vertically concatenate the first ten and last ten rows (ignoring the index) and return the resulting row count.
 
 Assign the answer to `result`. Load the named table(s) from `/data/<table>.csv`.

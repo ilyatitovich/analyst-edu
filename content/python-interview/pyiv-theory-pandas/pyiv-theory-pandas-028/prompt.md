@@ -1,1 +1,1 @@
-You need the number of measured amounts per group. The proposed solution is: “Count the amount Series within each group.” Why does it work here?
+A colleague recommends: “Parse with to_datetime(..., utc=True) before comparing instants.” Which requirement does this directly address?

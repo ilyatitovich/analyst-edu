@@ -55,15 +55,21 @@ blocks:
     assessment: path-shared-exam-sql-analytics
   - slug: python
     title: Python
-    description: Analyze tables with pandas — from core Python through grouped summaries and merges.
+    description: Analyze tables with pandas — cleaning, joins, dates, windows, NumPy, time series, and light plotting.
     competency: python
     order: 3
     skills:
       - python-core
       - pandas-basics
+      - pandas-cleaning
       - pandas-groupby
       - pandas-merge-reshape
+      - pandas-dates
       - python-stats
+      - pandas-windows
+      - numpy-vectorization
+      - pandas-timeseries
+      - python-plotting
     assessment: path-product-exam-python
   - slug: statistics
     title: Statistics

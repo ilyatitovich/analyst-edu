@@ -2,7 +2,7 @@ id: pyiv-theory-pandas-025
 skill: pyiv-theory-pandas
 kind: quiz
 difficulty: 1
-title: "Aligned arithmetic: explain the decision"
+title: "Long format: when to use it"
 prompt: ./prompt.md
 runtime: python
 roles: []
@@ -12,11 +12,11 @@ quiz:
   type: single
   options:
     - id: a
-      text: Series arithmetic matches index labels rather than physical positions.
+      text: Four quarterly revenue columns must become quarter-value records.
     - id: b
-      text: Validation rejects duplicate keys in the lookup table.
+      text: A customer can have several purchases in a month; build monthly customer totals in wide form.
     - id: c
-      text: Size counts rows without inspecting a value column.
+      text: Revenue from unknown channels must appear as its own group.
   correct:
     - a
   explanation: ./explanation.md

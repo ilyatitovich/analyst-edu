@@ -1,1 +1,1 @@
-Merge on product_id with validate="many_to_one". Validation rejects duplicate keys in the lookup table.
+Pivot tables aggregate repeated index-column pairs.

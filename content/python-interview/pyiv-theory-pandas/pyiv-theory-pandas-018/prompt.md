@@ -1,1 +1,1 @@
-A colleague recommends: “Sort by event time and use drop_duplicates on customer ID.” Which requirement does this directly address?
+API payloads are JSON lines with a nested user object. Which action best addresses this requirement?

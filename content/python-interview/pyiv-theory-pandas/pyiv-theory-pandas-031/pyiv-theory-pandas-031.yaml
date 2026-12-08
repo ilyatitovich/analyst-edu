@@ -2,7 +2,7 @@ id: pyiv-theory-pandas-031
 skill: pyiv-theory-pandas
 kind: quiz
 difficulty: 3
-title: "Long format: explain the decision"
+title: "Equal-count bins: when to use it"
 prompt: ./prompt.md
 runtime: python
 roles: []
@@ -12,11 +12,11 @@ quiz:
   type: single
   options:
     - id: a
-      text: Unpivoting turns column labels into values of a new variable.
+      text: Price tiers should each contain about the same number of SKUs.
     - id: b
-      text: Pivot tables aggregate repeated index-column pairs.
+      text: Bucket ages into fixed 10-year widths.
     - id: c
-      text: The missing label is retained as a grouping key.
+      text: You need counts of plan by region including a totals margin.
   correct:
     - a
   explanation: ./explanation.md

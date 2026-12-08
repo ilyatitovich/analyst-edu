@@ -2,7 +2,7 @@ id: pyiv-theory-pandas-021
 skill: pyiv-theory-pandas
 kind: quiz
 difficulty: 1
-title: "Missing group keys: when to use it"
+title: "Count all rows: when to use it"
 prompt: ./prompt.md
 runtime: python
 roles: []
@@ -12,11 +12,11 @@ quiz:
   type: single
   options:
     - id: a
-      text: Timestamp strings use explicit offsets from several time zones.
+      text: You need the number of measured amounts per group.
     - id: b
-      text: Find the previous invoice amount within each account.
+      text: Each record needs its department average without changing the row count.
     - id: c
-      text: Revenue from unknown channels must appear as its own group.
+      text: You need group sizes including rows whose amount is missing.
   correct:
     - c
   explanation: ./explanation.md

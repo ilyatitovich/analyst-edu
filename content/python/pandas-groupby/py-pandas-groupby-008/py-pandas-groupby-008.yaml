@@ -2,7 +2,7 @@ id: py-pandas-groupby-008
 skill: pandas-groupby
 kind: kata
 difficulty: 4
-title: "Widest spread: employees"
+title: "Largest group: employees"
 prompt: ./prompt.md
 runtime: python
 dataset: interview
@@ -10,7 +10,7 @@ roles: []
 competencies:
   - python
 hints:
-  - A grouped reduction yields one row per key. A transform broadcasts each group statistic to the rows that contributed to it.
+  - A grouped reduction yields one row per key. A transform broadcasts each group statistic to the rows that contributed to it. Named aggregation and crosstab make multi-summary and cross-tabs explicit.
 check:
   mode: variable
   expected_variable: result

@@ -1,1 +1,1 @@
-Use groupby(...).size(). Size counts rows without inspecting a value column.
+The missing label is retained as a grouping key.

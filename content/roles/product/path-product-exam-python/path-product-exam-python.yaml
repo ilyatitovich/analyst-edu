@@ -19,5 +19,8 @@ mock:
     - path-product-exam-python-q03
     - path-product-exam-python-q04
     - path-product-exam-python-q05
+    - path-product-exam-python-q06
+    - path-product-exam-python-q07
+    - path-product-exam-python-q08
 check:
   mode: rubric

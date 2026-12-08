@@ -342,40 +342,40 @@ tracks:
         prerequisites: []
       - slug: pandas-basics
         title: Pandas basics
-        description: Inspect the grain and column types before applying a mask. Use nunique for entities and count for nonmissing observations.
+        description: Inspect the grain and column types before applying a mask. Use nunique for entities and count for nonmissing observations. Prefer value_counts for label frequency and rank for order within a filtered set.
         theory: ./python/pandas-basics/theory.md
         order: 2
         mastery_kata_count: 5
         hard_difficulty_min: 4
         prerequisites:
           - python-core
-      - slug: pandas-groupby
-        title: Grouped summaries
-        description: A grouped reduction yields one row per key. A transform broadcasts each group statistic to the rows that contributed to it.
-        theory: ./python/pandas-groupby/theory.md
+      - slug: pandas-cleaning
+        title: Cleaning messy tables
+        description: Distinguish missing fields from duplicate records. Choose a business key, define how missing keys participate in deduplication, and use fillna, bins, and indicators deliberately.
+        theory: ./python/pandas-cleaning/theory.md
         order: 3
         mastery_kata_count: 5
         hard_difficulty_min: 4
         prerequisites:
           - pandas-basics
-      - slug: pandas-merge-reshape
-        title: Merge and reshape
-        description: Check key uniqueness before joining. Joining a one-row-per-group lookup to many detail rows should not multiply the details.
-        theory: ./python/pandas-merge-reshape/theory.md
+      - slug: pandas-groupby
+        title: Grouped summaries
+        description: A grouped reduction yields one row per key. A transform broadcasts each group statistic to the rows that contributed to it. Named aggregation and crosstab make multi-summary and cross-tabs explicit.
+        theory: ./python/pandas-groupby/theory.md
         order: 4
         mastery_kata_count: 5
         hard_difficulty_min: 4
         prerequisites:
-          - pandas-groupby
-      - slug: pandas-windows
-        title: Ordered windows
-        description: A rolling window measures neighboring observations, so sort by a stable key first. Set the minimum observations explicitly when partial windows are meaningful.
-        theory: ./python/pandas-windows/theory.md
+          - pandas-cleaning
+      - slug: pandas-merge-reshape
+        title: Merge and reshape
+        description: Check key uniqueness before joining. Joining a one-row-per-group lookup to many detail rows should not multiply the details. Use merge how=, concat to stack frames, and melt to move column labels into rows.
+        theory: ./python/pandas-merge-reshape/theory.md
         order: 5
         mastery_kata_count: 5
         hard_difficulty_min: 4
         prerequisites:
-          - pandas-merge-reshape
+          - pandas-groupby
       - slug: pandas-dates
         title: Dates and calendars
         description: Parse timestamps before extracting month or weekday. Keep the calendar year in monthly groups to avoid combining different years.
@@ -383,39 +383,53 @@ tracks:
         order: 6
         mastery_kata_count: 5
         hard_difficulty_min: 4
-        prerequisites: []
-      - slug: pandas-cleaning
-        title: Cleaning messy tables
-        description: Distinguish missing fields from duplicate records. Choose a business key and define how missing keys participate in deduplication.
-        theory: ./python/pandas-cleaning/theory.md
-        order: 7
-        mastery_kata_count: 5
-        hard_difficulty_min: 4
-        prerequisites: []
-      - slug: numpy-vectorization
-        title: NumPy vectorization
-        description: A Boolean array represents a row-wise predicate. Reduce the mask to a count or share without iterating over rows.
-        theory: ./python/numpy-vectorization/theory.md
-        order: 8
-        mastery_kata_count: 5
-        hard_difficulty_min: 4
-        prerequisites: []
+        prerequisites:
+          - pandas-merge-reshape
       - slug: python-stats
         title: Statistical summaries
         description: Report a statistic together with the unit of observation. Sample dispersion uses n−1; the standard error of a mean scales with the square root of the sample size.
         theory: ./python/python-stats/theory.md
+        order: 7
+        mastery_kata_count: 5
+        hard_difficulty_min: 4
+        prerequisites:
+          - pandas-dates
+      - slug: pandas-windows
+        title: Ordered windows
+        description: A rolling window measures neighboring observations, so sort by a stable key first. Set the minimum observations explicitly when partial windows are meaningful.
+        theory: ./python/pandas-windows/theory.md
+        order: 8
+        mastery_kata_count: 5
+        hard_difficulty_min: 4
+        prerequisites:
+          - pandas-dates
+      - slug: numpy-vectorization
+        title: NumPy vectorization
+        description: A Boolean array represents a row-wise predicate. Reduce the mask to a count or share without iterating over rows. Prefer np.where and broadcasting over Python loops.
+        theory: ./python/numpy-vectorization/theory.md
         order: 9
         mastery_kata_count: 5
         hard_difficulty_min: 4
-        prerequisites: []
+        prerequisites:
+          - pandas-windows
+      - slug: pandas-timeseries
+        title: Time series wrangling
+        description: Sort by entity and time before shift or diff. Resample to a stable calendar frequency; prefer EWM when recent points matter more; keep timezone handling consistent.
+        theory: ./python/pandas-timeseries/theory.md
+        order: 10
+        mastery_kata_count: 5
+        hard_difficulty_min: 4
+        prerequisites:
+          - numpy-vectorization
       - slug: python-plotting
         title: Plotting with Python
         description: Choose an aggregation before choosing a mark. A category bar chart needs a single quantity per category; verify the plotted values separately from their styling.
         theory: ./python/python-plotting/theory.md
-        order: 10
+        order: 11
         mastery_kata_count: 5
         hard_difficulty_min: 4
-        prerequisites: []
+        prerequisites:
+          - pandas-timeseries
 
   - slug: statistics
     title: Statistics

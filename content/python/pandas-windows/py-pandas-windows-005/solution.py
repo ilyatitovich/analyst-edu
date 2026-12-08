@@ -1,4 +1,4 @@
 import pandas as pd
-d = pd.read_csv("/data/employees.csv")
-s = d.sort_values("emp_id").salary.dropna()
-result = float(s.rolling(5).mean().max())
+d = pd.read_csv("/data/items.csv")
+s = d.sort_values("item_id").price.dropna()
+result = float(s.rolling(3, min_periods=1).mean().max())

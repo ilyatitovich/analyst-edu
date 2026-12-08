@@ -1,1 +1,1 @@
-Transform broadcasts a group statistic to the original rows.
+Parsing once at load avoids repeated string conversions.

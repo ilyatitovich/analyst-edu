@@ -1,0 +1,26 @@
+id: path-product-exam-python-q08
+skill: role-product
+kind: quiz
+difficulty: 2
+title: "python exam: Resample vs period group"
+prompt: ./prompt.md
+roles:
+  - product
+competencies:
+  - python
+tags:
+  - path-exam
+quiz:
+  type: single
+  options:
+    - id: a
+      text: groupby period labels alone without reindexing empty weeks
+    - id: b
+      text: rolling(7) on unsorted rows
+    - id: c
+      text: Set a DatetimeIndex and resample to weeks
+  correct:
+    - c
+  explanation: ./explanation.md
+check:
+  mode: choice

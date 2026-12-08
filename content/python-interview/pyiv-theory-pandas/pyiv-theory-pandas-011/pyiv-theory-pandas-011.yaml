@@ -12,7 +12,7 @@ quiz:
   type: single
   options:
     - id: a
-      text: Add the Series indexed by customer ID.
+      text: Use qcut on price.
     - id: b
       text: Sort by account and issue time before grouped shift.
     - id: c

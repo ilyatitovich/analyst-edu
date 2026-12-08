@@ -91,6 +91,8 @@ df = df.assign(
 )
 
 df.groupby("user_id")["amount"].transform("sum")  # same length as df
+
+pd.crosstab(df["region"], df["plan"], margins=True)
 ```
 
 Named aggregation (`newcol=(col, fn)`) keeps intent clear in interviews.
@@ -124,8 +126,13 @@ df["day"] = df["created_at"].dt.floor("D")
 df["week"] = df["created_at"].dt.to_period("W").dt.start_time
 df["month"] = df["created_at"].dt.to_period("M").astype(str)
 
-df.sort_values("created_at").set_index("created_at").resample("D")["amount"].sum()
+ts = df.sort_values("created_at").set_index("created_at")
+ts.resample("D")["amount"].sum()
+ts["amount"].rolling(7, min_periods=1).mean()
+ts["amount"].ewm(span=7, adjust=False).mean()  # recent points weigh more
 ```
+
+Rolling treats window members equally; EWM prefers recent values—pick one and say why.
 
 ## Pandas — missing data
 
@@ -134,9 +141,20 @@ df["amount"].isna()
 df.dropna(subset=["user_id"])
 df["amount"] = df["amount"].fillna(0)
 df["country"] = df["country"].fillna(df["country"].mode().iloc[0])
+df["amount"] = df["amount"].fillna(df.groupby("segment")["amount"].transform("median"))
 ```
 
 `NaN != NaN` — use `isna()` / `notna()`, never `== np.nan`.
+
+## Pandas — bins and indicators
+
+```python
+df["price_tier"] = pd.qcut(df["price"], 4, labels=False)   # equal-count
+df["age_bucket"] = pd.cut(df["age"], bins=[0, 18, 35, 65, 120])  # edges / equal-width
+flags = pd.get_dummies(df["plan"], dtype=int)
+```
+
+Use `qcut` for equal counts, `cut` for fixed widths. State quantile fences when filtering outliers.
 
 ## NumPy vectorization
 
@@ -179,3 +197,5 @@ For interviews: label axes, choose chart type that matches the question (trend �
 | `groupby` drops NA keys by default | `dropna=False` if you need null groups |
 | Float equality | Use tolerances or round for display, not logic |
 | Reading CSV dtypes | `dtype=` / `parse_dates=` to avoid later casts |
+
+Further reading: Wes McKinney, _Python for Data Analysis_ (3rd ed.) — wrangling reference for pandas and NumPy (do not copy exercises).

@@ -28,7 +28,13 @@ Repeated pairs|A customer can have several purchases in a month; build monthly c
 Missing group keys|Revenue from unknown channels must appear as its own group.|Pass dropna=False when grouping by channel.|The missing label is retained as a grouping key.
 Date slicing|Timestamp strings use explicit offsets from several time zones.|Parse with to_datetime(..., utc=True) before comparing instants.|Normalization puts all offsets on a common timeline.
 Window order|Find the previous invoice amount within each account.|Sort by account and issue time before grouped shift.|Shift uses the existing row order inside each group.
-Disjoint sources|You need to stack equally shaped monthly extracts vertically.|Concatenate the frames along rows.|Concatenation stacks observations without matching join keys.`)],
+Disjoint sources|You need to stack equally shaped monthly extracts vertically.|Concatenate the frames along rows.|Concatenation stacks observations without matching join keys.
+Equal-count bins|Price tiers should each contain about the same number of SKUs.|Use qcut on price.|qcut targets equal counts; cut targets equal widths.
+Equal-width bins|Bucket ages into fixed 10-year widths.|Use cut with explicit bin edges.|cut places values into equal-width (or custom-edge) intervals.
+Cross tab counts|You need counts of plan by region including a totals margin.|Use crosstab with margins=True.|crosstab summarizes two categorical axes.
+Calendar weeks|Daily logins must become week totals including empty weeks.|Set a DatetimeIndex and resample to weeks.|resample aligns to the calendar; period groupby alone skips empty bins.
+Read-time dates|A CSV timestamp column will be filtered by month repeatedly.|Pass parse_dates for that column in read_csv.|Parsing once at load avoids repeated string conversions.
+JSON nested rows|API payloads are JSON lines with a nested user object.|Normalize nested records before analysis.|json_normalize flattens nested objects into columns.`)],
   ['perf','Performance tradeoffs','Measure the bottleneck, reduce the data early, and preserve the original result grain when optimizing.',cards(`
 Column projection|A wide CSV query needs only the account and amount fields.|Pass usecols to read_csv.|Unneeded columns never enter the materialized frame.
 Repeated labels|A large column contains only a few repeated long strings.|Consider categorical representation.|Repeated labels can share a category dictionary.
@@ -43,7 +49,7 @@ Redundant parsing|The same timestamp strings are parsed in every report stage.|P
 Projection before joins|A lookup contains hundreds of unused feature columns.|Retain only the join key and requested attributes before merging.|Narrower intermediate rows require less memory and copying.
 Benchmark design|Two candidate implementations run on different random inputs.|Time both on identical representative input and check equal output.|An optimization comparison needs equivalent workload and behavior.`)],
 ];
-const skills=theory.map(([s,t,desc,c],i)=>lesson(`pyiv-theory-${s}`,`${t} interview questions`,desc,deck(c,[34,33,33][i])));
+const skills=theory.map(([s,t,desc,c],i)=>lesson(`pyiv-theory-${s}`,`${t} interview questions`,desc,deck(c,[34,Math.min(36,3*c.length),33][i])));
 const predictions=[];
 for(let i=0;i<5;i++){
   const a=i+2,b=i+5;

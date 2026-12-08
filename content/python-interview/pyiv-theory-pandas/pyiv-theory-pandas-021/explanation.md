@@ -1,1 +1,1 @@
-The missing label is retained as a grouping key.
+Size counts rows without inspecting a value column.

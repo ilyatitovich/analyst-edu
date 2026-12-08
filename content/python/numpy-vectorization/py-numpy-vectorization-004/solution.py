@@ -1,5 +1,5 @@
 import pandas as pd
-d = pd.read_csv("/data/items.csv")
 import numpy as np
+d = pd.read_csv("/data/items.csv")
 a = d.price.dropna().to_numpy()
 result = float(np.square(a-np.median(a)).mean())

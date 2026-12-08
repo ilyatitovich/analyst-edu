@@ -1,0 +1,24 @@
+id: pyiv-theory-pandas-035
+skill: pyiv-theory-pandas
+kind: quiz
+difficulty: 3
+title: "Read-time dates: when to use it"
+prompt: ./prompt.md
+runtime: python
+roles: []
+competencies:
+  - python
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Two Series represent the same customers in different row orders.
+    - id: b
+      text: A CSV timestamp column will be filtered by month repeatedly.
+    - id: c
+      text: API payloads are JSON lines with a nested user object.
+  correct:
+    - b
+  explanation: ./explanation.md
+check:
+  mode: choice

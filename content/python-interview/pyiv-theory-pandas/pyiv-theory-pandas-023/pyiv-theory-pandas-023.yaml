@@ -2,7 +2,7 @@ id: pyiv-theory-pandas-023
 skill: pyiv-theory-pandas
 kind: quiz
 difficulty: 3
-title: "Window order: when to use it"
+title: "Peer benchmark: when to use it"
 prompt: ./prompt.md
 runtime: python
 roles: []
@@ -12,11 +12,11 @@ quiz:
   type: single
   options:
     - id: a
-      text: Two Series represent the same customers in different row orders.
+      text: Four quarterly revenue columns must become quarter-value records.
     - id: b
-      text: Find the previous invoice amount within each account.
+      text: Each record needs its department average without changing the row count.
     - id: c
-      text: You need to stack equally shaped monthly extracts vertically.
+      text: You need the exact earliest record per customer, including its missing fields.
   correct:
     - b
   explanation: ./explanation.md

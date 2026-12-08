@@ -2,7 +2,7 @@ id: pyiv-theory-pandas-017
 skill: pyiv-theory-pandas
 kind: quiz
 difficulty: 1
-title: "Peer benchmark: when to use it"
+title: "Read-time dates: next step"
 prompt: ./prompt.md
 runtime: python
 roles: []
@@ -12,11 +12,11 @@ quiz:
   type: single
   options:
     - id: a
-      text: Four quarterly revenue columns must become quarter-value records.
+      text: Add the Series indexed by customer ID.
     - id: b
-      text: Each record needs its department average without changing the row count.
+      text: Pass parse_dates for that column in read_csv.
     - id: c
-      text: You need the exact earliest record per customer, including its missing fields.
+      text: Normalize nested records before analysis.
   correct:
     - b
   explanation: ./explanation.md

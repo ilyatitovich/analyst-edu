@@ -2,7 +2,7 @@ id: pyiv-theory-pandas-028
 skill: pyiv-theory-pandas
 kind: quiz
 difficulty: 4
-title: "Known amounts: explain the decision"
+title: "Date slicing: when to use it"
 prompt: ./prompt.md
 runtime: python
 roles: []
@@ -12,11 +12,11 @@ quiz:
   type: single
   options:
     - id: a
-      text: Count excludes missing measurements.
+      text: Timestamp strings use explicit offsets from several time zones.
     - id: b
-      text: Transform broadcasts a group statistic to the original rows.
+      text: Find the previous invoice amount within each account.
     - id: c
-      text: Keeping a whole row cannot splice values from different records.
+      text: You need to stack equally shaped monthly extracts vertically.
   correct:
     - a
   explanation: ./explanation.md

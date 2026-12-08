@@ -1,0 +1,22 @@
+id: py-pandas-cleaning-017
+skill: pandas-cleaning
+kind: kata
+difficulty: 1
+title: "Regex digits: employees"
+prompt: ./prompt.md
+runtime: python
+dataset: interview
+roles: []
+competencies:
+  - python
+hints:
+  - Prefer vectorized str.contains over per-row Python re searches on large frames.
+check:
+  mode: variable
+  expected_variable: result
+  float_epsilon: 0.01
+  hidden_variants:
+    - interview_v2
+solution:
+  python: ./solution.py
+answer: ./answers.json

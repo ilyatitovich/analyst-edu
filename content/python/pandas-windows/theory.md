@@ -1,7 +1,12 @@
 # Ordered windows
 
-A rolling window measures neighboring observations, so sort by a stable key first. Set the minimum observations explicitly when partial windows are meaningful.
+A rolling window measures neighboring observations, so **sort by a stable key** first. Row order is the window axis unless you set a DatetimeIndex (see time series).
 
-**Practice.** Using `items`, sort by item_id, discard missing price, and find the maximum five-row rolling mean (full windows only).
+## Rolling and changes
 
-Assign the answer to `result`. Load the named table(s) from `/data/<table>.csv`.
+- `rolling(n).mean()` / `.std()` default to full windows only; set `min_periods` when partial windows are meaningful.
+- `diff` is the signed change from the previous row; `cummax` tracks running highs.
+
+Entity-aware lags (`groupby(entity).shift`) and calendar `resample` belong with time series wrangling, not bare positional windows.
+
+**Practice.** Peak rolling means, largest decline, running highs, and explicit `min_periods`.

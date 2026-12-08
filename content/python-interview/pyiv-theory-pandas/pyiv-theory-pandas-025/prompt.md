@@ -1,1 +1,1 @@
-Two Series represent the same customers in different row orders. The proposed solution is: “Add the Series indexed by customer ID.” Why does it work here?
+A colleague recommends: “Use melt with the account identifier as id_vars.” Which requirement does this directly address?

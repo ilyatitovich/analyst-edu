@@ -1,5 +1,5 @@
 import pandas as pd
-d = pd.read_csv("/data/employees.csv")
 import numpy as np
-a = d.salary.dropna().to_numpy()
-result = float(np.minimum(a, np.quantile(a, .9)).mean())
+d = pd.read_csv("/data/items.csv")
+a = d.price.dropna().to_numpy()
+result = float(np.where(a >= np.median(a), a, 0.0).mean())
