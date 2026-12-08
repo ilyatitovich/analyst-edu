@@ -1,0 +1,24 @@
+id: path-shared-exam-spreadsheets
+skill: excel-basics
+kind: mock
+difficulty: 3
+title: Shared track · Spreadsheets block exam
+prompt: ./prompt.md
+roles:
+  - bi
+  - financial
+competencies:
+  - spreadsheets
+tags:
+  - path-exam
+  - block-assessment
+mock:
+  duration_min: 25
+  tasks:
+    - path-shared-exam-spreadsheets-q01
+    - path-shared-exam-spreadsheets-q02
+    - path-shared-exam-spreadsheets-q03
+    - path-shared-exam-spreadsheets-q04
+    - path-shared-exam-spreadsheets-q05
+check:
+  mode: rubric

@@ -1,0 +1,26 @@
+id: path-marketing-exam-craft-q03
+skill: role-marketing
+kind: quiz
+difficulty: 2
+title: "craft exam: Incrementality"
+prompt: ./prompt.md
+roles:
+  - marketing
+competencies:
+  - marketing-analytics
+tags:
+  - path-exam
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Only click volume
+    - id: b
+      text: Creative length alone
+    - id: c
+      text: Lift versus a credible counterfactual
+  correct:
+    - c
+  explanation: ./explanation.md
+check:
+  mode: choice

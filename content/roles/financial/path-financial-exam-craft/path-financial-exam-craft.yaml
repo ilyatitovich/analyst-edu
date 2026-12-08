@@ -1,0 +1,23 @@
+id: path-financial-exam-craft
+skill: role-financial
+kind: mock
+difficulty: 3
+title: Financial track · craft block exam
+prompt: ./prompt.md
+roles:
+  - financial
+competencies:
+  - financial-analysis
+tags:
+  - path-exam
+  - block-assessment
+mock:
+  duration_min: 25
+  tasks:
+    - path-financial-exam-craft-q01
+    - path-financial-exam-craft-q02
+    - path-financial-exam-craft-q03
+    - path-financial-exam-craft-q04
+    - path-financial-exam-craft-q05
+check:
+  mode: rubric

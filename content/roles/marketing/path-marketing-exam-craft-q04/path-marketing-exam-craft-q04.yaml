@@ -1,0 +1,26 @@
+id: path-marketing-exam-craft-q04
+skill: role-marketing
+kind: quiz
+difficulty: 2
+title: "craft exam: Mix shift"
+prompt: ./prompt.md
+roles:
+  - marketing
+competencies:
+  - marketing-analytics
+tags:
+  - path-exam
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Segment by channel and cohort before celebrating
+    - id: b
+      text: Scale all spend equally
+    - id: c
+      text: Ignore paid search
+  correct:
+    - a
+  explanation: ./explanation.md
+check:
+  mode: choice

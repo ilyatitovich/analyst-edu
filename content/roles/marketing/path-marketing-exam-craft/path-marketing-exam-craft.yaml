@@ -1,0 +1,23 @@
+id: path-marketing-exam-craft
+skill: role-marketing
+kind: mock
+difficulty: 3
+title: Marketing track · craft block exam
+prompt: ./prompt.md
+roles:
+  - marketing
+competencies:
+  - marketing-analytics
+tags:
+  - path-exam
+  - block-assessment
+mock:
+  duration_min: 25
+  tasks:
+    - path-marketing-exam-craft-q01
+    - path-marketing-exam-craft-q02
+    - path-marketing-exam-craft-q03
+    - path-marketing-exam-craft-q04
+    - path-marketing-exam-craft-q05
+check:
+  mode: rubric

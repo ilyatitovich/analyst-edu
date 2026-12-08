@@ -1,0 +1,26 @@
+id: path-data-exam-craft-q03
+skill: role-data
+kind: quiz
+difficulty: 2
+title: "craft exam: Definition drift"
+prompt: ./prompt.md
+roles:
+  - data
+competencies:
+  - data-quality
+tags:
+  - path-exam
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Pick the larger number
+    - id: b
+      text: Average both
+    - id: c
+      text: Align on event, window, and eligibility rules
+  correct:
+    - c
+  explanation: ./explanation.md
+check:
+  mode: choice

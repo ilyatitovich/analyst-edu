@@ -1,0 +1,26 @@
+id: path-data-exam-craft-q02
+skill: role-data
+kind: quiz
+difficulty: 2
+title: "craft exam: Duplicate keys"
+prompt: ./prompt.md
+roles:
+  - data
+competencies:
+  - data-quality
+tags:
+  - path-exam
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Removes bias
+    - id: b
+      text: Inflates row counts and breaks aggregates
+    - id: c
+      text: Improves accuracy
+  correct:
+    - b
+  explanation: ./explanation.md
+check:
+  mode: choice

@@ -1,0 +1,26 @@
+id: path-marketing-exam-craft-q05
+skill: role-marketing
+kind: quiz
+difficulty: 2
+title: "craft exam: Creative test"
+prompt: ./prompt.md
+roles:
+  - marketing
+competencies:
+  - marketing-analytics
+tags:
+  - path-exam
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Font contrast
+    - id: b
+      text: Assignment balance and logging integrity
+    - id: c
+      text: Only the p-value
+  correct:
+    - b
+  explanation: ./explanation.md
+check:
+  mode: choice

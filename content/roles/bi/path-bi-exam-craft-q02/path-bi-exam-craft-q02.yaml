@@ -1,0 +1,26 @@
+id: path-bi-exam-craft-q02
+skill: role-bi
+kind: quiz
+difficulty: 2
+title: "craft exam: Grain"
+prompt: ./prompt.md
+roles:
+  - bi
+competencies:
+  - business-intelligence
+tags:
+  - path-exam
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Average the two grains
+    - id: b
+      text: Normalize grain and label periods explicitly
+    - id: c
+      text: Hide the monthly cards
+  correct:
+    - b
+  explanation: ./explanation.md
+check:
+  mode: choice

@@ -1,0 +1,26 @@
+id: path-data-exam-craft-q05
+skill: role-data
+kind: quiz
+difficulty: 2
+title: "craft exam: Document"
+prompt: ./prompt.md
+roles:
+  - data
+competencies:
+  - data-quality
+tags:
+  - path-exam
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Private Slack lore
+    - id: b
+      text: Assumptions, grain, and known caveats
+    - id: c
+      text: Only the SQL file name
+  correct:
+    - b
+  explanation: ./explanation.md
+check:
+  mode: choice

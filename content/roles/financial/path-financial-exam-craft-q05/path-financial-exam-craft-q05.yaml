@@ -1,0 +1,26 @@
+id: path-financial-exam-craft-q05
+skill: role-financial
+kind: quiz
+difficulty: 2
+title: "craft exam: Tradeoff"
+prompt: ./prompt.md
+roles:
+  - financial
+competencies:
+  - financial-analysis
+tags:
+  - path-exam
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Always improve LTV
+    - id: b
+      text: Have no second-order effects
+    - id: c
+      text: Hurt retention and long-run revenue
+  correct:
+    - c
+  explanation: ./explanation.md
+check:
+  mode: choice

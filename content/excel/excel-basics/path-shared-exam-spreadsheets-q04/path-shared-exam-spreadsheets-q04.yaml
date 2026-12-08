@@ -1,0 +1,27 @@
+id: path-shared-exam-spreadsheets-q04
+skill: excel-basics
+kind: quiz
+difficulty: 2
+title: "spreadsheets exam: Pivot grain"
+prompt: ./prompt.md
+roles:
+  - bi
+  - financial
+competencies:
+  - spreadsheets
+tags:
+  - path-exam
+quiz:
+  type: single
+  options:
+    - id: a
+      text: The source grain is finer than the key you think
+    - id: b
+      text: The chart theme is wrong
+    - id: c
+      text: Filters are empty
+  correct:
+    - a
+  explanation: ./explanation.md
+check:
+  mode: choice

@@ -1,0 +1,23 @@
+id: path-financial-exam-capstone
+skill: role-financial
+kind: mock
+difficulty: 4
+title: Financial track · Capstone mock
+prompt: ./prompt.md
+roles:
+  - financial
+competencies:
+  - financial-analysis
+tags:
+  - path-exam
+  - capstone
+mock:
+  duration_min: 40
+  tasks:
+    - role-financial-quiz-001
+    - role-financial-quiz-015
+    - role-financial-case-004
+    - role-financial-case-005
+    - role-financial-quiz-029
+check:
+  mode: rubric

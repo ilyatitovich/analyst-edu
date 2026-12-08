@@ -1,6 +1,6 @@
 slug: bi
 title: Business intelligence analyst
-description: Build the quantitative skills needed to make and defend business intelligence decisions.
+description: A Karpov-style career track — SQL, Python, spreadsheets, statistics, visualization, BI craft, portfolio cases, and a capstone mock.
 order: 2
 competencies:
   - slug: business-intelligence
@@ -15,34 +15,84 @@ competencies:
   - slug: python
     title: Python
     weight: 0.15
-items:
-  - kind: skill
-    ref: viz-dashboards
-    title: Dashboard design
-    competency: visualization
+items: []
+blocks:
+  - slug: sql
+    title: SQL
+    description: Query warehouse tables from SELECT through windows and analytics patterns.
+    competency: business-intelligence
     order: 1
-  - kind: skill
-    ref: excel-basics
-    title: Spreadsheet formulas
-    competency: spreadsheets
-    order: 2
-  - kind: skill
-    ref: pandas-groupby
-    title: Grouped summaries
+    skills:
+      - select-where
+      - joins
+      - ctes
+      - window-ranking
+      - product-analytics
+    assessment: path-product-exam-sql
+  - slug: python
+    title: Python
+    description: Analyze tables with pandas — from core Python through grouped summaries and merges.
     competency: python
+    order: 2
+    skills:
+      - python-core
+      - pandas-basics
+      - pandas-groupby
+      - pandas-merge-reshape
+      - python-stats
+    assessment: path-product-exam-python
+  - slug: spreadsheets
+    title: Spreadsheets
+    description: Build and evaluate spreadsheet formulas for BI reporting workflows.
+    competency: spreadsheets
     order: 3
-  - kind: skill
-    ref: role-bi
-    title: Business intelligence analyst decisions
+    skills:
+      - excel-basics
+    assessment: path-shared-exam-spreadsheets
+  - slug: statistics
+    title: Statistics
+    description: Probability, distributions, inference, hypothesis tests and confidence intervals.
     competency: business-intelligence
     order: 4
-  - kind: task
-    ref: role-bi-case-001
-    title: Applied case study
-    competency: business-intelligence
+    skills:
+      - probability-fundamentals
+      - distributions-sampling
+      - inference-basics
+      - hypothesis-confidence
+    assessment: path-product-exam-statistics
+  - slug: visualization
+    title: Visualization
+    description: Choose charts, design dashboards and tell a clear BI story.
+    competency: visualization
     order: 5
-  - kind: task
-    ref: role-bi-mock-001
-    title: Business intelligence analyst mock interview
+    skills:
+      - viz-chart-choice
+      - viz-dashboards
+      - viz-storytelling
+    assessment: path-product-exam-visualization
+  - slug: bi-craft
+    title: BI craft
+    description: Practice BI analyst decisions — KPI definitions, dashboards, stakeholders and data quality.
     competency: business-intelligence
     order: 6
+    skills:
+      - role-bi
+    mastery_required: 1
+    assessment: path-bi-exam-craft
+  - slug: portfolio
+    title: Portfolio cases
+    description: Ship three portfolio artifacts — catalog notebook, funnel project and experiment readout.
+    competency: business-intelligence
+    order: 7
+    skills: []
+    portfolio_tasks:
+      - role-bi-nb-001
+      - proj-ecommerce-funnel
+      - proj-ab-readout
+  - slug: capstone
+    title: Capstone mock
+    description: Timed BI analyst mock interview after your portfolio is published.
+    competency: business-intelligence
+    order: 8
+    skills: []
+    assessment: path-bi-exam-capstone

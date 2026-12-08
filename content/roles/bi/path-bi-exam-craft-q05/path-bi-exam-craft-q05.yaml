@@ -1,0 +1,26 @@
+id: path-bi-exam-craft-q05
+skill: role-bi
+kind: quiz
+difficulty: 2
+title: "craft exam: Data quality"
+prompt: ./prompt.md
+roles:
+  - bi
+competencies:
+  - business-intelligence
+tags:
+  - path-exam
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Delete the report
+    - id: b
+      text: Trace definitions and freshness before declaring a winner
+    - id: c
+      text: Always trust the ad-hoc query
+  correct:
+    - b
+  explanation: ./explanation.md
+check:
+  mode: choice

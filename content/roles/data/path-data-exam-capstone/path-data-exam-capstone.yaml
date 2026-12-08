@@ -1,0 +1,23 @@
+id: path-data-exam-capstone
+skill: role-data
+kind: mock
+difficulty: 4
+title: Data track · Capstone mock
+prompt: ./prompt.md
+roles:
+  - data
+competencies:
+  - data-quality
+tags:
+  - path-exam
+  - capstone
+mock:
+  duration_min: 40
+  tasks:
+    - role-data-quiz-001
+    - role-data-quiz-015
+    - role-data-case-004
+    - role-data-case-005
+    - role-data-quiz-029
+check:
+  mode: rubric

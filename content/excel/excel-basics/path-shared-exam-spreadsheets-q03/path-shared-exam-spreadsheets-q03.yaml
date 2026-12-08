@@ -1,0 +1,27 @@
+id: path-shared-exam-spreadsheets-q03
+skill: excel-basics
+kind: quiz
+difficulty: 2
+title: "spreadsheets exam: VLOOKUP limit"
+prompt: ./prompt.md
+roles:
+  - bi
+  - financial
+competencies:
+  - spreadsheets
+tags:
+  - path-exam
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Any column to the left freely
+    - id: b
+      text: Across workbooks only
+    - id: c
+      text: To the right of the key column in the range
+  correct:
+    - c
+  explanation: ./explanation.md
+check:
+  mode: choice

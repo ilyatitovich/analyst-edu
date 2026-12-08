@@ -1,0 +1,26 @@
+id: path-marketing-exam-craft-q01
+skill: role-marketing
+kind: quiz
+difficulty: 2
+title: "craft exam: Attribution"
+prompt: ./prompt.md
+roles:
+  - marketing
+competencies:
+  - marketing-analytics
+tags:
+  - path-exam
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Over-credit bottom-funnel channels
+    - id: b
+      text: Ignore conversion entirely
+    - id: c
+      text: Measure brand perfectly
+  correct:
+    - a
+  explanation: ./explanation.md
+check:
+  mode: choice

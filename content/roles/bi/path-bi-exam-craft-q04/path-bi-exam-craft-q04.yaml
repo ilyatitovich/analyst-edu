@@ -1,0 +1,26 @@
+id: path-bi-exam-craft-q04
+skill: role-bi
+kind: quiz
+difficulty: 2
+title: "craft exam: Stakeholder ask"
+prompt: ./prompt.md
+roles:
+  - bi
+competencies:
+  - business-intelligence
+tags:
+  - path-exam
+quiz:
+  type: single
+  options:
+    - id: a
+      text: The decision each view must support
+    - id: b
+      text: How many tabs to add
+    - id: c
+      text: Which font to use
+  correct:
+    - a
+  explanation: ./explanation.md
+check:
+  mode: choice

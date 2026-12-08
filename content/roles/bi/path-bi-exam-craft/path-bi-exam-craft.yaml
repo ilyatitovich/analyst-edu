@@ -1,0 +1,23 @@
+id: path-bi-exam-craft
+skill: role-bi
+kind: mock
+difficulty: 3
+title: BI track · craft block exam
+prompt: ./prompt.md
+roles:
+  - bi
+competencies:
+  - business-intelligence
+tags:
+  - path-exam
+  - block-assessment
+mock:
+  duration_min: 25
+  tasks:
+    - path-bi-exam-craft-q01
+    - path-bi-exam-craft-q02
+    - path-bi-exam-craft-q03
+    - path-bi-exam-craft-q04
+    - path-bi-exam-craft-q05
+check:
+  mode: rubric

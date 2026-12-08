@@ -13,7 +13,7 @@ Product Analyst (`content/paths/product.yaml`) is the gold-standard **block** ca
    - Portfolio tasks → role notebook + 2 projects/cases
    - Capstone → role mock exam
 5. Leave flat `items: []` when using `blocks`.
-6. Do **not** let `scripts/platform-content/generate.mjs` overwrite Product; other roles still come from `paths.mjs` until you migrate them.
+6. Do **not** let `scripts/platform-content/generate.mjs` overwrite block tracks — Product and wave-2 roles (`bi`, `data`, `marketing`, `financial`) are hand-maintained; use `role-track.mjs` for craft/capstone/spreadsheets exams.
 
 ## 2. Block exit exams
 

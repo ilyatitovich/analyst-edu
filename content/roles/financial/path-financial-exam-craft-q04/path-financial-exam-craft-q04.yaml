@@ -1,0 +1,26 @@
+id: path-financial-exam-craft-q04
+skill: role-financial
+kind: quiz
+difficulty: 2
+title: "craft exam: Cohort LTV"
+prompt: ./prompt.md
+roles:
+  - financial
+competencies:
+  - financial-analysis
+tags:
+  - path-exam
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Ignoring discounts
+    - id: b
+      text: Aligned windows and retention definitions
+    - id: c
+      text: Mixing incomplete and mature cohorts blindly
+  correct:
+    - b
+  explanation: ./explanation.md
+check:
+  mode: choice

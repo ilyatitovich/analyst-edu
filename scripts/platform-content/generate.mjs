@@ -105,9 +105,10 @@ for(const [i,[slug,,,skills,,folder=slug]] of tracks.entries()){
   console.log(`${slug}: ${skills.reduce((sum,s)=>sum+s.tasks.length,0)} generated, ${skills.length} skills (${folder}/)`);
 }
 
+const handMaintainedPaths = new Set(['product', 'bi', 'data', 'marketing', 'financial']);
 for(const path of paths) {
-  // Product Analyst block track is hand-maintained (see product-track.mjs).
-  if (path.slug === 'product') continue;
+  // Block career tracks are hand-maintained (see product-track.mjs / role-track.mjs).
+  if (handMaintainedPaths.has(path.slug)) continue;
   await writeYaml(join(content,'paths',`${path.slug}.yaml`),path);
 }
 for(const metric of metrics) await writeYaml(join(content,'metrics',`${metric.slug}.yaml`),metric);

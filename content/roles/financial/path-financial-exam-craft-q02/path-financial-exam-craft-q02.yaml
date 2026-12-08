@@ -1,0 +1,26 @@
+id: path-financial-exam-craft-q02
+skill: role-financial
+kind: quiz
+difficulty: 2
+title: "craft exam: Unit economics"
+prompt: ./prompt.md
+roles:
+  - financial
+competencies:
+  - financial-analysis
+tags:
+  - path-exam
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Only GAAP net income
+    - id: b
+      text: Marketing brand spend only
+    - id: c
+      text: Revenue minus variable costs at a clear unit grain
+  correct:
+    - c
+  explanation: ./explanation.md
+check:
+  mode: choice

@@ -1,6 +1,6 @@
 slug: data
 title: Data analyst
-description: Build the quantitative skills needed to make and defend data decisions.
+description: A Karpov-style career track — SQL, Python, statistics, metrics and experiments, visualization, data craft, portfolio cases, and a capstone mock.
 order: 3
 competencies:
   - slug: data-quality
@@ -15,34 +15,86 @@ competencies:
   - slug: visualization
     title: Visualization
     weight: 0.1
-items:
-  - kind: skill
-    ref: pandas-groupby
-    title: Grouped summaries
-    competency: python
+items: []
+blocks:
+  - slug: sql
+    title: SQL
+    description: Query tables from SELECT through windows and analytics patterns.
+    competency: data-quality
     order: 1
-  - kind: skill
-    ref: inference-basics
-    title: Statistical inference
-    competency: statistics
+    skills:
+      - select-where
+      - joins
+      - ctes
+      - window-ranking
+      - product-analytics
+    assessment: path-product-exam-sql
+  - slug: python
+    title: Python
+    description: Analyze tables with pandas — from core Python through grouped summaries and merges.
+    competency: python
     order: 2
-  - kind: skill
-    ref: viz-dashboards
-    title: Dashboard design
-    competency: visualization
+    skills:
+      - python-core
+      - pandas-basics
+      - pandas-groupby
+      - pandas-merge-reshape
+      - python-stats
+    assessment: path-product-exam-python
+  - slug: statistics
+    title: Statistics
+    description: Probability, distributions, inference, hypothesis tests and confidence intervals.
+    competency: statistics
     order: 3
-  - kind: skill
-    ref: role-data
-    title: Data analyst decisions
+    skills:
+      - probability-fundamentals
+      - distributions-sampling
+      - inference-basics
+      - hypothesis-confidence
+    assessment: path-product-exam-statistics
+  - slug: metrics-ab
+    title: Metrics and A/B
+    description: Metrics vocabulary plus experiment design and analysis.
     competency: data-quality
     order: 4
-  - kind: task
-    ref: role-data-case-001
-    title: Applied case study
-    competency: data-quality
+    skills:
+      - metrics-fundamentals
+      - ab-design
+      - ab-analysis
+    assessment: path-product-exam-metrics-ab
+  - slug: visualization
+    title: Visualization
+    description: Choose charts, design dashboards and tell a clear data story.
+    competency: visualization
     order: 5
-  - kind: task
-    ref: role-data-mock-001
-    title: Data analyst mock interview
+    skills:
+      - viz-chart-choice
+      - viz-dashboards
+      - viz-storytelling
+    assessment: path-product-exam-visualization
+  - slug: data-craft
+    title: Data craft
+    description: Practice data analyst decisions — quality, definitions, pipelines and tradeoffs.
     competency: data-quality
     order: 6
+    skills:
+      - role-data
+    mastery_required: 1
+    assessment: path-data-exam-craft
+  - slug: portfolio
+    title: Portfolio cases
+    description: Ship three portfolio artifacts — catalog notebook, funnel project and experiment readout.
+    competency: data-quality
+    order: 7
+    skills: []
+    portfolio_tasks:
+      - role-data-nb-001
+      - proj-ecommerce-funnel
+      - proj-ab-readout
+  - slug: capstone
+    title: Capstone mock
+    description: Timed data analyst mock interview after your portfolio is published.
+    competency: data-quality
+    order: 8
+    skills: []
+    assessment: path-data-exam-capstone

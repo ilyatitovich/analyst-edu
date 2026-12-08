@@ -1,0 +1,26 @@
+id: path-marketing-exam-craft-q02
+skill: role-marketing
+kind: quiz
+difficulty: 2
+title: "craft exam: CAC"
+prompt: ./prompt.md
+roles:
+  - marketing
+competencies:
+  - marketing-analytics
+tags:
+  - path-exam
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Only retained users forever
+    - id: b
+      text: Acquired customers in a defined window
+    - id: c
+      text: All site visitors
+  correct:
+    - b
+  explanation: ./explanation.md
+check:
+  mode: choice

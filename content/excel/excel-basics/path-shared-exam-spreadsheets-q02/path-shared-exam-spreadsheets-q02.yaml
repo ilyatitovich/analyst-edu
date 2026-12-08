@@ -1,0 +1,27 @@
+id: path-shared-exam-spreadsheets-q02
+skill: excel-basics
+kind: quiz
+difficulty: 2
+title: "spreadsheets exam: SUMIF"
+prompt: ./prompt.md
+roles:
+  - bi
+  - financial
+competencies:
+  - spreadsheets
+tags:
+  - path-exam
+quiz:
+  type: single
+  options:
+    - id: a
+      text: A SQL window
+    - id: b
+      text: A conditional sum over a range with one criterion
+    - id: c
+      text: A multi-condition array without helpers
+  correct:
+    - b
+  explanation: ./explanation.md
+check:
+  mode: choice

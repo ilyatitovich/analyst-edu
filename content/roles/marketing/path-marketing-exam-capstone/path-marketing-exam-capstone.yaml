@@ -1,0 +1,23 @@
+id: path-marketing-exam-capstone
+skill: role-marketing
+kind: mock
+difficulty: 4
+title: Marketing track · Capstone mock
+prompt: ./prompt.md
+roles:
+  - marketing
+competencies:
+  - marketing-analytics
+tags:
+  - path-exam
+  - capstone
+mock:
+  duration_min: 40
+  tasks:
+    - role-marketing-quiz-001
+    - role-marketing-quiz-015
+    - role-marketing-case-004
+    - role-marketing-case-005
+    - role-marketing-quiz-029
+check:
+  mode: rubric

@@ -1,6 +1,6 @@
 slug: marketing
 title: Marketing analyst
-description: Build the quantitative skills needed to make and defend marketing decisions.
+description: A Karpov-style career track — SQL, Python, statistics, metrics and experiments, visualization, marketing craft, portfolio cases, and a capstone mock.
 order: 4
 competencies:
   - slug: marketing-analytics
@@ -15,34 +15,86 @@ competencies:
   - slug: visualization
     title: Visualization
     weight: 0.15
-items:
-  - kind: skill
-    ref: ab-analysis
-    title: Experiment analysis
-    competency: experimentation
+items: []
+blocks:
+  - slug: sql
+    title: SQL
+    description: Query marketing tables from SELECT through windows and funnel patterns.
+    competency: marketing-analytics
     order: 1
-  - kind: skill
-    ref: inference-basics
-    title: Statistical inference
-    competency: statistics
+    skills:
+      - select-where
+      - joins
+      - ctes
+      - window-ranking
+      - product-analytics
+    assessment: path-product-exam-sql
+  - slug: python
+    title: Python
+    description: Analyze tables with pandas — from core Python through grouped summaries and merges.
+    competency: marketing-analytics
     order: 2
-  - kind: skill
-    ref: viz-dashboards
-    title: Dashboard design
-    competency: visualization
+    skills:
+      - python-core
+      - pandas-basics
+      - pandas-groupby
+      - pandas-merge-reshape
+      - python-stats
+    assessment: path-product-exam-python
+  - slug: statistics
+    title: Statistics
+    description: Probability, distributions, inference, hypothesis tests and confidence intervals for campaigns.
+    competency: statistics
     order: 3
-  - kind: skill
-    ref: role-marketing
-    title: Marketing analyst decisions
-    competency: marketing-analytics
+    skills:
+      - probability-fundamentals
+      - distributions-sampling
+      - inference-basics
+      - hypothesis-confidence
+    assessment: path-product-exam-statistics
+  - slug: metrics-ab
+    title: Metrics and A/B
+    description: Marketing metrics vocabulary plus experiment design and analysis.
+    competency: experimentation
     order: 4
-  - kind: task
-    ref: role-marketing-case-001
-    title: Applied case study
-    competency: marketing-analytics
+    skills:
+      - metrics-fundamentals
+      - ab-design
+      - ab-analysis
+    assessment: path-product-exam-metrics-ab
+  - slug: visualization
+    title: Visualization
+    description: Choose charts, design dashboards and tell a clear marketing story.
+    competency: visualization
     order: 5
-  - kind: task
-    ref: role-marketing-mock-001
-    title: Marketing analyst mock interview
+    skills:
+      - viz-chart-choice
+      - viz-dashboards
+      - viz-storytelling
+    assessment: path-product-exam-visualization
+  - slug: marketing-craft
+    title: Marketing craft
+    description: Practice marketing analyst decisions — attribution, channels, CAC/LTV and experiments.
     competency: marketing-analytics
     order: 6
+    skills:
+      - role-marketing
+    mastery_required: 1
+    assessment: path-marketing-exam-craft
+  - slug: portfolio
+    title: Portfolio cases
+    description: Ship three portfolio artifacts — catalog notebook, funnel project and experiment readout.
+    competency: marketing-analytics
+    order: 7
+    skills: []
+    portfolio_tasks:
+      - role-marketing-nb-001
+      - proj-ecommerce-funnel
+      - proj-ab-readout
+  - slug: capstone
+    title: Capstone mock
+    description: Timed marketing analyst mock interview after your portfolio is published.
+    competency: marketing-analytics
+    order: 8
+    skills: []
+    assessment: path-marketing-exam-capstone
