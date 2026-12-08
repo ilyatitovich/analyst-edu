@@ -1,1 +1,1 @@
-Failure to reject zero is not proof of equivalence.
+The one-point absolute change is one quarter of the control rate.

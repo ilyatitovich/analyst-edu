@@ -1,0 +1,23 @@
+id: exp-experiment-sensitivity-005
+skill: experiment-sensitivity
+kind: quiz
+difficulty: 1
+title: "CUPED help: next step"
+prompt: ./prompt.md
+roles: []
+competencies:
+  - experimentation
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Cap or binarize the metric with a prespecified rule rather than dropping winners after seeing results.
+    - id: b
+      text: Randomize larger clusters or geos and monitor ecosystem metrics.
+    - id: c
+      text: Apply CUPED with that pretreatment covariate to reduce variance.
+  correct:
+    - c
+  explanation: ./explanation.md
+check:
+  mode: choice

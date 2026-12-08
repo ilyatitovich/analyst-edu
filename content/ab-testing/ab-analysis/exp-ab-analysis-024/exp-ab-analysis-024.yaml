@@ -1,0 +1,23 @@
+id: exp-ab-analysis-024
+skill: ab-analysis
+kind: quiz
+difficulty: 4
+title: "Ratio metric: explain the decision"
+prompt: ./prompt.md
+roles: []
+competencies:
+  - experimentation
+quiz:
+  type: single
+  options:
+    - id: a
+      text: The one-point absolute change is one quarter of the control rate.
+    - id: b
+      text: Individual sessions are not independent randomization units.
+    - id: c
+      text: A difference in proportions gives extra successes per eligible unit.
+  correct:
+    - b
+  explanation: ./explanation.md
+check:
+  mode: choice

@@ -1,0 +1,23 @@
+id: exp-experiment-trust-005
+skill: experiment-trust
+kind: quiz
+difficulty: 1
+title: "Multiplicity: next step"
+prompt: ./prompt.md
+roles: []
+competencies:
+  - experimentation
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Stop or roll back automatically and investigate before raising traffic.
+    - id: b
+      text: Keep a prespecified primary metric or apply a correction hierarchy.
+    - id: c
+      text: Escalate the risk review and minimize collected data before running.
+  correct:
+    - b
+  explanation: ./explanation.md
+check:
+  mode: choice

@@ -1,0 +1,23 @@
+id: exp-experiment-sensitivity-010
+skill: experiment-sensitivity
+kind: quiz
+difficulty: 2
+title: "Conservative trigger: when to use it"
+prompt: ./prompt.md
+roles: []
+competencies:
+  - experimentation
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Triggered lift is +10% but only 20% of users trigger.
+    - id: b
+      text: An aggressive trigger uses a post-click signal that the treatment itself changes.
+    - id: c
+      text: The overall assignment is balanced but the triggered subset shows an SRM.
+  correct:
+    - b
+  explanation: ./explanation.md
+check:
+  mode: choice

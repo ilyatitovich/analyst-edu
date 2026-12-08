@@ -1,0 +1,23 @@
+id: exp-experiment-trust-012
+skill: experiment-trust
+kind: quiz
+difficulty: 4
+title: "Instrumentation: when to use it"
+prompt: ./prompt.md
+roles: []
+competencies:
+  - experimentation
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Twelve secondary metrics are scanned until one looks significant.
+    - id: b
+      text: A dark-pattern checkout test may confuse vulnerable users.
+    - id: c
+      text: Exposure events are missing for a large share of assigned mobile users.
+  correct:
+    - c
+  explanation: ./explanation.md
+check:
+  mode: choice

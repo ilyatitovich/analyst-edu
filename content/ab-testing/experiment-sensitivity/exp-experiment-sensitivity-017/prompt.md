@@ -1,0 +1,1 @@
+Most assigned users never open the settings page that hosts the treatment. The proposed solution is: “Analyze the triggered population that could experience a difference, after validating the trigger.” Why does it work here?

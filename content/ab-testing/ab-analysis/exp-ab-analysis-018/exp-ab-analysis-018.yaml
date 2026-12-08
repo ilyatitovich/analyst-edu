@@ -2,7 +2,7 @@ id: exp-ab-analysis-018
 skill: ab-analysis
 kind: quiz
 difficulty: 2
-title: "Variance reduction: explain the decision"
+title: "Inconclusive rollout: when to use it"
 prompt: ./prompt.md
 roles: []
 competencies:
@@ -11,11 +11,11 @@ quiz:
   type: single
   options:
     - id: a
-      text: Individual sessions are not independent randomization units.
+      text: Triggered users show a large lift but most traffic never hits the feature.
     - id: b
-      text: Removing predictable baseline variation can improve precision.
+      text: The interval contains both harmful and worthwhile effects.
     - id: c
-      text: Conditioning on engagement can break randomized comparability.
+      text: Someone wants to CUPED-adjust with a metric measured after assignment.
   correct:
     - b
   explanation: ./explanation.md

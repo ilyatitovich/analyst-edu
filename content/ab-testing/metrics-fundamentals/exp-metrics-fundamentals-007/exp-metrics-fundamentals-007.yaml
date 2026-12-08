@@ -1,7 +1,7 @@
 id: exp-metrics-fundamentals-007
 skill: metrics-fundamentals
 kind: quiz
-difficulty: 1
+difficulty: 3
 title: "Churn: definition"
 prompt: ./prompt.md
 roles:

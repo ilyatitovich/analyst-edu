@@ -1,1 +1,1 @@
-Before analyzing lift, verify:
+An Overall Evaluation Criterion (OEC) is:

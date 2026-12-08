@@ -1,1 +1,1 @@
-Estimate uncertainty allowing sessions from the same user to correlate. Individual sessions are not independent randomization units.
+Decision makers need the business-wide effect, not only the conditional estimate.

@@ -1,1 +1,1 @@
-A faster checkout might increase errors. The proposed solution is: “Set a maximum tolerable error-rate degradation before launch.” Why does it work here?
+A colleague recommends: “Treat the result as statistically detectable yet not worth shipping.” Which requirement does this directly address?

@@ -526,7 +526,7 @@ tracks:
     skills:
       - slug: metrics-fundamentals
         title: Metrics fundamentals
-        description: Define activation, retention, conversion and North Star metrics so product debates stay measurable.
+        description: Define activation, retention, conversion, North Star and OEC vocabulary so product debates stay measurable.
         theory: ./ab-testing/metrics-fundamentals/theory.md
         order: 1
         mastery_kata_count: 5
@@ -550,6 +550,24 @@ tracks:
         hard_difficulty_min: 4
         prerequisites:
           - ab-design
+      - slug: experiment-trust
+        title: Experiment trust
+        description: Validate assignment, instrumentation and surprising results before you ship. Use A/A checks, SRM debugging and ethical judgment as trust gates.
+        theory: ./ab-testing/experiment-trust/theory.md
+        order: 4
+        mastery_kata_count: 5
+        hard_difficulty_min: 4
+        prerequisites:
+          - ab-analysis
+      - slug: experiment-sensitivity
+        title: Experiment sensitivity
+        description: Improve power with valid triggers and CUPED, handle interference, and separate short-term OEC moves from durable long-term effects.
+        theory: ./ab-testing/experiment-sensitivity/theory.md
+        order: 5
+        mastery_kata_count: 5
+        hard_difficulty_min: 4
+        prerequisites:
+          - experiment-trust
 
   - slug: excel
     title: Excel / Sheets

@@ -1,1 +1,1 @@
-Report one percentage point of absolute lift. A difference in proportions gives extra successes per eligible unit.
+Investigate assignment and logging before trusting the lift estimate. Missing or misassigned units may systematically bias the comparison.

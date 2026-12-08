@@ -1,1 +1,1 @@
-Use stable user-level assignment. Consistent exposure preserves the intended treatment contrast.
+Risk containment precedes collecting a decisive sample.

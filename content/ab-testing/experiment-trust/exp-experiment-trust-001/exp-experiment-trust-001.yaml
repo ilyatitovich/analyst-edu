@@ -1,0 +1,23 @@
+id: exp-experiment-trust-001
+skill: experiment-trust
+kind: quiz
+difficulty: 1
+title: "Twyman law: next step"
+prompt: ./prompt.md
+roles: []
+competencies:
+  - experimentation
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Run trust diagnostics and seek replication before celebrating.
+    - id: b
+      text: Run repeated A/A tests and confirm null p-values look roughly uniform.
+    - id: c
+      text: Debug pipeline stages, time slices, segments, triggers and concurrent experiments — do not interpret lift.
+  correct:
+    - a
+  explanation: ./explanation.md
+check:
+  mode: choice

@@ -1,0 +1,23 @@
+id: exp-ab-analysis-028
+skill: ab-analysis
+kind: quiz
+difficulty: 4
+title: "Inconclusive rollout: explain the decision"
+prompt: ./prompt.md
+roles: []
+competencies:
+  - experimentation
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Post-treatment covariates can absorb part of the treatment effect.
+    - id: b
+      text: Decision makers need the business-wide effect, not only the conditional estimate.
+    - id: c
+      text: Failure to reject zero is not proof of equivalence.
+  correct:
+    - c
+  explanation: ./explanation.md
+check:
+  mode: choice

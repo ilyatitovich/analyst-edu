@@ -1,1 +1,1 @@
-A colleague recommends: “Estimate uncertainty allowing sessions from the same user to correlate.” Which requirement does this directly address?
+A colleague recommends: “Adjust using a prespecified pretreatment covariate such as CUPED.” Which requirement does this directly address?

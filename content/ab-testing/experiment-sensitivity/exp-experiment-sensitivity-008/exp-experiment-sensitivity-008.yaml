@@ -1,0 +1,23 @@
+id: exp-experiment-sensitivity-008
+skill: experiment-sensitivity
+kind: quiz
+difficulty: 4
+title: "Long-term holdout: next step"
+prompt: ./prompt.md
+roles: []
+competencies:
+  - experimentation
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Analyze the triggered population that could experience a difference, after validating the trigger.
+    - id: b
+      text: Prefer a pretreatment or counterfactual-safe trigger even if it is less powerful.
+    - id: c
+      text: Keep a long-term holdout or reverse experiment to check durability.
+  correct:
+    - c
+  explanation: ./explanation.md
+check:
+  mode: choice

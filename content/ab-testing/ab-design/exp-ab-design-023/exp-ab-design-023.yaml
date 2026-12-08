@@ -2,7 +2,7 @@ id: exp-ab-design-023
 skill: ab-design
 kind: quiz
 difficulty: 3
-title: "Eligibility: explain the decision"
+title: "Assignment unit: explain the decision"
 prompt: ./prompt.md
 roles: []
 competencies:
@@ -11,11 +11,11 @@ quiz:
   type: single
   options:
     - id: a
-      text: Pretreatment eligibility avoids conditioning on behavior changed by the intervention.
-    - id: b
-      text: A sequential boundary accounts for repeated opportunities to stop.
-    - id: c
       text: Account assignment reduces cross-arm contamination within teams.
+    - id: b
+      text: A fixed decision rule limits outcome shopping.
+    - id: c
+      text: A meaningful effect target connects sample size to the launch decision.
   correct:
     - a
   explanation: ./explanation.md

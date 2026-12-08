@@ -2,7 +2,7 @@ id: exp-ab-analysis-014
 skill: ab-analysis
 kind: quiz
 difficulty: 2
-title: "Relative effect: when to use it"
+title: "Ratio metric: when to use it"
 prompt: ./prompt.md
 roles: []
 competencies:
@@ -11,11 +11,11 @@ quiz:
   type: single
   options:
     - id: a
-      text: Control conversion is 4% and treatment is 5%; report lift relative to control.
+      text: Revenue per session is computed on a user-randomized experiment.
     - id: b
-      text: Only one unplanned segment appears significant among many examined.
+      text: Conversion rises from 4% to 5%; stakeholders want the extra successes per 100 users.
     - id: c
-      text: The interval contains both harmful and worthwhile effects.
+      text: Control conversion is 4% and treatment is 5%; report lift relative to control.
   correct:
     - a
   explanation: ./explanation.md

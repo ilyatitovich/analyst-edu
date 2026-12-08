@@ -19,5 +19,8 @@ mock:
     - path-product-exam-metrics-ab-q03
     - path-product-exam-metrics-ab-q04
     - path-product-exam-metrics-ab-q05
+    - path-product-exam-metrics-ab-q06
+    - path-product-exam-metrics-ab-q07
+    - path-product-exam-metrics-ab-q08
 check:
   mode: rubric

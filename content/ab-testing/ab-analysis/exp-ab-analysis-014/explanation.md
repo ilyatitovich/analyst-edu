@@ -1,1 +1,1 @@
-The one-point absolute change is one quarter of the control rate.
+Individual sessions are not independent randomization units.

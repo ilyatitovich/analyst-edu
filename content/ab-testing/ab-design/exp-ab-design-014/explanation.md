@@ -1,1 +1,1 @@
-Sustained behavior can differ from first exposure.
+A meaningful effect target connects sample size to the launch decision.

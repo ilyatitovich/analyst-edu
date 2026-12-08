@@ -1,0 +1,1 @@
+A few whales dominate revenue variance in both arms. The proposed solution is: “Cap or binarize the metric with a prespecified rule rather than dropping winners after seeing results.” Why does it work here?

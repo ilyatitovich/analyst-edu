@@ -2,7 +2,7 @@ id: exp-ab-design-017
 skill: ab-design
 kind: quiz
 difficulty: 1
-title: "Assignment unit: explain the decision"
+title: "Novelty: when to use it"
 prompt: ./prompt.md
 roles: []
 competencies:
@@ -11,11 +11,11 @@ quiz:
   type: single
   options:
     - id: a
-      text: Account assignment reduces cross-arm contamination within teams.
+      text: A redesign may show a temporary curiosity spike.
     - id: b
-      text: A fixed decision rule limits outcome shopping.
+      text: A checkout intervention can only affect users who reach checkout.
     - id: c
-      text: A meaningful effect target connects sample size to the launch decision.
+      text: Stakeholders insist on checking evidence every day and stopping early.
   correct:
     - a
   explanation: ./explanation.md

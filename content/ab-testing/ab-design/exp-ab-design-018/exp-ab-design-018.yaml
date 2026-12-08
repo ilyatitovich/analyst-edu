@@ -2,7 +2,7 @@ id: exp-ab-design-018
 skill: ab-design
 kind: quiz
 difficulty: 2
-title: "Primary outcome: explain the decision"
+title: "Eligibility: when to use it"
 prompt: ./prompt.md
 roles: []
 competencies:
@@ -11,11 +11,11 @@ quiz:
   type: single
   options:
     - id: a
-      text: A guardrail limits unacceptable harm even when the primary metric improves.
+      text: The confidence interval excludes zero but the lift is smaller than rollout cost.
     - id: b
-      text: A fixed decision rule limits outcome shopping.
+      text: A checkout intervention can only affect users who reach checkout.
     - id: c
-      text: A meaningful effect target connects sample size to the launch decision.
+      text: Stakeholders insist on checking evidence every day and stopping early.
   correct:
     - b
   explanation: ./explanation.md

@@ -1,1 +1,1 @@
-A fixed decision rule limits outcome shopping.
+Risk containment precedes collecting a decisive sample.

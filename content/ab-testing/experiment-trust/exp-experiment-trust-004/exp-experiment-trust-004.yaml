@@ -1,0 +1,23 @@
+id: exp-experiment-trust-004
+skill: experiment-trust
+kind: quiz
+difficulty: 4
+title: "Instrumentation: next step"
+prompt: ./prompt.md
+roles: []
+competencies:
+  - experimentation
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Block the ship decision until logging and join keys are trustworthy.
+    - id: b
+      text: Keep a prespecified primary metric or apply a correction hierarchy.
+    - id: c
+      text: Escalate the risk review and minimize collected data before running.
+  correct:
+    - a
+  explanation: ./explanation.md
+check:
+  mode: choice

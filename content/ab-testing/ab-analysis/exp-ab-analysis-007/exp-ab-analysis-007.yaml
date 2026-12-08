@@ -13,7 +13,7 @@ quiz:
     - id: a
       text: Describe the uncertainty and assess whether collecting more data is justified.
     - id: b
-      text: Investigate assignment and logging before trusting the lift estimate.
+      text: Refuse post-treatment covariates and use only pretreatment predictors.
     - id: c
       text: Treat it as exploratory and validate in fresh data.
   correct:

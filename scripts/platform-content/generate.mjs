@@ -35,7 +35,7 @@ const skillSlugs=new Set(), tasksById=new Map(), meta=[];
 const oldTheory=new Set([
   'pandas-basics','pandas-cleaning','pandas-groupby','pandas-merge-reshape','pandas-dates',
   'pandas-windows','numpy-vectorization','pandas-timeseries','python-stats',
-  'ab-design','ab-analysis','excel-basics','metrics-fundamentals',
+  'ab-design','ab-analysis','experiment-trust','experiment-sensitivity','excel-basics','metrics-fundamentals',
   'probability-fundamentals','inference-basics','eda-fundamentals','distributions-sampling',
   'hypothesis-confidence','classical-tests','regression-basics','regression-diagnostics',
   'classification-basics','supervised-ml-basics','unsupervised-basics',

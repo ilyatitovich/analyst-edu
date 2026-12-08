@@ -1,1 +1,1 @@
-Conditioning on engagement can break randomized comparability.
+Missing or misassigned units may systematically bias the comparison.

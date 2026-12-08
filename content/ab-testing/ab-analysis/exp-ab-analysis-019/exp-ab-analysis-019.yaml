@@ -2,7 +2,7 @@ id: exp-ab-analysis-019
 skill: ab-analysis
 kind: quiz
 difficulty: 3
-title: "Intention to treat: explain the decision"
+title: "CUPED covariate: when to use it"
 prompt: ./prompt.md
 roles: []
 competencies:
@@ -11,11 +11,11 @@ quiz:
   type: single
   options:
     - id: a
-      text: Individual sessions are not independent randomization units.
+      text: Triggered users show a large lift but most traffic never hits the feature.
     - id: b
-      text: A difference in proportions gives extra successes per eligible unit.
+      text: A 50:50 allocation has a highly improbable 60:40 observed split.
     - id: c
-      text: Conditioning on engagement can break randomized comparability.
+      text: Someone wants to CUPED-adjust with a metric measured after assignment.
   correct:
     - c
   explanation: ./explanation.md

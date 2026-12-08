@@ -1,0 +1,23 @@
+id: exp-experiment-trust-017
+skill: experiment-trust
+kind: quiz
+difficulty: 1
+title: "Twyman law: explain the decision"
+prompt: ./prompt.md
+roles: []
+competencies:
+  - experimentation
+quiz:
+  type: single
+  options:
+    - id: a
+      text: An SRM invalidates the contrast until the cause is understood.
+    - id: b
+      text: Extraordinary results deserve extra verification first.
+    - id: c
+      text: A/A tests validate assignment, variance and false-positive behavior.
+  correct:
+    - b
+  explanation: ./explanation.md
+check:
+  mode: choice

@@ -1,0 +1,23 @@
+id: exp-experiment-sensitivity-014
+skill: experiment-sensitivity
+kind: quiz
+difficulty: 2
+title: "Outlier policy: when to use it"
+prompt: ./prompt.md
+roles: []
+competencies:
+  - experimentation
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Sellers compete for the same limited buyer attention in a marketplace.
+    - id: b
+      text: Short-term OEC improves but learning effects may reverse the gain later.
+    - id: c
+      text: A few whales dominate revenue variance in both arms.
+  correct:
+    - c
+  explanation: ./explanation.md
+check:
+  mode: choice

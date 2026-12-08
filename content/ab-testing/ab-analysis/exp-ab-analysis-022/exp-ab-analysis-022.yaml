@@ -2,7 +2,7 @@ id: exp-ab-analysis-022
 skill: ab-analysis
 kind: quiz
 difficulty: 2
-title: "Relative effect: explain the decision"
+title: "Variance reduction: explain the decision"
 prompt: ./prompt.md
 roles: []
 competencies:
@@ -11,11 +11,11 @@ quiz:
   type: single
   options:
     - id: a
-      text: Selection after inspection makes the apparent winner optimistic.
+      text: Conditioning on engagement can break randomized comparability.
     - id: b
-      text: Failure to reject zero is not proof of equivalence.
+      text: Individual sessions are not independent randomization units.
     - id: c
-      text: The one-point absolute change is one quarter of the control rate.
+      text: Removing predictable baseline variation can improve precision.
   correct:
     - c
   explanation: ./explanation.md

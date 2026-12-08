@@ -1,0 +1,23 @@
+id: exp-experiment-sensitivity-013
+skill: experiment-sensitivity
+kind: quiz
+difficulty: 1
+title: "CUPED help: when to use it"
+prompt: ./prompt.md
+roles: []
+competencies:
+  - experimentation
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Sellers compete for the same limited buyer attention in a marketplace.
+    - id: b
+      text: A stable pretreatment activity score correlates strongly with the outcome.
+    - id: c
+      text: A few whales dominate revenue variance in both arms.
+  correct:
+    - b
+  explanation: ./explanation.md
+check:
+  mode: choice

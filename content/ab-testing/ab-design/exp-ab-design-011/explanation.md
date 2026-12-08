@@ -1,1 +1,1 @@
-A meaningful effect target connects sample size to the launch decision.
+Exposure rules set both power and the meaning of the estimate.

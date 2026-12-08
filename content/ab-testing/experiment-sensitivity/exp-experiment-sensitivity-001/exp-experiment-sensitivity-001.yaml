@@ -1,0 +1,23 @@
+id: exp-experiment-sensitivity-001
+skill: experiment-sensitivity
+kind: quiz
+difficulty: 1
+title: "Triggering power: next step"
+prompt: ./prompt.md
+roles: []
+competencies:
+  - experimentation
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Investigate the trigger definition before trusting the triggered lift.
+    - id: b
+      text: Analyze the triggered population that could experience a difference, after validating the trigger.
+    - id: c
+      text: Prefer a pretreatment or counterfactual-safe trigger even if it is less powerful.
+  correct:
+    - b
+  explanation: ./explanation.md
+check:
+  mode: choice

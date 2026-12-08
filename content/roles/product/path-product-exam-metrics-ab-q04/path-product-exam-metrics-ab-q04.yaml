@@ -2,7 +2,7 @@ id: path-product-exam-metrics-ab-q04
 skill: role-product
 kind: quiz
 difficulty: 2
-title: "metrics-ab exam: SRM"
+title: "metrics-ab exam: Assignment"
 prompt: ./prompt.md
 roles:
   - product
@@ -15,11 +15,11 @@ quiz:
   type: single
   options:
     - id: a
-      text: A successful experiment
+      text: Only the p-value
     - id: b
-      text: Higher power
+      text: Dashboard colors
     - id: c
-      text: Assignment or logging problems
+      text: Assignment balance and logging integrity
   correct:
     - c
   explanation: ./explanation.md

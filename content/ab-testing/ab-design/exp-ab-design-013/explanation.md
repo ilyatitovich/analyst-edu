@@ -1,1 +1,1 @@
-Consistent exposure preserves the intended treatment contrast.
+A fixed decision rule limits outcome shopping.

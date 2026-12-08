@@ -2,7 +2,7 @@ id: exp-ab-analysis-011
 skill: ab-analysis
 kind: quiz
 difficulty: 3
-title: "Intention to treat: when to use it"
+title: "Sample ratio mismatch: when to use it"
 prompt: ./prompt.md
 roles: []
 competencies:
@@ -11,11 +11,11 @@ quiz:
   type: single
   options:
     - id: a
-      text: Some assigned users never clicked the treatment feature.
+      text: A 50:50 allocation has a highly improbable 60:40 observed split.
     - id: b
-      text: Revenue per session is computed on a user-randomized experiment.
+      text: Pre-experiment revenue strongly predicts the same users’ later revenue.
     - id: c
-      text: Conversion rises from 4% to 5%; stakeholders want the extra successes per 100 users.
+      text: Some assigned users never clicked the treatment feature.
   correct:
     - a
   explanation: ./explanation.md

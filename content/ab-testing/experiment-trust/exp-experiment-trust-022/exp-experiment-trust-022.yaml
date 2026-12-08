@@ -1,0 +1,23 @@
+id: exp-experiment-trust-022
+skill: experiment-trust
+kind: quiz
+difficulty: 2
+title: "Ethics: explain the decision"
+prompt: ./prompt.md
+roles: []
+competencies:
+  - experimentation
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Sensitive interventions need beneficence and privacy judgment, not only a p-value.
+    - id: b
+      text: Early ramps exist to contain harm under real-time guardrails.
+    - id: c
+      text: Institutional notes prevent repeating known mistakes.
+  correct:
+    - a
+  explanation: ./explanation.md
+check:
+  mode: choice

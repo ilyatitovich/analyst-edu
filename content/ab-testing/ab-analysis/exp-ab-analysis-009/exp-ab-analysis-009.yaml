@@ -2,7 +2,7 @@ id: exp-ab-analysis-009
 skill: ab-analysis
 kind: quiz
 difficulty: 1
-title: "Sample ratio mismatch: when to use it"
+title: "CUPED covariate: next step"
 prompt: ./prompt.md
 roles: []
 competencies:
@@ -11,11 +11,11 @@ quiz:
   type: single
   options:
     - id: a
-      text: Some assigned users never clicked the treatment feature.
+      text: Investigate assignment and logging before trusting the lift estimate.
     - id: b
-      text: A 50:50 allocation has a highly improbable 60:40 observed split.
+      text: Refuse post-treatment covariates and use only pretreatment predictors.
     - id: c
-      text: Pre-experiment revenue strongly predicts the same users’ later revenue.
+      text: Report both the triggered effect and the diluted overall impact on all assigned users.
   correct:
     - b
   explanation: ./explanation.md

@@ -1,1 +1,1 @@
-A colleague recommends: “Randomize whole accounts and analyze at the assignment level.” Which requirement does this directly address?
+The confidence interval excludes zero but the lift is smaller than rollout cost. Which action best addresses this requirement?

@@ -2,7 +2,7 @@ id: exp-ab-design-013
 skill: ab-design
 kind: quiz
 difficulty: 1
-title: "Sticky allocation: when to use it"
+title: "Primary outcome: when to use it"
 prompt: ./prompt.md
 roles: []
 competencies:
@@ -11,11 +11,11 @@ quiz:
   type: single
   options:
     - id: a
-      text: A redesign may show a temporary curiosity spike.
+      text: A one-cent lift would not justify rollout costs.
     - id: b
-      text: A checkout intervention can only affect users who reach checkout.
+      text: A faster checkout might increase errors.
     - id: c
-      text: Returning users might see different experiences on each visit.
+      text: Several correlated conversion metrics could be used to declare success.
   correct:
     - c
   explanation: ./explanation.md

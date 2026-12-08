@@ -2,7 +2,7 @@ id: exp-ab-design-019
 skill: ab-design
 kind: quiz
 difficulty: 3
-title: "Minimum effect: explain the decision"
+title: "Sequential monitoring: when to use it"
 prompt: ./prompt.md
 roles: []
 competencies:
@@ -11,11 +11,11 @@ quiz:
   type: single
   options:
     - id: a
-      text: A guardrail limits unacceptable harm even when the primary metric improves.
+      text: The confidence interval excludes zero but the lift is smaller than rollout cost.
     - id: b
-      text: Consistent exposure preserves the intended treatment contrast.
+      text: A risky checkout change could harm many users if launched at full traffic.
     - id: c
-      text: A meaningful effect target connects sample size to the launch decision.
+      text: Stakeholders insist on checking evidence every day and stopping early.
   correct:
     - c
   explanation: ./explanation.md

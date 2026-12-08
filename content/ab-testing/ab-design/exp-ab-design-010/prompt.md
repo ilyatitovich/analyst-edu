@@ -1,1 +1,1 @@
-A colleague recommends: “Prespecify a single primary decision metric or a multiplicity plan.” Which requirement does this directly address?
+A risky checkout change could harm many users if launched at full traffic. Which action best addresses this requirement?

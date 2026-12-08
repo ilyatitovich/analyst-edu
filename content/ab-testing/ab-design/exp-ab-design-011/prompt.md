@@ -1,1 +1,1 @@
-A colleague recommends: “Power the design for the smallest commercially worthwhile effect.” Which requirement does this directly address?
+Only users who open search can see the new ranking UI. Which action best addresses this requirement?

@@ -1,1 +1,1 @@
-Returning users might see different experiences on each visit. The proposed solution is: “Use stable user-level assignment.” Why does it work here?
+A colleague recommends: “Start at small exposure with kill-switch guardrails, then move to a powered measurement window.” Which requirement does this directly address?

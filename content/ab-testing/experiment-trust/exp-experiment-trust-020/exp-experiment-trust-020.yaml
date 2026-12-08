@@ -1,0 +1,23 @@
+id: exp-experiment-trust-020
+skill: experiment-trust
+kind: quiz
+difficulty: 4
+title: "Instrumentation: explain the decision"
+prompt: ./prompt.md
+roles: []
+competencies:
+  - experimentation
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Sensitive interventions need beneficence and privacy judgment, not only a p-value.
+    - id: b
+      text: Broken telemetry can fabricate or hide treatment effects.
+    - id: c
+      text: Unplanned fishing inflates false discoveries.
+  correct:
+    - b
+  explanation: ./explanation.md
+check:
+  mode: choice

@@ -1,0 +1,23 @@
+id: exp-experiment-trust-013
+skill: experiment-trust
+kind: quiz
+difficulty: 1
+title: "Multiplicity: when to use it"
+prompt: ./prompt.md
+roles: []
+competencies:
+  - experimentation
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Twelve secondary metrics are scanned until one looks significant.
+    - id: b
+      text: A dark-pattern checkout test may confuse vulnerable users.
+    - id: c
+      text: Guardrail error rate spikes during the first 1% ramp.
+  correct:
+    - a
+  explanation: ./explanation.md
+check:
+  mode: choice

@@ -1,1 +1,1 @@
-A colleague recommends: “Adjust using a prespecified pretreatment covariate such as CUPED.” Which requirement does this directly address?
+Triggered users show a large lift but most traffic never hits the feature. Which action best addresses this requirement?

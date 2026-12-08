@@ -1,0 +1,23 @@
+id: exp-experiment-trust-007
+skill: experiment-trust
+kind: quiz
+difficulty: 3
+title: "Ramp kill switch: next step"
+prompt: ./prompt.md
+roles: []
+competencies:
+  - experimentation
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Stop or roll back automatically and investigate before raising traffic.
+    - id: b
+      text: Write the hypothesis, design, scorecard and decision into shared memory.
+    - id: c
+      text: Run trust diagnostics and seek replication before celebrating.
+  correct:
+    - a
+  explanation: ./explanation.md
+check:
+  mode: choice

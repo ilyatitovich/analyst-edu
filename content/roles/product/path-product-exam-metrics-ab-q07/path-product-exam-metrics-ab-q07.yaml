@@ -1,0 +1,27 @@
+id: path-product-exam-metrics-ab-q07
+skill: role-product
+kind: quiz
+difficulty: 2
+title: "metrics-ab exam: AA or Twyman"
+prompt: ./prompt.md
+roles:
+  - product
+competencies:
+  - experimentation
+  - product-sense
+tags:
+  - path-exam
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Immediate full rollout
+    - id: b
+      text: Dropping the control arm
+    - id: c
+      text: Trust checks such as A/A validation or replication
+  correct:
+    - c
+  explanation: ./explanation.md
+check:
+  mode: choice

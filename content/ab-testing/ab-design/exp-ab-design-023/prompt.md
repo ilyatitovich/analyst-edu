@@ -1,1 +1,1 @@
-A checkout intervention can only affect users who reach checkout. The proposed solution is: “Define eligible entrants before the treatment is shown.” Why does it work here?
+Teammates share one account and can influence each other. The proposed solution is: “Randomize whole accounts and analyze at the assignment level.” Why does it work here?

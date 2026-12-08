@@ -1,1 +1,1 @@
-Selection after inspection makes the apparent winner optimistic.
+A difference in proportions gives extra successes per eligible unit.

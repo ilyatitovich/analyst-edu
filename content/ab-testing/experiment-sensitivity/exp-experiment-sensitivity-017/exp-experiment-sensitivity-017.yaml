@@ -1,0 +1,23 @@
+id: exp-experiment-sensitivity-017
+skill: experiment-sensitivity
+kind: quiz
+difficulty: 1
+title: "Triggering power: explain the decision"
+prompt: ./prompt.md
+roles: []
+competencies:
+  - experimentation
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Invalid triggers reintroduce selection bias.
+    - id: b
+      text: Triggered analyses need their own balance checks.
+    - id: c
+      text: Restricting to exposed-capable units reduces noise without inventing a new treatment.
+  correct:
+    - c
+  explanation: ./explanation.md
+check:
+  mode: choice

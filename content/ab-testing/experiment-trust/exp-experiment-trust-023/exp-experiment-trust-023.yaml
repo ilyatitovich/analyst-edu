@@ -1,0 +1,23 @@
+id: exp-experiment-trust-023
+skill: experiment-trust
+kind: quiz
+difficulty: 3
+title: "Ramp kill switch: explain the decision"
+prompt: ./prompt.md
+roles: []
+competencies:
+  - experimentation
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Extraordinary results deserve extra verification first.
+    - id: b
+      text: Early ramps exist to contain harm under real-time guardrails.
+    - id: c
+      text: Institutional notes prevent repeating known mistakes.
+  correct:
+    - b
+  explanation: ./explanation.md
+check:
+  mode: choice

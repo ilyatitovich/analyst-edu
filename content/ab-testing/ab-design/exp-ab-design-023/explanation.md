@@ -1,1 +1,1 @@
-Define eligible entrants before the treatment is shown. Pretreatment eligibility avoids conditioning on behavior changed by the intervention.
+Randomize whole accounts and analyze at the assignment level. Account assignment reduces cross-arm contamination within teams.

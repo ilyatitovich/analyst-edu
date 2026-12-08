@@ -1,0 +1,23 @@
+id: exp-experiment-sensitivity-021
+skill: experiment-sensitivity
+kind: quiz
+difficulty: 1
+title: "CUPED help: explain the decision"
+prompt: ./prompt.md
+roles: []
+competencies:
+  - experimentation
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Control variates help when they predict the outcome and are unaffected by treatment.
+    - id: b
+      text: Selective dropping after peeking biases the estimate.
+    - id: c
+      text: User-level randomization can leak effects across arms when units interact.
+  correct:
+    - a
+  explanation: ./explanation.md
+check:
+  mode: choice

@@ -1,0 +1,23 @@
+id: exp-experiment-sensitivity-009
+skill: experiment-sensitivity
+kind: quiz
+difficulty: 1
+title: "Triggering power: when to use it"
+prompt: ./prompt.md
+roles: []
+competencies:
+  - experimentation
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Most assigned users never open the settings page that hosts the treatment.
+    - id: b
+      text: An aggressive trigger uses a post-click signal that the treatment itself changes.
+    - id: c
+      text: The overall assignment is balanced but the triggered subset shows an SRM.
+  correct:
+    - a
+  explanation: ./explanation.md
+check:
+  mode: choice

@@ -1,1 +1,1 @@
-A guardrail limits unacceptable harm even when the primary metric improves.
+Account assignment reduces cross-arm contamination within teams.

@@ -142,6 +142,23 @@ Relative lift:
 - Segment slicing after the fact is exploratory, not confirmatory.
 - Novelty / primacy effects and sample ratio mismatch (SRM) can invalidate results.
 
+## Trustworthy experiments
+
+| Idea | Analyst rule |
+| --- | --- |
+| **OEC** | Short-term ship objective believed to drive long-term value; watch Goodhart risk |
+| Practical vs statistical | Detectable ≠ worth shipping |
+| **A/A** | Validate assignment and false-positive behavior before trusting A/B |
+| Twyman’s law | Extraordinary wins need trust checks / replication first |
+| **SRM** | Do not interpret lift; debug pipeline, time, segment, trigger, intersections |
+| Triggering | Analyze units that could differ; check triggered SRM; report overall impact ≈ triggered × coverage |
+| **CUPED** | Pretreatment covariates only — never post-treatment |
+| Interference | When units interact, consider cluster/geo randomization and ecosystem metrics |
+| Long-term | Holdouts / reverse tests when short-term OEC may diverge from durable value |
+| Ramp | Small exposure + kill-switch guardrails before powered measurement |
+
+Further reading (concepts, not copied text): *Trustworthy Online Controlled Experiments* (Kohavi, Tang & Xu).
+
 ## Correlation
 
 Pearson correlation summarizes **linear** association between two numeric series (−1 to 1). Magnitude matters as much as sign. Correlation ≠ causation (shared trends and confounders create spurious links).

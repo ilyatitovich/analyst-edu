@@ -1,0 +1,27 @@
+id: path-product-exam-metrics-ab-q06
+skill: role-product
+kind: quiz
+difficulty: 2
+title: "metrics-ab exam: Guardrails"
+prompt: ./prompt.md
+roles:
+  - product
+competencies:
+  - experimentation
+  - product-sense
+tags:
+  - path-exam
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Only screenshots
+    - id: b
+      text: Guardrail metrics and absolute baselines
+    - id: c
+      text: Only relative lift
+  correct:
+    - b
+  explanation: ./explanation.md
+check:
+  mode: choice

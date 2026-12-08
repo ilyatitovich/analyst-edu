@@ -1,1 +1,1 @@
-Sample ratio mismatch suggests:
+Before analyzing lift, verify:

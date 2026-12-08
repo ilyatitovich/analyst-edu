@@ -1,0 +1,23 @@
+id: exp-ab-analysis-025
+skill: ab-analysis
+kind: quiz
+difficulty: 1
+title: "Absolute effect: explain the decision"
+prompt: ./prompt.md
+roles: []
+competencies:
+  - experimentation
+quiz:
+  type: single
+  options:
+    - id: a
+      text: The one-point absolute change is one quarter of the control rate.
+    - id: b
+      text: Selection after inspection makes the apparent winner optimistic.
+    - id: c
+      text: A difference in proportions gives extra successes per eligible unit.
+  correct:
+    - c
+  explanation: ./explanation.md
+check:
+  mode: choice

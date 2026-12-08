@@ -1,1 +1,1 @@
-Conversion rises from 4% to 5%; stakeholders want the extra successes per 100 users. The proposed solution is: “Report one percentage point of absolute lift.” Why does it work here?
+A 50:50 allocation has a highly improbable 60:40 observed split. The proposed solution is: “Investigate assignment and logging before trusting the lift estimate.” Why does it work here?

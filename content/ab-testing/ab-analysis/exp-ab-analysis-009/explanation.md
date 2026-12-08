@@ -1,1 +1,1 @@
-Missing or misassigned units may systematically bias the comparison.
+Post-treatment covariates can absorb part of the treatment effect.

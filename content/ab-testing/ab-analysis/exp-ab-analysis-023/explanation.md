@@ -1,1 +1,1 @@
-Treat it as exploratory and validate in fresh data. Selection after inspection makes the apparent winner optimistic.
+Compare groups according to original assignment. Conditioning on engagement can break randomized comparability.

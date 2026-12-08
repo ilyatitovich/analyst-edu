@@ -1,0 +1,23 @@
+id: exp-ab-analysis-027
+skill: ab-analysis
+kind: quiz
+difficulty: 3
+title: "Exploratory subgroup: explain the decision"
+prompt: ./prompt.md
+roles: []
+competencies:
+  - experimentation
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Post-treatment covariates can absorb part of the treatment effect.
+    - id: b
+      text: Selection after inspection makes the apparent winner optimistic.
+    - id: c
+      text: Failure to reject zero is not proof of equivalence.
+  correct:
+    - b
+  explanation: ./explanation.md
+check:
+  mode: choice

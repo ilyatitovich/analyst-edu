@@ -1,0 +1,23 @@
+id: exp-experiment-sensitivity-018
+skill: experiment-sensitivity
+kind: quiz
+difficulty: 2
+title: "Conservative trigger: explain the decision"
+prompt: ./prompt.md
+roles: []
+competencies:
+  - experimentation
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Invalid triggers reintroduce selection bias.
+    - id: b
+      text: Triggered analyses need their own balance checks.
+    - id: c
+      text: Overall impact ≈ triggered effect × trigger rate when effects are localized.
+  correct:
+    - a
+  explanation: ./explanation.md
+check:
+  mode: choice

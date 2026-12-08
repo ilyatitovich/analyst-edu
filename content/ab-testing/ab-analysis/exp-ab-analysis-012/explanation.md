@@ -1,1 +1,1 @@
-Individual sessions are not independent randomization units.
+Removing predictable baseline variation can improve precision.

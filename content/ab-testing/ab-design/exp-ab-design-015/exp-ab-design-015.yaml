@@ -2,7 +2,7 @@ id: exp-ab-design-015
 skill: ab-design
 kind: quiz
 difficulty: 3
-title: "Eligibility: when to use it"
+title: "Guardrail: when to use it"
 prompt: ./prompt.md
 roles: []
 competencies:
@@ -11,11 +11,11 @@ quiz:
   type: single
   options:
     - id: a
-      text: Teammates share one account and can influence each other.
+      text: A redesign may show a temporary curiosity spike.
     - id: b
-      text: A checkout intervention can only affect users who reach checkout.
+      text: A faster checkout might increase errors.
     - id: c
-      text: Stakeholders insist on checking evidence every day and stopping early.
+      text: Returning users might see different experiences on each visit.
   correct:
     - b
   explanation: ./explanation.md

@@ -2,7 +2,7 @@ id: exp-ab-design-009
 skill: ab-design
 kind: quiz
 difficulty: 1
-title: "Assignment unit: when to use it"
+title: "Practical significance: next step"
 prompt: ./prompt.md
 roles: []
 competencies:
@@ -11,11 +11,11 @@ quiz:
   type: single
   options:
     - id: a
-      text: A one-cent lift would not justify rollout costs.
+      text: Define the trigger population in the design so analysis matches who could experience a difference.
     - id: b
-      text: Teammates share one account and can influence each other.
+      text: Treat the result as statistically detectable yet not worth shipping.
     - id: c
-      text: Several correlated conversion metrics could be used to declare success.
+      text: Start at small exposure with kill-switch guardrails, then move to a powered measurement window.
   correct:
     - b
   explanation: ./explanation.md

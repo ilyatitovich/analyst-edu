@@ -1,0 +1,23 @@
+id: exp-experiment-sensitivity-015
+skill: experiment-sensitivity
+kind: quiz
+difficulty: 3
+title: "Interference: when to use it"
+prompt: ./prompt.md
+roles: []
+competencies:
+  - experimentation
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Sellers compete for the same limited buyer attention in a marketplace.
+    - id: b
+      text: Short-term OEC improves but learning effects may reverse the gain later.
+    - id: c
+      text: Most assigned users never open the settings page that hosts the treatment.
+  correct:
+    - a
+  explanation: ./explanation.md
+check:
+  mode: choice

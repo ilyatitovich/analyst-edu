@@ -13,7 +13,7 @@ quiz:
     - id: a
       text: Choose a valid sequential design before monitoring begins.
     - id: b
-      text: Randomize whole accounts and analyze at the assignment level.
+      text: Treat the result as statistically detectable yet not worth shipping.
     - id: c
       text: Define eligible entrants before the treatment is shown.
   correct:

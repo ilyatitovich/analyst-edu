@@ -1,0 +1,23 @@
+id: exp-experiment-trust-024
+skill: experiment-trust
+kind: quiz
+difficulty: 4
+title: "Decision log: explain the decision"
+prompt: ./prompt.md
+roles: []
+competencies:
+  - experimentation
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Extraordinary results deserve extra verification first.
+    - id: b
+      text: A/A tests validate assignment, variance and false-positive behavior.
+    - id: c
+      text: Institutional notes prevent repeating known mistakes.
+  correct:
+    - c
+  explanation: ./explanation.md
+check:
+  mode: choice

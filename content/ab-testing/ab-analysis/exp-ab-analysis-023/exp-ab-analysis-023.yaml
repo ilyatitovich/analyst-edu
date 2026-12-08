@@ -2,7 +2,7 @@ id: exp-ab-analysis-023
 skill: ab-analysis
 kind: quiz
 difficulty: 3
-title: "Exploratory subgroup: explain the decision"
+title: "Intention to treat: explain the decision"
 prompt: ./prompt.md
 roles: []
 competencies:
@@ -11,11 +11,11 @@ quiz:
   type: single
   options:
     - id: a
-      text: Selection after inspection makes the apparent winner optimistic.
+      text: Conditioning on engagement can break randomized comparability.
     - id: b
-      text: Failure to reject zero is not proof of equivalence.
+      text: Individual sessions are not independent randomization units.
     - id: c
-      text: Missing or misassigned units may systematically bias the comparison.
+      text: A difference in proportions gives extra successes per eligible unit.
   correct:
     - a
   explanation: ./explanation.md

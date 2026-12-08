@@ -2,7 +2,7 @@ id: exp-ab-analysis-012
 skill: ab-analysis
 kind: quiz
 difficulty: 4
-title: "Ratio metric: when to use it"
+title: "Variance reduction: when to use it"
 prompt: ./prompt.md
 roles: []
 competencies:
@@ -11,11 +11,11 @@ quiz:
   type: single
   options:
     - id: a
-      text: Control conversion is 4% and treatment is 5%; report lift relative to control.
-    - id: b
       text: Revenue per session is computed on a user-randomized experiment.
+    - id: b
+      text: Pre-experiment revenue strongly predicts the same users’ later revenue.
     - id: c
-      text: Conversion rises from 4% to 5%; stakeholders want the extra successes per 100 users.
+      text: Some assigned users never clicked the treatment feature.
   correct:
     - b
   explanation: ./explanation.md

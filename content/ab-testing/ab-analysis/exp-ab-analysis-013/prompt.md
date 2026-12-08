@@ -1,1 +1,1 @@
-A colleague recommends: “Report one percentage point of absolute lift.” Which requirement does this directly address?
+A colleague recommends: “Compare groups according to original assignment.” Which requirement does this directly address?

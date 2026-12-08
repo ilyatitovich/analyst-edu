@@ -1,1 +1,1 @@
-Report a 25% relative increase. The one-point absolute change is one quarter of the control rate.
+Adjust using a prespecified pretreatment covariate such as CUPED. Removing predictable baseline variation can improve precision.

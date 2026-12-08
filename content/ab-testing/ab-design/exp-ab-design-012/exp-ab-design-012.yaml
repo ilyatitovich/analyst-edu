@@ -2,7 +2,7 @@ id: exp-ab-design-012
 skill: ab-design
 kind: quiz
 difficulty: 4
-title: "Guardrail: when to use it"
+title: "Assignment unit: when to use it"
 prompt: ./prompt.md
 roles: []
 competencies:
@@ -11,11 +11,11 @@ quiz:
   type: single
   options:
     - id: a
-      text: A redesign may show a temporary curiosity spike.
+      text: A one-cent lift would not justify rollout costs.
     - id: b
-      text: A faster checkout might increase errors.
+      text: Teammates share one account and can influence each other.
     - id: c
-      text: Returning users might see different experiences on each visit.
+      text: Several correlated conversion metrics could be used to declare success.
   correct:
     - b
   explanation: ./explanation.md

@@ -1,1 +1,1 @@
-Plan a duration that covers repeat use and full weekly cycles. Sustained behavior can differ from first exposure.
+Exposure rules set both power and the meaning of the estimate.

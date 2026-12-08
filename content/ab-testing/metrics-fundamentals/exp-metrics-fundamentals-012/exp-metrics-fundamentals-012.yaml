@@ -1,0 +1,27 @@
+id: exp-metrics-fundamentals-012
+skill: metrics-fundamentals
+kind: quiz
+difficulty: 4
+title: "Metric taxonomy: definition"
+prompt: ./prompt.md
+roles:
+  - product
+competencies:
+  - experimentation
+  - product-sense
+tags:
+  - metrics
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Only guardrails matter in experiments
+    - id: b
+      text: Goals are long-term outcomes; drivers are actionable surrogates; guardrails catch harm
+    - id: c
+      text: They are interchangeable labels
+  correct:
+    - b
+  explanation: ./explanation.md
+check:
+  mode: choice

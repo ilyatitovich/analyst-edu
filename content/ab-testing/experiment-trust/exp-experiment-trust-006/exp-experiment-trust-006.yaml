@@ -1,0 +1,23 @@
+id: exp-experiment-trust-006
+skill: experiment-trust
+kind: quiz
+difficulty: 2
+title: "Ethics: next step"
+prompt: ./prompt.md
+roles: []
+competencies:
+  - experimentation
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Stop or roll back automatically and investigate before raising traffic.
+    - id: b
+      text: Write the hypothesis, design, scorecard and decision into shared memory.
+    - id: c
+      text: Escalate the risk review and minimize collected data before running.
+  correct:
+    - c
+  explanation: ./explanation.md
+check:
+  mode: choice

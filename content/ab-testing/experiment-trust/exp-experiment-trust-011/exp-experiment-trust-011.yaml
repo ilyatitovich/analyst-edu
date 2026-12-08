@@ -1,0 +1,23 @@
+id: exp-experiment-trust-011
+skill: experiment-trust
+kind: quiz
+difficulty: 3
+title: "SRM debug: when to use it"
+prompt: ./prompt.md
+roles: []
+competencies:
+  - experimentation
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Twelve secondary metrics are scanned until one looks significant.
+    - id: b
+      text: An SRM appears after a mid-test filter on users who completed onboarding.
+    - id: c
+      text: Exposure events are missing for a large share of assigned mobile users.
+  correct:
+    - b
+  explanation: ./explanation.md
+check:
+  mode: choice

@@ -1,0 +1,23 @@
+id: exp-experiment-trust-021
+skill: experiment-trust
+kind: quiz
+difficulty: 1
+title: "Multiplicity: explain the decision"
+prompt: ./prompt.md
+roles: []
+competencies:
+  - experimentation
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Sensitive interventions need beneficence and privacy judgment, not only a p-value.
+    - id: b
+      text: Early ramps exist to contain harm under real-time guardrails.
+    - id: c
+      text: Unplanned fishing inflates false discoveries.
+  correct:
+    - c
+  explanation: ./explanation.md
+check:
+  mode: choice

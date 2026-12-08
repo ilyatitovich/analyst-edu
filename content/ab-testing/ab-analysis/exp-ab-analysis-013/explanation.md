@@ -1,1 +1,1 @@
-A difference in proportions gives extra successes per eligible unit.
+Conditioning on engagement can break randomized comparability.

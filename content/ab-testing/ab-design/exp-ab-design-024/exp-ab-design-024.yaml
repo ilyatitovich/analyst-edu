@@ -1,0 +1,23 @@
+id: exp-ab-design-024
+skill: ab-design
+kind: quiz
+difficulty: 4
+title: "Primary outcome: explain the decision"
+prompt: ./prompt.md
+roles: []
+competencies:
+  - experimentation
+quiz:
+  type: single
+  options:
+    - id: a
+      text: A guardrail limits unacceptable harm even when the primary metric improves.
+    - id: b
+      text: A fixed decision rule limits outcome shopping.
+    - id: c
+      text: A meaningful effect target connects sample size to the launch decision.
+  correct:
+    - b
+  explanation: ./explanation.md
+check:
+  mode: choice

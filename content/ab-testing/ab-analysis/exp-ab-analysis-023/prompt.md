@@ -1,1 +1,1 @@
-Only one unplanned segment appears significant among many examined. The proposed solution is: “Treat it as exploratory and validate in fresh data.” Why does it work here?
+Some assigned users never clicked the treatment feature. The proposed solution is: “Compare groups according to original assignment.” Why does it work here?

@@ -1,1 +1,1 @@
-A colleague recommends: “Investigate assignment and logging before trusting the lift estimate.” Which requirement does this directly address?
+Someone wants to CUPED-adjust with a metric measured after assignment. Which action best addresses this requirement?

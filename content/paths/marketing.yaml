@@ -84,13 +84,15 @@ blocks:
     assessment: path-product-exam-statistics
   - slug: metrics-ab
     title: Metrics and A/B
-    description: Marketing metrics vocabulary plus experiment design and analysis.
+    description: Marketing metrics vocabulary plus experiment design, trust diagnostics and sensitivity.
     competency: experimentation
     order: 5
     skills:
       - metrics-fundamentals
       - ab-design
       - ab-analysis
+      - experiment-trust
+      - experiment-sensitivity
     assessment: path-product-exam-metrics-ab
   - slug: modeling
     title: Modeling

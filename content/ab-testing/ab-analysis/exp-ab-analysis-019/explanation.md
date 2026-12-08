@@ -1,1 +1,1 @@
-Compare groups according to original assignment. Conditioning on engagement can break randomized comparability.
+Post-treatment covariates can absorb part of the treatment effect.

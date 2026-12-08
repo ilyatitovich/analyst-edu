@@ -1,1 +1,1 @@
-A redesign may show a temporary curiosity spike. The proposed solution is: “Plan a duration that covers repeat use and full weekly cycles.” Why does it work here?
+A colleague recommends: “Define the trigger population in the design so analysis matches who could experience a difference.” Which requirement does this directly address?

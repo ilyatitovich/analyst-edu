@@ -2,7 +2,7 @@ id: exp-ab-analysis-017
 skill: ab-analysis
 kind: quiz
 difficulty: 1
-title: "Sample ratio mismatch: explain the decision"
+title: "Exploratory subgroup: when to use it"
 prompt: ./prompt.md
 roles: []
 competencies:
@@ -11,11 +11,11 @@ quiz:
   type: single
   options:
     - id: a
-      text: Missing or misassigned units may systematically bias the comparison.
+      text: Only one unplanned segment appears significant among many examined.
     - id: b
-      text: Removing predictable baseline variation can improve precision.
+      text: The interval contains both harmful and worthwhile effects.
     - id: c
-      text: Conditioning on engagement can break randomized comparability.
+      text: Someone wants to CUPED-adjust with a metric measured after assignment.
   correct:
     - a
   explanation: ./explanation.md

@@ -1,0 +1,1 @@
+An aggressive trigger uses a post-click signal that the treatment itself changes. The proposed solution is: “Prefer a pretreatment or counterfactual-safe trigger even if it is less powerful.” Why does it work here?

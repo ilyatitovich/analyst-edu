@@ -1,0 +1,23 @@
+id: exp-experiment-trust-018
+skill: experiment-trust
+kind: quiz
+difficulty: 2
+title: "AA validation: explain the decision"
+prompt: ./prompt.md
+roles: []
+competencies:
+  - experimentation
+quiz:
+  type: single
+  options:
+    - id: a
+      text: An SRM invalidates the contrast until the cause is understood.
+    - id: b
+      text: Broken telemetry can fabricate or hide treatment effects.
+    - id: c
+      text: A/A tests validate assignment, variance and false-positive behavior.
+  correct:
+    - c
+  explanation: ./explanation.md
+check:
+  mode: choice

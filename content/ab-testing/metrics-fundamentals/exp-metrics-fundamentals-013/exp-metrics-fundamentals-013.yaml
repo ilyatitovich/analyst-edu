@@ -1,0 +1,27 @@
+id: exp-metrics-fundamentals-013
+skill: metrics-fundamentals
+kind: quiz
+difficulty: 1
+title: "Goodhart: definition"
+prompt: ./prompt.md
+roles:
+  - product
+competencies:
+  - experimentation
+  - product-sense
+tags:
+  - metrics
+quiz:
+  type: single
+  options:
+    - id: a
+      text: It is easy to compute
+    - id: b
+      text: It moves in every experiment
+    - id: c
+      text: It can improve without delivering the underlying goal
+  correct:
+    - c
+  explanation: ./explanation.md
+check:
+  mode: choice

@@ -1,1 +1,1 @@
-Broken randomization invalidates the contrast.
+The OEC standardizes ship decisions when many metrics move.

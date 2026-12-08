@@ -1,1 +1,1 @@
-Control conversion is 4% and treatment is 5%; report lift relative to control. The proposed solution is: “Report a 25% relative increase.” Why does it work here?
+Pre-experiment revenue strongly predicts the same users’ later revenue. The proposed solution is: “Adjust using a prespecified pretreatment covariate such as CUPED.” Why does it work here?

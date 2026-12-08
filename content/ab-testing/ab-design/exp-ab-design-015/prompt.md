@@ -1,1 +1,1 @@
-A colleague recommends: “Define eligible entrants before the treatment is shown.” Which requirement does this directly address?
+A colleague recommends: “Set a maximum tolerable error-rate degradation before launch.” Which requirement does this directly address?

@@ -1,0 +1,27 @@
+id: exp-metrics-fundamentals-011
+skill: metrics-fundamentals
+kind: quiz
+difficulty: 3
+title: "OEC: definition"
+prompt: ./prompt.md
+roles:
+  - product
+competencies:
+  - experimentation
+  - product-sense
+tags:
+  - metrics
+quiz:
+  type: single
+  options:
+    - id: a
+      text: A short-term measurable objective believed to drive long-term value
+    - id: b
+      text: Any vanity dashboard KPI
+    - id: c
+      text: Only a long-term holdout metric
+  correct:
+    - a
+  explanation: ./explanation.md
+check:
+  mode: choice

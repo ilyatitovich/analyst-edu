@@ -1,0 +1,23 @@
+id: exp-experiment-trust-019
+skill: experiment-trust
+kind: quiz
+difficulty: 3
+title: "SRM debug: explain the decision"
+prompt: ./prompt.md
+roles: []
+competencies:
+  - experimentation
+quiz:
+  type: single
+  options:
+    - id: a
+      text: An SRM invalidates the contrast until the cause is understood.
+    - id: b
+      text: Broken telemetry can fabricate or hide treatment effects.
+    - id: c
+      text: Unplanned fishing inflates false discoveries.
+  correct:
+    - a
+  explanation: ./explanation.md
+check:
+  mode: choice

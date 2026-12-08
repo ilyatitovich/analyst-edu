@@ -1,0 +1,23 @@
+id: exp-experiment-sensitivity-019
+skill: experiment-sensitivity
+kind: quiz
+difficulty: 3
+title: "Triggered SRM: explain the decision"
+prompt: ./prompt.md
+roles: []
+competencies:
+  - experimentation
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Control variates help when they predict the outcome and are unaffected by treatment.
+    - id: b
+      text: Triggered analyses need their own balance checks.
+    - id: c
+      text: Overall impact ≈ triggered effect × trigger rate when effects are localized.
+  correct:
+    - b
+  explanation: ./explanation.md
+check:
+  mode: choice

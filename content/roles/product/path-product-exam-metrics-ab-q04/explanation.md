@@ -1,1 +1,1 @@
-Investigate instrumentation before declaring winners.
+Broken randomization invalidates the contrast.

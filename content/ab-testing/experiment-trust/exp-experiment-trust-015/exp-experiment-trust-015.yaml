@@ -1,0 +1,23 @@
+id: exp-experiment-trust-015
+skill: experiment-trust
+kind: quiz
+difficulty: 3
+title: "Ramp kill switch: when to use it"
+prompt: ./prompt.md
+roles: []
+competencies:
+  - experimentation
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Three teams rerun similar tests with conflicting memories of past outcomes.
+    - id: b
+      text: An experiment shows an implausibly large revenue win overnight.
+    - id: c
+      text: Guardrail error rate spikes during the first 1% ramp.
+  correct:
+    - c
+  explanation: ./explanation.md
+check:
+  mode: choice

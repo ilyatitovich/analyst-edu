@@ -1,0 +1,23 @@
+id: exp-experiment-trust-014
+skill: experiment-trust
+kind: quiz
+difficulty: 2
+title: "Ethics: when to use it"
+prompt: ./prompt.md
+roles: []
+competencies:
+  - experimentation
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Three teams rerun similar tests with conflicting memories of past outcomes.
+    - id: b
+      text: A dark-pattern checkout test may confuse vulnerable users.
+    - id: c
+      text: Guardrail error rate spikes during the first 1% ramp.
+  correct:
+    - b
+  explanation: ./explanation.md
+check:
+  mode: choice

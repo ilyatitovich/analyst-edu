@@ -1,0 +1,23 @@
+id: exp-experiment-sensitivity-020
+skill: experiment-sensitivity
+kind: quiz
+difficulty: 4
+title: "Dilution: explain the decision"
+prompt: ./prompt.md
+roles: []
+competencies:
+  - experimentation
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Control variates help when they predict the outcome and are unaffected by treatment.
+    - id: b
+      text: Selective dropping after peeking biases the estimate.
+    - id: c
+      text: Overall impact ≈ triggered effect × trigger rate when effects are localized.
+  correct:
+    - c
+  explanation: ./explanation.md
+check:
+  mode: choice

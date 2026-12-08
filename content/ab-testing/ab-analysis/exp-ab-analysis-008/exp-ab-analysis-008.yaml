@@ -13,9 +13,9 @@ quiz:
     - id: a
       text: Describe the uncertainty and assess whether collecting more data is justified.
     - id: b
-      text: Investigate assignment and logging before trusting the lift estimate.
+      text: Refuse post-treatment covariates and use only pretreatment predictors.
     - id: c
-      text: Adjust using a prespecified pretreatment covariate such as CUPED.
+      text: Report both the triggered effect and the diluted overall impact on all assigned users.
   correct:
     - a
   explanation: ./explanation.md

@@ -1,7 +1,8 @@
 #!/usr/bin/env node
 /**
- * Generates Product Analyst track extras: block exams, stats gap-fill skills,
- * metrics-fundamentals skill. Run: node scripts/platform-content/product-track.mjs
+ * Generates Product Analyst track extras: block exams and capstone.
+ * Metrics / A/B skills come from ab.mjs via generate.mjs.
+ * Run: node scripts/platform-content/product-track.mjs
  */
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -66,9 +67,12 @@ const examBanks = {
   'metrics-ab': [
     ['Activation', 'Activation should measure:', 'First value-delivering action', ['Any login', 'Ad impression'], 'Activation ties to experienced product value.'],
     ['North Star', 'A North Star metric should:', 'Capture delivered value and correlate with retention/revenue', ['Maximize vanity volume', 'Change weekly'], 'It guides product growth without gaming.'],
+    ['OEC', 'An Overall Evaluation Criterion (OEC) is:', 'A short-term measurable objective believed to drive long-term value', ['Any vanity KPI on a dashboard', 'Only a multi-year holdout metric'], 'The OEC standardizes ship decisions when many metrics move.'],
     ['Assignment', 'Before analyzing lift, verify:', 'Assignment balance and logging integrity', ['Only the p-value', 'Dashboard colors'], 'Broken randomization invalidates the contrast.'],
     ['SRM', 'Sample ratio mismatch suggests:', 'Assignment or logging problems', ['A successful experiment', 'Higher power'], 'Investigate instrumentation before declaring winners.'],
     ['Guardrails', 'Alongside the primary metric, report:', 'Guardrail metrics and absolute baselines', ['Only relative lift', 'Only screenshots'], 'Guardrails catch harmful side effects.'],
+    ['AA or Twyman', 'An implausibly large overnight win should first trigger:', 'Trust checks such as A/A validation or replication', ['Immediate full rollout', 'Dropping the control arm'], 'Extraordinary results deserve verification before celebration.'],
+    ['Trigger overall', 'A large triggered lift with low trigger coverage requires:', 'Reporting both triggered effect and diluted overall impact', ['Shipping on the triggered lift alone', 'Ignoring trigger rate'], 'Decision makers need the business-wide effect, not only the conditional estimate.'],
   ],
   visualization: [
     ['Chart choice', 'Comparing shares of a whole fits:', 'A bar of proportions or stacked bar with care', ['A dual-axis line by default', 'A pie with 20 slices'], 'Bars make magnitudes easier to compare than many pie slices.'],
@@ -218,48 +222,7 @@ async function writeStatsSkill(slug, title, description, cards) {
   return { slug, title, description, count: cards.length };
 }
 
-async function writeMetricsSkill() {
-  const slug = 'metrics-fundamentals';
-  const dir = join(content, 'ab-testing', slug);
-  const description =
-    'Define activation, retention, conversion and North Star metrics so product debates stay measurable.';
-  await writeText(
-    join(dir, 'theory.md'),
-    `# Metrics fundamentals\n\n${description}\n\nUse the Metrics encyclopedia for formulas, then lock vocabulary with these quizzes.\n`,
-  );
-  const cards = [
-    ['DAU', 'Daily active users counts:', 'Distinct users with a qualifying activity that day', ['Page views', 'Installs only'], 'Agree the activity event before comparing DAU.'],
-    ['Retention D1', 'D1 retention is:', 'Share of eligible users who return on day 1', ['Users who churn forever', 'Sessions per user'], 'Eligibility and return definition must be explicit.'],
-    ['Conversion', 'A conversion rate needs:', 'A clear numerator event and eligible denominator', ['Only a percentage in a slide', 'Revenue alone'], 'Ambiguous denominators break comparisons.'],
-    ['Activation', 'Activation differs from signup when:', 'Value requires a later key action', ['They are always identical', 'Ads define value'], 'Measure the value moment, not registration.'],
-    ['North Star', 'Pick a North Star that:', 'Reflects delivered value and leading retention/revenue', ['Is easiest to game', 'Ignores user value'], 'Gaming a vanity metric misleads the roadmap.'],
-    ['ARPU', 'ARPU divides revenue by:', 'Users in the period (define carefully)', ['Only payers always', 'Page views'], 'State whether ARPU includes non-payers.'],
-    ['Churn', 'Logo churn tracks:', 'Accounts that stop being customers', ['Page bounce rate', 'CPU usage'], 'Logo vs revenue churn answer different questions.'],
-    ['Stickiness', 'DAU/MAU approximates:', 'How often monthly users show up daily', ['Lifetime spend', 'NPS'], 'Stickiness is engagement frequency, not happiness.'],
-    ['Funnel', 'Step conversion should use:', 'Users who reached the previous step', ['All site visitors for every step', 'Only purchasers'], 'Conditional step rates locate the drop-off.'],
-    ['Guardrail', 'A guardrail metric protects against:', 'Harmful side effects while optimizing the primary', ['Slower dashboards', 'SQL errors only'], 'Ship decisions need both primary and guardrails.'],
-  ];
-  for (let i = 0; i < cards.length; i++) {
-    const [shortTitle, prompt, answer, wrong, explanation] = cards[i];
-    const id = numbered(`exp-${slug}`, i);
-    await writeQuiz(join(dir, id), {
-      id,
-      skill: slug,
-      kind: 'quiz',
-      difficulty: 1 + (i % 3),
-      title: `${shortTitle}: definition`,
-      prompt,
-      answer,
-      wrong,
-      explanation,
-      competencies: ['experimentation', 'product-sense'],
-      roles: ['product'],
-      tags: ['metrics'],
-    });
-  }
-  console.log(`skill ${slug}: ${cards.length} quizzes`);
-  return { slug, title: 'Metrics fundamentals', description };
-}
+// metrics-fundamentals owned by ab.mjs / generate.mjs (includes OEC).
 
 async function patchTracksYaml(statsSkills, metricsSkill) {
   const trackPath = join(content, 'tracks.yaml');
@@ -319,11 +282,10 @@ async function main() {
 
   // distributions-sampling / hypothesis-confidence / eda / classical-tests now come from
   // stats.mjs via generate.mjs. Statistics block exam is expanded in practical-stats-exams.mjs.
-  const metrics = await writeMetricsSkill();
-  await patchTracksYaml([], metrics);
+  // metrics-fundamentals and A/B skills come from ab.mjs via generate.mjs.
 
   // Keep product.yaml (hand-authored) — do not overwrite from paths.mjs
-  console.log('product-track content written (metrics + exams; stats skills via generate.mjs)');
+  console.log('product-track content written (exams; metrics/A/B via generate.mjs)');
 }
 
 await main();

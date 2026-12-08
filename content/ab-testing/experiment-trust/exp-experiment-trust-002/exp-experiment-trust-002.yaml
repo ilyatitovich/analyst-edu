@@ -1,0 +1,23 @@
+id: exp-experiment-trust-002
+skill: experiment-trust
+kind: quiz
+difficulty: 2
+title: "AA validation: next step"
+prompt: ./prompt.md
+roles: []
+competencies:
+  - experimentation
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Block the ship decision until logging and join keys are trustworthy.
+    - id: b
+      text: Run repeated A/A tests and confirm null p-values look roughly uniform.
+    - id: c
+      text: Debug pipeline stages, time slices, segments, triggers and concurrent experiments — do not interpret lift.
+  correct:
+    - b
+  explanation: ./explanation.md
+check:
+  mode: choice

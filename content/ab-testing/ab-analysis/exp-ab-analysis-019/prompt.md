@@ -1,1 +1,1 @@
-Some assigned users never clicked the treatment feature. The proposed solution is: “Compare groups according to original assignment.” Why does it work here?
+A colleague recommends: “Refuse post-treatment covariates and use only pretreatment predictors.” Which requirement does this directly address?

@@ -1,1 +1,1 @@
-Prespecify a single primary decision metric or a multiplicity plan. A fixed decision rule limits outcome shopping.
+Pretreatment eligibility avoids conditioning on behavior changed by the intervention.

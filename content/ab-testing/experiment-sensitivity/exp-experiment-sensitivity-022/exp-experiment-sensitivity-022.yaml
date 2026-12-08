@@ -1,0 +1,23 @@
+id: exp-experiment-sensitivity-022
+skill: experiment-sensitivity
+kind: quiz
+difficulty: 2
+title: "Outlier policy: explain the decision"
+prompt: ./prompt.md
+roles: []
+competencies:
+  - experimentation
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Novelty and adaptation can make short-term wins diverge from long-term value.
+    - id: b
+      text: Selective dropping after peeking biases the estimate.
+    - id: c
+      text: User-level randomization can leak effects across arms when units interact.
+  correct:
+    - b
+  explanation: ./explanation.md
+check:
+  mode: choice

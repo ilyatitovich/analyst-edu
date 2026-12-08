@@ -1,1 +1,1 @@
-Alongside the primary metric, report:
+Sample ratio mismatch suggests:

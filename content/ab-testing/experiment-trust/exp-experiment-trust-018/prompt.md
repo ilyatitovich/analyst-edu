@@ -1,0 +1,1 @@
+The team has never checked whether the analysis pipeline falsely rejects the null. The proposed solution is: “Run repeated A/A tests and confirm null p-values look roughly uniform.” Why does it work here?

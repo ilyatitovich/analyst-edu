@@ -1,0 +1,23 @@
+id: exp-experiment-trust-009
+skill: experiment-trust
+kind: quiz
+difficulty: 1
+title: "Twyman law: when to use it"
+prompt: ./prompt.md
+roles: []
+competencies:
+  - experimentation
+quiz:
+  type: single
+  options:
+    - id: a
+      text: The team has never checked whether the analysis pipeline falsely rejects the null.
+    - id: b
+      text: An SRM appears after a mid-test filter on users who completed onboarding.
+    - id: c
+      text: An experiment shows an implausibly large revenue win overnight.
+  correct:
+    - c
+  explanation: ./explanation.md
+check:
+  mode: choice

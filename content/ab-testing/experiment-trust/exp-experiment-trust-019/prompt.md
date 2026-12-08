@@ -1,0 +1,1 @@
+An SRM appears after a mid-test filter on users who completed onboarding. The proposed solution is: “Debug pipeline stages, time slices, segments, triggers and concurrent experiments — do not interpret lift.” Why does it work here?

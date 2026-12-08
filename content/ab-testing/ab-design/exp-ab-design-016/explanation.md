@@ -1,1 +1,1 @@
-A sequential boundary accounts for repeated opportunities to stop.
+Consistent exposure preserves the intended treatment contrast.

@@ -1,0 +1,23 @@
+id: exp-experiment-sensitivity-024
+skill: experiment-sensitivity
+kind: quiz
+difficulty: 4
+title: "Long-term holdout: explain the decision"
+prompt: ./prompt.md
+roles: []
+competencies:
+  - experimentation
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Novelty and adaptation can make short-term wins diverge from long-term value.
+    - id: b
+      text: Restricting to exposed-capable units reduces noise without inventing a new treatment.
+    - id: c
+      text: Invalid triggers reintroduce selection bias.
+  correct:
+    - a
+  explanation: ./explanation.md
+check:
+  mode: choice

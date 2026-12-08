@@ -2,7 +2,7 @@ id: exp-ab-design-021
 skill: ab-design
 kind: quiz
 difficulty: 1
-title: "Sticky allocation: explain the decision"
+title: "Ramp exposure: when to use it"
 prompt: ./prompt.md
 roles: []
 competencies:
@@ -11,11 +11,11 @@ quiz:
   type: single
   options:
     - id: a
-      text: Pretreatment eligibility avoids conditioning on behavior changed by the intervention.
+      text: Teammates share one account and can influence each other.
     - id: b
-      text: Consistent exposure preserves the intended treatment contrast.
+      text: A risky checkout change could harm many users if launched at full traffic.
     - id: c
-      text: Sustained behavior can differ from first exposure.
+      text: Only users who open search can see the new ranking UI.
   correct:
     - b
   explanation: ./explanation.md

@@ -2,7 +2,7 @@ id: exp-ab-analysis-021
 skill: ab-analysis
 kind: quiz
 difficulty: 1
-title: "Absolute effect: explain the decision"
+title: "Sample ratio mismatch: explain the decision"
 prompt: ./prompt.md
 roles: []
 competencies:
@@ -11,11 +11,11 @@ quiz:
   type: single
   options:
     - id: a
-      text: Selection after inspection makes the apparent winner optimistic.
+      text: Conditioning on engagement can break randomized comparability.
     - id: b
-      text: A difference in proportions gives extra successes per eligible unit.
+      text: Missing or misassigned units may systematically bias the comparison.
     - id: c
-      text: The one-point absolute change is one quarter of the control rate.
+      text: Removing predictable baseline variation can improve precision.
   correct:
     - b
   explanation: ./explanation.md

@@ -1,0 +1,23 @@
+id: exp-experiment-trust-003
+skill: experiment-trust
+kind: quiz
+difficulty: 3
+title: "SRM debug: next step"
+prompt: ./prompt.md
+roles: []
+competencies:
+  - experimentation
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Block the ship decision until logging and join keys are trustworthy.
+    - id: b
+      text: Keep a prespecified primary metric or apply a correction hierarchy.
+    - id: c
+      text: Debug pipeline stages, time slices, segments, triggers and concurrent experiments — do not interpret lift.
+  correct:
+    - c
+  explanation: ./explanation.md
+check:
+  mode: choice
