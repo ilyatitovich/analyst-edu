@@ -118,7 +118,7 @@ function AppShellInner() {
       <div
         id="main-content"
         tabIndex={-1}
-        className="flex flex-1 flex-col outline-none"
+        className="flex flex-1 flex-col outline-none *:w-full"
       >
         <Outlet />
       </div>
