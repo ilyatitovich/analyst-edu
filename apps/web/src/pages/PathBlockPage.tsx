@@ -79,29 +79,44 @@ export function PathBlockPage() {
             Master these skills, then take the block exit test.
           </p>
           <ul className="mt-4 space-y-2">
-            {data.skills.map((skill) => (
-              <li
-                key={skill.slug}
-                className="flex items-center justify-between gap-3 rounded-xl border border-slate-200 bg-white px-4 py-3"
-              >
-                <div>
-                  <p className="font-medium text-slate-900">{skill.title}</p>
-                  <p className="text-xs text-slate-500">
-                    {skill.solvedKataCount}/{skill.masteryKataCount} toward
-                    mastery
-                    {skill.mastered ? ' · mastered' : ''}
-                  </p>
-                </div>
-                {skill.trackSlug ? (
-                  <Link
-                    to={`/learn/${skill.trackSlug}/${skill.slug}`}
-                    className="text-sm font-medium text-teal-700 hover:underline"
-                  >
-                    Open skill
-                  </Link>
-                ) : null}
-              </li>
-            ))}
+            {data.skills.map((skill) => {
+              const skillTo = skill.trackSlug
+                ? `/learn/${skill.trackSlug}/${skill.slug}`
+                : undefined;
+              return (
+                <li
+                  key={skill.slug}
+                  className="flex items-center justify-between gap-3 rounded-xl border border-slate-200 bg-white px-4 py-3"
+                >
+                  <div>
+                    {skillTo ? (
+                      <Link
+                        to={skillTo}
+                        className="font-medium text-slate-900 hover:text-teal-800 hover:underline"
+                      >
+                        {skill.title}
+                      </Link>
+                    ) : (
+                      <p className="font-medium text-slate-900">{skill.title}</p>
+                    )}
+                    <p className="text-xs text-slate-500">
+                      {skill.solvedKataCount}/{skill.taskCount} solved
+                      {skill.mastered
+                        ? ' · mastered'
+                        : ` · mastery after ${skill.masteryKataCount} (+1 hard)`}
+                    </p>
+                  </div>
+                  {skillTo ? (
+                    <Link
+                      to={skillTo}
+                      className="text-sm font-medium text-teal-700 hover:underline"
+                    >
+                      Open skill
+                    </Link>
+                  ) : null}
+                </li>
+              );
+            })}
           </ul>
         </section>
       ) : null}

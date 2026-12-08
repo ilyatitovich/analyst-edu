@@ -734,6 +734,13 @@ export class PathsService {
         title: true,
         masteryKataCount: true,
         track: { select: { slug: true } },
+        _count: {
+          select: {
+            tasks: {
+              where: { kind: { in: ['kata', 'quiz'] } },
+            },
+          },
+        },
       },
     });
     const bySlug = new Map(skills.map((s) => [s.slug, s]));
@@ -764,6 +771,7 @@ export class PathsService {
         mastered: prog?.mastered ?? false,
         solvedKataCount: prog?.solvedKataCount ?? 0,
         masteryKataCount: skill?.masteryKataCount ?? 5,
+        taskCount: skill?._count.tasks ?? 0,
       };
     });
   }

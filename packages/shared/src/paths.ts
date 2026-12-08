@@ -89,6 +89,8 @@ export const PathBlockSkillProgressSchema = z.object({
   mastered: z.boolean(),
   solvedKataCount: z.number().int().nonnegative(),
   masteryKataCount: z.number().int().positive(),
+  /** Total katas/quizzes in the skill (may exceed masteryKataCount). */
+  taskCount: z.number().int().nonnegative(),
 });
 export type PathBlockSkillProgress = z.infer<
   typeof PathBlockSkillProgressSchema
