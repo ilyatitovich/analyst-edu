@@ -6,12 +6,12 @@ Formulas and definitions used in analyst interviews and A/B readouts.
 
 | Stat | Formula / idea |
 | --- | --- |
-| Mean | `mean = sum(x_i) / n` |
+| Mean | \(\bar{x} = \frac{1}{n}\sum x_i\) |
 | Median | Middle value (50th percentile) |
-| Variance (sample) | `s² = sum((x_i - mean)²) / (n - 1)` |
-| Std. deviation | `s = sqrt(s²)` |
+| Variance (sample) | \(s^2 = \frac{1}{n-1}\sum (x_i - \bar{x})^2\) |
+| Std. deviation | \(s = \sqrt{s^2}\) |
 | Percentile | Value below which p% of observations fall |
-| IQR | `Q3 - Q1` |
+| IQR | \(\mathrm{IQR} = Q_3 - Q_1\) |
 
 Skew: right-skewed → mean > median. Outliers pull the mean more than the median.
 
@@ -19,59 +19,59 @@ Skew: right-skewed → mean > median. Outliers pull the mean more than the media
 
 | Rule | Formula |
 | --- | --- |
-| Complement | `P(not A) = 1 - P(A)` |
-| Addition | `P(A or B) = P(A) + P(B) - P(A and B)` |
-| Independence | `P(A and B) = P(A) * P(B)` |
-| Conditional | `P(A \| B) = P(A and B) / P(B)` |
-| Bayes | `P(A \| B) = P(B \| A) * P(A) / P(B)` |
+| Complement | \(P(\text{not } A) = 1 - P(A)\) |
+| Addition | \(P(A \cup B) = P(A) + P(B) - P(A \cap B)\) |
+| Independence | \(P(A \cap B) = P(A)\,P(B)\) |
+| Conditional | \(P(A \mid B) = P(A \cap B) / P(B)\) |
+| Bayes | \(P(A \mid B) = \dfrac{P(B \mid A)\,P(A)}{P(B)}\) |
 
-If events are mutually exclusive, `P(A and B) = 0` and `P(A or B) = P(A) + P(B)`.
+If events are mutually exclusive, \(P(A \cap B) = 0\) and \(P(A \cup B) = P(A) + P(B)\).
 
 ## Expectation and variance
 
 | Quantity | Formula |
 | --- | --- |
-| Expectation | `E[X] = sum(x * P(X=x))` (discrete) |
-| Linearity | `E[aX + bY] = a E[X] + b E[Y]` (always) |
-| Variance | `Var(X) = E[X²] - (E[X])²` |
-| Scaling | `Var(aX + b) = a² Var(X)` |
-| Independence | `Var(X+Y) = Var(X) + Var(Y)` if independent |
+| Expectation | \(E[X] = \sum x\,P(X=x)\) (discrete) |
+| Linearity | \(E[aX + bY] = a E[X] + b E[Y]\) (always) |
+| Variance | \(\mathrm{Var}(X) = E[X^2] - (E[X])^2\) |
+| Scaling | \(\mathrm{Var}(aX + b) = a^2 \mathrm{Var}(X)\) |
+| Independence | \(\mathrm{Var}(X+Y) = \mathrm{Var}(X) + \mathrm{Var}(Y)\) if independent |
 
 ## Common distributions
 
 | Distribution | Use | Key facts |
 | --- | --- | --- |
-| Bernoulli(p) | Single success/fail | `E=p`, `Var=p(1-p)` |
-| Binomial(n,p) | Count of successes in n trials | `E=np`, `Var=np(1-p)` |
-| Poisson(λ) | Rare counts per interval | `E=Var=λ` |
-| Normal(μ, σ²) | Continuous approx / errors | Symmetry; 68–95–99.7 rule |
-| Standard normal Z | `Z = (X - μ) / σ` | Mean 0, sd 1 |
+| Bernoulli(\(p\)) | Single success/fail | \(E=p\), \(\mathrm{Var}=p(1-p)\) |
+| Binomial(\(n,p\)) | Count of successes in n trials | \(E=np\), \(\mathrm{Var}=np(1-p)\) |
+| Poisson(\(\lambda\)) | Rare counts per interval | \(E=\mathrm{Var}=\lambda\) |
+| Normal(\(\mu, \sigma^2\)) | Continuous approx / errors | Symmetry; 68–95–99.7 rule |
+| Standard normal \(Z\) | \(Z = (X - \mu) / \sigma\) | Mean 0, sd 1 |
 
-For large n and moderate p: `Binomial(n,p) ≈ Normal(np, np(1-p))`.
+For large \(n\) and moderate \(p\): \(\mathrm{Binomial}(n,p) \approx \mathrm{Normal}(np, np(1-p))\).
 
 ## Sampling and CLT
 
-**Central Limit Theorem:** for i.i.d. samples with mean μ and variance σ², as n grows the sample mean is approximately:
+**Central Limit Theorem:** for i.i.d. samples with mean \(\mu\) and variance \(\sigma^2\), as \(n\) grows the sample mean is approximately:
 
-```text
-mean ~ Normal(μ, σ² / n)
-```
+\[
+\bar{x} \sim \mathrm{Normal}\!\left(\mu,\; \frac{\sigma^2}{n}\right)
+\]
 
-Standard error of the mean: `SE = s / sqrt(n)`.
+Standard error of the mean: \(\mathrm{SE} = s / \sqrt{n}\).
 
 ## Confidence intervals
 
-Approximate 95% CI for a mean (large n):
+Approximate 95% CI for a mean (large \(n\)):
 
-```text
-mean ± 1.96 * s / sqrt(n)
-```
+\[
+\bar{x} \pm 1.96 \cdot \frac{s}{\sqrt{n}}
+\]
 
-Approximate 95% CI for a proportion `p_hat`:
+Approximate 95% CI for a proportion \(\hat{p}\):
 
-```text
-p_hat ± 1.96 * sqrt(p_hat * (1 - p_hat) / n)
-```
+\[
+\hat{p} \pm 1.96 \sqrt{\frac{\hat{p}(1-\hat{p})}{n}}
+\]
 
 Interpretation: across repeated samples, ~95% of such intervals contain the true parameter — not “95% probability this one interval contains it” in the frequentist reading.
 
@@ -79,36 +79,36 @@ Interpretation: across repeated samples, ~95% of such intervals contain the true
 
 | Term | Meaning |
 | --- | --- |
-| H0 | Null: no effect / no difference |
-| H1 | Alternative: effect exists |
-| p-value | Prob. of data as extreme as observed **if H0 true** |
-| α | Significance level (often 0.05) |
-| Type I error | Reject H0 when true (false positive); rate ≈ α |
-| Type II error | Fail to reject H0 when false (false negative) |
-| Power | `1 - β` = Prob. detect a real effect |
+| \(H_0\) | Null: no effect / no difference |
+| \(H_1\) | Alternative: effect exists |
+| p-value | Prob. of data as extreme as observed **if \(H_0\) true** |
+| \(\alpha\) | Significance level (often 0.05) |
+| Type I error | Reject \(H_0\) when true (false positive); rate ≈ \(\alpha\) |
+| Type II error | Fail to reject \(H_0\) when false (false negative) |
+| Power | \(1 - \beta\) = Prob. detect a real effect |
 
-Reject H0 when p-value < α. A small p-value is **not** the probability that H0 is true.
+Reject \(H_0\) when p-value \(< \alpha\). A small p-value is **not** the probability that \(H_0\) is true.
 
 ## Two-sample and proportion tests (A/B)
 
 Difference of means (large samples, independent):
 
-```text
-z = (mean_t - mean_c) / sqrt(s_t²/n_t + s_c²/n_c)
-```
+\[
+z = \frac{\bar{x}_t - \bar{x}_c}{\sqrt{s_t^2/n_t + s_c^2/n_c}}
+\]
 
 Difference of proportions (pooled):
 
-```text
-p_hat = (x_t + x_c) / (n_t + n_c)
-z = (p_t - p_c) / sqrt(p_hat * (1 - p_hat) * (1/n_t + 1/n_c))
-```
+\[
+\hat{p} = \frac{x_t + x_c}{n_t + n_c},\quad
+z = \frac{\hat{p}_t - \hat{p}_c}{\sqrt{\hat{p}(1-\hat{p})\left(\frac{1}{n_t}+\frac{1}{n_c}\right)}}
+\]
 
 Relative lift:
 
-```text
-lift = (p_t - p_c) / p_c
-```
+\[
+\mathrm{lift} = \frac{\hat{p}_t - \hat{p}_c}{\hat{p}_c}
+\]
 
 ## A/B practical notes
 
@@ -130,7 +130,7 @@ Pearson correlation summarizes **linear** association between two numeric series
 | Two independent means (modest n) | Two-sample t (Welch if variances differ) |
 | Three+ group means | One-way ANOVA (F) |
 | Two categorical variables | χ² independence (Fisher if tiny counts) |
-| Size a study | n from MDE, variability, α, power |
+| Size a study | n from MDE, variability, \(\alpha\), power |
 
 Degrees of freedom subtract parameters estimated from the same data (e.g. one-sample t uses \(n-1\)).
 
@@ -145,9 +145,9 @@ Degrees of freedom subtract parameters estimated from the same data (e.g. one-sa
 
 | Metric | Formula | Use when |
 | --- | --- | --- |
-| Precision | TP / (TP + FP) | False positives are costly |
-| Recall | TP / (TP + FN) | Misses are costly |
-| Specificity | TN / (TN + FP) | Correct negatives matter |
+| Precision | \(\mathrm{TP}/(\mathrm{TP}+\mathrm{FP})\) | False positives are costly |
+| Recall | \(\mathrm{TP}/(\mathrm{TP}+\mathrm{FN})\) | Misses are costly |
+| Specificity | \(\mathrm{TN}/(\mathrm{TN}+\mathrm{FP})\) | Correct negatives matter |
 | ROC AUC | Ranking quality across thresholds | Threshold-free summary |
 
 Accuracy misleads when the positive class is rare. Choose the operating threshold from costs, not only 0.5.

@@ -1,7 +1,10 @@
 import type { Components } from 'react-markdown';
 import type { ReactNode } from 'react';
 import ReactMarkdown from 'react-markdown';
+import rehypeKatex from 'rehype-katex';
 import remarkGfm from 'remark-gfm';
+import remarkMath from 'remark-math';
+import 'katex/dist/katex.min.css';
 
 export function flattenText(node: ReactNode): string {
   if (typeof node === 'string' || typeof node === 'number') {
@@ -100,6 +103,18 @@ const components: Components = {
   },
 };
 
+/**
+ * remark-math (via micromark) only tokenizes `$...$` / `$$...$$`.
+ * CommonMark treats `\(` / `\,` as escapes, so TeX `\(...\)` never becomes math.
+ * Normalize LaTeX-style delimiters before parsing. Keep `$` math on so `$E[X]$` works;
+ * bare currency like `$10` usually stays text (no valid close). Prefer `\$` or "USD" for money.
+ */
+export function normalizeMathDelimiters(markdown: string): string {
+  return markdown
+    .replace(/\\\[([\s\S]*?)\\\]/g, (_match, tex: string) => `$$\n${tex.trim()}\n$$`)
+    .replace(/\\\(([\s\S]*?)\\\)/g, (_match, tex: string) => `$${tex}$`);
+}
+
 export function Markdown({
   children,
   className,
@@ -109,8 +124,12 @@ export function Markdown({
 }) {
   return (
     <div className={['prose-lite', className].filter(Boolean).join(' ')}>
-      <ReactMarkdown remarkPlugins={[remarkGfm]} components={components}>
-        {children}
+      <ReactMarkdown
+        remarkPlugins={[remarkGfm, remarkMath]}
+        rehypePlugins={[rehypeKatex]}
+        components={components}
+      >
+        {normalizeMathDelimiters(children)}
       </ReactMarkdown>
     </div>
   );
