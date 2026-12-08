@@ -1,18 +1,30 @@
-import { useMemo, useRef, useState } from 'react';
-import { Link, useNavigate } from 'react-router';
+import { useMemo, useRef } from 'react';
+import { Link, useNavigate, useSearchParams } from 'react-router';
 import { useQuery } from '@tanstack/react-query';
 import { useRovingFocus } from '../hooks/useRovingFocus';
 import { useCommand, usePageScopes } from '../keyboard';
 import { ApiError, api } from '../lib/api';
 import { Kbd } from '../components/Kbd';
 
+function setOrDelete(
+  params: URLSearchParams,
+  key: string,
+  value: string,
+): URLSearchParams {
+  const next = new URLSearchParams(params);
+  if (value) next.set(key, value);
+  else next.delete(key);
+  return next;
+}
+
 export function MetricsListPage() {
   usePageScopes(['metrics', 'list']);
   const navigate = useNavigate();
   const searchRef = useRef<HTMLInputElement>(null);
-  const [domain, setDomain] = useState('');
-  const [q, setQ] = useState('');
-  const [tag, setTag] = useState('');
+  const [params, setParams] = useSearchParams();
+  const domain = params.get('domain') ?? '';
+  const q = params.get('q') ?? '';
+  const tag = params.get('tag') ?? '';
 
   const domains = useQuery({
     queryKey: ['metrics', 'domains'],
@@ -75,7 +87,11 @@ export function MetricsListPage() {
             ref={searchRef}
             type="search"
             value={q}
-            onChange={(event) => setQ(event.target.value)}
+            onChange={(event) => {
+              setParams(setOrDelete(params, 'q', event.target.value), {
+                replace: true,
+              });
+            }}
             onKeyDown={(event) => {
               if (event.key === 'ArrowDown' && list.length > 0) {
                 event.preventDefault();
@@ -97,7 +113,11 @@ export function MetricsListPage() {
           <span className="font-medium text-slate-700">Domain</span>
           <select
             value={domain}
-            onChange={(event) => setDomain(event.target.value)}
+            onChange={(event) => {
+              setParams(setOrDelete(params, 'domain', event.target.value), {
+                replace: true,
+              });
+            }}
             className="rounded-md border border-slate-300 bg-white px-3 py-2 text-slate-900 shadow-sm outline-none focus:border-teal-500 focus:ring-2 focus:ring-teal-200"
           >
             <option value="">All domains</option>
@@ -112,7 +132,11 @@ export function MetricsListPage() {
           <span className="font-medium text-slate-700">Tag</span>
           <select
             value={tag}
-            onChange={(event) => setTag(event.target.value)}
+            onChange={(event) => {
+              setParams(setOrDelete(params, 'tag', event.target.value), {
+                replace: true,
+              });
+            }}
             className="rounded-md border border-slate-300 bg-white px-3 py-2 text-slate-900 shadow-sm outline-none focus:border-teal-500 focus:ring-2 focus:ring-teal-200"
           >
             <option value="">All tags</option>

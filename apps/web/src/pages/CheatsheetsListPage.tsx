@@ -1,5 +1,5 @@
-import { useMemo, useRef, useState } from 'react';
-import { Link, useNavigate } from 'react-router';
+import { useMemo, useRef } from 'react';
+import { Link, useNavigate, useSearchParams } from 'react-router';
 import { useQuery } from '@tanstack/react-query';
 import { useRovingFocus } from '../hooks/useRovingFocus';
 import { useCommand, usePageScopes } from '../keyboard';
@@ -10,7 +10,8 @@ export function CheatsheetsListPage() {
   usePageScopes(['cheatsheets', 'list']);
   const navigate = useNavigate();
   const searchRef = useRef<HTMLInputElement>(null);
-  const [q, setQ] = useState('');
+  const [params, setParams] = useSearchParams();
+  const q = params.get('q') ?? '';
 
   const sheets = useQuery({
     queryKey: ['cheatsheets', 'list'],
@@ -68,7 +69,13 @@ export function CheatsheetsListPage() {
             ref={searchRef}
             type="search"
             value={q}
-            onChange={(event) => setQ(event.target.value)}
+            onChange={(event) => {
+              const next = new URLSearchParams(params);
+              const value = event.target.value;
+              if (value) next.set('q', value);
+              else next.delete('q');
+              setParams(next, { replace: true });
+            }}
             onKeyDown={(event) => {
               if (event.key === 'ArrowDown' && list.length > 0) {
                 event.preventDefault();
