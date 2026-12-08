@@ -2,8 +2,9 @@ import { useEffect, useRef } from 'react';
 import { useLocation } from 'react-router';
 
 /**
- * After client-side navigations, move focus to #main-content and announce
- * the document title in a polite live region.
+ * After pathname changes, move focus to #main-content and announce
+ * the document title in a polite live region. Search/hash-only updates
+ * (filters, tabs in the URL) do not steal focus.
  */
 export function useRouteFocus(liveRegionId = 'route-announcer'): void {
   const location = useLocation();
@@ -32,5 +33,5 @@ export function useRouteFocus(liveRegionId = 'route-announcer'): void {
         announcer.textContent = title;
       });
     }
-  }, [location.pathname, location.search, liveRegionId]);
+  }, [location.pathname, liveRegionId]);
 }
