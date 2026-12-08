@@ -1,0 +1,23 @@
+id: st-distributions-sampling-008
+skill: distributions-sampling
+kind: quiz
+difficulty: 4
+title: "Law of large numbers: next step"
+prompt: ./prompt.md
+roles: []
+competencies:
+  - statistics
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Converge to zero
+    - id: b
+      text: Become unbiased for any estimator
+    - id: c
+      text: Concentrate around the expected value
+  correct:
+    - c
+  explanation: ./explanation.md
+check:
+  mode: choice

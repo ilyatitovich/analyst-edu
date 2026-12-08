@@ -1,0 +1,27 @@
+id: exp-metrics-fundamentals-009
+skill: metrics-fundamentals
+kind: quiz
+difficulty: 3
+title: "Funnel: definition"
+prompt: ./prompt.md
+roles:
+  - product
+competencies:
+  - experimentation
+  - product-sense
+tags:
+  - metrics
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Only purchasers
+    - id: b
+      text: Users who reached the previous step
+    - id: c
+      text: All site visitors for every step
+  correct:
+    - b
+  explanation: ./explanation.md
+check:
+  mode: choice

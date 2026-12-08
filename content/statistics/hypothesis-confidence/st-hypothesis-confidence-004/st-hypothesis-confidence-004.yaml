@@ -1,0 +1,23 @@
+id: st-hypothesis-confidence-004
+skill: hypothesis-confidence
+kind: quiz
+difficulty: 4
+title: "Two-sided test: next step"
+prompt: ./prompt.md
+roles: []
+competencies:
+  - statistics
+quiz:
+  type: single
+  options:
+    - id: a
+      text: n is small
+    - id: b
+      text: Deviations in either direction matter
+    - id: c
+      text: Only uplifts matter and downs are impossible
+  correct:
+    - b
+  explanation: ./explanation.md
+check:
+  mode: choice

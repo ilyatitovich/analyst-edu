@@ -1,0 +1,26 @@
+id: path-product-exam-visualization-q03
+skill: role-product
+kind: quiz
+difficulty: 2
+title: "visualization exam: Encoding"
+prompt: ./prompt.md
+roles:
+  - product
+competencies:
+  - product-sense
+tags:
+  - path-exam
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Worse than 3D depth
+    - id: b
+      text: Only for maps
+    - id: c
+      text: More accurate than angle or area alone
+  correct:
+    - c
+  explanation: ./explanation.md
+check:
+  mode: choice

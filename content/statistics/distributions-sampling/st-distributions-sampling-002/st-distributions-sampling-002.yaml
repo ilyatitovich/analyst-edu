@@ -1,0 +1,23 @@
+id: st-distributions-sampling-002
+skill: distributions-sampling
+kind: quiz
+difficulty: 2
+title: "Bernoulli: next step"
+prompt: ./prompt.md
+roles: []
+competencies:
+  - statistics
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Poisson arrivals only
+    - id: b
+      text: Uniform continuous
+    - id: c
+      text: Bernoulli / Binomial counts
+  correct:
+    - c
+  explanation: ./explanation.md
+check:
+  mode: choice

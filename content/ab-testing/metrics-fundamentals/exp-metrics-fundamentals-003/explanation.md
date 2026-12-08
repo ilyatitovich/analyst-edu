@@ -1,0 +1,1 @@
+Ambiguous denominators break comparisons.

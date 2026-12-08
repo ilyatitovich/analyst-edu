@@ -1,0 +1,26 @@
+id: path-product-exam-sql-q03
+skill: role-product
+kind: quiz
+difficulty: 2
+title: "sql exam: CTE purpose"
+prompt: ./prompt.md
+roles:
+  - product
+competencies:
+  - product-sense
+tags:
+  - path-exam
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Force a nested loop
+    - id: b
+      text: Name an intermediate result for clarity and reuse
+    - id: c
+      text: Replace indexes
+  correct:
+    - b
+  explanation: ./explanation.md
+check:
+  mode: choice

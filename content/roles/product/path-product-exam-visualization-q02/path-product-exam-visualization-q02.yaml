@@ -1,0 +1,26 @@
+id: path-product-exam-visualization-q02
+skill: role-product
+kind: quiz
+difficulty: 2
+title: "visualization exam: Dashboard"
+prompt: ./prompt.md
+roles:
+  - product
+competencies:
+  - product-sense
+tags:
+  - path-exam
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Decorative gauges
+    - id: b
+      text: The decision question and primary metric
+    - id: c
+      text: Every raw table
+  correct:
+    - b
+  explanation: ./explanation.md
+check:
+  mode: choice

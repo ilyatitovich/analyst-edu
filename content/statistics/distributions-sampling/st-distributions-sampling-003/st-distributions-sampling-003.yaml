@@ -1,0 +1,23 @@
+id: st-distributions-sampling-003
+skill: distributions-sampling
+kind: quiz
+difficulty: 3
+title: "Heavy tails: next step"
+prompt: ./prompt.md
+roles: []
+competencies:
+  - statistics
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Robust summaries or transformations
+    - id: b
+      text: Only the mean
+    - id: c
+      text: Dropping all zeros
+  correct:
+    - a
+  explanation: ./explanation.md
+check:
+  mode: choice

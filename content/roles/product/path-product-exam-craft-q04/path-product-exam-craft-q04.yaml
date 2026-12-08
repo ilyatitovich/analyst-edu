@@ -1,0 +1,26 @@
+id: path-product-exam-craft-q04
+skill: role-product
+kind: quiz
+difficulty: 2
+title: "craft exam: Tradeoff"
+prompt: ./prompt.md
+roles:
+  - product
+competencies:
+  - product-sense
+tags:
+  - path-exam
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Always ship the paywall
+    - id: b
+      text: Ignore retention
+    - id: c
+      text: Short-term revenue may hurt long-term value
+  correct:
+    - c
+  explanation: ./explanation.md
+check:
+  mode: choice

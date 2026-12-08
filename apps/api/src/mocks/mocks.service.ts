@@ -5,11 +5,15 @@ import {
 } from '@nestjs/common';
 import type { MockAttempt } from '@analyst-edu/shared';
 import type { AuthUser } from '../auth/auth.types.js';
+import { PathsService } from '../paths/paths.service.js';
 import { PrismaService } from '../prisma/prisma.service.js';
 
 @Injectable()
 export class MocksService {
-  constructor(private readonly prisma: PrismaService) {}
+  constructor(
+    private readonly prisma: PrismaService,
+    private readonly paths: PathsService,
+  ) {}
 
   async start(user: AuthUser, taskId: string): Promise<MockAttempt> {
     const task = await this.prisma.task.findUnique({
@@ -116,6 +120,14 @@ export class MocksService {
         },
       },
     });
+
+    await this.paths.onAssessmentFinished(
+      user.id,
+      updated.task.slug,
+      updated.id,
+      score,
+      results,
+    );
 
     return this.toDto(updated, updated.task, results);
   }

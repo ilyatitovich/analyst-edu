@@ -75,7 +75,11 @@ export function DashboardPage() {
               title={path.title}
               description={path.description}
               unlocked
-              meta={`${path.competencies.length} competencies`}
+              meta={
+                path.hasBlocks
+                  ? `${path.competencies.length} competencies · full track`
+                  : `${path.competencies.length} competencies · roadmap`
+              }
               to={`/paths/${path.slug}`}
             />
           ))}

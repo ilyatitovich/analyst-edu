@@ -1,0 +1,26 @@
+id: path-product-exam-sql-q01
+skill: role-product
+kind: quiz
+difficulty: 2
+title: "sql exam: Primary grain"
+prompt: ./prompt.md
+roles:
+  - product
+competencies:
+  - product-sense
+tags:
+  - path-exam
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Row counts of events
+    - id: b
+      text: Distinct sessions only at the last step
+    - id: c
+      text: Distinct users at each step
+  correct:
+    - c
+  explanation: ./explanation.md
+check:
+  mode: choice

@@ -1,0 +1,1 @@
+groupby(key).agg(...) returns:

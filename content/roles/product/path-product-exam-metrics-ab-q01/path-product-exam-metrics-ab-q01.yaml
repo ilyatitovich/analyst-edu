@@ -1,0 +1,27 @@
+id: path-product-exam-metrics-ab-q01
+skill: role-product
+kind: quiz
+difficulty: 2
+title: "metrics-ab exam: Activation"
+prompt: ./prompt.md
+roles:
+  - product
+competencies:
+  - experimentation
+  - product-sense
+tags:
+  - path-exam
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Any login
+    - id: b
+      text: Ad impression
+    - id: c
+      text: First value-delivering action
+  correct:
+    - c
+  explanation: ./explanation.md
+check:
+  mode: choice

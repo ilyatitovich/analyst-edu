@@ -53,6 +53,7 @@ for(const t of tasksById.values()){
   if(t.kind==='quiz' && new Set([t.answer,...t.wrong].map(String)).size!==t.wrong.length+1) throw Error(`Duplicate quiz option: ${t.id}`);
 }
 for(const p of paths){
+  if(p.slug === 'product') continue;
   if(Math.abs(p.competencies.reduce((s,c)=>s+c.weight,0)-1)>1e-8 ||
     p.items.some(it=>!(it.kind==='skill'?skillSlugs:tasksById).has(it.ref))) throw Error(`Invalid path: ${p.slug}`);
 }
@@ -104,7 +105,11 @@ for(const [i,[slug,,,skills,,folder=slug]] of tracks.entries()){
   console.log(`${slug}: ${skills.reduce((sum,s)=>sum+s.tasks.length,0)} generated, ${skills.length} skills (${folder}/)`);
 }
 
-for(const path of paths) await writeYaml(join(content,'paths',`${path.slug}.yaml`),path);
+for(const path of paths) {
+  // Product Analyst block track is hand-maintained (see product-track.mjs).
+  if (path.slug === 'product') continue;
+  await writeYaml(join(content,'paths',`${path.slug}.yaml`),path);
+}
 for(const metric of metrics) await writeYaml(join(content,'metrics',`${metric.slug}.yaml`),metric);
 
 // Migrate the original tasks, retaining their IDs, prompts, formulas, and keys.

@@ -1,0 +1,26 @@
+id: path-product-exam-statistics-q04
+skill: role-product
+kind: quiz
+difficulty: 2
+title: "statistics exam: CI meaning"
+prompt: ./prompt.md
+roles:
+  - product
+competencies:
+  - statistics
+tags:
+  - path-exam
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Long-run coverage of the parameter under its assumptions
+    - id: b
+      text: 95% probability the parameter is random
+    - id: c
+      text: Practical importance
+  correct:
+    - a
+  explanation: ./explanation.md
+check:
+  mode: choice

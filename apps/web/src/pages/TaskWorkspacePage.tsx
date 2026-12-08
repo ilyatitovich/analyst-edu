@@ -567,6 +567,11 @@ function TaskWorkspace({ task }: { task: PublicTaskDetail }) {
                   correct={check?.correct}
                   passed={check ? check.passed : null}
                   onSubmit={(selected) => quizMutation.mutate(selected)}
+                  onRetry={() => {
+                    setCheck(null);
+                    setXpAwarded(0);
+                    setRunError(null);
+                  }}
                 />
               </div>
               {!loggedIn ? (

@@ -1,0 +1,27 @@
+id: exp-metrics-fundamentals-007
+skill: metrics-fundamentals
+kind: quiz
+difficulty: 1
+title: "Churn: definition"
+prompt: ./prompt.md
+roles:
+  - product
+competencies:
+  - experimentation
+  - product-sense
+tags:
+  - metrics
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Page bounce rate
+    - id: b
+      text: CPU usage
+    - id: c
+      text: Accounts that stop being customers
+  correct:
+    - c
+  explanation: ./explanation.md
+check:
+  mode: choice

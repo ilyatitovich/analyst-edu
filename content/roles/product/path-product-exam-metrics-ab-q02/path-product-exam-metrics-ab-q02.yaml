@@ -1,0 +1,27 @@
+id: path-product-exam-metrics-ab-q02
+skill: role-product
+kind: quiz
+difficulty: 2
+title: "metrics-ab exam: North Star"
+prompt: ./prompt.md
+roles:
+  - product
+competencies:
+  - experimentation
+  - product-sense
+tags:
+  - path-exam
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Capture delivered value and correlate with retention/revenue
+    - id: b
+      text: Maximize vanity volume
+    - id: c
+      text: Change weekly
+  correct:
+    - a
+  explanation: ./explanation.md
+check:
+  mode: choice

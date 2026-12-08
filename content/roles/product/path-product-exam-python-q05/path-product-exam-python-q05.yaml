@@ -1,0 +1,26 @@
+id: path-product-exam-python-q05
+skill: role-product
+kind: quiz
+difficulty: 2
+title: "python exam: SEM"
+prompt: ./prompt.md
+roles:
+  - product
+competencies:
+  - python
+tags:
+  - path-exam
+quiz:
+  type: single
+  options:
+    - id: a
+      text: s * n
+    - id: b
+      text: s^2
+    - id: c
+      text: s / sqrt(n)
+  correct:
+    - c
+  explanation: ./explanation.md
+check:
+  mode: choice

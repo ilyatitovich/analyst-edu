@@ -1,0 +1,23 @@
+id: st-distributions-sampling-010
+skill: distributions-sampling
+kind: quiz
+difficulty: 2
+title: "Mixture: next step"
+prompt: ./prompt.md
+roles: []
+competencies:
+  - statistics
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Drop zeros always
+    - id: b
+      text: A point mass at zero plus a continuous model for spenders
+    - id: c
+      text: A single normal fit
+  correct:
+    - b
+  explanation: ./explanation.md
+check:
+  mode: choice

@@ -1,0 +1,23 @@
+id: st-distributions-sampling-005
+skill: distributions-sampling
+kind: quiz
+difficulty: 1
+title: "Variance vs bias: next step"
+prompt: ./prompt.md
+roles: []
+competencies:
+  - statistics
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Bias from a broken instrument
+    - id: b
+      text: Confounding
+    - id: c
+      text: Variance
+  correct:
+    - c
+  explanation: ./explanation.md
+check:
+  mode: choice

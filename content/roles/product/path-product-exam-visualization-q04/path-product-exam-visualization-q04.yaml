@@ -1,0 +1,26 @@
+id: path-product-exam-visualization-q04
+skill: role-product
+kind: quiz
+difficulty: 2
+title: "visualization exam: Time series"
+prompt: ./prompt.md
+roles:
+  - product
+competencies:
+  - product-sense
+tags:
+  - path-exam
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Aggregating to a stable period before plotting
+    - id: b
+      text: Connecting raw timestamps blindly
+    - id: c
+      text: Sorting by value
+  correct:
+    - a
+  explanation: ./explanation.md
+check:
+  mode: choice

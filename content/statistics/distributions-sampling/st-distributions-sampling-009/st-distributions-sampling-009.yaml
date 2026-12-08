@@ -1,0 +1,23 @@
+id: st-distributions-sampling-009
+skill: distributions-sampling
+kind: quiz
+difficulty: 1
+title: "Discrete support: next step"
+prompt: ./prompt.md
+roles: []
+competencies:
+  - statistics
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Nonnegative discrete
+    - id: b
+      text: Continuous on the real line
+    - id: c
+      text: Always normal
+  correct:
+    - a
+  explanation: ./explanation.md
+check:
+  mode: choice

@@ -15,6 +15,7 @@ interface QuizPanelProps {
   correct?: string[];
   passed?: boolean | null;
   onSubmit: (selected: string[]) => void;
+  onRetry?: () => void;
 }
 
 export function QuizPanel({
@@ -26,11 +27,13 @@ export function QuizPanel({
   correct,
   passed = null,
   onSubmit,
+  onRetry,
 }: QuizPanelProps) {
   const [selected, setSelected] = useState<string[]>([]);
+  const locked = disabled || passed === true;
 
   function toggle(id: string) {
-    if (disabled || passed !== null) return;
+    if (locked || passed === false) return;
     if (type === 'single') {
       setSelected([id]);
       return;
@@ -38,6 +41,11 @@ export function QuizPanel({
     setSelected((prev) =>
       prev.includes(id) ? prev.filter((x) => x !== id) : [...prev, id],
     );
+  }
+
+  function handleRetry() {
+    setSelected([]);
+    onRetry?.();
   }
 
   return (
@@ -59,6 +67,7 @@ export function QuizPanel({
                   showResult && isSelected && !isCorrect
                     ? 'ring-1 ring-rose-400'
                     : '',
+                  locked || passed === false ? 'opacity-90' : '',
                 ]
                   .filter(Boolean)
                   .join(' ')}
@@ -68,7 +77,7 @@ export function QuizPanel({
                   name="quiz-option"
                   className="mt-1"
                   checked={isSelected}
-                  disabled={disabled || passed !== null}
+                  disabled={locked || passed === false}
                   onChange={() => toggle(option.id)}
                 />
                 <span className="text-slate-800">{option.text}</span>
@@ -100,6 +109,15 @@ export function QuizPanel({
             <div className="mt-2 prose prose-sm max-w-none">
               <Markdown>{explanation}</Markdown>
             </div>
+          ) : null}
+          {!passed ? (
+            <button
+              type="button"
+              className="mt-3 rounded-md border border-rose-300 bg-white px-3 py-1.5 text-sm font-medium text-rose-900 hover:bg-rose-50"
+              onClick={handleRetry}
+            >
+              Try again
+            </button>
           ) : null}
         </div>
       )}

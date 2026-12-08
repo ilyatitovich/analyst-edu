@@ -1,0 +1,26 @@
+id: path-product-exam-python-q03
+skill: role-product
+kind: quiz
+difficulty: 2
+title: "python exam: Merge check"
+prompt: ./prompt.md
+roles:
+  - product
+competencies:
+  - python
+tags:
+  - path-exam
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Key uniqueness on the lookup side
+    - id: b
+      text: That both frames are sorted
+    - id: c
+      text: Identical column counts
+  correct:
+    - a
+  explanation: ./explanation.md
+check:
+  mode: choice

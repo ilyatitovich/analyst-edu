@@ -1,6 +1,6 @@
 slug: product
 title: Product analyst
-description: Build the quantitative skills needed to make and defend product decisions.
+description: A Karpov-style career track — SQL, Python, statistics, metrics and experiments, visualization, product craft, portfolio cases, and a capstone mock.
 order: 1
 competencies:
   - slug: product-sense
@@ -15,34 +15,86 @@ competencies:
   - slug: python
     title: Python
     weight: 0.15
-items:
-  - kind: skill
-    ref: ab-analysis
-    title: Experiment analysis
-    competency: experimentation
-    order: 1
-  - kind: skill
-    ref: inference-basics
-    title: Statistical inference
-    competency: statistics
-    order: 2
-  - kind: skill
-    ref: pandas-groupby
-    title: Grouped summaries
-    competency: python
-    order: 3
-  - kind: skill
-    ref: role-product
-    title: Product analyst decisions
+items: []
+blocks:
+  - slug: sql
+    title: SQL
+    description: Query product tables from SELECT through windows and product analytics patterns.
     competency: product-sense
+    order: 1
+    skills:
+      - select-where
+      - joins
+      - ctes
+      - window-ranking
+      - product-analytics
+    assessment: path-product-exam-sql
+  - slug: python
+    title: Python
+    description: Analyze tables with pandas — from core Python through grouped summaries and merges.
+    competency: python
+    order: 2
+    skills:
+      - python-core
+      - pandas-basics
+      - pandas-groupby
+      - pandas-merge-reshape
+      - python-stats
+    assessment: path-product-exam-python
+  - slug: statistics
+    title: Statistics
+    description: Probability, distributions, inference, hypothesis tests and confidence intervals for product decisions.
+    competency: statistics
+    order: 3
+    skills:
+      - probability-fundamentals
+      - distributions-sampling
+      - inference-basics
+      - hypothesis-confidence
+    assessment: path-product-exam-statistics
+  - slug: metrics-ab
+    title: Metrics and A/B
+    description: Product metrics vocabulary plus experiment design and analysis.
+    competency: experimentation
     order: 4
-  - kind: task
-    ref: role-product-case-001
-    title: Applied case study
+    skills:
+      - metrics-fundamentals
+      - ab-design
+      - ab-analysis
+    assessment: path-product-exam-metrics-ab
+  - slug: visualization
+    title: Visualization
+    description: Choose charts, design dashboards and tell a clear product story.
     competency: product-sense
     order: 5
-  - kind: task
-    ref: role-product-mock-001
-    title: Product analyst mock interview
+    skills:
+      - viz-chart-choice
+      - viz-dashboards
+      - viz-storytelling
+    assessment: path-product-exam-visualization
+  - slug: product-craft
+    title: Product craft
+    description: Practice product analyst decisions — activation, retention, prioritization and tradeoffs.
     competency: product-sense
     order: 6
+    skills:
+      - role-product
+    mastery_required: 1
+    assessment: path-product-exam-craft
+  - slug: portfolio
+    title: Portfolio cases
+    description: Ship three portfolio artifacts — catalog notebook, funnel project and experiment readout.
+    competency: product-sense
+    order: 7
+    skills: []
+    portfolio_tasks:
+      - role-product-nb-001
+      - proj-ecommerce-funnel
+      - proj-ab-readout
+  - slug: capstone
+    title: Capstone mock
+    description: Timed product analyst mock interview after your portfolio is published.
+    competency: product-sense
+    order: 8
+    skills: []
+    assessment: path-product-exam-capstone

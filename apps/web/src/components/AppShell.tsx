@@ -68,6 +68,9 @@ function AppShellInner() {
             <NavLink to="/" end className={navClass}>
               Dashboard
             </NavLink>
+            <NavLink to="/paths/product" className={navClass}>
+              Career paths
+            </NavLink>
             <NavLink to="/learn/sql" className={navClass}>
               Learn SQL
             </NavLink>

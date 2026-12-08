@@ -1,0 +1,26 @@
+id: path-product-exam-python-q04
+skill: role-product
+kind: quiz
+difficulty: 2
+title: "python exam: Transform vs agg"
+prompt: ./prompt.md
+roles:
+  - product
+competencies:
+  - python
+tags:
+  - path-exam
+quiz:
+  type: single
+  options:
+    - id: a
+      text: A pivoted matrix
+    - id: b
+      text: A value aligned to each original row
+    - id: c
+      text: One row per group
+  correct:
+    - b
+  explanation: ./explanation.md
+check:
+  mode: choice

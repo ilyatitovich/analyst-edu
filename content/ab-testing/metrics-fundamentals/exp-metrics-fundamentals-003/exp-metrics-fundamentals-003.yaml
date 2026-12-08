@@ -1,0 +1,27 @@
+id: exp-metrics-fundamentals-003
+skill: metrics-fundamentals
+kind: quiz
+difficulty: 3
+title: "Conversion: definition"
+prompt: ./prompt.md
+roles:
+  - product
+competencies:
+  - experimentation
+  - product-sense
+tags:
+  - metrics
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Revenue alone
+    - id: b
+      text: A clear numerator event and eligible denominator
+    - id: c
+      text: Only a percentage in a slide
+  correct:
+    - b
+  explanation: ./explanation.md
+check:
+  mode: choice

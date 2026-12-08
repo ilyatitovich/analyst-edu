@@ -1,0 +1,23 @@
+id: path-product-exam-metrics-ab
+skill: role-product
+kind: mock
+difficulty: 3
+title: Product track · metrics-ab block exam
+prompt: ./prompt.md
+roles:
+  - product
+competencies:
+  - product-sense
+tags:
+  - path-exam
+  - block-assessment
+mock:
+  duration_min: 25
+  tasks:
+    - path-product-exam-metrics-ab-q01
+    - path-product-exam-metrics-ab-q02
+    - path-product-exam-metrics-ab-q03
+    - path-product-exam-metrics-ab-q04
+    - path-product-exam-metrics-ab-q05
+check:
+  mode: rubric

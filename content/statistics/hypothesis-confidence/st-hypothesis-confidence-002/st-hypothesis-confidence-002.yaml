@@ -1,0 +1,23 @@
+id: st-hypothesis-confidence-002
+skill: hypothesis-confidence
+kind: quiz
+difficulty: 2
+title: "Type I error: next step"
+prompt: ./prompt.md
+roles: []
+competencies:
+  - statistics
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Type II error
+    - id: b
+      text: Bias
+    - id: c
+      text: Type I error (false positive)
+  correct:
+    - c
+  explanation: ./explanation.md
+check:
+  mode: choice

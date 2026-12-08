@@ -1,0 +1,23 @@
+id: st-hypothesis-confidence-006
+skill: hypothesis-confidence
+kind: quiz
+difficulty: 2
+title: "Multiple testing: next step"
+prompt: ./prompt.md
+roles: []
+competencies:
+  - statistics
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Family-wise false positives
+    - id: b
+      text: Only Type II errors
+    - id: c
+      text: Randomization quality
+  correct:
+    - a
+  explanation: ./explanation.md
+check:
+  mode: choice

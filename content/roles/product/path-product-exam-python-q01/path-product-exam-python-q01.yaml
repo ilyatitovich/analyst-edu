@@ -1,0 +1,26 @@
+id: path-product-exam-python-q01
+skill: role-product
+kind: quiz
+difficulty: 2
+title: "python exam: Series filter"
+prompt: ./prompt.md
+roles:
+  - product
+competencies:
+  - python
+tags:
+  - path-exam
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Sort alphabetically
+    - id: b
+      text: Inspect nulls and dtypes, then filter the population
+    - id: c
+      text: Always fillna(0) first
+  correct:
+    - b
+  explanation: ./explanation.md
+check:
+  mode: choice

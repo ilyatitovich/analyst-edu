@@ -1,0 +1,26 @@
+id: path-product-exam-python-q02
+skill: role-product
+kind: quiz
+difficulty: 2
+title: "python exam: Groupby grain"
+prompt: ./prompt.md
+roles:
+  - product
+competencies:
+  - python
+tags:
+  - path-exam
+quiz:
+  type: single
+  options:
+    - id: a
+      text: One row per original row
+    - id: b
+      text: A scalar only
+    - id: c
+      text: One row per key
+  correct:
+    - c
+  explanation: ./explanation.md
+check:
+  mode: choice

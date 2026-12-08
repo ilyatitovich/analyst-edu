@@ -350,15 +350,34 @@ tracks:
         mastery_kata_count: 5
         hard_difficulty_min: 4
         prerequisites: []
+
+      - slug: distributions-sampling
+        title: Distributions and sampling
+        description: Connect common distributions to product metrics and reason about sampling error.
+        theory: ./statistics/distributions-sampling/theory.md
+        order: 2
+        mastery_kata_count: 5
+        hard_difficulty_min: 4
+        prerequisites: [probability-fundamentals]
+
       - slug: inference-basics
         title: Inference basics
         description: Uncertainty depends on design and independence, not just row count. Specify the estimator and distinguish statistical evidence from practical importance.
         theory: ./statistics/inference-basics/theory.md
-        order: 2
+        order: 3
         mastery_kata_count: 5
         hard_difficulty_min: 4
         prerequisites:
-          - probability-fundamentals
+          - distributions-sampling
+
+      - slug: hypothesis-confidence
+        title: Hypothesis tests and confidence intervals
+        description: Design tests, interpret p-values and intervals, and separate statistical from practical significance.
+        theory: ./statistics/hypothesis-confidence/theory.md
+        order: 4
+        mastery_kata_count: 5
+        hard_difficulty_min: 4
+        prerequisites: [inference-basics]
 
   - slug: ab-testing
     title: A/B testing
@@ -366,19 +385,29 @@ tracks:
     order: 5
     unlocked: true
     skills:
+      - slug: metrics-fundamentals
+        title: Metrics fundamentals
+        description: Define activation, retention, conversion and North Star metrics so product debates stay measurable.
+        theory: ./ab-testing/metrics-fundamentals/theory.md
+        order: 1
+        mastery_kata_count: 5
+        hard_difficulty_min: 3
+        prerequisites: []
+
       - slug: ab-design
         title: Experiment design
         description: Define assignment, eligibility, primary metric and a decision rule before exposure. Size the test for an effect important enough to act on.
         theory: ./ab-testing/ab-design/theory.md
-        order: 1
+        order: 2
         mastery_kata_count: 5
         hard_difficulty_min: 4
-        prerequisites: []
+        prerequisites: [metrics-fundamentals]
+
       - slug: ab-analysis
         title: Experiment analysis
         description: Verify allocation and logging before evaluating lift. Report an interval, the absolute baseline and the guardrails alongside the decision.
         theory: ./ab-testing/ab-analysis/theory.md
-        order: 2
+        order: 3
         mastery_kata_count: 5
         hard_difficulty_min: 4
         prerequisites:

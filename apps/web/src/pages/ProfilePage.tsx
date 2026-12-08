@@ -208,6 +208,50 @@ export function ProfilePage() {
               </ul>
             </section>
           ) : null}
+          {(data.portfolio?.length ?? 0) > 0 ? (
+            <section className="rounded-xl border border-[var(--ds-border-color)] bg-[var(--ds-background-100)] p-5 shadow-[var(--ds-shadow-sm)]">
+              <h2 className="text-lg font-semibold tracking-tight text-[var(--ds-gray-1000)]">
+                Portfolio
+              </h2>
+              <ul className="mt-3 space-y-3">
+                {data.portfolio.map((item) => (
+                  <li
+                    key={item.id}
+                    className="rounded-lg border border-[var(--ds-border-color)] px-3 py-2"
+                  >
+                    <p className="font-medium text-[var(--ds-gray-1000)]">
+                      {item.title}
+                    </p>
+                    <p className="mt-1 text-xs text-[var(--ds-gray-900)]">
+                      {item.pathSlug} ·{' '}
+                      <Link
+                        to={`/tasks/${item.taskId}`}
+                        className="text-teal-700 hover:underline"
+                      >
+                        {item.taskId}
+                      </Link>
+                      {item.notebookId ? (
+                        <>
+                          {' · '}
+                          <Link
+                            to={`/notebooks/${item.notebookId}`}
+                            className="text-teal-700 hover:underline"
+                          >
+                            notebook
+                          </Link>
+                        </>
+                      ) : null}
+                    </p>
+                    {item.summary ? (
+                      <p className="mt-1 text-sm text-[var(--ds-gray-900)]">
+                        {item.summary}
+                      </p>
+                    ) : null}
+                  </li>
+                ))}
+              </ul>
+            </section>
+          ) : null}
           <div className="grid gap-4 lg:grid-cols-2">
             <SkillMasteryList skills={data.skills} />
             <RecentSolves solves={data.recentSolves} />

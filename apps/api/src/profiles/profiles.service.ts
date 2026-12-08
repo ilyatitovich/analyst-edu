@@ -58,6 +58,7 @@ export class ProfilesService {
       heatmapRows,
       skillRows,
       recentFirstPasses,
+      portfolioRows,
     ] = await Promise.all([
       this.prisma.submission.findMany({
         where: { userId: user.id, status: 'passed' },
@@ -131,6 +132,11 @@ export class ProfilesService {
             },
           },
         },
+      }),
+      this.prisma.portfolioArtifact.findMany({
+        where: { userId: user.id, visibility: 'public' },
+        orderBy: { publishedAt: 'desc' },
+        include: { task: { select: { slug: true } } },
       }),
     ]);
 
@@ -261,6 +267,16 @@ export class ProfilesService {
         kind: row.task.kind,
         difficulty: row.task.difficulty,
         solvedAt: (row.checkedAt ?? row.createdAt).toISOString(),
+      })),
+      portfolio: portfolioRows.map((row) => ({
+        id: row.id,
+        pathSlug: row.pathSlug,
+        taskId: row.task.slug,
+        title: row.title,
+        summary: row.summary,
+        notebookId: row.notebookId,
+        visibility: row.visibility,
+        publishedAt: row.publishedAt.toISOString(),
       })),
     };
   }

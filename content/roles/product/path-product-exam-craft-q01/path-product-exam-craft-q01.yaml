@@ -1,0 +1,26 @@
+id: path-product-exam-craft-q01
+skill: role-product
+kind: quiz
+difficulty: 2
+title: "craft exam: Prioritization"
+prompt: ./prompt.md
+roles:
+  - product
+competencies:
+  - product-sense
+tags:
+  - path-exam
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Larger engineering estimate
+    - id: b
+      text: More stakeholder emails
+    - id: c
+      text: Clearer measurement and faster learning
+  correct:
+    - c
+  explanation: ./explanation.md
+check:
+  mode: choice

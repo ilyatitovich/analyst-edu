@@ -1,0 +1,26 @@
+id: path-product-exam-sql-q04
+skill: role-product
+kind: quiz
+difficulty: 2
+title: "sql exam: Window ranking"
+prompt: ./prompt.md
+roles:
+  - product
+competencies:
+  - product-sense
+tags:
+  - path-exam
+quiz:
+  type: single
+  options:
+    - id: a
+      text: They are identical
+    - id: b
+      text: RANK never skips
+    - id: c
+      text: ROW_NUMBER assigns unique ranks; RANK shares ties and skips
+  correct:
+    - c
+  explanation: ./explanation.md
+check:
+  mode: choice

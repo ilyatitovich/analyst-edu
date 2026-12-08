@@ -1,0 +1,27 @@
+id: exp-metrics-fundamentals-010
+skill: metrics-fundamentals
+kind: quiz
+difficulty: 1
+title: "Guardrail: definition"
+prompt: ./prompt.md
+roles:
+  - product
+competencies:
+  - experimentation
+  - product-sense
+tags:
+  - metrics
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Slower dashboards
+    - id: b
+      text: SQL errors only
+    - id: c
+      text: Harmful side effects while optimizing the primary
+  correct:
+    - c
+  explanation: ./explanation.md
+check:
+  mode: choice

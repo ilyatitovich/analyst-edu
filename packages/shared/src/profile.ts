@@ -1,4 +1,5 @@
 import * as z from 'zod';
+import { PortfolioArtifactSchema } from './paths.js';
 import { TagCoverageSchema } from './progress.js';
 
 /** 3–30 chars: starts/ends alphanumeric, middle may include hyphens. */
@@ -124,5 +125,6 @@ export const UserProfileSchema = z.object({
   topTags: z.array(TagCoverageSchema),
   activity: ProfileActivitySchema,
   recentSolves: z.array(RecentSolveSchema),
+  portfolio: z.array(PortfolioArtifactSchema).default([]),
 });
 export type UserProfile = z.infer<typeof UserProfileSchema>;

@@ -1,0 +1,23 @@
+id: st-distributions-sampling-006
+skill: distributions-sampling
+kind: quiz
+difficulty: 2
+title: "Stratified sample: next step"
+prompt: ./prompt.md
+roles: []
+competencies:
+  - statistics
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Groups differ and you need representation of each
+    - id: b
+      text: All units are identical
+    - id: c
+      text: You want convenience samples
+  correct:
+    - a
+  explanation: ./explanation.md
+check:
+  mode: choice

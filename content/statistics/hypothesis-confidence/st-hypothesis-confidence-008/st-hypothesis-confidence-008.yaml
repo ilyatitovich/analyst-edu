@@ -1,0 +1,23 @@
+id: st-hypothesis-confidence-008
+skill: hypothesis-confidence
+kind: quiz
+difficulty: 4
+title: "Paired data: next step"
+prompt: ./prompt.md
+roles: []
+competencies:
+  - statistics
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Pooled unpaired t only
+    - id: b
+      text: Ignoring correlation
+    - id: c
+      text: Analyzing within-user differences
+  correct:
+    - c
+  explanation: ./explanation.md
+check:
+  mode: choice

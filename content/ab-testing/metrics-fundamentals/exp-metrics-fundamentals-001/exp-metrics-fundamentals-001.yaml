@@ -1,0 +1,27 @@
+id: exp-metrics-fundamentals-001
+skill: metrics-fundamentals
+kind: quiz
+difficulty: 1
+title: "DAU: definition"
+prompt: ./prompt.md
+roles:
+  - product
+competencies:
+  - experimentation
+  - product-sense
+tags:
+  - metrics
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Page views
+    - id: b
+      text: Installs only
+    - id: c
+      text: Distinct users with a qualifying activity that day
+  correct:
+    - c
+  explanation: ./explanation.md
+check:
+  mode: choice

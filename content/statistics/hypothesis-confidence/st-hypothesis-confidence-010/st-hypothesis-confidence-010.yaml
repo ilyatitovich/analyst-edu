@@ -1,0 +1,23 @@
+id: st-hypothesis-confidence-010
+skill: hypothesis-confidence
+kind: quiz
+difficulty: 2
+title: "One-sided risk: next step"
+prompt: ./prompt.md
+roles: []
+competencies:
+  - statistics
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Power is high
+    - id: b
+      text: The opposite direction would also change the decision
+    - id: c
+      text: You pre-registered them carefully
+  correct:
+    - b
+  explanation: ./explanation.md
+check:
+  mode: choice

@@ -1,0 +1,23 @@
+id: st-hypothesis-confidence-007
+skill: hypothesis-confidence
+kind: quiz
+difficulty: 3
+title: "Practical significance: next step"
+prompt: ./prompt.md
+roles: []
+competencies:
+  - statistics
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Always kill
+    - id: b
+      text: Detectability, not necessarily a ship decision
+    - id: c
+      text: Always ship
+  correct:
+    - b
+  explanation: ./explanation.md
+check:
+  mode: choice

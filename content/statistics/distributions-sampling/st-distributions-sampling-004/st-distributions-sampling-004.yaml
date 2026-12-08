@@ -1,0 +1,23 @@
+id: st-distributions-sampling-004
+skill: distributions-sampling
+kind: quiz
+difficulty: 4
+title: "Sampling frame: next step"
+prompt: ./prompt.md
+roles: []
+competencies:
+  - statistics
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Variance is low
+    - id: b
+      text: The sampled frame differs systematically from the target population
+    - id: c
+      text: n is large
+  correct:
+    - b
+  explanation: ./explanation.md
+check:
+  mode: choice

@@ -1,0 +1,1 @@
+Before analyzing lift, verify:

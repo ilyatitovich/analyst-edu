@@ -70,13 +70,15 @@ model User {
   createdAt       DateTime  @default(now())
   updatedAt       DateTime  @updatedAt
 
-  submissions   Submission[]
-  skillProgress UserSkillProgress[]
-  taskSolves    UserTaskSolve[]
-  mockAttempts  MockAttempt[]
-  datasets      UserDataset[]
-  discussions   DiscussionPost[]
-  notebooks     Notebook[]
+  submissions        Submission[]
+  skillProgress      UserSkillProgress[]
+  taskSolves         UserTaskSolve[]
+  mockAttempts       MockAttempt[]
+  datasets           UserDataset[]
+  discussions        DiscussionPost[]
+  notebooks          Notebook[]
+  pathEnrollments    PathEnrollment[]
+  portfolioArtifacts PortfolioArtifact[]
 }
 
 model Track {
@@ -185,14 +187,16 @@ model Task {
   createdAt      DateTime  @default(now())
   updatedAt      DateTime  @updatedAt
 
-  steps            ProjectStep[]
-  submissions      Submission[]
-  solves           UserTaskSolve[]
-  metricLinks      MetricTaskLink[]
-  mockAttempts     MockAttempt[]
-  discussions      DiscussionPost[]
-  notebooks        Notebook[]
-  pathItems        CareerPathItem[]
+  steps              ProjectStep[]
+  submissions        Submission[]
+  solves             UserTaskSolve[]
+  metricLinks        MetricTaskLink[]
+  mockAttempts       MockAttempt[]
+  discussions        DiscussionPost[]
+  notebooks          Notebook[]
+  pathItems          CareerPathItem[]
+  pathBlocks         CareerPathBlock[]
+  portfolioArtifacts PortfolioArtifact[]
 
   @@index([skillId])
   @@index([datasetId])
@@ -391,31 +395,112 @@ model Notebook {
 }
 
 model CareerPath {
-  id          String   @id @default(cuid())
-  slug        String   @unique
-  title       String
-  description String   @default("")
-  sortOrder   Int      @default(0)
-  competenciesJson Json @default("[]")
-  createdAt   DateTime @default(now())
-  updatedAt   DateTime @updatedAt
+  id               String   @id @default(cuid())
+  slug             String   @unique
+  title            String
+  description      String   @default("")
+  sortOrder        Int      @default(0)
+  competenciesJson Json     @default("[]")
+  createdAt        DateTime @default(now())
+  updatedAt        DateTime @updatedAt
 
-  items CareerPathItem[]
+  items       CareerPathItem[]
+  blocks      CareerPathBlock[]
+  enrollments PathEnrollment[]
 }
 
 model CareerPathItem {
-  id           String     @id @default(cuid())
-  pathId       String
-  path         CareerPath @relation(fields: [pathId], references: [id], onDelete: Cascade)
-  kind         String
-  ref          String
-  title        String
-  competency   String?
-  sortOrder    Int        @default(0)
-  taskId       String?
-  task         Task?      @relation(fields: [taskId], references: [id], onDelete: SetNull)
-  skillSlug    String?
+  id         String     @id @default(cuid())
+  pathId     String
+  path       CareerPath @relation(fields: [pathId], references: [id], onDelete: Cascade)
+  kind       String
+  ref        String
+  title      String
+  competency String?
+  sortOrder  Int        @default(0)
+  taskId     String?
+  task       Task?      @relation(fields: [taskId], references: [id], onDelete: SetNull)
+  skillSlug  String?
 
   @@index([pathId, sortOrder])
+  @@index([taskId])
+}
+
+model CareerPathBlock {
+  id               String     @id @default(cuid())
+  pathId           String
+  path             CareerPath @relation(fields: [pathId], references: [id], onDelete: Cascade)
+  slug             String
+  title            String
+  description      String     @default("")
+  competency       String?
+  sortOrder        Int        @default(0)
+  skillSlugs       String[]   @default([])
+  assessmentTaskId String?
+  assessmentTask   Task?      @relation(fields: [assessmentTaskId], references: [id], onDelete: SetNull)
+  portfolioTaskIds String[]   @default([])
+  masteryRequired  Int?
+
+  attempts BlockAttempt[]
+
+  @@unique([pathId, slug])
+  @@index([pathId, sortOrder])
+  @@index([assessmentTaskId])
+}
+
+model PathEnrollment {
+  id               String     @id @default(cuid())
+  userId           String
+  user             User       @relation(fields: [userId], references: [id], onDelete: Cascade)
+  pathId           String
+  path             CareerPath @relation(fields: [pathId], references: [id], onDelete: Cascade)
+  status           String     @default("active")
+  currentBlockSlug String?
+  startedAt        DateTime   @default(now())
+  completedAt      DateTime?
+  updatedAt        DateTime   @updatedAt
+
+  attempts BlockAttempt[]
+
+  @@unique([userId, pathId])
+  @@index([pathId])
+  @@index([userId, status])
+}
+
+model BlockAttempt {
+  id             String          @id @default(cuid())
+  enrollmentId   String
+  enrollment     PathEnrollment  @relation(fields: [enrollmentId], references: [id], onDelete: Cascade)
+  blockId        String
+  block          CareerPathBlock @relation(fields: [blockId], references: [id], onDelete: Cascade)
+  mockAttemptId  String?
+  submissionId   String?
+  passed         Boolean         @default(false)
+  score          Float?
+  mistakesJson   Json?
+  createdAt      DateTime        @default(now())
+
+  @@index([enrollmentId, blockId])
+  @@index([blockId])
+}
+
+model PortfolioArtifact {
+  id          String    @id @default(cuid())
+  userId      String
+  user        User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  pathSlug    String
+  taskId      String
+  task        Task      @relation(fields: [taskId], references: [id], onDelete: Cascade)
+  title       String
+  summary     String    @default("")
+  notebookId  String?
+  visibility  String    @default("public")
+  publishedAt DateTime  @default(now())
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+
+  @@unique([userId, taskId])
+  @@index([userId, publishedAt])
+  @@index([pathSlug])
   @@index([taskId])
 }

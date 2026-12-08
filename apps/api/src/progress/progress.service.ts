@@ -603,8 +603,9 @@ export class ProgressService {
       },
       check: {
         passed,
-        explanation: passed ? quiz.explanation : undefined,
-        // Only reveal the correct option after a successful pass.
+        // Show explanation on fail so learners can correct mistakes and retry.
+        explanation: quiz.explanation,
+        // Reveal the correct option after a successful pass only.
         correct: passed ? quiz.correct : undefined,
         diff: passed
           ? undefined
@@ -612,7 +613,7 @@ export class ProgressService {
               missingRows: [],
               extraRows: [],
               wrongColumns: [],
-              message: 'Incorrect answer',
+              message: 'Incorrect answer — review the explanation and try again',
             },
         durationMs: 0,
       },

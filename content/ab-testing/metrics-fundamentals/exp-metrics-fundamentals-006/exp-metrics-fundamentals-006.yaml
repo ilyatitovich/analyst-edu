@@ -1,0 +1,27 @@
+id: exp-metrics-fundamentals-006
+skill: metrics-fundamentals
+kind: quiz
+difficulty: 3
+title: "ARPU: definition"
+prompt: ./prompt.md
+roles:
+  - product
+competencies:
+  - experimentation
+  - product-sense
+tags:
+  - metrics
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Page views
+    - id: b
+      text: Users in the period (define carefully)
+    - id: c
+      text: Only payers always
+  correct:
+    - b
+  explanation: ./explanation.md
+check:
+  mode: choice

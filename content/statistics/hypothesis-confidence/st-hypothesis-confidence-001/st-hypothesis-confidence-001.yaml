@@ -1,0 +1,23 @@
+id: st-hypothesis-confidence-001
+skill: hypothesis-confidence
+kind: quiz
+difficulty: 1
+title: "Null hypothesis: next step"
+prompt: ./prompt.md
+roles: []
+competencies:
+  - statistics
+quiz:
+  type: single
+  options:
+    - id: a
+      text: P < 0.05
+    - id: b
+      text: No effect / no difference of interest
+    - id: c
+      text: The feature is good
+  correct:
+    - b
+  explanation: ./explanation.md
+check:
+  mode: choice

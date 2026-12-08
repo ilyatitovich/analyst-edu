@@ -1,0 +1,26 @@
+id: path-product-exam-statistics-q02
+skill: role-product
+kind: quiz
+difficulty: 2
+title: "statistics exam: Distribution shape"
+prompt: ./prompt.md
+roles:
+  - product
+competencies:
+  - statistics
+tags:
+  - path-exam
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Mean less than median
+    - id: b
+      text: Mean greater than median
+    - id: c
+      text: Mean equal median
+  correct:
+    - b
+  explanation: ./explanation.md
+check:
+  mode: choice

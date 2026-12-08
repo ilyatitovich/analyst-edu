@@ -60,6 +60,11 @@ const PathDetailPage = lazy(() =>
     default: m.PathDetailPage,
   })),
 );
+const PathBlockPage = lazy(() =>
+  import('./pages/PathBlockPage').then((m) => ({
+    default: m.PathBlockPage,
+  })),
+);
 const ProfilePage = lazy(() =>
   import('./pages/ProfilePage').then((m) => ({ default: m.ProfilePage })),
 );
@@ -135,6 +140,10 @@ const router = createBrowserRouter([
       { path: 'notebooks', Component: wrap(NotebooksListPage) },
       { path: 'notebooks/:id', Component: wrap(NotebookPage) },
       { path: 'paths/:slug', Component: wrap(PathDetailPage) },
+      {
+        path: 'paths/:slug/blocks/:blockSlug',
+        Component: wrap(PathBlockPage),
+      },
       { path: 'uploads', Component: wrap(UploadsPage) },
       { path: 'u/:username', Component: wrap(ProfilePage) },
       { path: 'settings/keyboard', Component: wrap(KeyboardSettingsPage) },

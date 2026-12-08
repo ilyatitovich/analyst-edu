@@ -1,0 +1,23 @@
+id: st-distributions-sampling-007
+skill: distributions-sampling
+kind: quiz
+difficulty: 3
+title: "Bootstrap idea: next step"
+prompt: ./prompt.md
+roles: []
+competencies:
+  - statistics
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Ignoring dependence
+    - id: b
+      text: Resampling observed units and recomputing the statistic
+    - id: c
+      text: Adding random noise to the parameter
+  correct:
+    - b
+  explanation: ./explanation.md
+check:
+  mode: choice

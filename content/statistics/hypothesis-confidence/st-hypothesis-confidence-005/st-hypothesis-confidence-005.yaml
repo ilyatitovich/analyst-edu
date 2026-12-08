@@ -1,0 +1,23 @@
+id: st-hypothesis-confidence-005
+skill: hypothesis-confidence
+kind: quiz
+difficulty: 1
+title: "CI and test: next step"
+prompt: ./prompt.md
+roles: []
+competencies:
+  - statistics
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Proof of practical importance
+    - id: b
+      text: Bayesian posterior odds
+    - id: c
+      text: A two-sided test at α = 0.05 for the same estimand
+  correct:
+    - c
+  explanation: ./explanation.md
+check:
+  mode: choice

@@ -1,0 +1,26 @@
+id: path-product-exam-visualization-q05
+skill: role-product
+kind: quiz
+difficulty: 2
+title: "visualization exam: Story"
+prompt: ./prompt.md
+roles:
+  - product
+competencies:
+  - product-sense
+tags:
+  - path-exam
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Unlabeled axes
+    - id: b
+      text: A recommended action and uncertainty
+    - id: c
+      text: Only a chart dump
+  correct:
+    - b
+  explanation: ./explanation.md
+check:
+  mode: choice

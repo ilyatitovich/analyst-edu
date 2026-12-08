@@ -1,0 +1,23 @@
+id: st-hypothesis-confidence-003
+skill: hypothesis-confidence
+kind: quiz
+difficulty: 3
+title: "Type II error: next step"
+prompt: ./prompt.md
+roles: []
+competencies:
+  - statistics
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Type II error (false negative)
+    - id: b
+      text: Type I error
+    - id: c
+      text: SRM
+  correct:
+    - a
+  explanation: ./explanation.md
+check:
+  mode: choice

@@ -1,0 +1,23 @@
+id: st-hypothesis-confidence-009
+skill: hypothesis-confidence
+kind: quiz
+difficulty: 1
+title: "Assumptions: next step"
+prompt: ./prompt.md
+roles: []
+competencies:
+  - statistics
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Independence (or a stated dependence model)
+    - id: b
+      text: Perfect normality of raw data always
+    - id: c
+      text: No need for eligibility windows
+  correct:
+    - a
+  explanation: ./explanation.md
+check:
+  mode: choice

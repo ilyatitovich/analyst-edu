@@ -1,0 +1,27 @@
+id: path-product-exam-metrics-ab-q03
+skill: role-product
+kind: quiz
+difficulty: 2
+title: "metrics-ab exam: Assignment"
+prompt: ./prompt.md
+roles:
+  - product
+competencies:
+  - experimentation
+  - product-sense
+tags:
+  - path-exam
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Dashboard colors
+    - id: b
+      text: Assignment balance and logging integrity
+    - id: c
+      text: Only the p-value
+  correct:
+    - b
+  explanation: ./explanation.md
+check:
+  mode: choice

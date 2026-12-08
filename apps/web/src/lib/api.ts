@@ -13,7 +13,10 @@ import type {
   NotebookDetail,
   NotebookSummary,
   NotebookUpdate,
+  PathBlockDetail,
+  PortfolioArtifact,
   PublicUser,
+  PublishPortfolioRequest,
   QueryResult,
   RunQueryRequest,
   SubmitTaskRequest,
@@ -417,8 +420,21 @@ export const api = {
   listPaths: () => request<CareerPathSummary[]>('/paths'),
   getPath: (slug: string) =>
     request<CareerPathDetail>(`/paths/${encodeURIComponent(slug)}`),
+  getPathBlock: (slug: string, blockSlug: string) =>
+    request<PathBlockDetail>(
+      `/paths/${encodeURIComponent(slug)}/blocks/${encodeURIComponent(blockSlug)}`,
+    ),
+  enrollPath: (slug: string) =>
+    request<CareerPathDetail>(`/paths/${encodeURIComponent(slug)}/enroll`, {
+      method: 'POST',
+    }),
   getPathReadiness: (slug: string) =>
     request<CareerPathReadiness>(
       `/paths/${encodeURIComponent(slug)}/readiness`,
     ),
+  publishPortfolio: (body: PublishPortfolioRequest) =>
+    request<PortfolioArtifact>('/portfolio/publish', {
+      method: 'POST',
+      body: JSON.stringify(body),
+    }),
 };
