@@ -1,0 +1,24 @@
+id: sql-dates-timeseries-011
+skill: dates-timeseries
+kind: kata
+difficulty: 3
+dataset: ecommerce
+dialects:
+  - postgres
+  - clickhouse
+title: Share of 2025 completed orders by month
+prompt: ./prompt.md
+theory_refs:
+  - dates-timeseries/percent-of-total
+hints:
+  - Count completed orders per month in 2025
+  - Divide each month by the year total (window SUM or scalar subquery)
+solution:
+  postgres: ./solution.pg.sql
+  clickhouse: ./solution.ch.sql
+check:
+  mode: resultset
+  order_sensitive: false
+  float_epsilon: 0.01
+  hidden_variants:
+    - ecommerce_v2

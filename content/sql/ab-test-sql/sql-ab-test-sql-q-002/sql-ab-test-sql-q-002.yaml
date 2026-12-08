@@ -1,0 +1,26 @@
+id: sql-ab-test-sql-q-002
+skill: ab-test-sql
+kind: quiz
+difficulty: 2
+title: Threshold populations
+prompt: ./prompt.md
+competencies:
+  - sql
+tags:
+  - experiments
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Everyone far from the cutoff is the cleanest control
+    - id: b
+      text: Threshold rules never create selection effects
+    - id: c
+      text: SQL cannot express band filters
+    - id: d
+      text: Near the cutoff, users are similar except for the discontinuous offer, approximating local randomization
+  correct:
+    - d
+  explanation: ./explanation.md
+check:
+  mode: choice

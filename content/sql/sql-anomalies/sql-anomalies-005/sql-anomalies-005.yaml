@@ -1,0 +1,24 @@
+id: sql-anomalies-005
+skill: sql-anomalies
+kind: kata
+difficulty: 3
+dataset: ecommerce
+dialects:
+  - postgres
+  - clickhouse
+title: Winsorize item prices at 5th and 95th percentiles
+prompt: ./prompt.md
+theory_refs:
+  - sql-anomalies/winsorize
+hints:
+  - Compute p05 and p95 once; clamp price into [p05, p95]
+  - Return average of winsorized prices
+solution:
+  postgres: ./solution.pg.sql
+  clickhouse: ./solution.ch.sql
+check:
+  mode: resultset
+  order_sensitive: false
+  float_epsilon: 0.02
+  hidden_variants:
+    - ecommerce_v2

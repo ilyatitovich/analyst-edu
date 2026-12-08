@@ -1,0 +1,24 @@
+id: sql-product-analytics-013
+skill: product-analytics
+kind: kata
+difficulty: 4
+dataset: ecommerce
+dialects:
+  - postgres
+  - clickhouse
+title: Basket pair support among completed orders
+prompt: ./prompt.md
+theory_refs:
+  - product-analytics/basket-pairs
+hints:
+  - Self-join order_items on the same order_id with item_id_a < item_id_b
+  - Restrict to completed orders; count distinct orders per pair
+solution:
+  postgres: ./solution.pg.sql
+  clickhouse: ./solution.ch.sql
+check:
+  mode: resultset
+  order_sensitive: false
+  float_epsilon: 0.01
+  hidden_variants:
+    - ecommerce_v2

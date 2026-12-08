@@ -95,3 +95,57 @@ A `GROUP BY day` series **skips** days with no events. Charts and period average
 
 Finding gap days is the same calendar with `NOT IN` / anti-join instead of coalescing to zero.
 
+## index-to-base
+
+An **index** rescales a series so one period equals 100. That makes percent change from the base readable across series with different units.
+
+```text
+index = 100 * value / value_at_base_period
+```
+
+Pick the base deliberately (launch month, pre-change month) and keep it fixed when you redraw the chart.
+
+## percent-of-total
+
+Share of a period inside a larger whole (month of year, category of day):
+
+```sql
+100.0 * month_orders / sum(month_orders) OVER ()
+```
+
+Use a window or a scalar year total. Shares must add to ~100 for a complete partition.
+
+## yoy-mom
+
+**Year-over-year** compares the same calendar bucket across years. Prefer a monthly series joined to itself with a 12-month offset (`LAG(..., 12)` on a dense month spine, or `month_start - interval '1 year'`).
+
+Hard-coding two date filters works for one ad-hoc slide; a spine scales when you need every month.
+
+Same-month-last-year **ratio** is `current / prior_year` (guard with `NULLIF`).
+
+## calendar-rolling
+
+A rolling sum on raw daily aggregates **skips missing days**, so a “7-row” window can span more than seven calendar days. Fill a date spine with zeros first, then:
+
+```sql
+sum(orders) OVER (
+  ORDER BY day
+  ROWS BETWEEN 6 PRECEDING AND CURRENT ROW
+)
+```
+
+## multi-period
+
+Compare a month to the average of several earlier months with a frame that ends **before** the current row:
+
+```sql
+avg(orders) OVER (
+  ORDER BY month
+  ROWS BETWEEN 3 PRECEDING AND 1 PRECEDING
+)
+```
+
+## Time zones
+
+Sandbox timestamps are **UTC**. If a product “day” is defined in a local zone, convert once (`AT TIME ZONE` / `toTimeZone`) before truncating — never mix zones inside one metric.
+

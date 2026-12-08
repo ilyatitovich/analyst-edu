@@ -112,3 +112,35 @@ churned accounts / accounts that ever subscribed
 
 An account is churned if it has a churned subscription row. Revenue churn (lost MRR) is a different metric — do not mix the two in one number.
 
+## survivorship
+
+**Retention** (above) asks for activity on an exact day N. **Survivorship** asks whether the user is still around *through* a horizon: activity on **or after** day N (or still subscribed at N). Survivors are a nested subset of anyone who was ever active later.
+
+## returnship
+
+**Returnship** (repeat behavior) asks whether someone came back at least once after a defining event — for example a second completed order within 90 days of the first. It is not the same as being active on a single day N.
+
+## cumulative-cohort
+
+**Cumulative** cohort metrics accumulate value from cohort start through relative period N (revenue, orders, sessions). Include cohort members with zero value via `LEFT JOIN` so averages are not inflated.
+
+## sparse-cohort-grid
+
+A `GROUP BY cohort, period` drops cells with no retained users. Cross-join cohort keys with a period list (`0..N`), then `LEFT JOIN` retained counts so zeros stay visible.
+
+## first-purchase-cohort
+
+A cohort can be defined by **first completed purchase** (or first paid invoice) instead of signup. Document the event: acquisition cohorts and buyer cohorts answer different questions.
+
+## basket-pairs
+
+Market-basket style pairs: self-join line items on the same order with `item_a < item_b`, count **orders** (not line rows) that contain both. Filter to completed orders and a minimum support so rare pairs do not dominate.
+
+## Mix shift
+
+A cross-section KPI can rise while every fixed cohort is flat when the **mix** of cohorts changes (more high-value cohorts among actives). Always check composition before celebrating a trend.
+
+## Survivorship bias
+
+Studying only accounts that are still active today drops churned users and overstates how predictive early behavior was. Prefer cohorts that keep everyone who started.
+

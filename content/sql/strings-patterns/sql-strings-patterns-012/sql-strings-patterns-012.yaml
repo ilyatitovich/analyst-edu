@@ -1,0 +1,24 @@
+id: sql-strings-patterns-012
+skill: strings-patterns
+kind: kata
+difficulty: 3
+dataset: ecommerce
+dialects:
+  - postgres
+  - clickhouse
+title: Normalize landing page before counting
+prompt: ./prompt.md
+theory_refs:
+  - strings-patterns/parse-normalize
+hints:
+  - Lowercase, strip trailing slash except for root /, map NULL to unknown
+  - Then group and count sessions
+solution:
+  postgres: ./solution.pg.sql
+  clickhouse: ./solution.ch.sql
+check:
+  mode: resultset
+  order_sensitive: false
+  float_epsilon: 0.01
+  hidden_variants:
+    - ecommerce_v2

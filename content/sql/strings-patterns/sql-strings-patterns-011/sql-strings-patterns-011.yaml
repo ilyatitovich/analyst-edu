@@ -1,0 +1,24 @@
+id: sql-strings-patterns-011
+skill: strings-patterns
+kind: kata
+difficulty: 3
+dataset: ecommerce
+dialects:
+  - postgres
+  - clickhouse
+title: Parse acquisition channel prefix before underscore
+prompt: ./prompt.md
+theory_refs:
+  - strings-patterns/parse-normalize
+hints:
+  - Split acquisition_channel on the first underscore if present; otherwise keep the whole value
+  - "Postgres: split_part; ClickHouse: splitByChar"
+solution:
+  postgres: ./solution.pg.sql
+  clickhouse: ./solution.ch.sql
+check:
+  mode: resultset
+  order_sensitive: false
+  float_epsilon: 0.01
+  hidden_variants:
+    - ecommerce_v2

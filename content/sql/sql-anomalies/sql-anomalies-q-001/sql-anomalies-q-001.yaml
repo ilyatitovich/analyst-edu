@@ -1,0 +1,26 @@
+id: sql-anomalies-q-001
+skill: sql-anomalies
+kind: quiz
+difficulty: 1
+title: Investigate first
+prompt: ./prompt.md
+competencies:
+  - sql
+tags:
+  - anomalies
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Multiply all other days by 4 to match
+    - id: b
+      text: Switch the warehouse off
+    - id: c
+      text: Investigate lineage and definitions before deleting or capping rows
+    - id: d
+      text: Delete that day from every dashboard permanently
+  correct:
+    - c
+  explanation: ./explanation.md
+check:
+  mode: choice

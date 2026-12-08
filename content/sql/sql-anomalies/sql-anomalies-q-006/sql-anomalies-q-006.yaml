@@ -1,0 +1,26 @@
+id: sql-anomalies-q-006
+skill: sql-anomalies
+kind: quiz
+difficulty: 2
+title: Z-score caveat
+prompt: ./prompt.md
+competencies:
+  - sql
+tags:
+  - anomalies
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Z-scores require a primary key
+    - id: b
+      text: Standard deviation is undefined for positive numbers
+    - id: c
+      text: SQL cannot compute averages of revenue
+    - id: d
+      text: Mean and standard deviation are pulled by the tail, so thresholds become unstable
+  correct:
+    - d
+  explanation: ./explanation.md
+check:
+  mode: choice

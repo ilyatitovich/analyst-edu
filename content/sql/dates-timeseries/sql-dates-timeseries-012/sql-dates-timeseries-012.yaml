@@ -1,0 +1,24 @@
+id: sql-dates-timeseries-012
+skill: dates-timeseries
+kind: kata
+difficulty: 4
+dataset: ecommerce
+dialects:
+  - postgres
+  - clickhouse
+title: Year-over-year completed orders on a month spine
+prompt: ./prompt.md
+theory_refs:
+  - dates-timeseries/yoy-mom
+hints:
+  - Aggregate completed orders by month for 2024 and 2025
+  - Use LAG(..., 12) on a continuous month series, or self-join month to month-12
+solution:
+  postgres: ./solution.pg.sql
+  clickhouse: ./solution.ch.sql
+check:
+  mode: resultset
+  order_sensitive: false
+  float_epsilon: 0.02
+  hidden_variants:
+    - ecommerce_v2

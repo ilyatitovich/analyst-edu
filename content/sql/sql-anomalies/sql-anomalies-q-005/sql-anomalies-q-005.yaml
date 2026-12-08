@@ -1,0 +1,26 @@
+id: sql-anomalies-q-005
+skill: sql-anomalies
+kind: quiz
+difficulty: 2
+title: PII in extracts
+prompt: ./prompt.md
+competencies:
+  - sql
+tags:
+  - profiling
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Order amounts rounded to cents
+    - id: b
+      text: Signup month used for cohorts
+    - id: c
+      text: Direct identifiers such as email and exact street address when they are not required
+    - id: d
+      text: Aggregated country codes needed for the analysis
+  correct:
+    - c
+  explanation: ./explanation.md
+check:
+  mode: choice

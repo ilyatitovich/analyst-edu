@@ -1,0 +1,24 @@
+id: sql-dates-timeseries-014
+skill: dates-timeseries
+kind: kata
+difficulty: 3
+dataset: ecommerce
+dialects:
+  - postgres
+  - clickhouse
+title: Same-month-last-year ratio for completed orders
+prompt: ./prompt.md
+theory_refs:
+  - dates-timeseries/yoy-mom
+hints:
+  - Compare each 2025 month to the same month in 2024
+  - ratio = current / prior_year
+solution:
+  postgres: ./solution.pg.sql
+  clickhouse: ./solution.ch.sql
+check:
+  mode: resultset
+  order_sensitive: false
+  float_epsilon: 0.02
+  hidden_variants:
+    - ecommerce_v2

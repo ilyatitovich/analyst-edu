@@ -1,0 +1,24 @@
+id: sql-product-analytics-008
+skill: product-analytics
+kind: kata
+difficulty: 4
+dataset: ecommerce
+dialects:
+  - postgres
+  - clickhouse
+title: Month-1 survivorship for H1 2025 signup cohort
+prompt: ./prompt.md
+theory_refs:
+  - product-analytics/survivorship
+hints:
+  - Cohort = users with signup_at in H1 2025
+  - Survived month 1 = at least one session on or after signup_day + 30
+solution:
+  postgres: ./solution.pg.sql
+  clickhouse: ./solution.ch.sql
+check:
+  mode: resultset
+  order_sensitive: false
+  float_epsilon: 0.02
+  hidden_variants:
+    - ecommerce_v2

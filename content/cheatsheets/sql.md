@@ -253,6 +253,37 @@ SELECT
 FROM orders;
 ```
 
+## Analysis patterns (time series, cohorts, anomalies)
+
+```sql
+-- Index to a base period
+100.0 * month_orders / jan_orders AS index_value
+
+-- YoY on a month spine (join prior year)
+JOIN monthly prior ON prior.month = current.month - INTERVAL '1 year'
+
+-- Calendar rolling 7-day sum (spine first, then)
+sum(orders) OVER (ORDER BY day ROWS BETWEEN 6 PRECEDING AND CURRENT ROW)
+
+-- Cohort variants
+-- retention: active on exact day N
+-- survivorship: active on or after day N
+-- returnship: second event within a window
+-- cumulative: sum value from cohort start through period N
+
+-- Basket pairs (unordered, count orders)
+JOIN order_items b ON a.order_id = b.order_id AND a.item_id < b.item_id
+
+-- Time-boxed experiment metric
+purchased_at >= assigned_at AND purchased_at < assigned_at + INTERVAL '7 days'
+
+-- IQR fence (Postgres)
+percentile_cont(0.25) WITHIN GROUP (ORDER BY x)  -- Q1
+-- ClickHouse: quantileExact(0.25)(x)
+-- z = (x - avg(x)) / nullif(stddev_samp(x), 0)
+-- winsorize: least(greatest(x, p05), p95)
+```
+
 ## Postgres vs ClickHouse (quick)
 
 | Topic | Postgres | ClickHouse |

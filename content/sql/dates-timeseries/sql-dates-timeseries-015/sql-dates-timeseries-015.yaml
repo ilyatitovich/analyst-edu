@@ -1,0 +1,24 @@
+id: sql-dates-timeseries-015
+skill: dates-timeseries
+kind: kata
+difficulty: 4
+dataset: ecommerce
+dialects:
+  - postgres
+  - clickhouse
+title: Compare each month to the prior three-month average
+prompt: ./prompt.md
+theory_refs:
+  - dates-timeseries/multi-period
+hints:
+  - Monthly completed counts for 2024-10 through 2025-12 help seed early 2025 averages
+  - For each 2025 month, avg of the previous three months via LAG or a framed AVG
+solution:
+  postgres: ./solution.pg.sql
+  clickhouse: ./solution.ch.sql
+check:
+  mode: resultset
+  order_sensitive: false
+  float_epsilon: 0.02
+  hidden_variants:
+    - ecommerce_v2

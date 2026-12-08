@@ -1,0 +1,26 @@
+id: sql-anomalies-q-003
+skill: sql-anomalies
+kind: quiz
+difficulty: 2
+title: Absence anomaly
+prompt: ./prompt.md
+competencies:
+  - sql
+tags:
+  - anomalies
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Calendar days with no events at all
+    - id: b
+      text: The maximum price in a catalog
+    - id: c
+      text: A single row with a NULL email
+    - id: d
+      text: The mode of a categorical column
+  correct:
+    - a
+  explanation: ./explanation.md
+check:
+  mode: choice

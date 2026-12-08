@@ -1,0 +1,26 @@
+id: sql-ab-test-sql-q-004
+skill: ab-test-sql
+kind: quiz
+difficulty: 2
+title: Capping vs dropping outliers
+prompt: ./prompt.md
+competencies:
+  - sql
+tags:
+  - experiments
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Converts the metric into a median automatically
+    - id: b
+      text: Reduces the influence of extreme values while keeping those users in the sample
+    - id: c
+      text: Removes those users from the assignment denominator
+    - id: d
+      text: Guarantees statistical significance
+  correct:
+    - b
+  explanation: ./explanation.md
+check:
+  mode: choice

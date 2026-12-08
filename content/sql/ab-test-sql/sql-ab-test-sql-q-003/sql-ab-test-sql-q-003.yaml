@@ -1,0 +1,26 @@
+id: sql-ab-test-sql-q-003
+skill: ab-test-sql
+kind: quiz
+difficulty: 2
+title: Why time-box outcomes
+prompt: ./prompt.md
+competencies:
+  - sql
+tags:
+  - experiments
+quiz:
+  type: single
+  options:
+    - id: a
+      text: So early and late assignees get a comparable observation window and novelty effects are bounded
+    - id: b
+      text: Because SQL cannot join on timestamps without a window
+    - id: c
+      text: Because SRM checks require a 7-day minimum
+    - id: d
+      text: Because refunds only exist after day N
+  correct:
+    - a
+  explanation: ./explanation.md
+check:
+  mode: choice

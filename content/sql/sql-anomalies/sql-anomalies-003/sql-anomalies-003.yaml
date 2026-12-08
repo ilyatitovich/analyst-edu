@@ -1,0 +1,24 @@
+id: sql-anomalies-003
+skill: sql-anomalies
+kind: kata
+difficulty: 4
+dataset: ecommerce
+dialects:
+  - postgres
+  - clickhouse
+title: Daily cancelled-order spikes vs prior 7-day average
+prompt: ./prompt.md
+theory_refs:
+  - sql-anomalies/frequency-spikes
+hints:
+  - Daily cancelled-order counts for 2025-Q4 on a spine
+  - Compare each day to the average of the previous 7 calendar days; flag when cancelled > 2.0 * that average
+solution:
+  postgres: ./solution.pg.sql
+  clickhouse: ./solution.ch.sql
+check:
+  mode: resultset
+  order_sensitive: false
+  float_epsilon: 0.02
+  hidden_variants:
+    - ecommerce_v2

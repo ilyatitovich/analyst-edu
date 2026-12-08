@@ -81,3 +81,19 @@ Report both: "+0.5 percentage points" and "+6% relative" describe the same resul
 | Revenue per assigned install | agrees with the conversion story | conflicts hint at novelty or mix effects |
 
 SQL gives you the counts; deciding whether a lift is *statistically* real needs a test (z-test, chi-square, confidence interval), which comes in the statistics track.
+
+## time-box
+
+Restrict outcomes to a fixed window after assignment, for example purchases in `[assigned_at, assigned_at + 7 days)`. Early and late assignees then get a comparable observation length, and novelty spikes are bounded.
+
+## cap-outliers
+
+A few heavy spenders can dominate mean revenue. **Cap** (winsorize) per-unit spend at a high percentile or fixed ceiling while keeping the unit in the denominator, or **drop** units above a percentile when they are out of scope. Capping shrinks the tail; dropping changes the population.
+
+## first-exposure
+
+First-session or same-day-as-first-session conversion answers a different question than “any purchase after assignment.” Say which exposure you mean — repeated sessions accumulate more chances to convert.
+
+## Natural experiments and thresholds
+
+A policy change or a sharp eligibility cutoff can act like assignment. Near a threshold, users just below and above are often similar except for the discontinuous offer. These designs still need careful controls; they are not a substitute for platform randomization.

@@ -1,0 +1,24 @@
+id: sql-ab-test-sql-004
+skill: ab-test-sql
+kind: kata
+difficulty: 4
+dataset: mobile_game
+dialects:
+  - postgres
+  - clickhouse
+title: Time-boxed revenue within 7 days of assignment
+prompt: ./prompt.md
+theory_refs:
+  - ab-test-sql/time-box
+hints:
+  - Join purchases to ab_assignments on install_id for paywall_v3
+  - Keep purchases with purchased_at in [assigned_at, assigned_at + 7 days) and not refunded
+solution:
+  postgres: ./solution.pg.sql
+  clickhouse: ./solution.ch.sql
+check:
+  mode: resultset
+  order_sensitive: false
+  float_epsilon: 0.02
+  hidden_variants:
+    - mobile_game_v2

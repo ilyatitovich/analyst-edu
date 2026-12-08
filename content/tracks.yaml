@@ -133,7 +133,7 @@ tracks:
 
       - slug: dates-timeseries
         title: Dates and time series
-        description: Truncation, ranges, and calendar-aware analytics.
+        description: Truncation, ranges, index-to-base, YoY, and calendar rolling windows.
         theory: ./sql/dates-timeseries/theory.md
         order: 15
         mastery_kata_count: 5
@@ -196,7 +196,7 @@ tracks:
 
       - slug: product-analytics
         title: Product analytics SQL
-        description: DAU/MAU, cohorts and retention, funnels, ARPU/LTV.
+        description: DAU/MAU, retention variants, funnels, basket pairs, ARPU/LTV.
         theory: ./sql/product-analytics/theory.md
         order: 22
         mastery_kata_count: 5
@@ -205,12 +205,21 @@ tracks:
 
       - slug: ab-test-sql
         title: A/B test SQL
-        description: Assignment sanity checks, sample ratio mismatch, conversion per variant.
+        description: Assignment checks, SRM, time-boxed outcomes, capped revenue, conversion.
         theory: ./sql/ab-test-sql/theory.md
         order: 23
         mastery_kata_count: 5
         hard_difficulty_min: 4
         prerequisites: [product-analytics]
+
+      - slug: sql-anomalies
+        title: SQL anomalies
+        description: Percentile fences, z-scores, frequency spikes, missing days, and winsorize vs drop.
+        theory: ./sql/sql-anomalies/theory.md
+        order: 24
+        mastery_kata_count: 5
+        hard_difficulty_min: 4
+        prerequisites: [ab-test-sql]
 
   - slug: sql-interview
     title: SQL Interview

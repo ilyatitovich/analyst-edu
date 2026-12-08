@@ -1,0 +1,24 @@
+id: sql-anomalies-001
+skill: sql-anomalies
+kind: kata
+difficulty: 3
+dataset: ecommerce
+dialects:
+  - postgres
+  - clickhouse
+title: IQR fences for item prices
+prompt: ./prompt.md
+theory_refs:
+  - sql-anomalies/iqr
+hints:
+  - Compute Q1 and Q3 of items.price with percentile_cont / quantileExact
+  - Fence = Q1 - 1.5*IQR and Q3 + 1.5*IQR; flag prices outside
+solution:
+  postgres: ./solution.pg.sql
+  clickhouse: ./solution.ch.sql
+check:
+  mode: resultset
+  order_sensitive: false
+  float_epsilon: 0.02
+  hidden_variants:
+    - ecommerce_v2

@@ -1,0 +1,24 @@
+id: sql-product-analytics-009
+skill: product-analytics
+kind: kata
+difficulty: 4
+dataset: ecommerce
+dialects:
+  - postgres
+  - clickhouse
+title: "Returnship: second completed order within 90 days"
+prompt: ./prompt.md
+theory_refs:
+  - product-analytics/returnship
+hints:
+  - First completed order date per user who first ordered in H1 2025
+  - Returnship = at least one later completed order within 90 days of that first order day
+solution:
+  postgres: ./solution.pg.sql
+  clickhouse: ./solution.ch.sql
+check:
+  mode: resultset
+  order_sensitive: false
+  float_epsilon: 0.02
+  hidden_variants:
+    - ecommerce_v2

@@ -1,0 +1,24 @@
+id: sql-ab-test-sql-005
+skill: ab-test-sql
+kind: kata
+difficulty: 4
+dataset: mobile_game
+dialects:
+  - postgres
+  - clickhouse
+title: Capped purchase amount before ARPI
+prompt: ./prompt.md
+theory_refs:
+  - ab-test-sql/cap-outliers
+hints:
+  - Sum non-refunded amount_usd per assigned install for paywall_v3 (all time after assignment is fine)
+  - Cap each install revenue at 50 before averaging
+solution:
+  postgres: ./solution.pg.sql
+  clickhouse: ./solution.ch.sql
+check:
+  mode: resultset
+  order_sensitive: false
+  float_epsilon: 0.02
+  hidden_variants:
+    - mobile_game_v2

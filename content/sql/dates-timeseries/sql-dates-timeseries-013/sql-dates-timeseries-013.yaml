@@ -1,0 +1,24 @@
+id: sql-dates-timeseries-013
+skill: dates-timeseries
+kind: kata
+difficulty: 4
+dataset: ecommerce
+dialects:
+  - postgres
+  - clickhouse
+title: 7-day rolling completed orders after a date spine
+prompt: ./prompt.md
+theory_refs:
+  - dates-timeseries/calendar-rolling
+hints:
+  - Spine every day in Q4 2025, LEFT JOIN daily completed counts (0 when missing)
+  - Then SUM over ROWS BETWEEN 6 PRECEDING AND CURRENT ROW ordered by day
+solution:
+  postgres: ./solution.pg.sql
+  clickhouse: ./solution.ch.sql
+check:
+  mode: resultset
+  order_sensitive: false
+  float_epsilon: 0.01
+  hidden_variants:
+    - ecommerce_v2

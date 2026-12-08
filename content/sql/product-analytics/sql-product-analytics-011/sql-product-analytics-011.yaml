@@ -1,0 +1,24 @@
+id: sql-product-analytics-011
+skill: product-analytics
+kind: kata
+difficulty: 4
+dataset: ecommerce
+dialects:
+  - postgres
+  - clickhouse
+title: Sparse day-N retention grid with zeros
+prompt: ./prompt.md
+theory_refs:
+  - product-analytics/sparse-cohort-grid
+hints:
+  - Cross join signup months with periods 0..3 so empty cells stay
+  - period 0 = signup day; period n = signup_day + 7*n
+solution:
+  postgres: ./solution.pg.sql
+  clickhouse: ./solution.ch.sql
+check:
+  mode: resultset
+  order_sensitive: false
+  float_epsilon: 0.02
+  hidden_variants:
+    - ecommerce_v2

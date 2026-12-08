@@ -1,0 +1,26 @@
+id: sql-anomalies-q-002
+skill: sql-anomalies
+kind: quiz
+difficulty: 2
+title: Drop vs winsorize
+prompt: ./prompt.md
+competencies:
+  - sql
+tags:
+  - anomalies
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Whenever it moves the mean in a direction you dislike
+    - id: b
+      text: Whenever |z| > 1
+    - id: c
+      text: Whenever the BI tool cannot plot it
+    - id: d
+      text: When the row is confirmed invalid and should not be in the analysis population
+  correct:
+    - d
+  explanation: ./explanation.md
+check:
+  mode: choice

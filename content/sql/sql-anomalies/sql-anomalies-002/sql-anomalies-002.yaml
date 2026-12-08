@@ -1,0 +1,24 @@
+id: sql-anomalies-002
+skill: sql-anomalies
+kind: kata
+difficulty: 3
+dataset: ecommerce
+dialects:
+  - postgres
+  - clickhouse
+title: Z-score flag for item prices
+prompt: ./prompt.md
+theory_refs:
+  - sql-anomalies/z-score
+hints:
+  - avg and stddev_samp (Postgres) / stddevSamp (ClickHouse) over items.price
+  - Flag abs(z) > 3
+solution:
+  postgres: ./solution.pg.sql
+  clickhouse: ./solution.ch.sql
+check:
+  mode: resultset
+  order_sensitive: false
+  float_epsilon: 0.02
+  hidden_variants:
+    - ecommerce_v2

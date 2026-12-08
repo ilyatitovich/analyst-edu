@@ -1,0 +1,24 @@
+id: sql-product-analytics-012
+skill: product-analytics
+kind: kata
+difficulty: 4
+dataset: ecommerce
+dialects:
+  - postgres
+  - clickhouse
+title: First-purchase cohort day-30 retention
+prompt: ./prompt.md
+theory_refs:
+  - product-analytics/first-purchase-cohort
+hints:
+  - Cohort day = first completed order day, not signup_at
+  - Retained = session exactly 30 days later
+solution:
+  postgres: ./solution.pg.sql
+  clickhouse: ./solution.ch.sql
+check:
+  mode: resultset
+  order_sensitive: false
+  float_epsilon: 0.02
+  hidden_variants:
+    - ecommerce_v2

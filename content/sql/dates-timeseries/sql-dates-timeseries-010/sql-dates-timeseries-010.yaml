@@ -1,0 +1,25 @@
+id: sql-dates-timeseries-010
+skill: dates-timeseries
+kind: kata
+difficulty: 3
+dataset: ecommerce
+dialects:
+  - postgres
+  - clickhouse
+title: Index monthly completed orders to January 2025
+prompt: ./prompt.md
+theory_refs:
+  - dates-timeseries/index-to-base
+hints:
+  - Aggregate completed orders by month for 2025
+  - Base = January 2025 count; index = 100 * month_count / base
+  - Format month as YYYY-MM text
+solution:
+  postgres: ./solution.pg.sql
+  clickhouse: ./solution.ch.sql
+check:
+  mode: resultset
+  order_sensitive: false
+  float_epsilon: 0.01
+  hidden_variants:
+    - ecommerce_v2

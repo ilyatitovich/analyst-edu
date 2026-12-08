@@ -1,0 +1,26 @@
+id: sql-product-analytics-q-002
+skill: product-analytics
+kind: quiz
+difficulty: 2
+title: Survivorship bias
+prompt: ./prompt.md
+competencies:
+  - sql
+tags:
+  - cohorts
+quiz:
+  type: single
+  options:
+    - id: a
+      text: "Survivorship bias: churned accounts are missing from the sample"
+    - id: b
+      text: Simpson’s paradox from averaging rates
+    - id: c
+      text: Sample ratio mismatch in an A/B assignment
+    - id: d
+      text: Lookahead bias from using future labels only
+  correct:
+    - a
+  explanation: ./explanation.md
+check:
+  mode: choice

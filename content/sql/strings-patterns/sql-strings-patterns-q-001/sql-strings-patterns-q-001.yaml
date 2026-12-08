@@ -1,0 +1,26 @@
+id: sql-strings-patterns-q-001
+skill: strings-patterns
+kind: quiz
+difficulty: 2
+title: When SQL text analysis stops
+prompt: ./prompt.md
+competencies:
+  - sql
+tags:
+  - text
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Replace all text with NTILE buckets
+    - id: b
+      text: Export a cleaned table and use a language model or NLP library outside SQL for topics and sentiment
+    - id: c
+      text: Write a recursive CTE that invents topics from LIKE patterns alone
+    - id: d
+      text: Store each ticket as a separate schema
+  correct:
+    - b
+  explanation: ./explanation.md
+check:
+  mode: choice

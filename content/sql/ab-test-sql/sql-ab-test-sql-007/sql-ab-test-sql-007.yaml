@@ -1,0 +1,24 @@
+id: sql-ab-test-sql-007
+skill: ab-test-sql
+kind: kata
+difficulty: 4
+dataset: mobile_game
+dialects:
+  - postgres
+  - clickhouse
+title: Exclude top 1% spenders then recompute ARPI
+prompt: ./prompt.md
+theory_refs:
+  - ab-test-sql/cap-outliers
+hints:
+  - Per-install non-refunded revenue for assigned installs
+  - Drop installs at or above the 99th percentile of that revenue (among positive spenders or all installs — use all assigned installs including zeros)
+solution:
+  postgres: ./solution.pg.sql
+  clickhouse: ./solution.ch.sql
+check:
+  mode: resultset
+  order_sensitive: false
+  float_epsilon: 0.02
+  hidden_variants:
+    - mobile_game_v2

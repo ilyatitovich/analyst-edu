@@ -1,0 +1,23 @@
+id: sql-anomalies-004
+skill: sql-anomalies
+kind: kata
+difficulty: 3
+dataset: ecommerce
+dialects:
+  - postgres
+  - clickhouse
+title: Missing days with cancelled orders expected
+prompt: ./prompt.md
+theory_refs:
+  - sql-anomalies/absence
+hints:
+  - Spine Q4 2025; anti-join days that have zero cancelled orders
+solution:
+  postgres: ./solution.pg.sql
+  clickhouse: ./solution.ch.sql
+check:
+  mode: resultset
+  order_sensitive: false
+  float_epsilon: 0.01
+  hidden_variants:
+    - ecommerce_v2

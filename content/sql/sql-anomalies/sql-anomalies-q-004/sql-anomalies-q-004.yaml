@@ -1,0 +1,26 @@
+id: sql-anomalies-q-004
+skill: sql-anomalies
+kind: quiz
+difficulty: 2
+title: Aggregate before BI
+prompt: ./prompt.md
+competencies:
+  - sql
+tags:
+  - profiling
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Because averages are impossible in SQL
+    - id: b
+      text: So the BI tool scans a small daily series instead of re-aggregating every raw order on each load
+    - id: c
+      text: Because BI tools cannot draw line charts
+    - id: d
+      text: Because daily grain is illegal in warehouses
+  correct:
+    - b
+  explanation: ./explanation.md
+check:
+  mode: choice
