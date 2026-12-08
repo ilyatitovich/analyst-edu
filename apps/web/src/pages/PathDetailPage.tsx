@@ -56,7 +56,9 @@ export function PathDetailPage() {
   return (
     <main className="mx-auto max-w-7xl px-4 py-10 sm:px-6">
       <p className="text-sm font-semibold tracking-[0.2em] text-teal-700 uppercase">
-        Career path
+        <Link to="/paths" className="hover:underline">
+          Career paths
+        </Link>
       </p>
       <h1 className="mt-2 text-4xl font-semibold text-slate-900">{data.title}</h1>
       <p className="mt-2 max-w-2xl text-slate-600">{data.description}</p>

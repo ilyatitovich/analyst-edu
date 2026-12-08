@@ -55,6 +55,11 @@ const NotebooksListPage = lazy(() =>
     default: m.NotebooksListPage,
   })),
 );
+const PathsListPage = lazy(() =>
+  import('./pages/PathsListPage').then((m) => ({
+    default: m.PathsListPage,
+  })),
+);
 const PathDetailPage = lazy(() =>
   import('./pages/PathDetailPage').then((m) => ({
     default: m.PathDetailPage,
@@ -139,6 +144,7 @@ const router = createBrowserRouter([
       { path: 'playground', Component: wrap(PlaygroundPage) },
       { path: 'notebooks', Component: wrap(NotebooksListPage) },
       { path: 'notebooks/:id', Component: wrap(NotebookPage) },
+      { path: 'paths', Component: wrap(PathsListPage) },
       { path: 'paths/:slug', Component: wrap(PathDetailPage) },
       {
         path: 'paths/:slug/blocks/:blockSlug',
