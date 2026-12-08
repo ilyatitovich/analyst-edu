@@ -1,0 +1,32 @@
+slug: payment_success_rate
+title: Payment Success Rate
+domain: igaming
+dataset: igaming
+definition: Share of deposit attempts that settle as completed — successful payments divided by all attempted deposits in the period.
+formula: "PaymentSuccessRate = COUNT(status = 'completed') / COUNT(*)"
+interpretation: |
+  Payment success rate isolates cashier and PSP friction from acquisition volume.
+  A drop with stable deposit intent usually points to method mix, bank declines, or
+  KYC/3DS failures — segment by payment method and market before changing the funnel.
+pitfalls:
+  - Counting unique depositors instead of attempts hides repeated failures by the same player.
+  - Chargebacks and late voids are often post-settlement; decide whether they belong in the failure bucket or a separate dispute metric.
+  - Comparing markets with different 3DS / SCA rules without a market filter misleads ops.
+tags: [igaming, payments, funnel]
+roles: [product, data, marketing]
+related: [deposit_conversion, ftd, ngr, reactivation_rate]
+sql:
+  postgres: |
+    SELECT ROUND(
+             COUNT(*) FILTER (WHERE status = 'completed')::numeric
+             / NULLIF(COUNT(*), 0),
+             4
+           ) AS payment_success_rate
+    FROM deposits;
+  clickhouse: |
+    SELECT round(
+             countIf(status = 'completed') / nullIf(count(), 0),
+             4
+           ) AS payment_success_rate
+    FROM deposits;
+tasks: []

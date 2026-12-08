@@ -13,7 +13,7 @@ pitfalls:
   - Bot or multi-account noise needs fraud filters.
 tags: [igaming, acquisition, funnel]
 roles: [product, data, marketing]
-related: [ftd, ngr, reactivation_rate]
+related: [ftd, ngr, reactivation_rate, payment_success_rate]
 sql:
   postgres: |
     WITH depositors AS (

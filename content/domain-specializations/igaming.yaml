@@ -12,6 +12,7 @@ metric_slugs:
   - ftd
   - active_players
   - deposit_conversion
+  - payment_success_rate
   - hold_pct
   - bonus_efficiency
   - reactivation_rate
