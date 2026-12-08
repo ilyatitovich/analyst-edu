@@ -117,6 +117,8 @@ function resolveChord(chord: Chord, platform: Platform): Chord {
 
 export function eventToChord(event: KeyboardEvent): Chord | null {
   if (!isImeSafe(event)) return null;
+  // Chrome password autofill dispatches keydown with `key` unset.
+  if (typeof event.key !== 'string' || event.key.length === 0) return null;
   const key = normalizeKey(event.key, event.code);
   if (
     key === 'Control' ||

@@ -74,6 +74,12 @@ describe('eventToChord', () => {
   it('returns null for keyCode 229', () => {
     expect(eventToChord(keyEvent({ key: 'a', keyCode: 229 }))).toBeNull();
   });
+
+  it('returns null when autofill omits key', () => {
+    expect(
+      eventToChord(keyEvent({ key: undefined as unknown as string })),
+    ).toBeNull();
+  });
 });
 
 describe('isImeSafe', () => {

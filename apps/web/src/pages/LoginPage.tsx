@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
+import { EyeIcon, EyeOffIcon } from '../components/icons';
 import { ApiError, api } from '../lib/api';
 
 export function LoginPage() {
@@ -9,6 +10,7 @@ export function LoginPage() {
   const [mode, setMode] = useState<'login' | 'register'>('login');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
+  const [showPassword, setShowPassword] = useState(false);
   const [displayName, setDisplayName] = useState('');
   const [error, setError] = useState<string | null>(null);
 
@@ -69,20 +71,42 @@ export function LoginPage() {
             autoComplete="email"
           />
         </label>
-        <label className="flex flex-col gap-1 text-sm font-medium text-slate-700">
-          Password
-          <input
-            type="password"
-            required
-            minLength={8}
-            className="rounded-md border border-slate-300 px-3 py-2"
-            value={password}
-            onChange={(event) => setPassword(event.target.value)}
-            autoComplete={
-              mode === 'login' ? 'current-password' : 'new-password'
-            }
-          />
-        </label>
+        <div className="flex flex-col gap-1 text-sm font-medium text-slate-700">
+          <label htmlFor="password">Password</label>
+          <div className="relative">
+            <input
+              id="password"
+              name="password"
+              type={showPassword ? 'text' : 'password'}
+              required
+              minLength={8}
+              className="w-full rounded-md border border-slate-300 px-3 py-2 pe-11"
+              value={password}
+              onChange={(event) => setPassword(event.target.value)}
+              autoComplete={
+                mode === 'login' ? 'current-password' : 'new-password'
+              }
+            />
+            <button
+              type="button"
+              className="absolute inset-y-0 end-0 flex w-10 items-center justify-center text-slate-600 hover:text-slate-900"
+              aria-pressed={showPassword}
+              aria-controls="password"
+              aria-describedby="password-visibility-warning"
+              aria-label={showPassword ? 'Hide password' : 'Show password'}
+              onClick={() => setShowPassword((visible) => !visible)}
+            >
+              {showPassword ? (
+                <EyeOffIcon className="size-5" />
+              ) : (
+                <EyeIcon className="size-5" />
+              )}
+            </button>
+          </div>
+          <span id="password-visibility-warning" className="sr-only">
+            Warning: this will display your password on the screen.
+          </span>
+        </div>
         {error ? (
           <p className="text-sm text-rose-700" role="alert">
             {error}
