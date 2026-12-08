@@ -3,6 +3,7 @@ import { useMutation, useQueryClient } from '@tanstack/react-query';
 import type { CheckResult, DatasetSlug, Dialect } from '@analyst-edu/shared';
 import { ChartBuilder, type ChartBuilderValue } from './ChartBuilder';
 import { CheckDiff } from './CheckDiff';
+import { useNextTask } from '../hooks/useNextTask';
 import { DialectDatasetPicker } from './DialectDatasetPicker';
 import { ResultsGrid } from './ResultsGrid';
 import { SqlEditor } from './SqlEditor';
@@ -22,6 +23,7 @@ export function ChartWorkspace({
   attemptId?: string;
 }) {
   const queryClient = useQueryClient();
+  const nextTask = useNextTask(task.skillSlug, task.id, !attemptId);
   const [dialect, setDialect] = useState<Dialect>(
     (task.dialects[0] as Dialect) ?? 'postgres',
   );
@@ -130,7 +132,7 @@ export function ChartWorkspace({
         rows={rowObjects}
         onChange={setChart}
       />
-      {check ? <CheckDiff check={check} /> : null}
+      {check ? <CheckDiff check={check} nextTask={nextTask} /> : null}
     </div>
   );
 }

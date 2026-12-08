@@ -25,6 +25,7 @@ import { Kbd } from '../components/Kbd';
 import { useAriaKeyshortcuts } from '../hooks/useAriaKeyshortcuts';
 import { Markdown } from '../components/Markdown';
 import { PythonWorkspace } from '../components/PythonWorkspace';
+import { nextTaskTarget } from '../components/NextTaskLink';
 import { QuizPanel } from '../components/QuizPanel';
 import { ResultsGrid } from '../components/ResultsGrid';
 import { SchemaExplorer } from '../components/SchemaExplorer';
@@ -192,6 +193,7 @@ function TaskWorkspace({ task }: { task: PublicTaskDetail }) {
     currentIndex >= 0 && currentIndex < skillTasks.length - 1
       ? skillTasks[currentIndex + 1]
       : null;
+  const nextTarget = nextTaskTarget(nextTask);
 
   const statuses = useMemo(() => {
     const map = kataStatusMap(progress.data?.taskStatuses);
@@ -592,6 +594,7 @@ function TaskWorkspace({ task }: { task: PublicTaskDetail }) {
                   explanation={check?.explanation}
                   correct={check?.correct}
                   passed={check ? check.passed : null}
+                  nextTask={nextTarget}
                   onSubmit={(selected) => quizMutation.mutate(selected)}
                   onRetry={() => {
                     setCheck(null);
@@ -673,6 +676,7 @@ function TaskWorkspace({ task }: { task: PublicTaskDetail }) {
               check={check}
               xpAwarded={xpAwarded}
               masteredSkill={masteredSkill}
+              nextTask={nextTarget}
             />
           ) : null}
           <div className="rounded-xl border border-slate-200 bg-white/90 p-3">

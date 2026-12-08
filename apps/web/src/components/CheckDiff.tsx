@@ -1,9 +1,11 @@
 import type { CheckResult } from '@analyst-edu/shared';
+import { NextTaskLink, type NextTaskTarget } from './NextTaskLink';
 
 interface CheckDiffProps {
   check: CheckResult;
   xpAwarded?: number;
   masteredSkill?: boolean;
+  nextTask?: NextTaskTarget;
 }
 
 function formatRow(row: (string | number | boolean | null)[]): string {
@@ -12,13 +14,18 @@ function formatRow(row: (string | number | boolean | null)[]): string {
     .join(' | ');
 }
 
-export function CheckDiff({ check, xpAwarded, masteredSkill }: CheckDiffProps) {
+export function CheckDiff({
+  check,
+  xpAwarded,
+  masteredSkill,
+  nextTask,
+}: CheckDiffProps) {
   return (
     <div
       className={[
         'rounded-lg border px-4 py-3 text-sm',
         check.passed
-          ? 'border-teal-200 bg-teal-50 text-teal-900'
+          ? 'border-emerald-200 bg-emerald-50 text-emerald-900'
           : 'border-rose-200 bg-rose-50 text-rose-900',
       ].join(' ')}
       role="status"
@@ -58,6 +65,7 @@ export function CheckDiff({ check, xpAwarded, masteredSkill }: CheckDiffProps) {
           </ul>
         </div>
       ) : null}
+      {check.passed && nextTask ? <NextTaskLink {...nextTask} /> : null}
     </div>
   );
 }

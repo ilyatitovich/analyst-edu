@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { Markdown } from './Markdown';
+import { NextTaskLink, type NextTaskTarget } from './NextTaskLink';
 
 export interface QuizOption {
   id: string;
@@ -14,6 +15,7 @@ interface QuizPanelProps {
   explanation?: string;
   correct?: string[];
   passed?: boolean | null;
+  nextTask?: NextTaskTarget;
   onSubmit: (selected: string[]) => void;
   onRetry?: () => void;
 }
@@ -26,6 +28,7 @@ export function QuizPanel({
   explanation,
   correct,
   passed = null,
+  nextTask,
   onSubmit,
   onRetry,
 }: QuizPanelProps) {
@@ -118,6 +121,8 @@ export function QuizPanel({
             >
               Try again
             </button>
+          ) : nextTask ? (
+            <NextTaskLink {...nextTask} />
           ) : null}
         </div>
       )}

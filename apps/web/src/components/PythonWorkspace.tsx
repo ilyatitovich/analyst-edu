@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import type { CheckResult } from '@analyst-edu/shared';
 import { CheckDiff } from './CheckDiff';
+import { useNextTask } from '../hooks/useNextTask';
 import { SqlEditor } from './SqlEditor';
 import { VegaChart } from './VegaChart';
 import { api, type PublicTaskDetail } from '../lib/api';
@@ -27,6 +28,7 @@ export function PythonWorkspace({
   attemptId?: string;
 }) {
   const queryClient = useQueryClient();
+  const nextTask = useNextTask(task.skillSlug, task.id, !attemptId);
   const expected = task.check.expected_variable ?? 'result';
   const expectedFn = task.check.expected_function;
   const isFunction = task.check.mode === 'function';
@@ -273,7 +275,7 @@ export function PythonWorkspace({
           </pre>
         </div>
       ) : null}
-      {check ? <CheckDiff check={check} /> : null}
+      {check ? <CheckDiff check={check} nextTask={nextTask} /> : null}
     </div>
   );
 }

@@ -3,6 +3,7 @@ import { HyperFormula } from 'hyperformula';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import type { CheckResult } from '@analyst-edu/shared';
 import { CheckDiff } from './CheckDiff';
+import { useNextTask } from '../hooks/useNextTask';
 import { api, type PublicTaskDetail } from '../lib/api';
 
 type SheetSeed = Record<string, string | number>;
@@ -42,6 +43,7 @@ function parseA1(addr: string): { row: number; col: number } {
 
 export function ExcelWorkspace({ task }: { task: PublicTaskDetail }) {
   const queryClient = useQueryClient();
+  const nextTask = useNextTask(task.skillSlug, task.id);
   const expected = (task.check.expected_variable ?? 'B6').toUpperCase();
   const seed = useMemo(() => seedForTask(task.id), [task.id]);
   const [cells, setCells] = useState<SheetSeed>(() => ({
@@ -165,7 +167,7 @@ export function ExcelWorkspace({ task }: { task: PublicTaskDetail }) {
         </p>
       ) : null}
       {error ? <p className="text-sm text-rose-700">{error}</p> : null}
-      {check ? <CheckDiff check={check} /> : null}
+      {check ? <CheckDiff check={check} nextTask={nextTask} /> : null}
     </div>
   );
 }
