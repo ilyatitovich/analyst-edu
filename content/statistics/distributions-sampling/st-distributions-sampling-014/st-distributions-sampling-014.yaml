@@ -1,0 +1,23 @@
+id: st-distributions-sampling-014
+skill: distributions-sampling
+kind: quiz
+difficulty: 2
+title: "Chi-square: when to use it"
+prompt: ./prompt.md
+roles: []
+competencies:
+  - statistics
+quiz:
+  type: single
+  options:
+    - id: a
+      text: You compare two independent variance estimates or ANOVA mean squares.
+    - id: b
+      text: You count rare independent incidents in a fixed exposure window.
+    - id: c
+      text: You need a reference law for a sum of squared standardized normals.
+  correct:
+    - c
+  explanation: ./explanation.md
+check:
+  mode: choice

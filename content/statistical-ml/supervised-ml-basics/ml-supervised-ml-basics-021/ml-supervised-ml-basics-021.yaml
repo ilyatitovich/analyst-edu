@@ -1,0 +1,23 @@
+id: ml-supervised-ml-basics-021
+skill: supervised-ml-basics
+kind: quiz
+difficulty: 1
+title: "KNN idea: explain the decision"
+prompt: ./prompt.md
+roles: []
+competencies:
+  - statistics
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Bias–variance tradeoff sits in the neighborhood size.
+    - id: b
+      text: KNN predicts from local neighbors in feature space.
+    - id: c
+      text: Unscaled features warp neighbor search.
+  correct:
+    - b
+  explanation: ./explanation.md
+check:
+  mode: choice

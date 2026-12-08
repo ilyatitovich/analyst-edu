@@ -1,0 +1,23 @@
+id: md-regression-diagnostics-018
+skill: regression-diagnostics
+kind: quiz
+difficulty: 2
+title: "Weighted fit: when to use it"
+prompt: ./prompt.md
+roles: []
+competencies:
+  - statistics
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Stepwise search over many predictors on the same data.
+    - id: b
+      text: "Before shipping regression-based decisions, verify:"
+    - id: c
+      text: Some rows are known to be noisier than others.
+  correct:
+    - c
+  explanation: ./explanation.md
+check:
+  mode: choice

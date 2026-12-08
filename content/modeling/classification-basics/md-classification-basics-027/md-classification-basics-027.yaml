@@ -1,0 +1,23 @@
+id: md-classification-basics-027
+skill: classification-basics
+kind: quiz
+difficulty: 3
+title: "ROC AUC: explain the decision"
+prompt: ./prompt.md
+roles: []
+competencies:
+  - statistics
+quiz:
+  type: single
+  options:
+    - id: a
+      text: AUC summarizes TPR/FPR tradeoffs across thresholds.
+    - id: b
+      text: Class imbalance makes accuracy misleading.
+    - id: c
+      text: Balance techniques must not leak labels.
+  correct:
+    - a
+  explanation: ./explanation.md
+check:
+  mode: choice

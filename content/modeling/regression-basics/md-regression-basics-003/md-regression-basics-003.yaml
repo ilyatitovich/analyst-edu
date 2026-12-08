@@ -1,0 +1,23 @@
+id: md-regression-basics-003
+skill: regression-basics
+kind: quiz
+difficulty: 3
+title: "Slope meaning: next step"
+prompt: ./prompt.md
+roles: []
+competencies:
+  - statistics
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Use indicator columns vs a baseline level (drop one category).
+    - id: b
+      text: The expected change in revenue for a one-unit spend increase, holding the model form.
+    - id: c
+      text: Optimize predictive accuracy and validate out of sample.
+  correct:
+    - b
+  explanation: ./explanation.md
+check:
+  mode: choice

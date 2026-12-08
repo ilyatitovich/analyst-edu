@@ -9,6 +9,8 @@ import { python } from './python.mjs';
 import { pythonInterview } from './python-interview.mjs';
 import { viz, vizInterview } from './viz.mjs';
 import { stats } from './stats.mjs';
+import { modeling } from './modeling.mjs';
+import { statisticalMl } from './statistical-ml.mjs';
 import { ab } from './ab.mjs';
 import { excel } from './excel.mjs';
 import { roles } from './roles.mjs';
@@ -20,6 +22,8 @@ const here=dirname(fileURLToPath(import.meta.url)), content=join(here,'../../con
 const tracks=[
   ['python','Learn Python','Analyze real tables with Python, pandas, NumPy and plotting.',python,'python'],
   ['statistics','Statistics','Reason about probability, inference and statistical uncertainty.',stats,'statistics'],
+  ['modeling','Modeling','Regression and classification for analyst decisions.',modeling,'statistics'],
+  ['statistical-ml','Statistical ML','Supervised and unsupervised statistical learning for data analysts.',statisticalMl,'statistics'],
   ['ab-testing','A/B testing','Design experiments, assess their validity and interpret the decision.',ab,'experimentation'],
   ['excel','Excel / Sheets','Build and evaluate spreadsheet formulas for analyst workflows.',excel,'spreadsheets'],
   ['python-interview','Python Interview','Theory, code tracing, blind pandas problems, function tests and timed interviews.',pythonInterview,'python'],
@@ -28,7 +32,13 @@ const tracks=[
   ['career-roles','Analyst career modules','Practice role-specific decisions, cases and mixed mock interviews.',roles,'','roles'],
 ];
 const skillSlugs=new Set(), tasksById=new Map(), meta=[];
-const oldTheory=new Set(['pandas-basics','python-stats','ab-design','ab-analysis','excel-basics','probability-fundamentals','inference-basics']);
+const oldTheory=new Set([
+  'pandas-basics','python-stats','ab-design','ab-analysis','excel-basics','metrics-fundamentals',
+  'probability-fundamentals','inference-basics','eda-fundamentals','distributions-sampling',
+  'hypothesis-confidence','classical-tests','regression-basics','regression-diagnostics',
+  'classification-basics','supervised-ml-basics','unsupervised-basics',
+]);
+const sequentialTracks=new Set(['statistics','modeling','statistical-ml','ab-testing']);
 for(const [i,[slug,title,description,skills,competency,folder=slug]] of tracks.entries()){
   const skillRows=[];
   for(const [j,s] of skills.entries()){
@@ -42,9 +52,14 @@ for(const [i,[slug,title,description,skills,competency,folder=slug]] of tracks.e
         competencies:t.competencies??s.competencies??[competency],roles:t.roles??s.roles??[]});
       tasksById.set(t.id,t);
     }
+    const sequential = sequentialTracks.has(slug) && j>0 ? [skills[j-1].slug] : [];
+    const pythonChain = slug==='python' && j>0 && j<5 ? [skills[j-1].slug] : [];
+    const legacy = ['inference-basics','ab-analysis'].includes(s.slug) ? [skills[0].slug] : [];
+    const prerequisites = sequential.length ? sequential : pythonChain.length ? pythonChain : legacy;
+    const kataCount = s.tasks.filter(t=>t.kind!=='quiz' && t.kind!=='mock').length;
     skillRows.push({slug:s.slug,title:s.title,description:s.description,theory:`./${section}/theory.md`,
-      order:j+1,mastery_kata_count:Math.min(5,s.tasks.length),hard_difficulty_min:Math.min(4,Math.max(...s.tasks.map(t=>t.difficulty))),
-      prerequisites:slug==='python' && j>0 && j<5?[skills[j-1].slug]:['inference-basics','ab-analysis'].includes(s.slug)?[skills[0].slug]:[]});
+      order:j+1,mastery_kata_count:Math.min(5, kataCount || 5),hard_difficulty_min:Math.min(4,Math.max(...s.tasks.map(t=>t.difficulty))),
+      prerequisites});
   }
   meta.push({slug,title,description,order:i+3,unlocked:true,skills:skillRows});
 }

@@ -11,11 +11,11 @@ quiz:
   type: single
   options:
     - id: a
-      text: Always kill
+      text: State clustering and eligibility explicitly.
     - id: b
-      text: Detectability, not necessarily a ship decision
+      text: Compare the interval to a decision threshold before shipping.
     - id: c
-      text: Always ship
+      text: Analyze within-user differences.
   correct:
     - b
   explanation: ./explanation.md

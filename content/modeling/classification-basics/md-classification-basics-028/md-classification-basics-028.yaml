@@ -1,0 +1,23 @@
+id: md-classification-basics-028
+skill: classification-basics
+kind: quiz
+difficulty: 4
+title: "Rare class: explain the decision"
+prompt: ./prompt.md
+roles: []
+competencies:
+  - statistics
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Operating point is a product decision, not a math constant.
+    - id: b
+      text: Class imbalance makes accuracy misleading.
+    - id: c
+      text: Balance techniques must not leak labels.
+  correct:
+    - b
+  explanation: ./explanation.md
+check:
+  mode: choice

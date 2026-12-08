@@ -1,0 +1,23 @@
+id: md-regression-basics-021
+skill: regression-basics
+kind: quiz
+difficulty: 1
+title: "Fitted vs residual: explain the decision"
+prompt: ./prompt.md
+roles: []
+competencies:
+  - statistics
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Slopes are marginal associations under the fitted equation.
+    - id: b
+      text: Residuals diagnose what the line failed to capture.
+    - id: c
+      text: OLS is the classic squared-error criterion.
+  correct:
+    - b
+  explanation: ./explanation.md
+check:
+  mode: choice

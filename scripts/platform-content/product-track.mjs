@@ -51,6 +51,8 @@ const examBanks = {
     ['Transform vs agg', 'transform returns:', 'A value aligned to each original row', ['One row per group', 'A pivoted matrix'], 'transform broadcasts group stats back to rows.'],
     ['SEM', 'Standard error of the mean scales with:', 's / sqrt(n)', ['s * n', 's^2'], 'More independent observations shrink mean uncertainty.'],
   ],
+  // Statistics exam expanded in practical-stats-exams.mjs — keep a short bank here
+  // only if this file is run alone; prefer node scripts/platform-content/practical-stats-exams.mjs
   statistics: [
     ['Parameter vs statistic', 'A population mean is a:', 'Parameter', ['Statistic', 'P-value'], 'Parameters describe populations; statistics are computed from samples.'],
     ['Distribution shape', 'A right-skewed revenue distribution often has:', 'Mean greater than median', ['Mean equal median', 'Mean less than median'], 'A long right tail pulls the mean upward.'],
@@ -307,30 +309,13 @@ async function main() {
   }
   await writeCapstone();
 
-  const dist = await writeStatsSkill(
-    'distributions-sampling',
-    'Distributions and sampling',
-    'Connect common distributions to product metrics and reason about sampling error.',
-    distributionsCards,
-  );
-  const hyp = await writeStatsSkill(
-    'hypothesis-confidence',
-    'Hypothesis tests and confidence intervals',
-    'Design tests, interpret p-values and intervals, and separate statistical from practical significance.',
-    hypothesisCards,
-  );
+  // distributions-sampling / hypothesis-confidence / eda / classical-tests now come from
+  // stats.mjs via generate.mjs. Statistics block exam is expanded in practical-stats-exams.mjs.
   const metrics = await writeMetricsSkill();
-
-  await patchTracksYaml(
-    [
-      { ...dist, order: 2, prereq: 'probability-fundamentals' },
-      { ...hyp, order: 4, prereq: 'inference-basics' },
-    ],
-    metrics,
-  );
+  await patchTracksYaml([], metrics);
 
   // Keep product.yaml (hand-authored) — do not overwrite from paths.mjs
-  console.log('product-track content written');
+  console.log('product-track content written (metrics + exams; stats skills via generate.mjs)');
 }
 
 await main();

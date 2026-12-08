@@ -1,5 +1,32 @@
 import { cards, deck } from './decks.mjs';
-import { lesson, numbered } from './fs-utils.mjs';
+import { lesson, numbered, quiz } from './fs-utils.mjs';
+
+const metricsCards = [
+  ['DAU', 'Daily active users counts:', 'Distinct users with a qualifying activity that day', ['Page views', 'Installs only'], 'Agree the activity event before comparing DAU.'],
+  ['Retention D1', 'D1 retention is:', 'Share of eligible users who return on day 1', ['Users who churn forever', 'Sessions per user'], 'Eligibility and return definition must be explicit.'],
+  ['Conversion', 'A conversion rate needs:', 'A clear numerator event and eligible denominator', ['Only a percentage in a slide', 'Revenue alone'], 'Ambiguous denominators break comparisons.'],
+  ['Activation', 'Activation differs from signup when:', 'Value requires a later key action', ['They are always identical', 'Ads define value'], 'Measure the value moment, not registration.'],
+  ['North Star', 'Pick a North Star that:', 'Reflects delivered value and leading retention/revenue', ['Is easiest to game', 'Ignores user value'], 'Gaming a vanity metric misleads the roadmap.'],
+  ['ARPU', 'ARPU divides revenue by:', 'Users in the period (define carefully)', ['Only payers always', 'Page views'], 'State whether ARPU includes non-payers.'],
+  ['Churn', 'Logo churn tracks:', 'Accounts that stop being customers', ['Page bounce rate', 'CPU usage'], 'Logo vs revenue churn answer different questions.'],
+  ['Stickiness', 'DAU/MAU approximates:', 'How often monthly users show up daily', ['Average spend', 'NPS'], 'Stickiness is engagement frequency, not happiness.'],
+  ['Funnel', 'Step conversion should use:', 'Users who reached the previous step', ['All site visitors for every step', 'Only purchasers'], 'Conditional step rates locate the drop-off.'],
+  ['Guardrail', 'A guardrail metric protects against:', 'Harmful side effects while optimizing the primary', ['Slower dashboards', 'SQL errors only'], 'Ship decisions need both primary and guardrails.'],
+];
+
+const metricsSkill = lesson(
+  'metrics-fundamentals',
+  'Metrics fundamentals',
+  'Define activation, retention, conversion and North Star metrics so product debates stay measurable.',
+  metricsCards.map(([title, prompt, answer, wrong, explanation], i) => ({
+    ...quiz(`${title}: definition`, prompt, answer, wrong, explanation),
+    id: numbered('exp-metrics-fundamentals', i),
+    competencies: ['experimentation', 'product-sense'],
+    roles: ['product'],
+    tags: ['metrics'],
+  })),
+);
+
 const topics=[
   ['ab-design','Experiment design','Define assignment, eligibility, primary metric and a decision rule before exposure. Size the test for an effect important enough to act on.',`
 Assignment unit|Teammates share one account and can influence each other.|Randomize whole accounts and analyze at the assignment level.|Account assignment reduces cross-arm contamination within teams.
@@ -20,4 +47,7 @@ Relative effect|Control conversion is 4% and treatment is 5%; report lift relati
 Exploratory subgroup|Only one unplanned segment appears significant among many examined.|Treat it as exploratory and validate in fresh data.|Selection after inspection makes the apparent winner optimistic.
 Inconclusive rollout|The interval contains both harmful and worthwhile effects.|Describe the uncertainty and assess whether collecting more data is justified.|Failure to reject zero is not proof of equivalence.`],
 ];
-export const ab=topics.map(([slug,title,desc,c])=>lesson(slug,title,desc,deck(cards(c),23).map((t,i)=>({...t,id:numbered(`exp-${slug}`,i)}))));
+export const ab=[
+  metricsSkill,
+  ...topics.map(([slug,title,desc,c])=>lesson(slug,title,desc,deck(cards(c),23).map((t,i)=>({...t,id:numbered(`exp-${slug}`,i)})))),
+];

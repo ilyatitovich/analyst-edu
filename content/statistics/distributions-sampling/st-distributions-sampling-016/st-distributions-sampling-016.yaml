@@ -1,0 +1,23 @@
+id: st-distributions-sampling-016
+skill: distributions-sampling
+kind: quiz
+difficulty: 4
+title: "Poisson events: when to use it"
+prompt: ./prompt.md
+roles: []
+competencies:
+  - statistics
+quiz:
+  type: single
+  options:
+    - id: a
+      text: A few extreme spends dominate the mean.
+    - id: b
+      text: You count rare independent incidents in a fixed exposure window.
+    - id: c
+      text: Inter-arrival times are memoryless and continuous.
+  correct:
+    - b
+  explanation: ./explanation.md
+check:
+  mode: choice

@@ -1,0 +1,23 @@
+id: st-classical-tests-025
+skill: classical-tests
+kind: quiz
+difficulty: 1
+title: "Chi-square independence: explain the decision"
+prompt: ./prompt.md
+roles: []
+competencies:
+  - statistics
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Resampling respects the assignment mechanism with fewer parametric claims.
+    - id: b
+      text: χ² compares observed cell counts to independence expectations.
+    - id: c
+      text: Sample size is a design input, not an afterthought.
+  correct:
+    - b
+  explanation: ./explanation.md
+check:
+  mode: choice

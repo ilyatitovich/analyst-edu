@@ -11,7 +11,7 @@ competencies:
   - statistics
   - python
 hints:
-  - Uncertainty depends on design and independence, not just row count. Specify the estimator and distinguish statistical evidence from practical importance.
+  - Interval width
 check:
   mode: variable
   expected_variable: result

@@ -1,0 +1,23 @@
+id: st-eda-fundamentals-014
+skill: eda-fundamentals
+kind: quiz
+difficulty: 2
+title: "Correlation direction: when to use it"
+prompt: ./prompt.md
+roles: []
+competencies:
+  - statistics
+quiz:
+  type: single
+  options:
+    - id: a
+      text: A discrete offer has a few mutually exclusive payouts with known probabilities.
+    - id: b
+      text: As advertising spend rises, weekly signups also tend to rise.
+    - id: c
+      text: Two metrics move together loosely with large scatter around any line.
+  correct:
+    - b
+  explanation: ./explanation.md
+check:
+  mode: choice

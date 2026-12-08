@@ -1,0 +1,23 @@
+id: st-classical-tests-017
+skill: classical-tests
+kind: quiz
+difficulty: 1
+title: "Resample vs formula: when to use it"
+prompt: ./prompt.md
+roles: []
+competencies:
+  - statistics
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Four variants are compared without a pre-registered primary.
+    - id: b
+      text: Stakeholders ask only “is p < 0.05?”
+    - id: c
+      text: Assumptions for a parametric t feel shaky but randomization is clean.
+  correct:
+    - c
+  explanation: ./explanation.md
+check:
+  mode: choice

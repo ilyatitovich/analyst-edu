@@ -2,7 +2,7 @@ id: st-distributions-sampling-006
 skill: distributions-sampling
 kind: quiz
 difficulty: 2
-title: "Stratified sample: next step"
+title: "Poisson events: next step"
 prompt: ./prompt.md
 roles: []
 competencies:
@@ -11,11 +11,11 @@ quiz:
   type: single
   options:
     - id: a
-      text: Groups differ and you need representation of each
+      text: Start with a Poisson model (mean ≈ variance).
     - id: b
-      text: All units are identical
+      text: Use an exponential waiting-time model.
     - id: c
-      text: You want convenience samples
+      text: Prefer robust summaries or transforms before parametric means.
   correct:
     - a
   explanation: ./explanation.md

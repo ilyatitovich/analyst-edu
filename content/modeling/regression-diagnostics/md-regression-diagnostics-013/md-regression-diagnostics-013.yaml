@@ -1,0 +1,23 @@
+id: md-regression-diagnostics-013
+skill: regression-diagnostics
+kind: quiz
+difficulty: 1
+title: "Heteroskedasticity: when to use it"
+prompt: ./prompt.md
+roles: []
+competencies:
+  - statistics
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Residual spread grows with fitted values.
+    - id: b
+      text: Residuals show a clear curve against a predictor.
+    - id: c
+      text: Inference uses t-based intervals but residuals are heavy-tailed.
+  correct:
+    - a
+  explanation: ./explanation.md
+check:
+  mode: choice

@@ -1,0 +1,23 @@
+id: st-hypothesis-confidence-025
+skill: hypothesis-confidence
+kind: quiz
+difficulty: 1
+title: "CI and test: explain the decision"
+prompt: ./prompt.md
+roles: []
+competencies:
+  - statistics
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Detectability is not the same as importance.
+    - id: b
+      text: Intervals and tests are dual under shared assumptions.
+    - id: c
+      text: Searching many nulls finds spurious wins.
+  correct:
+    - b
+  explanation: ./explanation.md
+check:
+  mode: choice

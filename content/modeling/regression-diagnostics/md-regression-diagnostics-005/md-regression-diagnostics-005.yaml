@@ -1,0 +1,23 @@
+id: md-regression-diagnostics-005
+skill: regression-diagnostics
+kind: quiz
+difficulty: 1
+title: "Normal errors: next step"
+prompt: ./prompt.md
+roles: []
+competencies:
+  - statistics
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Inspect partial residual / component-plus-residual style plots.
+    - id: b
+      text: Treat p-values cautiously; bootstrap or robust methods may help.
+    - id: c
+      text: It is an outlier in the response; check influence separately.
+  correct:
+    - b
+  explanation: ./explanation.md
+check:
+  mode: choice

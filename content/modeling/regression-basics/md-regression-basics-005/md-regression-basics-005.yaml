@@ -1,0 +1,23 @@
+id: md-regression-basics-005
+skill: regression-basics
+kind: quiz
+difficulty: 1
+title: "Dummy coding: next step"
+prompt: ./prompt.md
+roles: []
+competencies:
+  - statistics
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Use indicator columns vs a baseline level (drop one category).
+    - id: b
+      text: Expect unstable, hard-to-interpret individual coefficients.
+    - id: c
+      text: Add the confounder (or redesign) before claiming a direct effect.
+  correct:
+    - a
+  explanation: ./explanation.md
+check:
+  mode: choice

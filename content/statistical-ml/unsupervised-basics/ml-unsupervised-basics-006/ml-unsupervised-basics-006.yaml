@@ -1,0 +1,23 @@
+id: ml-unsupervised-basics-006
+skill: unsupervised-basics
+kind: quiz
+difficulty: 2
+title: "Hierarchical clusters: next step"
+prompt: ./prompt.md
+roles: []
+competencies:
+  - statistics
+quiz:
+  type: single
+  options:
+    - id: a
+      text: "Be cautious: mixed types need thoughtful distance or separate encodings."
+    - id: b
+      text: Scale or exclude dominant features and re-check.
+    - id: c
+      text: Use agglomerative clustering and cut a dendrogram.
+  correct:
+    - c
+  explanation: ./explanation.md
+check:
+  mode: choice

@@ -1,0 +1,23 @@
+id: st-classical-tests-023
+skill: classical-tests
+kind: quiz
+difficulty: 3
+title: "Degrees of freedom: explain the decision"
+prompt: ./prompt.md
+roles: []
+competencies:
+  - statistics
+quiz:
+  type: single
+  options:
+    - id: a
+      text: ANOVA generalizes the two-group mean comparison.
+    - id: b
+      text: χ² compares observed cell counts to independence expectations.
+    - id: c
+      text: df reflects information left after estimating unknowns.
+  correct:
+    - c
+  explanation: ./explanation.md
+check:
+  mode: choice

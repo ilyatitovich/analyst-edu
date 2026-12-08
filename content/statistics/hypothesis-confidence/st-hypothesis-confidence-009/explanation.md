@@ -1,1 +1,1 @@
-State dependence and eligibility explicitly.
+Dependence changes effective sample size.

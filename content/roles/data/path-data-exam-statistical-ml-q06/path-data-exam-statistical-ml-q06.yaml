@@ -1,0 +1,26 @@
+id: path-data-exam-statistical-ml-q06
+skill: role-data
+kind: quiz
+difficulty: 2
+title: "Data track · statistical ML block exam: K-means"
+prompt: ./prompt.md
+roles:
+  - data
+competencies:
+  - statistics
+tags:
+  - path-exam
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Spearman correlation
+    - id: b
+      text: Within-cluster sum of squares for a chosen k
+    - id: c
+      text: Cross-entropy vs labels
+  correct:
+    - b
+  explanation: ./explanation.md
+check:
+  mode: choice

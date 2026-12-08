@@ -1,0 +1,23 @@
+id: st-classical-tests-006
+skill: classical-tests
+kind: quiz
+difficulty: 2
+title: "Power and n: next step"
+prompt: ./prompt.md
+roles: []
+competencies:
+  - statistics
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Solve for n from MDE, variability, α and desired power.
+    - id: b
+      text: Prefer a permutation or bootstrap test aligned to the design.
+    - id: c
+      text: Expect inflated false positives unless you control the family.
+  correct:
+    - a
+  explanation: ./explanation.md
+check:
+  mode: choice

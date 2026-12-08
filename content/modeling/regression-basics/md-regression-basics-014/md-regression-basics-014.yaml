@@ -1,0 +1,23 @@
+id: md-regression-basics-014
+skill: regression-basics
+kind: quiz
+difficulty: 2
+title: "Prediction vs explanation: when to use it"
+prompt: ./prompt.md
+roles: []
+competencies:
+  - statistics
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Stakeholders want forecasts next quarter more than coefficient stories.
+    - id: b
+      text: A three-level plan factor enters a linear model.
+    - id: c
+      text: Two regressors move almost in lockstep.
+  correct:
+    - a
+  explanation: ./explanation.md
+check:
+  mode: choice

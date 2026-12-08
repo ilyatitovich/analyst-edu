@@ -1,0 +1,23 @@
+id: ml-supervised-ml-basics-006
+skill: supervised-ml-basics
+kind: quiz
+difficulty: 2
+title: "Tree depth: next step"
+prompt: ./prompt.md
+roles: []
+competencies:
+  - statistics
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Also randomize feature choices at splits (random forest).
+    - id: b
+      text: Limit depth or require minimum leaf size to reduce overfitting.
+    - id: c
+      text: Bootstrap samples and average (or vote) many trees.
+  correct:
+    - b
+  explanation: ./explanation.md
+check:
+  mode: choice

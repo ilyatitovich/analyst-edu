@@ -2,7 +2,7 @@ id: st-distributions-sampling-007
 skill: distributions-sampling
 kind: quiz
 difficulty: 3
-title: "Bootstrap idea: next step"
+title: "Exponential waits: next step"
 prompt: ./prompt.md
 roles: []
 competencies:
@@ -11,11 +11,11 @@ quiz:
   type: single
   options:
     - id: a
-      text: Ignoring dependence
+      text: Conclude heavier tails than the normal reference.
     - id: b
-      text: Resampling observed units and recomputing the statistic
+      text: Use an exponential waiting-time model.
     - id: c
-      text: Adding random noise to the parameter
+      text: Prefer robust summaries or transforms before parametric means.
   correct:
     - b
   explanation: ./explanation.md

@@ -1,0 +1,23 @@
+id: st-hypothesis-confidence-018
+skill: hypothesis-confidence
+kind: quiz
+difficulty: 2
+title: "Paired data: when to use it"
+prompt: ./prompt.md
+roles: []
+competencies:
+  - statistics
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Before/after measures exist on the same users.
+    - id: b
+      text: Textbook CIs assume independent observations or a stated dependence model.
+    - id: c
+      text: A one-sided test ignores the opposite direction.
+  correct:
+    - a
+  explanation: ./explanation.md
+check:
+  mode: choice

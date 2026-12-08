@@ -1,0 +1,23 @@
+id: md-classification-basics-004
+skill: classification-basics
+kind: quiz
+difficulty: 4
+title: "Precision: next step"
+prompt: ./prompt.md
+roles: []
+competencies:
+  - statistics
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Track specificity = TN / (TN + FP).
+    - id: b
+      text: Optimize precision = TP / (TP + FP).
+    - id: c
+      text: Optimize recall = TP / (TP + FN).
+  correct:
+    - b
+  explanation: ./explanation.md
+check:
+  mode: choice

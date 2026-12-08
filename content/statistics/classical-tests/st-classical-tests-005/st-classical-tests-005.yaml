@@ -1,0 +1,23 @@
+id: st-classical-tests-005
+skill: classical-tests
+kind: quiz
+difficulty: 1
+title: "Chi-square independence: next step"
+prompt: ./prompt.md
+roles: []
+competencies:
+  - statistics
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Solve for n from MDE, variability, α and desired power.
+    - id: b
+      text: Prefer a permutation or bootstrap test aligned to the design.
+    - id: c
+      text: Use a χ² test of independence (or Fisher for tiny counts).
+  correct:
+    - c
+  explanation: ./explanation.md
+check:
+  mode: choice

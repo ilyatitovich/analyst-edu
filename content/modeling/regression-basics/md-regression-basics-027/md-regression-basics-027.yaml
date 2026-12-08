@@ -1,0 +1,23 @@
+id: md-regression-basics-027
+skill: regression-basics
+kind: quiz
+difficulty: 3
+title: "Confounding: explain the decision"
+prompt: ./prompt.md
+roles: []
+competencies:
+  - statistics
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Multiple regression extends the single-predictor line.
+    - id: b
+      text: Omitted variables bias slopes.
+    - id: c
+      text: Interactions let slopes change across groups.
+  correct:
+    - b
+  explanation: ./explanation.md
+check:
+  mode: choice

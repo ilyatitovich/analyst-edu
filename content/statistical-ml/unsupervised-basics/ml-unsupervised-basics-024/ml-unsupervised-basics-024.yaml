@@ -1,0 +1,23 @@
+id: ml-unsupervised-basics-024
+skill: unsupervised-basics
+kind: quiz
+difficulty: 4
+title: "K-means idea: explain the decision"
+prompt: ./prompt.md
+roles: []
+competencies:
+  - statistics
+quiz:
+  type: single
+  options:
+    - id: a
+      text: k is both statistical and product judgment.
+    - id: b
+      text: Hierarchies show nested groupings.
+    - id: c
+      text: K-means finds spherical-ish partitions in feature space.
+  correct:
+    - c
+  explanation: ./explanation.md
+check:
+  mode: choice

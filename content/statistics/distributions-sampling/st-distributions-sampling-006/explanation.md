@@ -1,1 +1,1 @@
-Strata control allocation across important segments.
+Poisson is the classic rare-event count distribution.

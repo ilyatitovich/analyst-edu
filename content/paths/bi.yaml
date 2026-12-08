@@ -75,20 +75,32 @@ blocks:
     assessment: path-shared-exam-spreadsheets
   - slug: statistics
     title: Statistics
-    description: Probability, distributions, inference, hypothesis tests and confidence intervals.
+    description: EDA, probability, distributions, inference, hypothesis tests and classical procedures.
     competency: business-intelligence
     order: 5
     skills:
+      - eda-fundamentals
       - probability-fundamentals
       - distributions-sampling
       - inference-basics
       - hypothesis-confidence
+      - classical-tests
     assessment: path-product-exam-statistics
+  - slug: modeling
+    title: Modeling
+    description: Regression and classification for BI analytics decisions.
+    competency: business-intelligence
+    order: 6
+    skills:
+      - regression-basics
+      - regression-diagnostics
+      - classification-basics
+    assessment: path-shared-exam-modeling
   - slug: visualization
     title: Visualization
     description: Choose charts, design dashboards and tell a clear BI story.
     competency: visualization
-    order: 6
+    order: 7
     skills:
       - viz-chart-choice
       - viz-dashboards
@@ -98,7 +110,7 @@ blocks:
     title: BI craft
     description: Practice BI analyst decisions — KPI definitions, dashboards, stakeholders and data quality.
     competency: business-intelligence
-    order: 7
+    order: 8
     skills:
       - role-bi
     mastery_required: 1
@@ -107,7 +119,7 @@ blocks:
     title: Portfolio cases
     description: Ship three portfolio artifacts — catalog notebook, funnel project and experiment readout.
     competency: business-intelligence
-    order: 8
+    order: 9
     skills: []
     portfolio_tasks:
       - role-bi-nb-001
@@ -117,6 +129,6 @@ blocks:
     title: Capstone mock
     description: Timed BI analyst mock interview after your portfolio is published.
     competency: business-intelligence
-    order: 9
+    order: 10
     skills: []
     assessment: path-bi-exam-capstone

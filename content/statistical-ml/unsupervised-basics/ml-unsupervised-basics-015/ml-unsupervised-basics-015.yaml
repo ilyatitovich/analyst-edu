@@ -1,0 +1,23 @@
+id: ml-unsupervised-basics-015
+skill: unsupervised-basics
+kind: quiz
+difficulty: 3
+title: "Choosing k: when to use it"
+prompt: ./prompt.md
+roles: []
+competencies:
+  - statistics
+quiz:
+  type: single
+  options:
+    - id: a
+      text: You need a multi-resolution view of similarity.
+    - id: b
+      text: Features mix binary flags and continuous measures.
+    - id: c
+      text: Elbow/silhouette disagree slightly.
+  correct:
+    - c
+  explanation: ./explanation.md
+check:
+  mode: choice

@@ -1,0 +1,23 @@
+id: ml-supervised-ml-basics-023
+skill: supervised-ml-basics
+kind: quiz
+difficulty: 3
+title: "Choosing k: explain the decision"
+prompt: ./prompt.md
+roles: []
+competencies:
+  - statistics
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Bias–variance tradeoff sits in the neighborhood size.
+    - id: b
+      text: Neighbor scores can enrich simpler models.
+    - id: c
+      text: Trees are piecewise-constant partitions of feature space.
+  correct:
+    - a
+  explanation: ./explanation.md
+check:
+  mode: choice

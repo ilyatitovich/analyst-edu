@@ -1,0 +1,23 @@
+id: ml-unsupervised-basics-012
+skill: unsupervised-basics
+kind: quiz
+difficulty: 4
+title: "PCA interpret: when to use it"
+prompt: ./prompt.md
+roles: []
+competencies:
+  - statistics
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Features have incompatible units.
+    - id: b
+      text: You want k compact groups of similar rows.
+    - id: c
+      text: PC1 loads heavily on several spend metrics.
+  correct:
+    - c
+  explanation: ./explanation.md
+check:
+  mode: choice

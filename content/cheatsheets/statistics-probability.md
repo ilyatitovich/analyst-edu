@@ -118,12 +118,58 @@ lift = (p_t - p_c) / p_c
 - Segment slicing after the fact is exploratory, not confirmatory.
 - Novelty / primacy effects and sample ratio mismatch (SRM) can invalidate results.
 
+## Correlation
+
+Pearson correlation summarizes **linear** association between two numeric series (−1 to 1). Magnitude matters as much as sign. Correlation ≠ causation (shared trends and confounders create spurious links).
+
+## Classical tests (when to use)
+
+| Question | Tool |
+| --- | --- |
+| Flexible test under randomization | Permutation / sign-flip |
+| Two independent means (modest n) | Two-sample t (Welch if variances differ) |
+| Three+ group means | One-way ANOVA (F) |
+| Two categorical variables | χ² independence (Fisher if tiny counts) |
+| Size a study | n from MDE, variability, α, power |
+
+Degrees of freedom subtract parameters estimated from the same data (e.g. one-sample t uses \(n-1\)).
+
+## Regression checklist
+
+- Residual = \(y - \hat{y}\); OLS minimizes squared residuals.
+- Dummies: drop a baseline level; watch multicollinearity and confounding.
+- Confidence interval = mean response; **prediction interval** is wider (includes noise).
+- Red flags: curved residuals, fan shape (heteroskedasticity), influential points, far extrapolation.
+
+## Classification metrics
+
+| Metric | Formula | Use when |
+| --- | --- | --- |
+| Precision | TP / (TP + FP) | False positives are costly |
+| Recall | TP / (TP + FN) | Misses are costly |
+| Specificity | TN / (TN + FP) | Correct negatives matter |
+| ROC AUC | Ranking quality across thresholds | Threshold-free summary |
+
+Accuracy misleads when the positive class is rare. Choose the operating threshold from costs, not only 0.5.
+
+## Statistical ML / unsupervised (Data path)
+
+| Method | Idea |
+| --- | --- |
+| KNN | Predict from k nearest neighbors — **scale features** first |
+| Trees / forests / boosting | Nonlinear partitions; control depth, bagging, shrinkage |
+| PCA | Orthogonal max-variance directions — standardize units |
+| K-means / hierarchical | Exploratory segments — validate stability and actionability |
+
 ## Quick decision map
 
 | Question | Tool |
 | --- | --- |
 | Summarize a skewed metric | Median + percentiles, not only mean |
+| Do two numerics move together? | Correlation + scatter (not causation) |
 | Is conversion different? | Two-proportion z-test / χ² |
 | Is average revenue different? | Two-sample t/z-test (check skew / transform) |
 | How precise is the estimate? | Confidence interval / SE |
 | Did we run long enough? | Power / sample size for MDE |
+| Predict a continuous metric | Linear regression (+ diagnostics) |
+| Predict a rare binary event | Logistic + precision/recall, not accuracy alone |

@@ -1,0 +1,23 @@
+id: md-regression-diagnostics-011
+skill: regression-diagnostics
+kind: quiz
+difficulty: 3
+title: "CI vs PI: when to use it"
+prompt: ./prompt.md
+roles: []
+competencies:
+  - statistics
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Residual spread grows with fitted values.
+    - id: b
+      text: You need uncertainty for the mean response at x0 versus a new draw at x0.
+    - id: c
+      text: One point with unusual x and large residual flips the slope.
+  correct:
+    - b
+  explanation: ./explanation.md
+check:
+  mode: choice

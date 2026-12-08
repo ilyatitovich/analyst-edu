@@ -1,0 +1,23 @@
+id: st-distributions-sampling-019
+skill: distributions-sampling
+kind: quiz
+difficulty: 3
+title: "QQ normal: when to use it"
+prompt: ./prompt.md
+roles: []
+competencies:
+  - statistics
+quiz:
+  type: single
+  options:
+    - id: a
+      text: You average many i.i.d. observations with finite variance.
+    - id: b
+      text: Points peel away in both tails on a normal QQ plot.
+    - id: c
+      text: A nonlinear metric has no simple SE formula.
+  correct:
+    - b
+  explanation: ./explanation.md
+check:
+  mode: choice

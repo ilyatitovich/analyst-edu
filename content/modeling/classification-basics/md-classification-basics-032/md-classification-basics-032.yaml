@@ -1,0 +1,23 @@
+id: md-classification-basics-032
+skill: classification-basics
+kind: kata
+difficulty: 4
+title: Balanced split of price
+prompt: ./prompt.md
+runtime: python
+dataset: ecommerce
+roles: []
+competencies:
+  - statistics
+  - python
+hints:
+  - Balanced split
+check:
+  mode: variable
+  expected_variable: result
+  float_epsilon: 0.01
+  hidden_variants:
+    - ecommerce_v2
+solution:
+  python: ./solution.py
+answer: ./answers.json

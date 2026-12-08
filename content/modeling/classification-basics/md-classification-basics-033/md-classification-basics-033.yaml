@@ -1,0 +1,23 @@
+id: md-classification-basics-033
+skill: classification-basics
+kind: kata
+difficulty: 1
+title: Tail mass of price
+prompt: ./prompt.md
+runtime: python
+dataset: ecommerce
+roles: []
+competencies:
+  - statistics
+  - python
+hints:
+  - Tail mass
+check:
+  mode: variable
+  expected_variable: result
+  float_epsilon: 0.01
+  hidden_variants:
+    - ecommerce_v2
+solution:
+  python: ./solution.py
+answer: ./answers.json

@@ -11,11 +11,11 @@ quiz:
   type: single
   options:
     - id: a
-      text: P < 0.05
+      text: Track power = 1 − β for effects you care about.
     - id: b
-      text: No effect / no difference of interest
+      text: Write H0 as the skeptical baseline the test challenges.
     - id: c
-      text: The feature is good
+      text: Control α as the long-run false-positive rate under H0.
   correct:
     - b
   explanation: ./explanation.md

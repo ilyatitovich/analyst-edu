@@ -1,0 +1,23 @@
+id: st-classical-tests-012
+skill: classical-tests
+kind: quiz
+difficulty: 4
+title: "t-test means: when to use it"
+prompt: ./prompt.md
+roles: []
+competencies:
+  - statistics
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Compare average revenue between two independent randomized groups with modest n.
+    - id: b
+      text: A one-sample t uses n−1 degrees of freedom.
+    - id: c
+      text: Compare means across three or more independent groups.
+  correct:
+    - a
+  explanation: ./explanation.md
+check:
+  mode: choice

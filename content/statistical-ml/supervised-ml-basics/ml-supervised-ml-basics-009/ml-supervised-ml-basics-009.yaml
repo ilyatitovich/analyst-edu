@@ -1,0 +1,23 @@
+id: ml-supervised-ml-basics-009
+skill: supervised-ml-basics
+kind: quiz
+difficulty: 1
+title: "Variable importance: next step"
+prompt: ./prompt.md
+roles: []
+competencies:
+  - statistics
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Use k-nearest neighbors with a distance metric on features.
+    - id: b
+      text: Report permutation or impurity-based importance with caveats.
+    - id: c
+      text: Use gradient boosting with regularization and early stopping.
+  correct:
+    - b
+  explanation: ./explanation.md
+check:
+  mode: choice

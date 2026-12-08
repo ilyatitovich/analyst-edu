@@ -2,7 +2,7 @@ id: st-distributions-sampling-008
 skill: distributions-sampling
 kind: quiz
 difficulty: 4
-title: "Law of large numbers: next step"
+title: "Heavy tails: next step"
 prompt: ./prompt.md
 roles: []
 competencies:
@@ -11,11 +11,11 @@ quiz:
   type: single
   options:
     - id: a
-      text: Converge to zero
+      text: Conclude heavier tails than the normal reference.
     - id: b
-      text: Become unbiased for any estimator
+      text: Resample units and recompute the full statistic.
     - id: c
-      text: Concentrate around the expected value
+      text: Prefer robust summaries or transforms before parametric means.
   correct:
     - c
   explanation: ./explanation.md

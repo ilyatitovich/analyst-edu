@@ -1,1 +1,1 @@
-Precision improves; systematic error remains.
+F laws describe ratios of scaled chi-square quantities.

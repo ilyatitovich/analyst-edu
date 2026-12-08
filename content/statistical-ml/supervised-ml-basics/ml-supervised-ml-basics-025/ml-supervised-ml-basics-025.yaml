@@ -1,0 +1,23 @@
+id: ml-supervised-ml-basics-025
+skill: supervised-ml-basics
+kind: quiz
+difficulty: 1
+title: "Tree split: explain the decision"
+prompt: ./prompt.md
+roles: []
+competencies:
+  - statistics
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Stopping rules trade fit against generalization.
+    - id: b
+      text: Bagging stabilizes unstable base learners.
+    - id: c
+      text: Trees are piecewise-constant partitions of feature space.
+  correct:
+    - c
+  explanation: ./explanation.md
+check:
+  mode: choice

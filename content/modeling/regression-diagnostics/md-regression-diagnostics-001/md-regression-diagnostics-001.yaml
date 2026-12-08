@@ -1,0 +1,23 @@
+id: md-regression-diagnostics-001
+skill: regression-diagnostics
+kind: quiz
+difficulty: 1
+title: "CI vs PI: next step"
+prompt: ./prompt.md
+roles: []
+competencies:
+  - statistics
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Use a confidence interval for the mean and a wider prediction interval for a new observation.
+    - id: b
+      text: Inspect leverage/influence and refit without it as a sensitivity check.
+    - id: c
+      text: Avoid trusting constant-variance SEs; consider transforms or robust SEs.
+  correct:
+    - a
+  explanation: ./explanation.md
+check:
+  mode: choice

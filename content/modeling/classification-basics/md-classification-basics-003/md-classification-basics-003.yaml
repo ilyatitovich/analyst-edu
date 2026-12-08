@@ -1,0 +1,23 @@
+id: md-classification-basics-003
+skill: classification-basics
+kind: quiz
+difficulty: 3
+title: "Confusion matrix: next step"
+prompt: ./prompt.md
+roles: []
+competencies:
+  - statistics
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Tabulate TP, FP, TN, FN against labels.
+    - id: b
+      text: Optimize precision = TP / (TP + FP).
+    - id: c
+      text: Optimize recall = TP / (TP + FN).
+  correct:
+    - a
+  explanation: ./explanation.md
+check:
+  mode: choice

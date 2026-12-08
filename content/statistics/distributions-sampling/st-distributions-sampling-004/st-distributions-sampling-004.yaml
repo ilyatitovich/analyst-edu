@@ -2,7 +2,7 @@ id: st-distributions-sampling-004
 skill: distributions-sampling
 kind: quiz
 difficulty: 4
-title: "Sampling frame: next step"
+title: "Chi-square: next step"
 prompt: ./prompt.md
 roles: []
 competencies:
@@ -11,11 +11,11 @@ quiz:
   type: single
   options:
     - id: a
-      text: Variance is low
+      text: Start with a Poisson model (mean ≈ variance).
     - id: b
-      text: The sampled frame differs systematically from the target population
+      text: Use a chi-square distribution with matching degrees of freedom.
     - id: c
-      text: n is large
+      text: Use an F distribution for the variance ratio.
   correct:
     - b
   explanation: ./explanation.md

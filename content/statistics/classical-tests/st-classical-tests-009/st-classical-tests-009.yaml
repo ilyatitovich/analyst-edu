@@ -1,0 +1,23 @@
+id: st-classical-tests-009
+skill: classical-tests
+kind: quiz
+difficulty: 1
+title: "Effect then test: next step"
+prompt: ./prompt.md
+roles: []
+competencies:
+  - statistics
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Report the effect size and interval with the test decision.
+    - id: b
+      text: Permute within pairs (sign flips) rather than pooling unpaired.
+    - id: c
+      text: Shuffle labels (or signs) under H0 and recompute the statistic.
+  correct:
+    - a
+  explanation: ./explanation.md
+check:
+  mode: choice

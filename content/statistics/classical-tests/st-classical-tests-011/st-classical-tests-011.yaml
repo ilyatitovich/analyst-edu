@@ -1,0 +1,23 @@
+id: st-classical-tests-011
+skill: classical-tests
+kind: quiz
+difficulty: 3
+title: "Permutation test: when to use it"
+prompt: ./prompt.md
+roles: []
+competencies:
+  - statistics
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Compare average revenue between two independent randomized groups with modest n.
+    - id: b
+      text: A one-sample t uses n−1 degrees of freedom.
+    - id: c
+      text: You want a flexible test for a difference without leaning on a normal formula.
+  correct:
+    - c
+  explanation: ./explanation.md
+check:
+  mode: choice

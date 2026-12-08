@@ -1,0 +1,23 @@
+id: st-hypothesis-confidence-020
+skill: hypothesis-confidence
+kind: quiz
+difficulty: 4
+title: "One-sided risk: when to use it"
+prompt: ./prompt.md
+roles: []
+competencies:
+  - statistics
+quiz:
+  type: single
+  options:
+    - id: a
+      text: H0 typically states no effect or no difference of interest.
+    - id: b
+      text: Rejecting a true null is a Type I error.
+    - id: c
+      text: A one-sided test ignores the opposite direction.
+  correct:
+    - c
+  explanation: ./explanation.md
+check:
+  mode: choice

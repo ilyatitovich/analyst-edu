@@ -1,6 +1,166 @@
 {
-  "fingerprint": "8da28f3ecdc3ab72df450d1588bddad41e7bb8c0db7db3d9899aa9605223862c",
+  "fingerprint": "31968ab80674fa77e59de063703127b44f8893ddd7876a2877a8fe1f64d6e98b",
   "answers": {
+    "md-classification-basics-029": {
+      "default": 0.5,
+      "v2": 0.5
+    },
+    "md-classification-basics-030": {
+      "default": 1,
+      "v2": 1
+    },
+    "md-classification-basics-031": {
+      "default": 0.504,
+      "v2": 0.504
+    },
+    "md-classification-basics-032": {
+      "default": 0,
+      "v2": 0
+    },
+    "md-classification-basics-033": {
+      "default": 0.29659745102672824,
+      "v2": 0.29534890496256294
+    },
+    "md-classification-basics-034": {
+      "default": 0.49870801033591733,
+      "v2": 0.5
+    },
+    "md-classification-basics-035": {
+      "default": 1,
+      "v2": 1
+    },
+    "md-classification-basics-036": {
+      "default": 0.5025906735751295,
+      "v2": 0.5026455026455027
+    },
+    "md-classification-basics-037": {
+      "default": 0.0012919896640826711,
+      "v2": 0
+    },
+    "md-classification-basics-038": {
+      "default": 0.1588719184424184,
+      "v2": 0.1595524194904477
+    },
+    "md-regression-basics-029": {
+      "default": 197308.9932964,
+      "v2": 151565.43661759997
+    },
+    "md-regression-basics-030": {
+      "default": 18.57600256,
+      "v2": 17.05239808
+    },
+    "md-regression-basics-031": {
+      "default": 7.277524161081588,
+      "v2": 5.977058149578969
+    },
+    "md-regression-basics-032": {
+      "default": 0.8924239760185044,
+      "v2": 0.9219846965711997
+    },
+    "md-regression-basics-033": {
+      "default": 1.0040160642570282,
+      "v2": 1.0040160642570282
+    },
+    "md-regression-basics-034": {
+      "default": 465438673597.1628,
+      "v2": 471142559049.8333
+    },
+    "md-regression-basics-035": {
+      "default": 29377.408088456225,
+      "v2": 30068.693121693123
+    },
+    "md-regression-basics-036": {
+      "default": 3.154909300570441,
+      "v2": 2.87457378055759
+    },
+    "md-regression-basics-037": {
+      "default": 0.9843697669708431,
+      "v2": 0.9840513047861129
+    },
+    "md-regression-basics-038": {
+      "default": 1.0025906735751295,
+      "v2": 1.0026525198938991
+    },
+    "ml-supervised-ml-basics-029": {
+      "default": 28.149699742055358,
+      "v2": 24.67177603256002
+    },
+    "ml-supervised-ml-basics-030": {
+      "default": -0.2767304827895555,
+      "v2": -0.31008549971852895
+    },
+    "ml-supervised-ml-basics-031": {
+      "default": 0.604,
+      "v2": 0.56
+    },
+    "ml-supervised-ml-basics-032": {
+      "default": 2.9659745102672823,
+      "v2": 2.9534890496256296
+    },
+    "ml-supervised-ml-basics-033": {
+      "default": 8.309147242894241,
+      "v2": 7.04408145447837
+    },
+    "ml-supervised-ml-basics-034": {
+      "default": 34724.6263123379,
+      "v2": 35351.30847284529
+    },
+    "ml-supervised-ml-basics-035": {
+      "default": -0.04691061247773062,
+      "v2": -0.08359112245662575
+    },
+    "ml-supervised-ml-basics-036": {
+      "default": 0.5038759689922481,
+      "v2": 0.4973544973544973
+    },
+    "ml-supervised-ml-basics-037": {
+      "default": 1.5764982676209212,
+      "v2": 1.5871266991418218
+    },
+    "ml-supervised-ml-basics-038": {
+      "default": 4.852032055997564,
+      "v2": 4.586562902602227
+    },
+    "ml-unsupervised-basics-029": {
+      "default": 7.277524161081588,
+      "v2": 5.977058149578969
+    },
+    "ml-unsupervised-basics-030": {
+      "default": 95.88960000000002,
+      "v2": 89.2112
+    },
+    "ml-unsupervised-basics-031": {
+      "default": 0.8707022649652691,
+      "v2": 0.816801257543695
+    },
+    "ml-unsupervised-basics-032": {
+      "default": 0.9278074096463886,
+      "v2": 0.9021442141265453
+    },
+    "ml-unsupervised-basics-033": {
+      "default": 28.093343930290676,
+      "v2": 24.622383038008323
+    },
+    "ml-unsupervised-basics-034": {
+      "default": 3.154909300570441,
+      "v2": 2.87457378055759
+    },
+    "ml-unsupervised-basics-035": {
+      "default": 157638.71794871794,
+      "v2": 160179.26315789475
+    },
+    "ml-unsupervised-basics-036": {
+      "default": 0.3472707335960022,
+      "v2": 0.3502763367786532
+    },
+    "ml-unsupervised-basics-037": {
+      "default": 1.695036239427775,
+      "v2": 1.619119700872366
+    },
+    "ml-unsupervised-basics-038": {
+      "default": 34679.73343472784,
+      "v2": 35304.51651524519
+    },
     "py-numpy-vectorization-001": {
       "default": 29.079919999999998,
       "v2": 27.31764
@@ -540,6 +700,86 @@
     "role-product-nb-001": {
       "default": 0.952,
       "v2": 0.936
+    },
+    "st-classical-tests-029": {
+      "default": 34.27480000000001,
+      "v2": 31.319680000000005
+    },
+    "st-classical-tests-030": {
+      "default": 792.4055955678715,
+      "v2": 608.6965326008032
+    },
+    "st-classical-tests-031": {
+      "default": 0.2767304827895555,
+      "v2": 0.31008549971852895
+    },
+    "st-classical-tests-032": {
+      "default": 3.4894729320821702,
+      "v2": 3.0583450424301346
+    },
+    "st-classical-tests-033": {
+      "default": 86,
+      "v2": 84
+    },
+    "st-classical-tests-034": {
+      "default": 58686.96525292452,
+      "v2": 60044.5238095238
+    },
+    "st-classical-tests-035": {
+      "default": 1205799672.5315099,
+      "v2": 1249715010.7422633
+    },
+    "st-classical-tests-036": {
+      "default": 0.04691061247773062,
+      "v2": 0.08359112245662575
+    },
+    "st-classical-tests-037": {
+      "default": 3459.6978337374444,
+      "v2": 3563.8192109634965
+    },
+    "st-classical-tests-038": {
+      "default": 182,
+      "v2": 180
+    },
+    "st-eda-fundamentals-029": {
+      "default": 24.54,
+      "v2": 22.555
+    },
+    "st-eda-fundamentals-030": {
+      "default": 789.2359731856,
+      "v2": 606.2617464703999
+    },
+    "st-eda-fundamentals-031": {
+      "default": 0.344,
+      "v2": 0.336
+    },
+    "st-eda-fundamentals-032": {
+      "default": 26.117499999999996,
+      "v2": 22.257499999999997
+    },
+    "st-eda-fundamentals-033": {
+      "default": 18.57600256,
+      "v2": 17.05239808
+    },
+    "st-eda-fundamentals-034": {
+      "default": 98364,
+      "v2": 97969
+    },
+    "st-eda-fundamentals-035": {
+      "default": 1202683911.1037798,
+      "v2": 1246408886.3752203
+    },
+    "st-eda-fundamentals-036": {
+      "default": 0.4702842377260982,
+      "v2": 0.47619047619047616
+    },
+    "st-eda-fundamentals-037": {
+      "default": 58859.5,
+      "v2": 57238
+    },
+    "st-eda-fundamentals-038": {
+      "default": 29377.408088456225,
+      "v2": 30068.693121693123
     },
     "st-inference-basics-029": {
       "default": 1.780343332694985,

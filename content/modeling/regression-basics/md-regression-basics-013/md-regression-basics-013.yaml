@@ -1,0 +1,23 @@
+id: md-regression-basics-013
+skill: regression-basics
+kind: quiz
+difficulty: 1
+title: "Slope meaning: when to use it"
+prompt: ./prompt.md
+roles: []
+competencies:
+  - statistics
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Stakeholders want forecasts next quarter more than coefficient stories.
+    - id: b
+      text: A three-level plan factor enters a linear model.
+    - id: c
+      text: "In revenue ~ β0 + β1·spend, β1 is:"
+  correct:
+    - c
+  explanation: ./explanation.md
+check:
+  mode: choice

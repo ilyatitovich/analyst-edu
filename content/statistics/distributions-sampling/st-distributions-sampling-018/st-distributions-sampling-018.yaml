@@ -1,0 +1,23 @@
+id: st-distributions-sampling-018
+skill: distributions-sampling
+kind: quiz
+difficulty: 2
+title: "Heavy tails: when to use it"
+prompt: ./prompt.md
+roles: []
+competencies:
+  - statistics
+quiz:
+  type: single
+  options:
+    - id: a
+      text: A few extreme spends dominate the mean.
+    - id: b
+      text: Points peel away in both tails on a normal QQ plot.
+    - id: c
+      text: A nonlinear metric has no simple SE formula.
+  correct:
+    - a
+  explanation: ./explanation.md
+check:
+  mode: choice

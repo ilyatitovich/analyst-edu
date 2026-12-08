@@ -1,0 +1,23 @@
+id: st-classical-tests-019
+skill: classical-tests
+kind: quiz
+difficulty: 3
+title: "Effect then test: when to use it"
+prompt: ./prompt.md
+roles: []
+competencies:
+  - statistics
+quiz:
+  type: single
+  options:
+    - id: a
+      text: You want a flexible test for a difference without leaning on a normal formula.
+    - id: b
+      text: Stakeholders ask only “is p < 0.05?”
+    - id: c
+      text: Same users provide A/B measurements in a crossover.
+  correct:
+    - b
+  explanation: ./explanation.md
+check:
+  mode: choice

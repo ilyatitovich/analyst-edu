@@ -1,0 +1,23 @@
+id: st-classical-tests-027
+skill: classical-tests
+kind: quiz
+difficulty: 3
+title: "Resample vs formula: explain the decision"
+prompt: ./prompt.md
+roles: []
+competencies:
+  - statistics
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Resampling respects the assignment mechanism with fewer parametric claims.
+    - id: b
+      text: Multi-arm tests need multiplicity discipline.
+    - id: c
+      text: A binary reject/accept hides magnitude and uncertainty.
+  correct:
+    - a
+  explanation: ./explanation.md
+check:
+  mode: choice

@@ -1,0 +1,25 @@
+id: path-data-exam-statistical-ml
+skill: role-data
+kind: mock
+difficulty: 3
+title: Data track · statistical ML block exam
+prompt: ./prompt.md
+roles:
+  - data
+competencies:
+  - statistics
+tags:
+  - path-exam
+  - block-assessment
+mock:
+  duration_min: 25
+  tasks:
+    - path-data-exam-statistical-ml-q01
+    - path-data-exam-statistical-ml-q02
+    - path-data-exam-statistical-ml-q03
+    - path-data-exam-statistical-ml-q04
+    - path-data-exam-statistical-ml-q05
+    - path-data-exam-statistical-ml-q06
+    - path-data-exam-statistical-ml-q07
+check:
+  mode: rubric

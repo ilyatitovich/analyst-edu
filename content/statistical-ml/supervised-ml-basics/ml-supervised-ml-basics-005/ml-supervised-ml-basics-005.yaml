@@ -1,0 +1,23 @@
+id: ml-supervised-ml-basics-005
+skill: supervised-ml-basics
+kind: quiz
+difficulty: 1
+title: "Tree split: next step"
+prompt: ./prompt.md
+roles: []
+competencies:
+  - statistics
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Recursively pick splits that reduce impurity (e.g. Gini/entropy).
+    - id: b
+      text: Limit depth or require minimum leaf size to reduce overfitting.
+    - id: c
+      text: Bootstrap samples and average (or vote) many trees.
+  correct:
+    - a
+  explanation: ./explanation.md
+check:
+  mode: choice

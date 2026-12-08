@@ -1,0 +1,23 @@
+id: md-regression-basics-015
+skill: regression-basics
+kind: quiz
+difficulty: 3
+title: "Dummy coding: when to use it"
+prompt: ./prompt.md
+roles: []
+competencies:
+  - statistics
+quiz:
+  type: single
+  options:
+    - id: a
+      text: A predictor looks strong until a shared driver is included.
+    - id: b
+      text: A three-level plan factor enters a linear model.
+    - id: c
+      text: Two regressors move almost in lockstep.
+  correct:
+    - b
+  explanation: ./explanation.md
+check:
+  mode: choice

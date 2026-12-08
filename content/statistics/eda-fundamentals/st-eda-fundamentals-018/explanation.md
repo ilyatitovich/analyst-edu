@@ -1,0 +1,1 @@
+Marginals hide dependence structure.

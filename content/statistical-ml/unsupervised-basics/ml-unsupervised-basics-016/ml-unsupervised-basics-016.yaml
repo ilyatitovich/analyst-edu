@@ -1,0 +1,23 @@
+id: ml-unsupervised-basics-016
+skill: unsupervised-basics
+kind: quiz
+difficulty: 4
+title: "Hierarchical clusters: when to use it"
+prompt: ./prompt.md
+roles: []
+competencies:
+  - statistics
+quiz:
+  type: single
+  options:
+    - id: a
+      text: You need a multi-resolution view of similarity.
+    - id: b
+      text: Features mix binary flags and continuous measures.
+    - id: c
+      text: One high-variance column dictates every cluster.
+  correct:
+    - a
+  explanation: ./explanation.md
+check:
+  mode: choice

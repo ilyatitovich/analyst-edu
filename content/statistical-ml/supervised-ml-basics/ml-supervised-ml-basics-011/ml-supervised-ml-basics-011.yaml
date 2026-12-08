@@ -1,0 +1,23 @@
+id: ml-supervised-ml-basics-011
+skill: supervised-ml-basics
+kind: quiz
+difficulty: 3
+title: "KNN idea: when to use it"
+prompt: ./prompt.md
+roles: []
+competencies:
+  - statistics
+quiz:
+  type: single
+  options:
+    - id: a
+      text: A new row should inherit a label from nearby training rows.
+    - id: b
+      text: One feature is in dollars and another is in 0–1 rates before KNN.
+    - id: c
+      text: k=1 memorizes noise; very large k oversmooths.
+  correct:
+    - a
+  explanation: ./explanation.md
+check:
+  mode: choice

@@ -1,0 +1,26 @@
+id: path-product-exam-statistics-q09
+skill: role-product
+kind: quiz
+difficulty: 2
+title: "Product track · statistics block exam: Permutation"
+prompt: ./prompt.md
+roles:
+  - product
+competencies:
+  - statistics
+tags:
+  - path-exam
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Fitting a deeper neural net
+    - id: b
+      text: Dropping all outliers first
+    - id: c
+      text: Shuffling labels (or signs) and recomputing the statistic
+  correct:
+    - c
+  explanation: ./explanation.md
+check:
+  mode: choice

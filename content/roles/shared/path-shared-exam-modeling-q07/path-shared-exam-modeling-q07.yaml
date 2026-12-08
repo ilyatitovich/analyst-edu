@@ -1,0 +1,30 @@
+id: path-shared-exam-modeling-q07
+skill: regression-basics
+kind: quiz
+difficulty: 2
+title: "Modeling block exam: Precision"
+prompt: ./prompt.md
+roles:
+  - product
+  - bi
+  - data
+  - marketing
+  - financial
+competencies:
+  - statistics
+tags:
+  - path-exam
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Precision = TP / (TP + FP)
+    - id: b
+      text: Recall only
+    - id: c
+      text: Accuracy on a 1% positive class
+  correct:
+    - a
+  explanation: ./explanation.md
+check:
+  mode: choice

@@ -1,0 +1,23 @@
+id: md-regression-basics-007
+skill: regression-basics
+kind: quiz
+difficulty: 3
+title: "Confounding: next step"
+prompt: ./prompt.md
+roles: []
+competencies:
+  - statistics
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Include a product term (or stratified models) for the interaction.
+    - id: b
+      text: Fit a multiple linear regression and assess overall fit.
+    - id: c
+      text: Add the confounder (or redesign) before claiming a direct effect.
+  correct:
+    - c
+  explanation: ./explanation.md
+check:
+  mode: choice

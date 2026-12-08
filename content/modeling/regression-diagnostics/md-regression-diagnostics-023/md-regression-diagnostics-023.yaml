@@ -1,0 +1,23 @@
+id: md-regression-diagnostics-023
+skill: regression-diagnostics
+kind: quiz
+difficulty: 3
+title: "Heteroskedasticity: explain the decision"
+prompt: ./prompt.md
+roles: []
+competencies:
+  - statistics
+quiz:
+  type: single
+  options:
+    - id: a
+      text: t intervals lean on approximate error normality for small n.
+    - id: b
+      text: Unequal variance breaks classical SE formulas.
+    - id: c
+      text: Straight-line bias shows up in residual patterns.
+  correct:
+    - b
+  explanation: ./explanation.md
+check:
+  mode: choice

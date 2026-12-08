@@ -1,0 +1,23 @@
+id: st-distributions-sampling-011
+skill: distributions-sampling
+kind: quiz
+difficulty: 3
+title: "CLT for means: when to use it"
+prompt: ./prompt.md
+roles: []
+competencies:
+  - statistics
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Each user either converts or not in a period.
+    - id: b
+      text: n is modest and σ is estimated from the same sample.
+    - id: c
+      text: You average many i.i.d. observations with finite variance.
+  correct:
+    - c
+  explanation: ./explanation.md
+check:
+  mode: choice

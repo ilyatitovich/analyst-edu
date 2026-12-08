@@ -1,0 +1,23 @@
+id: st-distributions-sampling-022
+skill: distributions-sampling
+kind: quiz
+difficulty: 2
+title: "Bernoulli trials: explain the decision"
+prompt: ./prompt.md
+roles: []
+competencies:
+  - statistics
+quiz:
+  type: single
+  options:
+    - id: a
+      text: χ² arises from squared standard normals and related Pearson statistics.
+    - id: b
+      text: Binary outcomes map to Bernoulli/Binomial structure.
+    - id: c
+      text: Extra uncertainty from estimating σ widens tails versus z.
+  correct:
+    - b
+  explanation: ./explanation.md
+check:
+  mode: choice

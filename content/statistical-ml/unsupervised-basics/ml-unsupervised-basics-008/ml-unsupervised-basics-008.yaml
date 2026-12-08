@@ -1,0 +1,23 @@
+id: ml-unsupervised-basics-008
+skill: unsupervised-basics
+kind: quiz
+difficulty: 4
+title: "Dominant feature: next step"
+prompt: ./prompt.md
+roles: []
+competencies:
+  - statistics
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Prefer supervised models over unsupervised segments.
+    - id: b
+      text: Scale or exclude dominant features and re-check.
+    - id: c
+      text: Treat them as exploratory until they predict or explain decisions.
+  correct:
+    - b
+  explanation: ./explanation.md
+check:
+  mode: choice

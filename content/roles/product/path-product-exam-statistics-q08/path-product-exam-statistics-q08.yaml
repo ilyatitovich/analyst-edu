@@ -1,0 +1,26 @@
+id: path-product-exam-statistics-q08
+skill: role-product
+kind: quiz
+difficulty: 2
+title: "Product track · statistics block exam: Classical test"
+prompt: ./prompt.md
+roles:
+  - product
+competencies:
+  - statistics
+tags:
+  - path-exam
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Only a correlation
+    - id: b
+      text: One-way ANOVA / an F test
+    - id: c
+      text: A single unpaired t ignoring groups
+  correct:
+    - b
+  explanation: ./explanation.md
+check:
+  mode: choice

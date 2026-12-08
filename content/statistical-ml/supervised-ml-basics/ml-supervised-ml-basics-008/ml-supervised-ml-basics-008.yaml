@@ -1,0 +1,23 @@
+id: ml-supervised-ml-basics-008
+skill: supervised-ml-basics
+kind: quiz
+difficulty: 4
+title: "Random forest: next step"
+prompt: ./prompt.md
+roles: []
+competencies:
+  - statistics
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Also randomize feature choices at splits (random forest).
+    - id: b
+      text: Report permutation or impurity-based importance with caveats.
+    - id: c
+      text: Use gradient boosting with regularization and early stopping.
+  correct:
+    - a
+  explanation: ./explanation.md
+check:
+  mode: choice

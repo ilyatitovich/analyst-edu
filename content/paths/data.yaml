@@ -67,14 +67,16 @@ blocks:
     assessment: path-product-exam-python
   - slug: statistics
     title: Statistics
-    description: Probability, distributions, inference, hypothesis tests and confidence intervals.
+    description: EDA, probability, distributions, inference, hypothesis tests and classical procedures.
     competency: statistics
     order: 4
     skills:
+      - eda-fundamentals
       - probability-fundamentals
       - distributions-sampling
       - inference-basics
       - hypothesis-confidence
+      - classical-tests
     assessment: path-product-exam-statistics
   - slug: metrics-ab
     title: Metrics and A/B
@@ -86,11 +88,30 @@ blocks:
       - ab-design
       - ab-analysis
     assessment: path-product-exam-metrics-ab
+  - slug: modeling
+    title: Modeling
+    description: Regression and classification for data analytics decisions.
+    competency: statistics
+    order: 6
+    skills:
+      - regression-basics
+      - regression-diagnostics
+      - classification-basics
+    assessment: path-shared-exam-modeling
+  - slug: statistical-ml
+    title: Statistical ML
+    description: Supervised ensembles and unsupervised structure discovery for data analysts.
+    competency: statistics
+    order: 7
+    skills:
+      - supervised-ml-basics
+      - unsupervised-basics
+    assessment: path-data-exam-statistical-ml
   - slug: visualization
     title: Visualization
     description: Choose charts, design dashboards and tell a clear data story.
     competency: visualization
-    order: 6
+    order: 8
     skills:
       - viz-chart-choice
       - viz-dashboards
@@ -100,7 +121,7 @@ blocks:
     title: Data craft
     description: Practice data analyst decisions — quality, definitions, pipelines and tradeoffs.
     competency: data-quality
-    order: 7
+    order: 9
     skills:
       - role-data
     mastery_required: 1
@@ -109,7 +130,7 @@ blocks:
     title: Portfolio cases
     description: Ship three portfolio artifacts — catalog notebook, funnel project and experiment readout.
     competency: data-quality
-    order: 8
+    order: 10
     skills: []
     portfolio_tasks:
       - role-data-nb-001
@@ -119,6 +140,6 @@ blocks:
     title: Capstone mock
     description: Timed data analyst mock interview after your portfolio is published.
     competency: data-quality
-    order: 9
+    order: 11
     skills: []
     assessment: path-data-exam-capstone

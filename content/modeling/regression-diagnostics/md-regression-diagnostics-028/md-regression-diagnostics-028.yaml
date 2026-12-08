@@ -1,0 +1,23 @@
+id: md-regression-diagnostics-028
+skill: regression-diagnostics
+kind: quiz
+difficulty: 4
+title: "Weighted fit: explain the decision"
+prompt: ./prompt.md
+roles: []
+competencies:
+  - statistics
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Weighted least squares targets heteroskedastic designs.
+    - id: b
+      text: In-sample search inflates apparent fit.
+    - id: c
+      text: Diagnostics exist to stress-test those assumptions.
+  correct:
+    - a
+  explanation: ./explanation.md
+check:
+  mode: choice

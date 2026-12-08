@@ -1,0 +1,23 @@
+id: ml-unsupervised-basics-020
+skill: unsupervised-basics
+kind: quiz
+difficulty: 4
+title: "When not to cluster: when to use it"
+prompt: ./prompt.md
+roles: []
+competencies:
+  - statistics
+quiz:
+  type: single
+  options:
+    - id: a
+      text: PC1 loads heavily on several spend metrics.
+    - id: b
+      text: The business question is a labeled prediction task with clear targets.
+    - id: c
+      text: Many numeric features are highly correlated.
+  correct:
+    - b
+  explanation: ./explanation.md
+check:
+  mode: choice

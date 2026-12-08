@@ -1,0 +1,23 @@
+id: ml-unsupervised-basics-033
+skill: unsupervised-basics
+kind: kata
+difficulty: 1
+title: Centered L2 of price
+prompt: ./prompt.md
+runtime: python
+dataset: ecommerce
+roles: []
+competencies:
+  - statistics
+  - python
+hints:
+  - Centered L2
+check:
+  mode: variable
+  expected_variable: result
+  float_epsilon: 0.01
+  hidden_variants:
+    - ecommerce_v2
+solution:
+  python: ./solution.py
+answer: ./answers.json

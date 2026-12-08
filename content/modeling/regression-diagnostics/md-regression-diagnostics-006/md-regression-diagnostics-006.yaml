@@ -1,0 +1,23 @@
+id: md-regression-diagnostics-006
+skill: regression-diagnostics
+kind: quiz
+difficulty: 2
+title: "Outlier vs leverage: next step"
+prompt: ./prompt.md
+roles: []
+competencies:
+  - statistics
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Inspect partial residual / component-plus-residual style plots.
+    - id: b
+      text: Down-weight high-variance rows if the noise model is trusted.
+    - id: c
+      text: It is an outlier in the response; check influence separately.
+  correct:
+    - c
+  explanation: ./explanation.md
+check:
+  mode: choice

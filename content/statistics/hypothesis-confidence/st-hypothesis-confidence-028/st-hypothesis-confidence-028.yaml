@@ -1,0 +1,23 @@
+id: st-hypothesis-confidence-028
+skill: hypothesis-confidence
+kind: quiz
+difficulty: 4
+title: "Paired data: explain the decision"
+prompt: ./prompt.md
+roles: []
+competencies:
+  - statistics
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Pre-registered one-sided tests still need a clear decision rule.
+    - id: b
+      text: Pairing removes stable user effects.
+    - id: c
+      text: Dependence changes effective sample size.
+  correct:
+    - b
+  explanation: ./explanation.md
+check:
+  mode: choice

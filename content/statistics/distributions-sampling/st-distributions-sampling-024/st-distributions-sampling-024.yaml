@@ -1,0 +1,23 @@
+id: st-distributions-sampling-024
+skill: distributions-sampling
+kind: quiz
+difficulty: 4
+title: "Chi-square: explain the decision"
+prompt: ./prompt.md
+roles: []
+competencies:
+  - statistics
+quiz:
+  type: single
+  options:
+    - id: a
+      text: χ² arises from squared standard normals and related Pearson statistics.
+    - id: b
+      text: F laws describe ratios of scaled chi-square quantities.
+    - id: c
+      text: Poisson is the classic rare-event count distribution.
+  correct:
+    - a
+  explanation: ./explanation.md
+check:
+  mode: choice

@@ -11,7 +11,7 @@ competencies:
   - statistics
   - python
 hints:
-  - Distinguish a population parameter from a sample statistic. Condition on the right denominator and count outcomes at the unit of analysis.
+  - Mean absolute deviation
 check:
   mode: variable
   expected_variable: result

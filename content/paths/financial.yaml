@@ -75,20 +75,32 @@ blocks:
     assessment: path-shared-exam-spreadsheets
   - slug: statistics
     title: Statistics
-    description: Probability, distributions, inference, hypothesis tests and confidence intervals.
+    description: EDA, probability, distributions, inference, hypothesis tests and classical procedures.
     competency: statistics
     order: 5
     skills:
+      - eda-fundamentals
       - probability-fundamentals
       - distributions-sampling
       - inference-basics
       - hypothesis-confidence
+      - classical-tests
     assessment: path-product-exam-statistics
+  - slug: modeling
+    title: Modeling
+    description: Regression and classification for financial analytics decisions.
+    competency: statistics
+    order: 6
+    skills:
+      - regression-basics
+      - regression-diagnostics
+      - classification-basics
+    assessment: path-shared-exam-modeling
   - slug: visualization
     title: Visualization
     description: Choose charts, design dashboards and tell a clear financial story.
     competency: visualization
-    order: 6
+    order: 7
     skills:
       - viz-chart-choice
       - viz-dashboards
@@ -98,7 +110,7 @@ blocks:
     title: Financial craft
     description: Practice financial analyst decisions — variance, forecasting, unit economics and tradeoffs.
     competency: financial-analysis
-    order: 7
+    order: 8
     skills:
       - role-financial
     mastery_required: 1
@@ -107,7 +119,7 @@ blocks:
     title: Portfolio cases
     description: Ship three portfolio artifacts — catalog notebook, funnel project and experiment readout.
     competency: financial-analysis
-    order: 8
+    order: 9
     skills: []
     portfolio_tasks:
       - role-financial-nb-001
@@ -117,6 +129,6 @@ blocks:
     title: Capstone mock
     description: Timed financial analyst mock interview after your portfolio is published.
     competency: financial-analysis
-    order: 9
+    order: 10
     skills: []
     assessment: path-financial-exam-capstone

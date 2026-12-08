@@ -1,0 +1,30 @@
+id: path-shared-exam-modeling-q02
+skill: regression-basics
+kind: quiz
+difficulty: 2
+title: "Modeling block exam: Dummy coding"
+prompt: ./prompt.md
+roles:
+  - product
+  - bi
+  - data
+  - marketing
+  - financial
+competencies:
+  - statistics
+tags:
+  - path-exam
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Only interaction terms
+    - id: b
+      text: Two indicator columns vs a baseline level
+    - id: c
+      text: A single integer 1,2,3 with no baseline care
+  correct:
+    - b
+  explanation: ./explanation.md
+check:
+  mode: choice

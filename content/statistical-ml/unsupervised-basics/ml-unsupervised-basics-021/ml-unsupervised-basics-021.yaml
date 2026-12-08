@@ -1,0 +1,23 @@
+id: ml-unsupervised-basics-021
+skill: unsupervised-basics
+kind: quiz
+difficulty: 1
+title: "PCA goal: explain the decision"
+prompt: ./prompt.md
+roles: []
+competencies:
+  - statistics
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Loadings guide interpretation but need domain checks.
+    - id: b
+      text: Variance-based methods are unit-sensitive.
+    - id: c
+      text: Principal components compress shared variation.
+  correct:
+    - c
+  explanation: ./explanation.md
+check:
+  mode: choice

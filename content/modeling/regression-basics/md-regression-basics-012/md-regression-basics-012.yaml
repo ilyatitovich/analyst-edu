@@ -1,0 +1,23 @@
+id: md-regression-basics-012
+skill: regression-basics
+kind: quiz
+difficulty: 4
+title: "Least squares: when to use it"
+prompt: ./prompt.md
+roles: []
+competencies:
+  - statistics
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Stakeholders want forecasts next quarter more than coefficient stories.
+    - id: b
+      text: You fit a simple line through noisy (x, y) points.
+    - id: c
+      text: "In revenue ~ β0 + β1·spend, β1 is:"
+  correct:
+    - b
+  explanation: ./explanation.md
+check:
+  mode: choice

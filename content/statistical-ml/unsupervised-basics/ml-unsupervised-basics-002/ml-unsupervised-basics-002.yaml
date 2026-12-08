@@ -1,0 +1,23 @@
+id: ml-unsupervised-basics-002
+skill: unsupervised-basics
+kind: quiz
+difficulty: 2
+title: "PCA interpret: next step"
+prompt: ./prompt.md
+roles: []
+competencies:
+  - statistics
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Run k-means minimizing within-cluster sum of squares.
+    - id: b
+      text: Describe it as a general “spend intensity” axis, then validate.
+    - id: c
+      text: Standardize before PCA so scale does not dominate variance.
+  correct:
+    - b
+  explanation: ./explanation.md
+check:
+  mode: choice

@@ -1,1 +1,1 @@
-Surprise regressions still matter.
+Pre-registered one-sided tests still need a clear decision rule.

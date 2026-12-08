@@ -1,0 +1,23 @@
+id: md-classification-basics-013
+skill: classification-basics
+kind: quiz
+difficulty: 1
+title: "Confusion matrix: when to use it"
+prompt: ./prompt.md
+roles: []
+competencies:
+  - statistics
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Missing a true positive is costly (e.g., churn intervention).
+    - id: b
+      text: You threshold predicted probabilities into classes.
+    - id: c
+      text: False positives are costly (e.g., fraud blocks).
+  correct:
+    - b
+  explanation: ./explanation.md
+check:
+  mode: choice

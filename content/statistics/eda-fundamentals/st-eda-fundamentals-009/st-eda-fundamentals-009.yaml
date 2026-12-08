@@ -1,0 +1,23 @@
+id: st-eda-fundamentals-009
+skill: eda-fundamentals
+kind: quiz
+difficulty: 1
+title: "Categorical vs numeric: next step"
+prompt: ./prompt.md
+roles: []
+competencies:
+  - statistics
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Check lurking time trends and segment before claiming a direct link.
+    - id: b
+      text: Report the median (and maybe trimmed mean) alongside the mean.
+    - id: c
+      text: Use side-by-side boxplots or summary stats by category.
+  correct:
+    - c
+  explanation: ./explanation.md
+check:
+  mode: choice

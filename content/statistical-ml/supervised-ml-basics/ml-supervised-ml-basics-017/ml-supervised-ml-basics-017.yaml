@@ -1,0 +1,23 @@
+id: ml-supervised-ml-basics-017
+skill: supervised-ml-basics
+kind: quiz
+difficulty: 1
+title: "Bagging: when to use it"
+prompt: ./prompt.md
+roles: []
+competencies:
+  - statistics
+quiz:
+  type: single
+  options:
+    - id: a
+      text: You want lower variance than a single deep tree.
+    - id: b
+      text: Trees in a bagged ensemble are too correlated.
+    - id: c
+      text: Stakeholders ask which inputs drive a forest.
+  correct:
+    - a
+  explanation: ./explanation.md
+check:
+  mode: choice

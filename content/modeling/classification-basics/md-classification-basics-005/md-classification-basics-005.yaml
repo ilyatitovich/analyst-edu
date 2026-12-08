@@ -1,0 +1,23 @@
+id: md-classification-basics-005
+skill: classification-basics
+kind: quiz
+difficulty: 1
+title: "Recall: next step"
+prompt: ./prompt.md
+roles: []
+competencies:
+  - statistics
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Track specificity = TN / (TN + FP).
+    - id: b
+      text: Report ROC AUC of scores vs labels.
+    - id: c
+      text: Optimize recall = TP / (TP + FN).
+  correct:
+    - c
+  explanation: ./explanation.md
+check:
+  mode: choice

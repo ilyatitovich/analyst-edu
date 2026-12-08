@@ -1,0 +1,30 @@
+id: path-shared-exam-modeling-q04
+skill: regression-basics
+kind: quiz
+difficulty: 2
+title: "Modeling block exam: Extrapolation"
+prompt: ./prompt.md
+roles:
+  - product
+  - bi
+  - data
+  - marketing
+  - financial
+competencies:
+  - statistics
+tags:
+  - path-exam
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Risky — trends may not continue
+    - id: b
+      text: Always safe if R² is high
+    - id: c
+      text: Required for OLS
+  correct:
+    - a
+  explanation: ./explanation.md
+check:
+  mode: choice

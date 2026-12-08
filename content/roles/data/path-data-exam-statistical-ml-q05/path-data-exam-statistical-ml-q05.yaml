@@ -1,0 +1,26 @@
+id: path-data-exam-statistical-ml-q05
+skill: role-data
+kind: quiz
+difficulty: 2
+title: "Data track · statistical ML block exam: PCA"
+prompt: ./prompt.md
+roles:
+  - data
+competencies:
+  - statistics
+tags:
+  - path-exam
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Maximize variance (after sensible scaling)
+    - id: b
+      text: Maximize classification accuracy by definition
+    - id: c
+      text: Replace the need for domain checks
+  correct:
+    - a
+  explanation: ./explanation.md
+check:
+  mode: choice

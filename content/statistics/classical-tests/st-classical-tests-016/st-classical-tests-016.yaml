@@ -1,0 +1,23 @@
+id: st-classical-tests-016
+skill: classical-tests
+kind: quiz
+difficulty: 4
+title: "Power and n: when to use it"
+prompt: ./prompt.md
+roles: []
+competencies:
+  - statistics
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Four variants are compared without a pre-registered primary.
+    - id: b
+      text: You must size a test for a minimum detectable effect at fixed α and power.
+    - id: c
+      text: Assumptions for a parametric t feel shaky but randomization is clean.
+  correct:
+    - b
+  explanation: ./explanation.md
+check:
+  mode: choice

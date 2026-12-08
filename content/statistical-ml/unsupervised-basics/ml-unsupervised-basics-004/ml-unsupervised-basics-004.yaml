@@ -1,0 +1,23 @@
+id: ml-unsupervised-basics-004
+skill: unsupervised-basics
+kind: quiz
+difficulty: 4
+title: "K-means idea: next step"
+prompt: ./prompt.md
+roles: []
+competencies:
+  - statistics
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Run k-means minimizing within-cluster sum of squares.
+    - id: b
+      text: Combine quantitative scores with whether clusters are actionable.
+    - id: c
+      text: Use agglomerative clustering and cut a dendrogram.
+  correct:
+    - a
+  explanation: ./explanation.md
+check:
+  mode: choice

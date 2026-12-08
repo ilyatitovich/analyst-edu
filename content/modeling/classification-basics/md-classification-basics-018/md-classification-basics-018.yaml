@@ -1,0 +1,23 @@
+id: md-classification-basics-018
+skill: classification-basics
+kind: quiz
+difficulty: 2
+title: "Rare class: when to use it"
+prompt: ./prompt.md
+roles: []
+competencies:
+  - statistics
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Positives are 1% of rows.
+    - id: b
+      text: A rare-event classifier ignores the minority class.
+    - id: c
+      text: Default 0.5 probability cutoff mismatches business costs.
+  correct:
+    - a
+  explanation: ./explanation.md
+check:
+  mode: choice

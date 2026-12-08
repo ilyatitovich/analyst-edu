@@ -1,0 +1,26 @@
+id: path-data-exam-statistical-ml-q02
+skill: role-data
+kind: quiz
+difficulty: 2
+title: "Data track · statistical ML block exam: Tree depth"
+prompt: ./prompt.md
+roles:
+  - data
+competencies:
+  - statistics
+tags:
+  - path-exam
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Overfit training quirks
+    - id: b
+      text: Always generalize better
+    - id: c
+      text: Remove the need for validation
+  correct:
+    - a
+  explanation: ./explanation.md
+check:
+  mode: choice

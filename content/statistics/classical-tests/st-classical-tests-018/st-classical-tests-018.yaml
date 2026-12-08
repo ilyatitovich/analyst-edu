@@ -1,0 +1,23 @@
+id: st-classical-tests-018
+skill: classical-tests
+kind: quiz
+difficulty: 2
+title: "Multiple groups: when to use it"
+prompt: ./prompt.md
+roles: []
+competencies:
+  - statistics
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Four variants are compared without a pre-registered primary.
+    - id: b
+      text: Stakeholders ask only “is p < 0.05?”
+    - id: c
+      text: Same users provide A/B measurements in a crossover.
+  correct:
+    - a
+  explanation: ./explanation.md
+check:
+  mode: choice

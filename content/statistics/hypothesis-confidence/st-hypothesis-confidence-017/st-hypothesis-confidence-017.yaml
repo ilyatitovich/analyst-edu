@@ -1,0 +1,23 @@
+id: st-hypothesis-confidence-017
+skill: hypothesis-confidence
+kind: quiz
+difficulty: 1
+title: "Practical significance: when to use it"
+prompt: ./prompt.md
+roles: []
+competencies:
+  - statistics
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Before/after measures exist on the same users.
+    - id: b
+      text: Textbook CIs assume independent observations or a stated dependence model.
+    - id: c
+      text: A tiny lift is statistically significant in a huge sample.
+  correct:
+    - c
+  explanation: ./explanation.md
+check:
+  mode: choice

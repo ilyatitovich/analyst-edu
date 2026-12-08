@@ -1,0 +1,23 @@
+id: st-classical-tests-001
+skill: classical-tests
+kind: quiz
+difficulty: 1
+title: "Permutation test: next step"
+prompt: ./prompt.md
+roles: []
+competencies:
+  - statistics
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Subtract parameters estimated from the same data when stating df.
+    - id: b
+      text: Shuffle labels (or signs) under H0 and recompute the statistic.
+    - id: c
+      text: Use a two-sample t-test (or Welch) on the means.
+  correct:
+    - b
+  explanation: ./explanation.md
+check:
+  mode: choice

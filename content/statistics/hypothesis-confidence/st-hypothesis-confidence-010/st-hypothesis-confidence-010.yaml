@@ -11,11 +11,11 @@ quiz:
   type: single
   options:
     - id: a
-      text: Power is high
+      text: Control α as the long-run false-positive rate under H0.
     - id: b
-      text: The opposite direction would also change the decision
+      text: Avoid one-sided tests unless the opposite result would not change action.
     - id: c
-      text: You pre-registered them carefully
+      text: Write H0 as the skeptical baseline the test challenges.
   correct:
     - b
   explanation: ./explanation.md

@@ -1,0 +1,23 @@
+id: ml-supervised-ml-basics-004
+skill: supervised-ml-basics
+kind: quiz
+difficulty: 4
+title: "KNN as features: next step"
+prompt: ./prompt.md
+roles: []
+competencies:
+  - statistics
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Recursively pick splits that reduce impurity (e.g. Gini/entropy).
+    - id: b
+      text: Limit depth or require minimum leaf size to reduce overfitting.
+    - id: c
+      text: Add KNN predictions or neighbor statistics as engineered features.
+  correct:
+    - c
+  explanation: ./explanation.md
+check:
+  mode: choice

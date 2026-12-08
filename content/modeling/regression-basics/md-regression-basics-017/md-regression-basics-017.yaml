@@ -1,0 +1,23 @@
+id: md-regression-basics-017
+skill: regression-basics
+kind: quiz
+difficulty: 1
+title: "Confounding: when to use it"
+prompt: ./prompt.md
+roles: []
+competencies:
+  - statistics
+quiz:
+  type: single
+  options:
+    - id: a
+      text: A predictor looks strong until a shared driver is included.
+    - id: b
+      text: The spend effect differs for new vs returning users.
+    - id: c
+      text: Several predictors jointly explain a continuous outcome.
+  correct:
+    - a
+  explanation: ./explanation.md
+check:
+  mode: choice

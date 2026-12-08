@@ -7,17 +7,22 @@ prompt: ./prompt.md
 roles:
   - product
 competencies:
-  - product-sense
+  - statistics
 tags:
   - path-exam
   - block-assessment
 mock:
-  duration_min: 25
+  duration_min: 30
   tasks:
     - path-product-exam-statistics-q01
     - path-product-exam-statistics-q02
     - path-product-exam-statistics-q03
     - path-product-exam-statistics-q04
     - path-product-exam-statistics-q05
+    - path-product-exam-statistics-q06
+    - path-product-exam-statistics-q07
+    - path-product-exam-statistics-q08
+    - path-product-exam-statistics-q09
+    - path-product-exam-statistics-q10
 check:
   mode: rubric

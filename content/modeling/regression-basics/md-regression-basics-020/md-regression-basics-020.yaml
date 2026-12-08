@@ -1,0 +1,23 @@
+id: md-regression-basics-020
+skill: regression-basics
+kind: quiz
+difficulty: 4
+title: "Extrapolation: when to use it"
+prompt: ./prompt.md
+roles: []
+competencies:
+  - statistics
+quiz:
+  type: single
+  options:
+    - id: a
+      text: A model trained on spend $10–$100 is asked about $10,000.
+    - id: b
+      text: A linear model predicts ŷ for each row.
+    - id: c
+      text: You fit a simple line through noisy (x, y) points.
+  correct:
+    - a
+  explanation: ./explanation.md
+check:
+  mode: choice

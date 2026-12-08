@@ -1,0 +1,23 @@
+id: st-distributions-sampling-025
+skill: distributions-sampling
+kind: quiz
+difficulty: 1
+title: "F ratio: explain the decision"
+prompt: ./prompt.md
+roles: []
+competencies:
+  - statistics
+quiz:
+  type: single
+  options:
+    - id: a
+      text: The exponential is the continuous waiting-time partner of Poisson events.
+    - id: b
+      text: F laws describe ratios of scaled chi-square quantities.
+    - id: c
+      text: Poisson is the classic rare-event count distribution.
+  correct:
+    - b
+  explanation: ./explanation.md
+check:
+  mode: choice

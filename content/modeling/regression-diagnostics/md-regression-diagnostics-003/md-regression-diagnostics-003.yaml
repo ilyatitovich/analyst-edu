@@ -1,0 +1,23 @@
+id: md-regression-diagnostics-003
+skill: regression-diagnostics
+kind: quiz
+difficulty: 3
+title: "Heteroskedasticity: next step"
+prompt: ./prompt.md
+roles: []
+competencies:
+  - statistics
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Add nonlinear terms, splines, or transform x/y.
+    - id: b
+      text: Treat p-values cautiously; bootstrap or robust methods may help.
+    - id: c
+      text: Avoid trusting constant-variance SEs; consider transforms or robust SEs.
+  correct:
+    - c
+  explanation: ./explanation.md
+check:
+  mode: choice

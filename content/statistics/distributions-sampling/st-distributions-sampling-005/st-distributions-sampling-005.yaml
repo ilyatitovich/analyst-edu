@@ -2,7 +2,7 @@ id: st-distributions-sampling-005
 skill: distributions-sampling
 kind: quiz
 difficulty: 1
-title: "Variance vs bias: next step"
+title: "F ratio: next step"
 prompt: ./prompt.md
 roles: []
 competencies:
@@ -11,11 +11,11 @@ quiz:
   type: single
   options:
     - id: a
-      text: Bias from a broken instrument
+      text: Start with a Poisson model (mean ≈ variance).
     - id: b
-      text: Confounding
+      text: Use an exponential waiting-time model.
     - id: c
-      text: Variance
+      text: Use an F distribution for the variance ratio.
   correct:
     - c
   explanation: ./explanation.md

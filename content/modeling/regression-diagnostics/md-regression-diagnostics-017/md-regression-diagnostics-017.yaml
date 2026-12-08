@@ -1,0 +1,23 @@
+id: md-regression-diagnostics-017
+skill: regression-diagnostics
+kind: quiz
+difficulty: 1
+title: "Partial residual: when to use it"
+prompt: ./prompt.md
+roles: []
+competencies:
+  - statistics
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Stepwise search over many predictors on the same data.
+    - id: b
+      text: You suspect a nonlinear effect after adjusting for other predictors.
+    - id: c
+      text: Some rows are known to be noisier than others.
+  correct:
+    - b
+  explanation: ./explanation.md
+check:
+  mode: choice

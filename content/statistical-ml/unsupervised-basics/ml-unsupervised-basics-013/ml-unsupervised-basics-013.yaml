@@ -1,0 +1,23 @@
+id: ml-unsupervised-basics-013
+skill: unsupervised-basics
+kind: quiz
+difficulty: 1
+title: "Scaling before PCA: when to use it"
+prompt: ./prompt.md
+roles: []
+competencies:
+  - statistics
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Features have incompatible units.
+    - id: b
+      text: You want k compact groups of similar rows.
+    - id: c
+      text: Elbow/silhouette disagree slightly.
+  correct:
+    - a
+  explanation: ./explanation.md
+check:
+  mode: choice

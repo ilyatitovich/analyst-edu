@@ -1,0 +1,23 @@
+id: md-classification-basics-009
+skill: classification-basics
+kind: quiz
+difficulty: 1
+title: "Imbalance tactics: next step"
+prompt: ./prompt.md
+roles: []
+competencies:
+  - statistics
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Use resampling, class weights, or cost-sensitive thresholds — then validate carefully.
+    - id: b
+      text: Choose a threshold from a cost or precision-recall tradeoff.
+    - id: c
+      text: Use logistic regression with a logit link on the log-odds.
+  correct:
+    - a
+  explanation: ./explanation.md
+check:
+  mode: choice

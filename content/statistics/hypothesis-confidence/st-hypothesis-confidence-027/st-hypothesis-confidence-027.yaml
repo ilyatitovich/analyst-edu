@@ -1,0 +1,23 @@
+id: st-hypothesis-confidence-027
+skill: hypothesis-confidence
+kind: quiz
+difficulty: 3
+title: "Practical significance: explain the decision"
+prompt: ./prompt.md
+roles: []
+competencies:
+  - statistics
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Detectability is not the same as importance.
+    - id: b
+      text: Pairing removes stable user effects.
+    - id: c
+      text: Dependence changes effective sample size.
+  correct:
+    - a
+  explanation: ./explanation.md
+check:
+  mode: choice

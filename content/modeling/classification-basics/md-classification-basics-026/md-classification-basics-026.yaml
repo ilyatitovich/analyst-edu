@@ -1,0 +1,23 @@
+id: md-classification-basics-026
+skill: classification-basics
+kind: quiz
+difficulty: 2
+title: "Specificity: explain the decision"
+prompt: ./prompt.md
+roles: []
+competencies:
+  - statistics
+quiz:
+  type: single
+  options:
+    - id: a
+      text: AUC summarizes TPR/FPR tradeoffs across thresholds.
+    - id: b
+      text: Class imbalance makes accuracy misleading.
+    - id: c
+      text: Specificity complements recall on the negative class.
+  correct:
+    - c
+  explanation: ./explanation.md
+check:
+  mode: choice

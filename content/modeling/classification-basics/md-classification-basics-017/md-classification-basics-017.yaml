@@ -1,0 +1,23 @@
+id: md-classification-basics-017
+skill: classification-basics
+kind: quiz
+difficulty: 1
+title: "ROC AUC: when to use it"
+prompt: ./prompt.md
+roles: []
+competencies:
+  - statistics
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Positives are 1% of rows.
+    - id: b
+      text: A rare-event classifier ignores the minority class.
+    - id: c
+      text: You need a threshold-free ranking quality summary.
+  correct:
+    - c
+  explanation: ./explanation.md
+check:
+  mode: choice

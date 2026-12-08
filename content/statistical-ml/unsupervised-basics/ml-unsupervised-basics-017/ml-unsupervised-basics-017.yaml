@@ -1,0 +1,23 @@
+id: ml-unsupervised-basics-017
+skill: unsupervised-basics
+kind: quiz
+difficulty: 1
+title: "Distance choice: when to use it"
+prompt: ./prompt.md
+roles: []
+competencies:
+  - statistics
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Clusters look neat in-sample but not stable across bootstrap.
+    - id: b
+      text: Features mix binary flags and continuous measures.
+    - id: c
+      text: One high-variance column dictates every cluster.
+  correct:
+    - b
+  explanation: ./explanation.md
+check:
+  mode: choice

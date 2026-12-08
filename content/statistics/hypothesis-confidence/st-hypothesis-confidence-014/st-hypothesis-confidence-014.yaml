@@ -1,0 +1,23 @@
+id: st-hypothesis-confidence-014
+skill: hypothesis-confidence
+kind: quiz
+difficulty: 2
+title: "Two-sided test: when to use it"
+prompt: ./prompt.md
+roles: []
+competencies:
+  - statistics
+quiz:
+  type: single
+  options:
+    - id: a
+      text: A 95% CI for a mean difference excludes 0.
+    - id: b
+      text: Many comparisons inflate family-wise false positives.
+    - id: c
+      text: Deviations in either direction would change the decision.
+  correct:
+    - c
+  explanation: ./explanation.md
+check:
+  mode: choice

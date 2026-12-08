@@ -1,0 +1,23 @@
+id: ml-supervised-ml-basics-026
+skill: supervised-ml-basics
+kind: quiz
+difficulty: 2
+title: "Tree depth: explain the decision"
+prompt: ./prompt.md
+roles: []
+competencies:
+  - statistics
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Stopping rules trade fit against generalization.
+    - id: b
+      text: Bagging stabilizes unstable base learners.
+    - id: c
+      text: Feature randomness decorrelates trees.
+  correct:
+    - a
+  explanation: ./explanation.md
+check:
+  mode: choice

@@ -1,0 +1,23 @@
+id: st-classical-tests-022
+skill: classical-tests
+kind: quiz
+difficulty: 2
+title: "t-test means: explain the decision"
+prompt: ./prompt.md
+roles: []
+competencies:
+  - statistics
+quiz:
+  type: single
+  options:
+    - id: a
+      text: ANOVA generalizes the two-group mean comparison.
+    - id: b
+      text: t-tests studentize the mean difference with estimated variances.
+    - id: c
+      text: df reflects information left after estimating unknowns.
+  correct:
+    - b
+  explanation: ./explanation.md
+check:
+  mode: choice

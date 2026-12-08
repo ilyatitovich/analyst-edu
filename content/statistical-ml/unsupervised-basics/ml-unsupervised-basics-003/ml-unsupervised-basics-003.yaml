@@ -1,0 +1,23 @@
+id: ml-unsupervised-basics-003
+skill: unsupervised-basics
+kind: quiz
+difficulty: 3
+title: "Scaling before PCA: next step"
+prompt: ./prompt.md
+roles: []
+competencies:
+  - statistics
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Run k-means minimizing within-cluster sum of squares.
+    - id: b
+      text: Combine quantitative scores with whether clusters are actionable.
+    - id: c
+      text: Standardize before PCA so scale does not dominate variance.
+  correct:
+    - c
+  explanation: ./explanation.md
+check:
+  mode: choice

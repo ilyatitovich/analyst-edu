@@ -1,0 +1,23 @@
+id: md-regression-basics-009
+skill: regression-basics
+kind: quiz
+difficulty: 1
+title: "Multiple R-style fit: next step"
+prompt: ./prompt.md
+roles: []
+competencies:
+  - statistics
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Interpret residual as y − ŷ, the leftover unexplained part.
+    - id: b
+      text: Fit a multiple linear regression and assess overall fit.
+    - id: c
+      text: Refuse or heavily caveat predictions far outside the training support.
+  correct:
+    - b
+  explanation: ./explanation.md
+check:
+  mode: choice

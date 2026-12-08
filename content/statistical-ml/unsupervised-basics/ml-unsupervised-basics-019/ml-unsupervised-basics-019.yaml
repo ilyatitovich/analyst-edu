@@ -1,0 +1,23 @@
+id: ml-unsupervised-basics-019
+skill: unsupervised-basics
+kind: quiz
+difficulty: 3
+title: "Cluster validity: when to use it"
+prompt: ./prompt.md
+roles: []
+competencies:
+  - statistics
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Clusters look neat in-sample but not stable across bootstrap.
+    - id: b
+      text: The business question is a labeled prediction task with clear targets.
+    - id: c
+      text: Many numeric features are highly correlated.
+  correct:
+    - a
+  explanation: ./explanation.md
+check:
+  mode: choice

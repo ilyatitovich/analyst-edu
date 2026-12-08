@@ -1,0 +1,23 @@
+id: md-regression-diagnostics-016
+skill: regression-diagnostics
+kind: quiz
+difficulty: 4
+title: "Outlier vs leverage: when to use it"
+prompt: ./prompt.md
+roles: []
+competencies:
+  - statistics
+quiz:
+  type: single
+  options:
+    - id: a
+      text: A point is far in y but typical in x.
+    - id: b
+      text: You suspect a nonlinear effect after adjusting for other predictors.
+    - id: c
+      text: Some rows are known to be noisier than others.
+  correct:
+    - a
+  explanation: ./explanation.md
+check:
+  mode: choice

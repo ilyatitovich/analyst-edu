@@ -2,7 +2,7 @@ id: path-product-exam-statistics-q01
 skill: role-product
 kind: quiz
 difficulty: 2
-title: "statistics exam: Parameter vs statistic"
+title: "Product track · statistics block exam: Parameter vs statistic"
 prompt: ./prompt.md
 roles:
   - product

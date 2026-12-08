@@ -1,0 +1,23 @@
+id: md-regression-diagnostics-002
+skill: regression-diagnostics
+kind: quiz
+difficulty: 2
+title: "Influence: next step"
+prompt: ./prompt.md
+roles: []
+competencies:
+  - statistics
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Add nonlinear terms, splines, or transform x/y.
+    - id: b
+      text: Inspect leverage/influence and refit without it as a sensitivity check.
+    - id: c
+      text: Avoid trusting constant-variance SEs; consider transforms or robust SEs.
+  correct:
+    - b
+  explanation: ./explanation.md
+check:
+  mode: choice

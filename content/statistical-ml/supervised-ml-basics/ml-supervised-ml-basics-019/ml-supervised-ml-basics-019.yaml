@@ -1,0 +1,23 @@
+id: ml-supervised-ml-basics-019
+skill: supervised-ml-basics
+kind: quiz
+difficulty: 3
+title: "Variable importance: when to use it"
+prompt: ./prompt.md
+roles: []
+competencies:
+  - statistics
+quiz:
+  type: single
+  options:
+    - id: a
+      text: You iteratively fit models to residual errors.
+    - id: b
+      text: A new row should inherit a label from nearby training rows.
+    - id: c
+      text: Stakeholders ask which inputs drive a forest.
+  correct:
+    - c
+  explanation: ./explanation.md
+check:
+  mode: choice

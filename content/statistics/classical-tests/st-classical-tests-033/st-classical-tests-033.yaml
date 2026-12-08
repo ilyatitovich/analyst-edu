@@ -1,0 +1,23 @@
+id: st-classical-tests-033
+skill: classical-tests
+kind: kata
+difficulty: 1
+title: Count above mean of price
+prompt: ./prompt.md
+runtime: python
+dataset: ecommerce
+roles: []
+competencies:
+  - statistics
+  - python
+hints:
+  - Count above mean
+check:
+  mode: variable
+  expected_variable: result
+  float_epsilon: 0.01
+  hidden_variants:
+    - ecommerce_v2
+solution:
+  python: ./solution.py
+answer: ./answers.json

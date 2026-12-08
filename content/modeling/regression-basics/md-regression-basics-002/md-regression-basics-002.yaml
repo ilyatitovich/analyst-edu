@@ -1,0 +1,23 @@
+id: md-regression-basics-002
+skill: regression-basics
+kind: quiz
+difficulty: 2
+title: "Least squares: next step"
+prompt: ./prompt.md
+roles: []
+competencies:
+  - statistics
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Minimize the sum of squared residuals.
+    - id: b
+      text: The expected change in revenue for a one-unit spend increase, holding the model form.
+    - id: c
+      text: Optimize predictive accuracy and validate out of sample.
+  correct:
+    - a
+  explanation: ./explanation.md
+check:
+  mode: choice

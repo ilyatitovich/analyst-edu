@@ -1,0 +1,23 @@
+id: st-classical-tests-028
+skill: classical-tests
+kind: quiz
+difficulty: 4
+title: "Multiple groups: explain the decision"
+prompt: ./prompt.md
+roles: []
+competencies:
+  - statistics
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Within-pair shuffles honor the paired design.
+    - id: b
+      text: Multi-arm tests need multiplicity discipline.
+    - id: c
+      text: A binary reject/accept hides magnitude and uncertainty.
+  correct:
+    - b
+  explanation: ./explanation.md
+check:
+  mode: choice

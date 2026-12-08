@@ -1,0 +1,23 @@
+id: st-hypothesis-confidence-019
+skill: hypothesis-confidence
+kind: quiz
+difficulty: 3
+title: "Independence assumption: when to use it"
+prompt: ./prompt.md
+roles: []
+competencies:
+  - statistics
+quiz:
+  type: single
+  options:
+    - id: a
+      text: H0 typically states no effect or no difference of interest.
+    - id: b
+      text: Textbook CIs assume independent observations or a stated dependence model.
+    - id: c
+      text: A one-sided test ignores the opposite direction.
+  correct:
+    - b
+  explanation: ./explanation.md
+check:
+  mode: choice

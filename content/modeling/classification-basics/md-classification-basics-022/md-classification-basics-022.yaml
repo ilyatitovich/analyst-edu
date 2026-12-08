@@ -1,0 +1,23 @@
+id: md-classification-basics-022
+skill: classification-basics
+kind: quiz
+difficulty: 2
+title: "Odds ratio: explain the decision"
+prompt: ./prompt.md
+roles: []
+competencies:
+  - statistics
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Precision asks how often positive calls are right.
+    - id: b
+      text: Coefficients on the logit scale become odds ratios after exp.
+    - id: c
+      text: The confusion matrix is the root of most classification metrics.
+  correct:
+    - b
+  explanation: ./explanation.md
+check:
+  mode: choice

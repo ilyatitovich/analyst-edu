@@ -1,1 +1,1 @@
-Zero-inflated outcomes need mixture thinking.
+The empirical sampling distribution approximates uncertainty.

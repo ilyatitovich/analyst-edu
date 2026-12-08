@@ -1,0 +1,23 @@
+id: ml-supervised-ml-basics-028
+skill: supervised-ml-basics
+kind: quiz
+difficulty: 4
+title: "Random forest: explain the decision"
+prompt: ./prompt.md
+roles: []
+competencies:
+  - statistics
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Importance is associative, not automatically causal.
+    - id: b
+      text: Boosting reduces bias carefully; overfit without shrinkage.
+    - id: c
+      text: Feature randomness decorrelates trees.
+  correct:
+    - c
+  explanation: ./explanation.md
+check:
+  mode: choice

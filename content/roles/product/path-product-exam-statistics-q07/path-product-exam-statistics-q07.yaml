@@ -1,0 +1,26 @@
+id: path-product-exam-statistics-q07
+skill: role-product
+kind: quiz
+difficulty: 2
+title: "Product track · statistics block exam: Hypothesis test"
+prompt: ./prompt.md
+roles:
+  - product
+competencies:
+  - statistics
+tags:
+  - path-exam
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Data are surprising under the null model
+    - id: b
+      text: The alternative is true
+    - id: c
+      text: Effect size is large
+  correct:
+    - a
+  explanation: ./explanation.md
+check:
+  mode: choice

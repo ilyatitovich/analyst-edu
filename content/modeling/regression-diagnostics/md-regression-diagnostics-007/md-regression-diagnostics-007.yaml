@@ -1,0 +1,23 @@
+id: md-regression-diagnostics-007
+skill: regression-diagnostics
+kind: quiz
+difficulty: 3
+title: "Partial residual: next step"
+prompt: ./prompt.md
+roles: []
+competencies:
+  - statistics
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Inspect partial residual / component-plus-residual style plots.
+    - id: b
+      text: Down-weight high-variance rows if the noise model is trusted.
+    - id: c
+      text: Expect overfitting and unstable selections without holdout or penalization.
+  correct:
+    - a
+  explanation: ./explanation.md
+check:
+  mode: choice

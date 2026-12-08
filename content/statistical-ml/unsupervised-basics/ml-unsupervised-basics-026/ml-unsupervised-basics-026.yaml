@@ -1,0 +1,23 @@
+id: ml-unsupervised-basics-026
+skill: unsupervised-basics
+kind: quiz
+difficulty: 2
+title: "Hierarchical clusters: explain the decision"
+prompt: ./prompt.md
+roles: []
+competencies:
+  - statistics
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Unbalanced scales create trivial clusters.
+    - id: b
+      text: Hierarchies show nested groupings.
+    - id: c
+      text: Gower-like distances exist; naive Euclidean often fails.
+  correct:
+    - b
+  explanation: ./explanation.md
+check:
+  mode: choice

@@ -1,0 +1,23 @@
+id: st-classical-tests-013
+skill: classical-tests
+kind: quiz
+difficulty: 1
+title: "Degrees of freedom: when to use it"
+prompt: ./prompt.md
+roles: []
+competencies:
+  - statistics
+quiz:
+  type: single
+  options:
+    - id: a
+      text: A contingency table cross-classifies two categorical variables.
+    - id: b
+      text: A one-sample t uses n−1 degrees of freedom.
+    - id: c
+      text: Compare means across three or more independent groups.
+  correct:
+    - b
+  explanation: ./explanation.md
+check:
+  mode: choice

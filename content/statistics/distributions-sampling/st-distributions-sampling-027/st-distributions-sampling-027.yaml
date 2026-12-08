@@ -1,0 +1,23 @@
+id: st-distributions-sampling-027
+skill: distributions-sampling
+kind: quiz
+difficulty: 3
+title: "Exponential waits: explain the decision"
+prompt: ./prompt.md
+roles: []
+competencies:
+  - statistics
+quiz:
+  type: single
+  options:
+    - id: a
+      text: The exponential is the continuous waiting-time partner of Poisson events.
+    - id: b
+      text: Means are unstable under heavy tails.
+    - id: c
+      text: QQ curvature diagnoses distributional mismatch.
+  correct:
+    - a
+  explanation: ./explanation.md
+check:
+  mode: choice

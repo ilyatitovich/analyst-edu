@@ -1,0 +1,23 @@
+id: md-regression-diagnostics-014
+skill: regression-diagnostics
+kind: quiz
+difficulty: 2
+title: "Nonlinearity: when to use it"
+prompt: ./prompt.md
+roles: []
+competencies:
+  - statistics
+quiz:
+  type: single
+  options:
+    - id: a
+      text: A point is far in y but typical in x.
+    - id: b
+      text: Residuals show a clear curve against a predictor.
+    - id: c
+      text: Inference uses t-based intervals but residuals are heavy-tailed.
+  correct:
+    - b
+  explanation: ./explanation.md
+check:
+  mode: choice

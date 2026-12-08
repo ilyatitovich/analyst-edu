@@ -11,11 +11,11 @@ quiz:
   type: single
   options:
     - id: a
-      text: n is small
+      text: Adjust or pre-register a primary endpoint.
     - id: b
-      text: Deviations in either direction matter
+      text: Pre-commit to a two-sided alternative.
     - id: c
-      text: Only uplifts matter and downs are impossible
+      text: Treat that as roughly matching a two-sided α = 0.05 test for the same estimand.
   correct:
     - b
   explanation: ./explanation.md

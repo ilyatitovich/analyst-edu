@@ -1,0 +1,23 @@
+id: md-regression-basics-023
+skill: regression-basics
+kind: quiz
+difficulty: 3
+title: "Slope meaning: explain the decision"
+prompt: ./prompt.md
+roles: []
+competencies:
+  - statistics
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Slopes are marginal associations under the fitted equation.
+    - id: b
+      text: Prediction and causal explanation are different goals.
+    - id: c
+      text: Dummy variables encode categorical levels numerically.
+  correct:
+    - a
+  explanation: ./explanation.md
+check:
+  mode: choice

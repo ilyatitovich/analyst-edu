@@ -1,0 +1,23 @@
+id: md-regression-basics-028
+skill: regression-basics
+kind: quiz
+difficulty: 4
+title: "Interaction: explain the decision"
+prompt: ./prompt.md
+roles: []
+competencies:
+  - statistics
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Multiple regression extends the single-predictor line.
+    - id: b
+      text: Linear trends need not continue outside observed ranges.
+    - id: c
+      text: Interactions let slopes change across groups.
+  correct:
+    - c
+  explanation: ./explanation.md
+check:
+  mode: choice

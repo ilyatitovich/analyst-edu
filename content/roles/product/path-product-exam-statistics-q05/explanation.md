@@ -1,1 +1,1 @@
-P-values quantify extremeness under H0, not effect magnitude.
+Poisson is the classic rare-event count model.

@@ -2,7 +2,7 @@ id: path-product-exam-statistics-q03
 skill: role-product
 kind: quiz
 difficulty: 2
-title: "statistics exam: Sampling"
+title: "Product track · statistics block exam: Correlation"
 prompt: ./prompt.md
 roles:
   - product
@@ -14,11 +14,11 @@ quiz:
   type: single
   options:
     - id: a
-      text: All bias automatically
+      text: That spend causes signups
     - id: b
-      text: Need for a hypothesis
+      text: That the mean equals the median
     - id: c
-      text: Variance of estimators as n grows
+      text: Linear association, not proof of causation
   correct:
     - c
   explanation: ./explanation.md

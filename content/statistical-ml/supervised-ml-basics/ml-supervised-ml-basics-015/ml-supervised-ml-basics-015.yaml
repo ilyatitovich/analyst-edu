@@ -1,0 +1,23 @@
+id: ml-supervised-ml-basics-015
+skill: supervised-ml-basics
+kind: quiz
+difficulty: 3
+title: "Tree split: when to use it"
+prompt: ./prompt.md
+roles: []
+competencies:
+  - statistics
+quiz:
+  type: single
+  options:
+    - id: a
+      text: You want lower variance than a single deep tree.
+    - id: b
+      text: A decision tree partitions on feature thresholds.
+    - id: c
+      text: An unpruned tree fits every training quirk.
+  correct:
+    - b
+  explanation: ./explanation.md
+check:
+  mode: choice

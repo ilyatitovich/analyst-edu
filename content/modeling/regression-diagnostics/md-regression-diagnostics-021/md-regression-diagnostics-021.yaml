@@ -1,0 +1,23 @@
+id: md-regression-diagnostics-021
+skill: regression-diagnostics
+kind: quiz
+difficulty: 1
+title: "CI vs PI: explain the decision"
+prompt: ./prompt.md
+roles: []
+competencies:
+  - statistics
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Influential points can dominate OLS.
+    - id: b
+      text: Unequal variance breaks classical SE formulas.
+    - id: c
+      text: Prediction intervals include residual noise.
+  correct:
+    - c
+  explanation: ./explanation.md
+check:
+  mode: choice

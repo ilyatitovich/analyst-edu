@@ -1,0 +1,23 @@
+id: st-classical-tests-002
+skill: classical-tests
+kind: quiz
+difficulty: 2
+title: "t-test means: next step"
+prompt: ./prompt.md
+roles: []
+competencies:
+  - statistics
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Subtract parameters estimated from the same data when stating df.
+    - id: b
+      text: Use one-way ANOVA / an F test of equal means.
+    - id: c
+      text: Use a two-sample t-test (or Welch) on the means.
+  correct:
+    - c
+  explanation: ./explanation.md
+check:
+  mode: choice

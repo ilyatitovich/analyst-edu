@@ -1,0 +1,23 @@
+id: ml-unsupervised-basics-018
+skill: unsupervised-basics
+kind: quiz
+difficulty: 2
+title: "Dominant feature: when to use it"
+prompt: ./prompt.md
+roles: []
+competencies:
+  - statistics
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Clusters look neat in-sample but not stable across bootstrap.
+    - id: b
+      text: The business question is a labeled prediction task with clear targets.
+    - id: c
+      text: One high-variance column dictates every cluster.
+  correct:
+    - c
+  explanation: ./explanation.md
+check:
+  mode: choice

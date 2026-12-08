@@ -1,0 +1,23 @@
+id: st-classical-tests-010
+skill: classical-tests
+kind: quiz
+difficulty: 2
+title: "Paired permutation: next step"
+prompt: ./prompt.md
+roles: []
+competencies:
+  - statistics
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Use a two-sample t-test (or Welch) on the means.
+    - id: b
+      text: Permute within pairs (sign flips) rather than pooling unpaired.
+    - id: c
+      text: Shuffle labels (or signs) under H0 and recompute the statistic.
+  correct:
+    - b
+  explanation: ./explanation.md
+check:
+  mode: choice

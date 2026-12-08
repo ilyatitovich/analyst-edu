@@ -1,0 +1,23 @@
+id: md-regression-basics-016
+skill: regression-basics
+kind: quiz
+difficulty: 4
+title: "Correlated predictors: when to use it"
+prompt: ./prompt.md
+roles: []
+competencies:
+  - statistics
+quiz:
+  type: single
+  options:
+    - id: a
+      text: A predictor looks strong until a shared driver is included.
+    - id: b
+      text: The spend effect differs for new vs returning users.
+    - id: c
+      text: Two regressors move almost in lockstep.
+  correct:
+    - c
+  explanation: ./explanation.md
+check:
+  mode: choice

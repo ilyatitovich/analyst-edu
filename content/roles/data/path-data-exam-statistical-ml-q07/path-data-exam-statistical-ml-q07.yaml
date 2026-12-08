@@ -1,0 +1,26 @@
+id: path-data-exam-statistical-ml-q07
+skill: role-data
+kind: quiz
+difficulty: 2
+title: "Data track · statistical ML block exam: Cluster caution"
+prompt: ./prompt.md
+roles:
+  - data
+competencies:
+  - statistics
+tags:
+  - path-exam
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Ready for automated billing decisions
+    - id: b
+      text: Proof of causation
+    - id: c
+      text: Unstable — treat as exploratory
+  correct:
+    - c
+  explanation: ./explanation.md
+check:
+  mode: choice

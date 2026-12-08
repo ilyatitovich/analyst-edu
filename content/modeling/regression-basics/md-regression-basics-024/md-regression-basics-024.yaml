@@ -1,0 +1,23 @@
+id: md-regression-basics-024
+skill: regression-basics
+kind: quiz
+difficulty: 4
+title: "Prediction vs explanation: explain the decision"
+prompt: ./prompt.md
+roles: []
+competencies:
+  - statistics
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Multicollinearity inflates coefficient variance.
+    - id: b
+      text: Prediction and causal explanation are different goals.
+    - id: c
+      text: Dummy variables encode categorical levels numerically.
+  correct:
+    - b
+  explanation: ./explanation.md
+check:
+  mode: choice

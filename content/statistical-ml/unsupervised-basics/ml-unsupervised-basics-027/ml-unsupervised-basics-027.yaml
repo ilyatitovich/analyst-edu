@@ -1,0 +1,23 @@
+id: ml-unsupervised-basics-027
+skill: unsupervised-basics
+kind: quiz
+difficulty: 3
+title: "Distance choice: explain the decision"
+prompt: ./prompt.md
+roles: []
+competencies:
+  - statistics
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Unbalanced scales create trivial clusters.
+    - id: b
+      text: Stability and usefulness beat pretty plots.
+    - id: c
+      text: Gower-like distances exist; naive Euclidean often fails.
+  correct:
+    - c
+  explanation: ./explanation.md
+check:
+  mode: choice

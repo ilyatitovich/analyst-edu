@@ -1,0 +1,23 @@
+id: st-hypothesis-confidence-016
+skill: hypothesis-confidence
+kind: quiz
+difficulty: 4
+title: "Multiple testing: when to use it"
+prompt: ./prompt.md
+roles: []
+competencies:
+  - statistics
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Before/after measures exist on the same users.
+    - id: b
+      text: Many comparisons inflate family-wise false positives.
+    - id: c
+      text: A tiny lift is statistically significant in a huge sample.
+  correct:
+    - b
+  explanation: ./explanation.md
+check:
+  mode: choice

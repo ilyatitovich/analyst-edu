@@ -1,0 +1,23 @@
+id: md-regression-basics-010
+skill: regression-basics
+kind: quiz
+difficulty: 2
+title: "Extrapolation: next step"
+prompt: ./prompt.md
+roles: []
+competencies:
+  - statistics
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Interpret residual as y − ŷ, the leftover unexplained part.
+    - id: b
+      text: Minimize the sum of squared residuals.
+    - id: c
+      text: Refuse or heavily caveat predictions far outside the training support.
+  correct:
+    - c
+  explanation: ./explanation.md
+check:
+  mode: choice

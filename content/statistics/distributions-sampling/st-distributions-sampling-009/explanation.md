@@ -1,1 +1,1 @@
-Choose distributions that match support.
+QQ curvature diagnoses distributional mismatch.

@@ -1,7 +1,7 @@
 id: exp-metrics-fundamentals-004
 skill: metrics-fundamentals
 kind: quiz
-difficulty: 1
+difficulty: 4
 title: "Activation: definition"
 prompt: ./prompt.md
 roles:

@@ -1,0 +1,23 @@
+id: md-classification-basics-019
+skill: classification-basics
+kind: quiz
+difficulty: 3
+title: "Imbalance tactics: when to use it"
+prompt: ./prompt.md
+roles: []
+competencies:
+  - statistics
+quiz:
+  type: single
+  options:
+    - id: a
+      text: A binary outcome needs probabilities between 0 and 1.
+    - id: b
+      text: A rare-event classifier ignores the minority class.
+    - id: c
+      text: Default 0.5 probability cutoff mismatches business costs.
+  correct:
+    - b
+  explanation: ./explanation.md
+check:
+  mode: choice

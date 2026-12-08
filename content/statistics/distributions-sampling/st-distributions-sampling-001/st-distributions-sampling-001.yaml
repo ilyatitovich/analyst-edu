@@ -2,7 +2,7 @@ id: st-distributions-sampling-001
 skill: distributions-sampling
 kind: quiz
 difficulty: 1
-title: "Normal heuristic: next step"
+title: "CLT for means: next step"
 prompt: ./prompt.md
 roles: []
 competencies:
@@ -11,11 +11,11 @@ quiz:
   type: single
   options:
     - id: a
-      text: Only for binary data
+      text: Use a t reference distribution for the studentized mean.
     - id: b
-      text: When observations are i.i.d. and n is large enough for the CLT
+      text: Treat the sampling distribution of the mean as approximately normal for large n.
     - id: c
-      text: Always for n=5
+      text: Model the indicator as Bernoulli and totals as Binomial.
   correct:
     - b
   explanation: ./explanation.md

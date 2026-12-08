@@ -1,0 +1,23 @@
+id: st-distributions-sampling-012
+skill: distributions-sampling
+kind: quiz
+difficulty: 4
+title: "Bernoulli trials: when to use it"
+prompt: ./prompt.md
+roles: []
+competencies:
+  - statistics
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Each user either converts or not in a period.
+    - id: b
+      text: n is modest and σ is estimated from the same sample.
+    - id: c
+      text: You need a reference law for a sum of squared standardized normals.
+  correct:
+    - a
+  explanation: ./explanation.md
+check:
+  mode: choice

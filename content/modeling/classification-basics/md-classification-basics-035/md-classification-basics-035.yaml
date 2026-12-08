@@ -1,0 +1,23 @@
+id: md-classification-basics-035
+skill: classification-basics
+kind: kata
+difficulty: 3
+title: Precision proxy of salary
+prompt: ./prompt.md
+runtime: python
+dataset: interview
+roles: []
+competencies:
+  - statistics
+  - python
+hints:
+  - Precision proxy
+check:
+  mode: variable
+  expected_variable: result
+  float_epsilon: 0.01
+  hidden_variants:
+    - interview_v2
+solution:
+  python: ./solution.py
+answer: ./answers.json

@@ -1,0 +1,23 @@
+id: st-distributions-sampling-015
+skill: distributions-sampling
+kind: quiz
+difficulty: 3
+title: "F ratio: when to use it"
+prompt: ./prompt.md
+roles: []
+competencies:
+  - statistics
+quiz:
+  type: single
+  options:
+    - id: a
+      text: You compare two independent variance estimates or ANOVA mean squares.
+    - id: b
+      text: You count rare independent incidents in a fixed exposure window.
+    - id: c
+      text: Inter-arrival times are memoryless and continuous.
+  correct:
+    - a
+  explanation: ./explanation.md
+check:
+  mode: choice

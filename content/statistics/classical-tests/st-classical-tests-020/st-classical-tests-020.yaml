@@ -1,0 +1,23 @@
+id: st-classical-tests-020
+skill: classical-tests
+kind: quiz
+difficulty: 4
+title: "Paired permutation: when to use it"
+prompt: ./prompt.md
+roles: []
+competencies:
+  - statistics
+quiz:
+  type: single
+  options:
+    - id: a
+      text: You want a flexible test for a difference without leaning on a normal formula.
+    - id: b
+      text: Compare average revenue between two independent randomized groups with modest n.
+    - id: c
+      text: Same users provide A/B measurements in a crossover.
+  correct:
+    - c
+  explanation: ./explanation.md
+check:
+  mode: choice

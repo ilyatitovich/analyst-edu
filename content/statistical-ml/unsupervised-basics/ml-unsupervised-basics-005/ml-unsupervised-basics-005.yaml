@@ -1,0 +1,23 @@
+id: ml-unsupervised-basics-005
+skill: unsupervised-basics
+kind: quiz
+difficulty: 1
+title: "Choosing k: next step"
+prompt: ./prompt.md
+roles: []
+competencies:
+  - statistics
+quiz:
+  type: single
+  options:
+    - id: a
+      text: "Be cautious: mixed types need thoughtful distance or separate encodings."
+    - id: b
+      text: Combine quantitative scores with whether clusters are actionable.
+    - id: c
+      text: Use agglomerative clustering and cut a dendrogram.
+  correct:
+    - b
+  explanation: ./explanation.md
+check:
+  mode: choice

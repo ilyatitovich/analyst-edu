@@ -1,1 +1,1 @@
-Power = 1 − β.
+Missed detections delay real improvements.

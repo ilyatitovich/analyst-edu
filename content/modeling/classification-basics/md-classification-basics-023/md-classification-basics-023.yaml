@@ -1,0 +1,23 @@
+id: md-classification-basics-023
+skill: classification-basics
+kind: quiz
+difficulty: 3
+title: "Confusion matrix: explain the decision"
+prompt: ./prompt.md
+roles: []
+competencies:
+  - statistics
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Precision asks how often positive calls are right.
+    - id: b
+      text: Recall asks how many actual positives you catch.
+    - id: c
+      text: The confusion matrix is the root of most classification metrics.
+  correct:
+    - c
+  explanation: ./explanation.md
+check:
+  mode: choice

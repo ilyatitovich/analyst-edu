@@ -1,0 +1,23 @@
+id: md-classification-basics-010
+skill: classification-basics
+kind: quiz
+difficulty: 2
+title: "Threshold choice: next step"
+prompt: ./prompt.md
+roles: []
+competencies:
+  - statistics
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Interpret exp(0.7) as a multiplicative change in odds vs baseline.
+    - id: b
+      text: Choose a threshold from a cost or precision-recall tradeoff.
+    - id: c
+      text: Use logistic regression with a logit link on the log-odds.
+  correct:
+    - b
+  explanation: ./explanation.md
+check:
+  mode: choice

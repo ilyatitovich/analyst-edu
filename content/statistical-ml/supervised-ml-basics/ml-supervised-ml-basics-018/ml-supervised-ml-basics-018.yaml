@@ -1,0 +1,23 @@
+id: ml-supervised-ml-basics-018
+skill: supervised-ml-basics
+kind: quiz
+difficulty: 2
+title: "Random forest: when to use it"
+prompt: ./prompt.md
+roles: []
+competencies:
+  - statistics
+quiz:
+  type: single
+  options:
+    - id: a
+      text: You iteratively fit models to residual errors.
+    - id: b
+      text: Trees in a bagged ensemble are too correlated.
+    - id: c
+      text: Stakeholders ask which inputs drive a forest.
+  correct:
+    - b
+  explanation: ./explanation.md
+check:
+  mode: choice

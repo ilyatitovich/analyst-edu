@@ -1,0 +1,23 @@
+id: md-regression-basics-004
+skill: regression-basics
+kind: quiz
+difficulty: 4
+title: "Prediction vs explanation: next step"
+prompt: ./prompt.md
+roles: []
+competencies:
+  - statistics
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Use indicator columns vs a baseline level (drop one category).
+    - id: b
+      text: Expect unstable, hard-to-interpret individual coefficients.
+    - id: c
+      text: Optimize predictive accuracy and validate out of sample.
+  correct:
+    - c
+  explanation: ./explanation.md
+check:
+  mode: choice

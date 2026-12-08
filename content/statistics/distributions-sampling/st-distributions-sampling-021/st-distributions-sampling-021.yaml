@@ -1,0 +1,23 @@
+id: st-distributions-sampling-021
+skill: distributions-sampling
+kind: quiz
+difficulty: 1
+title: "CLT for means: explain the decision"
+prompt: ./prompt.md
+roles: []
+competencies:
+  - statistics
+quiz:
+  type: single
+  options:
+    - id: a
+      text: The central limit theorem justifies normal approximations for means.
+    - id: b
+      text: Binary outcomes map to Bernoulli/Binomial structure.
+    - id: c
+      text: Extra uncertainty from estimating σ widens tails versus z.
+  correct:
+    - a
+  explanation: ./explanation.md
+check:
+  mode: choice

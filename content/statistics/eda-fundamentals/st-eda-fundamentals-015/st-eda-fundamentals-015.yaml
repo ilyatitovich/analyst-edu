@@ -1,0 +1,23 @@
+id: st-eda-fundamentals-015
+skill: eda-fundamentals
+kind: quiz
+difficulty: 3
+title: "Correlation strength: when to use it"
+prompt: ./prompt.md
+roles: []
+competencies:
+  - statistics
+quiz:
+  type: single
+  options:
+    - id: a
+      text: A discrete offer has a few mutually exclusive payouts with known probabilities.
+    - id: b
+      text: A categorical survey answer is heavily multimodal.
+    - id: c
+      text: Two metrics move together loosely with large scatter around any line.
+  correct:
+    - c
+  explanation: ./explanation.md
+check:
+  mode: choice

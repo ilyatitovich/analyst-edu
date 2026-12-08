@@ -1,0 +1,23 @@
+id: ml-supervised-ml-basics-020
+skill: supervised-ml-basics
+kind: quiz
+difficulty: 4
+title: "Boosting: when to use it"
+prompt: ./prompt.md
+roles: []
+competencies:
+  - statistics
+quiz:
+  type: single
+  options:
+    - id: a
+      text: You iteratively fit models to residual errors.
+    - id: b
+      text: A new row should inherit a label from nearby training rows.
+    - id: c
+      text: One feature is in dollars and another is in 0–1 rates before KNN.
+  correct:
+    - a
+  explanation: ./explanation.md
+check:
+  mode: choice

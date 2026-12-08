@@ -2,7 +2,7 @@ id: path-product-exam-statistics-q05
 skill: role-product
 kind: quiz
 difficulty: 2
-title: "statistics exam: Hypothesis test"
+title: "Product track · statistics block exam: Named distribution"
 prompt: ./prompt.md
 roles:
   - product
@@ -14,11 +14,11 @@ quiz:
   type: single
   options:
     - id: a
-      text: Effect size is large
+      text: Deterministic constant
     - id: b
-      text: Data are surprising under the null model
+      text: Poisson
     - id: c
-      text: The alternative is true
+      text: Uniform continuous
   correct:
     - b
   explanation: ./explanation.md

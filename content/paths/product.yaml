@@ -67,14 +67,16 @@ blocks:
     assessment: path-product-exam-python
   - slug: statistics
     title: Statistics
-    description: Probability, distributions, inference, hypothesis tests and confidence intervals for product decisions.
+    description: EDA, probability, distributions, inference, hypothesis tests and classical procedures for product decisions.
     competency: statistics
     order: 4
     skills:
+      - eda-fundamentals
       - probability-fundamentals
       - distributions-sampling
       - inference-basics
       - hypothesis-confidence
+      - classical-tests
     assessment: path-product-exam-statistics
   - slug: metrics-ab
     title: Metrics and A/B
@@ -86,11 +88,21 @@ blocks:
       - ab-design
       - ab-analysis
     assessment: path-product-exam-metrics-ab
+  - slug: modeling
+    title: Modeling
+    description: Regression and classification for product analytics decisions.
+    competency: statistics
+    order: 6
+    skills:
+      - regression-basics
+      - regression-diagnostics
+      - classification-basics
+    assessment: path-shared-exam-modeling
   - slug: visualization
     title: Visualization
     description: Choose charts, design dashboards and tell a clear product story.
     competency: product-sense
-    order: 6
+    order: 7
     skills:
       - viz-chart-choice
       - viz-dashboards
@@ -100,7 +112,7 @@ blocks:
     title: Product craft
     description: Practice product analyst decisions — activation, retention, prioritization and tradeoffs.
     competency: product-sense
-    order: 7
+    order: 8
     skills:
       - role-product
     mastery_required: 1
@@ -109,7 +121,7 @@ blocks:
     title: Portfolio cases
     description: Ship three portfolio artifacts — catalog notebook, funnel project and experiment readout.
     competency: product-sense
-    order: 8
+    order: 9
     skills: []
     portfolio_tasks:
       - role-product-nb-001
@@ -119,6 +131,6 @@ blocks:
     title: Capstone mock
     description: Timed product analyst mock interview after your portfolio is published.
     competency: product-sense
-    order: 9
+    order: 10
     skills: []
     assessment: path-product-exam-capstone

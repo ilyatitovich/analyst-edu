@@ -1,0 +1,23 @@
+id: md-classification-basics-014
+skill: classification-basics
+kind: quiz
+difficulty: 2
+title: "Precision: when to use it"
+prompt: ./prompt.md
+roles: []
+competencies:
+  - statistics
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Missing a true positive is costly (e.g., churn intervention).
+    - id: b
+      text: You care about correctly clearing negatives.
+    - id: c
+      text: False positives are costly (e.g., fraud blocks).
+  correct:
+    - c
+  explanation: ./explanation.md
+check:
+  mode: choice

@@ -1,0 +1,23 @@
+id: md-classification-basics-025
+skill: classification-basics
+kind: quiz
+difficulty: 1
+title: "Recall: explain the decision"
+prompt: ./prompt.md
+roles: []
+competencies:
+  - statistics
+quiz:
+  type: single
+  options:
+    - id: a
+      text: AUC summarizes TPR/FPR tradeoffs across thresholds.
+    - id: b
+      text: Recall asks how many actual positives you catch.
+    - id: c
+      text: Specificity complements recall on the negative class.
+  correct:
+    - b
+  explanation: ./explanation.md
+check:
+  mode: choice

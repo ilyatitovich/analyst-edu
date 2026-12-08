@@ -1,0 +1,23 @@
+id: st-distributions-sampling-020
+skill: distributions-sampling
+kind: quiz
+difficulty: 4
+title: "Bootstrap resample: when to use it"
+prompt: ./prompt.md
+roles: []
+competencies:
+  - statistics
+quiz:
+  type: single
+  options:
+    - id: a
+      text: You average many i.i.d. observations with finite variance.
+    - id: b
+      text: Each user either converts or not in a period.
+    - id: c
+      text: A nonlinear metric has no simple SE formula.
+  correct:
+    - c
+  explanation: ./explanation.md
+check:
+  mode: choice

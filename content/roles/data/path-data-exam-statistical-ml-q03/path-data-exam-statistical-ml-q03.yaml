@@ -1,0 +1,26 @@
+id: path-data-exam-statistical-ml-q03
+skill: role-data
+kind: quiz
+difficulty: 2
+title: "Data track · statistical ML block exam: Random forest"
+prompt: ./prompt.md
+roles:
+  - data
+competencies:
+  - statistics
+tags:
+  - path-exam
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Dropping the target from training
+    - id: b
+      text: Randomizing features at splits as well as bagging rows
+    - id: c
+      text: Using only k=1 neighbors
+  correct:
+    - b
+  explanation: ./explanation.md
+check:
+  mode: choice

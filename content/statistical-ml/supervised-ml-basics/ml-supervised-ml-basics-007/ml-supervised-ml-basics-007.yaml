@@ -1,0 +1,23 @@
+id: ml-supervised-ml-basics-007
+skill: supervised-ml-basics
+kind: quiz
+difficulty: 3
+title: "Bagging: next step"
+prompt: ./prompt.md
+roles: []
+competencies:
+  - statistics
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Also randomize feature choices at splits (random forest).
+    - id: b
+      text: Report permutation or impurity-based importance with caveats.
+    - id: c
+      text: Bootstrap samples and average (or vote) many trees.
+  correct:
+    - c
+  explanation: ./explanation.md
+check:
+  mode: choice

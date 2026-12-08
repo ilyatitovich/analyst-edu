@@ -1,0 +1,23 @@
+id: md-classification-basics-006
+skill: classification-basics
+kind: quiz
+difficulty: 2
+title: "Specificity: next step"
+prompt: ./prompt.md
+roles: []
+competencies:
+  - statistics
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Track specificity = TN / (TN + FP).
+    - id: b
+      text: Report ROC AUC of scores vs labels.
+    - id: c
+      text: Accuracy can look great while missing almost all positives.
+  correct:
+    - a
+  explanation: ./explanation.md
+check:
+  mode: choice

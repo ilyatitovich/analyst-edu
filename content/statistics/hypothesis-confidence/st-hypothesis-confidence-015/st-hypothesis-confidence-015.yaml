@@ -1,0 +1,23 @@
+id: st-hypothesis-confidence-015
+skill: hypothesis-confidence
+kind: quiz
+difficulty: 3
+title: "CI and test: when to use it"
+prompt: ./prompt.md
+roles: []
+competencies:
+  - statistics
+quiz:
+  type: single
+  options:
+    - id: a
+      text: A 95% CI for a mean difference excludes 0.
+    - id: b
+      text: Many comparisons inflate family-wise false positives.
+    - id: c
+      text: A tiny lift is statistically significant in a huge sample.
+  correct:
+    - a
+  explanation: ./explanation.md
+check:
+  mode: choice

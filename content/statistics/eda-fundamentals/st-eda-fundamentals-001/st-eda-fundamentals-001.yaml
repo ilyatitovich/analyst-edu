@@ -1,0 +1,23 @@
+id: st-eda-fundamentals-001
+skill: eda-fundamentals
+kind: quiz
+difficulty: 1
+title: "Robust location: next step"
+prompt: ./prompt.md
+roles: []
+competencies:
+  - statistics
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Report the median (and maybe trimmed mean) alongside the mean.
+    - id: b
+      text: Use the interquartile range (IQR).
+    - id: c
+      text: Describe the distribution as right-skewed and prefer robust summaries.
+  correct:
+    - a
+  explanation: ./explanation.md
+check:
+  mode: choice

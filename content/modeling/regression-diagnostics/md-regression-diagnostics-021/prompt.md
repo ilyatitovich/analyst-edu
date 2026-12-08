@@ -1,0 +1,1 @@
+You need uncertainty for the mean response at x0 versus a new draw at x0. The proposed solution is: “Use a confidence interval for the mean and a wider prediction interval for a new observation.” Why does it work here?

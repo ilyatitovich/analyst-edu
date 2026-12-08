@@ -1,0 +1,30 @@
+id: path-shared-exam-modeling-q08
+skill: regression-basics
+kind: quiz
+difficulty: 2
+title: "Modeling block exam: Imbalance"
+prompt: ./prompt.md
+roles:
+  - product
+  - bi
+  - data
+  - marketing
+  - financial
+competencies:
+  - statistics
+tags:
+  - path-exam
+quiz:
+  type: single
+  options:
+    - id: a
+      text: AUC must be 1
+    - id: b
+      text: Almost no true positives were found
+    - id: c
+      text: Perfect ranking
+  correct:
+    - b
+  explanation: ./explanation.md
+check:
+  mode: choice

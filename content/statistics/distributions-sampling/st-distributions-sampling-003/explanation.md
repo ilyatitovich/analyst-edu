@@ -1,1 +1,1 @@
-Means are unstable under heavy tails.
+Extra uncertainty from estimating σ widens tails versus z.

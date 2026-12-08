@@ -1,0 +1,23 @@
+id: st-hypothesis-confidence-022
+skill: hypothesis-confidence
+kind: quiz
+difficulty: 2
+title: "Type I error: explain the decision"
+prompt: ./prompt.md
+roles: []
+competencies:
+  - statistics
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Surprise regressions still matter.
+    - id: b
+      text: False positives matter when acting on noise.
+    - id: c
+      text: Missed detections delay real improvements.
+  correct:
+    - b
+  explanation: ./explanation.md
+check:
+  mode: choice

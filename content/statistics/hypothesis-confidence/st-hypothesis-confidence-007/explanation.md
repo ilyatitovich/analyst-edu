@@ -1,1 +1,1 @@
-Compare intervals to decision thresholds.
+Detectability is not the same as importance.

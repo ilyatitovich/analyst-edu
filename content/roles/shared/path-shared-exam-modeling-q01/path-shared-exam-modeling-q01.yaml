@@ -1,0 +1,30 @@
+id: path-shared-exam-modeling-q01
+skill: regression-basics
+kind: quiz
+difficulty: 2
+title: "Modeling block exam: Residual"
+prompt: ./prompt.md
+roles:
+  - product
+  - bi
+  - data
+  - marketing
+  - financial
+competencies:
+  - statistics
+tags:
+  - path-exam
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Observed y minus fitted ŷ
+    - id: b
+      text: The slope alone
+    - id: c
+      text: The p-value
+  correct:
+    - a
+  explanation: ./explanation.md
+check:
+  mode: choice

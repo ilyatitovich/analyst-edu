@@ -1,0 +1,23 @@
+id: md-classification-basics-021
+skill: classification-basics
+kind: quiz
+difficulty: 1
+title: "Logit link: explain the decision"
+prompt: ./prompt.md
+roles: []
+competencies:
+  - statistics
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Logits map linear predictors into (0,1) probabilities.
+    - id: b
+      text: Coefficients on the logit scale become odds ratios after exp.
+    - id: c
+      text: The confusion matrix is the root of most classification metrics.
+  correct:
+    - a
+  explanation: ./explanation.md
+check:
+  mode: choice

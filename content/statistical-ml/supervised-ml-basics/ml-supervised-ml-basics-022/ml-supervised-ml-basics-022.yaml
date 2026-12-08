@@ -1,0 +1,23 @@
+id: ml-supervised-ml-basics-022
+skill: supervised-ml-basics
+kind: quiz
+difficulty: 2
+title: "Feature scale: explain the decision"
+prompt: ./prompt.md
+roles: []
+competencies:
+  - statistics
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Bias–variance tradeoff sits in the neighborhood size.
+    - id: b
+      text: Neighbor scores can enrich simpler models.
+    - id: c
+      text: Unscaled features warp neighbor search.
+  correct:
+    - c
+  explanation: ./explanation.md
+check:
+  mode: choice

@@ -1,0 +1,23 @@
+id: md-regression-diagnostics-025
+skill: regression-diagnostics
+kind: quiz
+difficulty: 1
+title: "Normal errors: explain the decision"
+prompt: ./prompt.md
+roles: []
+competencies:
+  - statistics
+quiz:
+  type: single
+  options:
+    - id: a
+      text: t intervals lean on approximate error normality for small n.
+    - id: b
+      text: Leverage is about unusual x; outliers are unusual y given x.
+    - id: c
+      text: They reveal leftover structure vs one predictor.
+  correct:
+    - a
+  explanation: ./explanation.md
+check:
+  mode: choice

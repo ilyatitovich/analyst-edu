@@ -1,0 +1,23 @@
+id: md-regression-diagnostics-020
+skill: regression-diagnostics
+kind: quiz
+difficulty: 4
+title: "Assumptions checklist: when to use it"
+prompt: ./prompt.md
+roles: []
+competencies:
+  - statistics
+quiz:
+  type: single
+  options:
+    - id: a
+      text: One point with unusual x and large residual flips the slope.
+    - id: b
+      text: "Before shipping regression-based decisions, verify:"
+    - id: c
+      text: You need uncertainty for the mean response at x0 versus a new draw at x0.
+  correct:
+    - b
+  explanation: ./explanation.md
+check:
+  mode: choice

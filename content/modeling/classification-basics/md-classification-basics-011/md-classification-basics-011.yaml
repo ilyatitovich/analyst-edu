@@ -1,0 +1,23 @@
+id: md-classification-basics-011
+skill: classification-basics
+kind: quiz
+difficulty: 3
+title: "Logit link: when to use it"
+prompt: ./prompt.md
+roles: []
+competencies:
+  - statistics
+quiz:
+  type: single
+  options:
+    - id: a
+      text: A logistic coefficient on a dummy is 0.7.
+    - id: b
+      text: You threshold predicted probabilities into classes.
+    - id: c
+      text: A binary outcome needs probabilities between 0 and 1.
+  correct:
+    - c
+  explanation: ./explanation.md
+check:
+  mode: choice

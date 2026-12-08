@@ -1,0 +1,23 @@
+id: st-hypothesis-confidence-021
+skill: hypothesis-confidence
+kind: quiz
+difficulty: 1
+title: "Null hypothesis: explain the decision"
+prompt: ./prompt.md
+roles: []
+competencies:
+  - statistics
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Tests evaluate evidence against a null model.
+    - id: b
+      text: False positives matter when acting on noise.
+    - id: c
+      text: Missed detections delay real improvements.
+  correct:
+    - a
+  explanation: ./explanation.md
+check:
+  mode: choice

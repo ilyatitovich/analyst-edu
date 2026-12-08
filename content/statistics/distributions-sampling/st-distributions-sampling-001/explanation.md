@@ -1,1 +1,1 @@
-The central limit theorem approximates the sampling distribution of means.
+The central limit theorem justifies normal approximations for means.

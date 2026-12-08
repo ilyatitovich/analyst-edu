@@ -1,1 +1,1 @@
-A spike at zero with a continuous positive tail suggests:
+A nonlinear metric has no simple SE formula. Which action best addresses this requirement?

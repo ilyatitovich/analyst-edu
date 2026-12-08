@@ -1,0 +1,23 @@
+id: st-distributions-sampling-028
+skill: distributions-sampling
+kind: quiz
+difficulty: 4
+title: "Heavy tails: explain the decision"
+prompt: ./prompt.md
+roles: []
+competencies:
+  - statistics
+quiz:
+  type: single
+  options:
+    - id: a
+      text: The empirical sampling distribution approximates uncertainty.
+    - id: b
+      text: Means are unstable under heavy tails.
+    - id: c
+      text: QQ curvature diagnoses distributional mismatch.
+  correct:
+    - b
+  explanation: ./explanation.md
+check:
+  mode: choice

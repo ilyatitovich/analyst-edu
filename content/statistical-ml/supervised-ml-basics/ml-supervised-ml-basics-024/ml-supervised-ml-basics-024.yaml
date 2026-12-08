@@ -1,0 +1,23 @@
+id: ml-supervised-ml-basics-024
+skill: supervised-ml-basics
+kind: quiz
+difficulty: 4
+title: "KNN as features: explain the decision"
+prompt: ./prompt.md
+roles: []
+competencies:
+  - statistics
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Stopping rules trade fit against generalization.
+    - id: b
+      text: Neighbor scores can enrich simpler models.
+    - id: c
+      text: Trees are piecewise-constant partitions of feature space.
+  correct:
+    - b
+  explanation: ./explanation.md
+check:
+  mode: choice

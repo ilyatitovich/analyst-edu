@@ -1,0 +1,23 @@
+id: st-distributions-sampling-023
+skill: distributions-sampling
+kind: quiz
+difficulty: 3
+title: "Student t: explain the decision"
+prompt: ./prompt.md
+roles: []
+competencies:
+  - statistics
+quiz:
+  type: single
+  options:
+    - id: a
+      text: χ² arises from squared standard normals and related Pearson statistics.
+    - id: b
+      text: F laws describe ratios of scaled chi-square quantities.
+    - id: c
+      text: Extra uncertainty from estimating σ widens tails versus z.
+  correct:
+    - c
+  explanation: ./explanation.md
+check:
+  mode: choice

@@ -1,0 +1,23 @@
+id: st-eda-fundamentals-013
+skill: eda-fundamentals
+kind: quiz
+difficulty: 1
+title: "Skew check: when to use it"
+prompt: ./prompt.md
+roles: []
+competencies:
+  - statistics
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Mean is much larger than the median for order value.
+    - id: b
+      text: As advertising spend rises, weekly signups also tend to rise.
+    - id: c
+      text: Two metrics move together loosely with large scatter around any line.
+  correct:
+    - a
+  explanation: ./explanation.md
+check:
+  mode: choice

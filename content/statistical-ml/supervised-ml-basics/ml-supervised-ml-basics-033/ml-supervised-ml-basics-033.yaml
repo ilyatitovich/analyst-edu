@@ -1,0 +1,23 @@
+id: ml-supervised-ml-basics-033
+skill: supervised-ml-basics
+kind: kata
+difficulty: 1
+title: Range span of price
+prompt: ./prompt.md
+runtime: python
+dataset: ecommerce
+roles: []
+competencies:
+  - statistics
+  - python
+hints:
+  - Range span
+check:
+  mode: variable
+  expected_variable: result
+  float_epsilon: 0.01
+  hidden_variants:
+    - ecommerce_v2
+solution:
+  python: ./solution.py
+answer: ./answers.json

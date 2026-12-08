@@ -1,0 +1,23 @@
+id: ml-unsupervised-basics-011
+skill: unsupervised-basics
+kind: quiz
+difficulty: 3
+title: "PCA goal: when to use it"
+prompt: ./prompt.md
+roles: []
+competencies:
+  - statistics
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Features have incompatible units.
+    - id: b
+      text: Many numeric features are highly correlated.
+    - id: c
+      text: PC1 loads heavily on several spend metrics.
+  correct:
+    - b
+  explanation: ./explanation.md
+check:
+  mode: choice

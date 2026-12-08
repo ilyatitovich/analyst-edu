@@ -1,0 +1,23 @@
+id: st-distributions-sampling-026
+skill: distributions-sampling
+kind: quiz
+difficulty: 2
+title: "Poisson events: explain the decision"
+prompt: ./prompt.md
+roles: []
+competencies:
+  - statistics
+quiz:
+  type: single
+  options:
+    - id: a
+      text: The exponential is the continuous waiting-time partner of Poisson events.
+    - id: b
+      text: Means are unstable under heavy tails.
+    - id: c
+      text: Poisson is the classic rare-event count distribution.
+  correct:
+    - c
+  explanation: ./explanation.md
+check:
+  mode: choice

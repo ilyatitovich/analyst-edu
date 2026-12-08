@@ -1,1 +1,1 @@
-Duality links intervals and tests under shared assumptions.
+Intervals and tests are dual under shared assumptions.

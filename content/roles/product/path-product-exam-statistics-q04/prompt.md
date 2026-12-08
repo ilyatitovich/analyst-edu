@@ -1,1 +1,1 @@
-A 95% CI procedure promises:
+Independent random sampling reduces:

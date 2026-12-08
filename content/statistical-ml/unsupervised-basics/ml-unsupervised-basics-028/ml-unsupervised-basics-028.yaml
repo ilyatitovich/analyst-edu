@@ -1,0 +1,23 @@
+id: ml-unsupervised-basics-028
+skill: unsupervised-basics
+kind: quiz
+difficulty: 4
+title: "Dominant feature: explain the decision"
+prompt: ./prompt.md
+roles: []
+competencies:
+  - statistics
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Unbalanced scales create trivial clusters.
+    - id: b
+      text: Stability and usefulness beat pretty plots.
+    - id: c
+      text: Clustering is for structure discovery, not every prediction problem.
+  correct:
+    - a
+  explanation: ./explanation.md
+check:
+  mode: choice

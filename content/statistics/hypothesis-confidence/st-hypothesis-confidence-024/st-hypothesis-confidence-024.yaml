@@ -1,0 +1,23 @@
+id: st-hypothesis-confidence-024
+skill: hypothesis-confidence
+kind: quiz
+difficulty: 4
+title: "Two-sided test: explain the decision"
+prompt: ./prompt.md
+roles: []
+competencies:
+  - statistics
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Surprise regressions still matter.
+    - id: b
+      text: Intervals and tests are dual under shared assumptions.
+    - id: c
+      text: Searching many nulls finds spurious wins.
+  correct:
+    - a
+  explanation: ./explanation.md
+check:
+  mode: choice

@@ -1,0 +1,23 @@
+id: md-regression-diagnostics-022
+skill: regression-diagnostics
+kind: quiz
+difficulty: 2
+title: "Influence: explain the decision"
+prompt: ./prompt.md
+roles: []
+competencies:
+  - statistics
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Influential points can dominate OLS.
+    - id: b
+      text: Unequal variance breaks classical SE formulas.
+    - id: c
+      text: Straight-line bias shows up in residual patterns.
+  correct:
+    - a
+  explanation: ./explanation.md
+check:
+  mode: choice

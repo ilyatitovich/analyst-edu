@@ -1,0 +1,23 @@
+id: md-classification-basics-002
+skill: classification-basics
+kind: quiz
+difficulty: 2
+title: "Odds ratio: next step"
+prompt: ./prompt.md
+roles: []
+competencies:
+  - statistics
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Tabulate TP, FP, TN, FN against labels.
+    - id: b
+      text: Optimize precision = TP / (TP + FP).
+    - id: c
+      text: Interpret exp(0.7) as a multiplicative change in odds vs baseline.
+  correct:
+    - c
+  explanation: ./explanation.md
+check:
+  mode: choice

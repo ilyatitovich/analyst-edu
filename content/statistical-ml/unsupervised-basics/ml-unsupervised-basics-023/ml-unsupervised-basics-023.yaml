@@ -1,0 +1,23 @@
+id: ml-unsupervised-basics-023
+skill: unsupervised-basics
+kind: quiz
+difficulty: 3
+title: "Scaling before PCA: explain the decision"
+prompt: ./prompt.md
+roles: []
+competencies:
+  - statistics
+quiz:
+  type: single
+  options:
+    - id: a
+      text: k is both statistical and product judgment.
+    - id: b
+      text: Variance-based methods are unit-sensitive.
+    - id: c
+      text: K-means finds spherical-ish partitions in feature space.
+  correct:
+    - b
+  explanation: ./explanation.md
+check:
+  mode: choice

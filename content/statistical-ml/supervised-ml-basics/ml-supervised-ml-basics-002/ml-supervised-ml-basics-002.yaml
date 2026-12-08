@@ -1,0 +1,23 @@
+id: ml-supervised-ml-basics-002
+skill: supervised-ml-basics
+kind: quiz
+difficulty: 2
+title: "Feature scale: next step"
+prompt: ./prompt.md
+roles: []
+competencies:
+  - statistics
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Standardize (z-score) features so distance is not dominated by units.
+    - id: b
+      text: Tune k with validation; prefer odd k for binary ties.
+    - id: c
+      text: Add KNN predictions or neighbor statistics as engineered features.
+  correct:
+    - a
+  explanation: ./explanation.md
+check:
+  mode: choice

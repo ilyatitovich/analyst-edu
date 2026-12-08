@@ -1,1 +1,1 @@
-More i.i.d. samples improve precision, not necessarily unbiasedness.
+Association can be confounded by shared drivers.

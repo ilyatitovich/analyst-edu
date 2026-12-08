@@ -1,0 +1,23 @@
+id: md-classification-basics-007
+skill: classification-basics
+kind: quiz
+difficulty: 3
+title: "ROC AUC: next step"
+prompt: ./prompt.md
+roles: []
+competencies:
+  - statistics
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Use resampling, class weights, or cost-sensitive thresholds — then validate carefully.
+    - id: b
+      text: Report ROC AUC of scores vs labels.
+    - id: c
+      text: Accuracy can look great while missing almost all positives.
+  correct:
+    - b
+  explanation: ./explanation.md
+check:
+  mode: choice

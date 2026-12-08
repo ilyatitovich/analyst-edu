@@ -1,0 +1,23 @@
+id: ml-supervised-ml-basics-003
+skill: supervised-ml-basics
+kind: quiz
+difficulty: 3
+title: "Choosing k: next step"
+prompt: ./prompt.md
+roles: []
+competencies:
+  - statistics
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Recursively pick splits that reduce impurity (e.g. Gini/entropy).
+    - id: b
+      text: Tune k with validation; prefer odd k for binary ties.
+    - id: c
+      text: Add KNN predictions or neighbor statistics as engineered features.
+  correct:
+    - b
+  explanation: ./explanation.md
+check:
+  mode: choice

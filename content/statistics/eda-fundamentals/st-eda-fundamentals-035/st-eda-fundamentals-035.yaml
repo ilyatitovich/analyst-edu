@@ -1,0 +1,23 @@
+id: st-eda-fundamentals-035
+skill: eda-fundamentals
+kind: kata
+difficulty: 3
+title: Population variance of salary
+prompt: ./prompt.md
+runtime: python
+dataset: interview
+roles: []
+competencies:
+  - statistics
+  - python
+hints:
+  - Population variance
+check:
+  mode: variable
+  expected_variable: result
+  float_epsilon: 0.01
+  hidden_variants:
+    - interview_v2
+solution:
+  python: ./solution.py
+answer: ./answers.json

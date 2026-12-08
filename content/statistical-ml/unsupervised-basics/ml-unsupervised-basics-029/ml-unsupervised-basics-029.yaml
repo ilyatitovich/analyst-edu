@@ -1,0 +1,23 @@
+id: ml-unsupervised-basics-029
+skill: unsupervised-basics
+kind: kata
+difficulty: 1
+title: Standardized max of price
+prompt: ./prompt.md
+runtime: python
+dataset: ecommerce
+roles: []
+competencies:
+  - statistics
+  - python
+hints:
+  - Standardized max
+check:
+  mode: variable
+  expected_variable: result
+  float_epsilon: 0.01
+  hidden_variants:
+    - ecommerce_v2
+solution:
+  python: ./solution.py
+answer: ./answers.json

@@ -1,0 +1,23 @@
+id: md-classification-basics-024
+skill: classification-basics
+kind: quiz
+difficulty: 4
+title: "Precision: explain the decision"
+prompt: ./prompt.md
+roles: []
+competencies:
+  - statistics
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Precision asks how often positive calls are right.
+    - id: b
+      text: Recall asks how many actual positives you catch.
+    - id: c
+      text: Specificity complements recall on the negative class.
+  correct:
+    - a
+  explanation: ./explanation.md
+check:
+  mode: choice

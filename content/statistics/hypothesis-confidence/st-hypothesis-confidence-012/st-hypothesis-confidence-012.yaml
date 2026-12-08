@@ -1,0 +1,23 @@
+id: st-hypothesis-confidence-012
+skill: hypothesis-confidence
+kind: quiz
+difficulty: 4
+title: "Type I error: when to use it"
+prompt: ./prompt.md
+roles: []
+competencies:
+  - statistics
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Rejecting a true null is a Type I error.
+    - id: b
+      text: Failing to reject a false null is a Type II error.
+    - id: c
+      text: Deviations in either direction would change the decision.
+  correct:
+    - a
+  explanation: ./explanation.md
+check:
+  mode: choice

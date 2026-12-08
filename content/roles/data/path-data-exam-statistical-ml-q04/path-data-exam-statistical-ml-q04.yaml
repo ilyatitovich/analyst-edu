@@ -1,0 +1,26 @@
+id: path-data-exam-statistical-ml-q04
+skill: role-data
+kind: quiz
+difficulty: 2
+title: "Data track · statistical ML block exam: Boosting risk"
+prompt: ./prompt.md
+roles:
+  - data
+competencies:
+  - statistics
+tags:
+  - path-exam
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Guarantees causal effects
+    - id: b
+      text: Removes the need for holdout
+    - id: c
+      text: Overfits
+  correct:
+    - c
+  explanation: ./explanation.md
+check:
+  mode: choice

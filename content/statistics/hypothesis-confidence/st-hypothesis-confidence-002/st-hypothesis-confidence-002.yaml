@@ -11,11 +11,11 @@ quiz:
   type: single
   options:
     - id: a
-      text: Type II error
+      text: Track power = 1 − β for effects you care about.
     - id: b
-      text: Bias
+      text: Pre-commit to a two-sided alternative.
     - id: c
-      text: Type I error (false positive)
+      text: Control α as the long-run false-positive rate under H0.
   correct:
     - c
   explanation: ./explanation.md

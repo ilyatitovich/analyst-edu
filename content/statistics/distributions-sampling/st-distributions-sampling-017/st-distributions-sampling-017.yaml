@@ -1,0 +1,23 @@
+id: st-distributions-sampling-017
+skill: distributions-sampling
+kind: quiz
+difficulty: 1
+title: "Exponential waits: when to use it"
+prompt: ./prompt.md
+roles: []
+competencies:
+  - statistics
+quiz:
+  type: single
+  options:
+    - id: a
+      text: A few extreme spends dominate the mean.
+    - id: b
+      text: Points peel away in both tails on a normal QQ plot.
+    - id: c
+      text: Inter-arrival times are memoryless and continuous.
+  correct:
+    - c
+  explanation: ./explanation.md
+check:
+  mode: choice

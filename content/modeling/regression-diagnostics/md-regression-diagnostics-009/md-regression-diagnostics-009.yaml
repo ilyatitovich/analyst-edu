@@ -1,0 +1,23 @@
+id: md-regression-diagnostics-009
+skill: regression-diagnostics
+kind: quiz
+difficulty: 1
+title: "Model selection caution: next step"
+prompt: ./prompt.md
+roles: []
+competencies:
+  - statistics
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Linearity, independence, comparable variance, and limited extrapolation.
+    - id: b
+      text: Use a confidence interval for the mean and a wider prediction interval for a new observation.
+    - id: c
+      text: Expect overfitting and unstable selections without holdout or penalization.
+  correct:
+    - c
+  explanation: ./explanation.md
+check:
+  mode: choice

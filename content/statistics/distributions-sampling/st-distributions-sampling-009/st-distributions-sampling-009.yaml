@@ -2,7 +2,7 @@ id: st-distributions-sampling-009
 skill: distributions-sampling
 kind: quiz
 difficulty: 1
-title: "Discrete support: next step"
+title: "QQ normal: next step"
 prompt: ./prompt.md
 roles: []
 competencies:
@@ -11,11 +11,11 @@ quiz:
   type: single
   options:
     - id: a
-      text: Nonnegative discrete
+      text: Conclude heavier tails than the normal reference.
     - id: b
-      text: Continuous on the real line
+      text: Resample units and recompute the full statistic.
     - id: c
-      text: Always normal
+      text: Treat the sampling distribution of the mean as approximately normal for large n.
   correct:
     - a
   explanation: ./explanation.md

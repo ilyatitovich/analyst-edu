@@ -1,0 +1,23 @@
+id: ml-supervised-ml-basics-010
+skill: supervised-ml-basics
+kind: quiz
+difficulty: 2
+title: "Boosting: next step"
+prompt: ./prompt.md
+roles: []
+competencies:
+  - statistics
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Use k-nearest neighbors with a distance metric on features.
+    - id: b
+      text: Standardize (z-score) features so distance is not dominated by units.
+    - id: c
+      text: Use gradient boosting with regularization and early stopping.
+  correct:
+    - c
+  explanation: ./explanation.md
+check:
+  mode: choice

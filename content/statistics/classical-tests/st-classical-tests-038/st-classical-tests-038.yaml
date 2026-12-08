@@ -1,0 +1,23 @@
+id: st-classical-tests-038
+skill: classical-tests
+kind: kata
+difficulty: 2
+title: Count above mean of salary
+prompt: ./prompt.md
+runtime: python
+dataset: interview
+roles: []
+competencies:
+  - statistics
+  - python
+hints:
+  - Count above mean
+check:
+  mode: variable
+  expected_variable: result
+  float_epsilon: 0.01
+  hidden_variants:
+    - interview_v2
+solution:
+  python: ./solution.py
+answer: ./answers.json

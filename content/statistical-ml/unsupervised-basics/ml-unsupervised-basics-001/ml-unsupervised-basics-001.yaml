@@ -1,0 +1,23 @@
+id: ml-unsupervised-basics-001
+skill: unsupervised-basics
+kind: quiz
+difficulty: 1
+title: "PCA goal: next step"
+prompt: ./prompt.md
+roles: []
+competencies:
+  - statistics
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Use PCA to find orthogonal directions of maximum variance.
+    - id: b
+      text: Describe it as a general “spend intensity” axis, then validate.
+    - id: c
+      text: Standardize before PCA so scale does not dominate variance.
+  correct:
+    - a
+  explanation: ./explanation.md
+check:
+  mode: choice

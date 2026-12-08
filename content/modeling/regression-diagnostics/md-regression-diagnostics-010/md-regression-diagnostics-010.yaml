@@ -1,0 +1,23 @@
+id: md-regression-diagnostics-010
+skill: regression-diagnostics
+kind: quiz
+difficulty: 2
+title: "Assumptions checklist: next step"
+prompt: ./prompt.md
+roles: []
+competencies:
+  - statistics
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Linearity, independence, comparable variance, and limited extrapolation.
+    - id: b
+      text: Use a confidence interval for the mean and a wider prediction interval for a new observation.
+    - id: c
+      text: Inspect leverage/influence and refit without it as a sensitivity check.
+  correct:
+    - a
+  explanation: ./explanation.md
+check:
+  mode: choice

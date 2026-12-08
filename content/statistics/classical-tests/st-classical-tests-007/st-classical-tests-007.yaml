@@ -1,0 +1,23 @@
+id: st-classical-tests-007
+skill: classical-tests
+kind: quiz
+difficulty: 3
+title: "Resample vs formula: next step"
+prompt: ./prompt.md
+roles: []
+competencies:
+  - statistics
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Report the effect size and interval with the test decision.
+    - id: b
+      text: Prefer a permutation or bootstrap test aligned to the design.
+    - id: c
+      text: Expect inflated false positives unless you control the family.
+  correct:
+    - b
+  explanation: ./explanation.md
+check:
+  mode: choice

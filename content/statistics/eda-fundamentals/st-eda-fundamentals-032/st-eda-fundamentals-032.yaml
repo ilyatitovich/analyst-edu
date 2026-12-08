@@ -1,0 +1,23 @@
+id: st-eda-fundamentals-032
+skill: eda-fundamentals
+kind: kata
+difficulty: 4
+title: Quartile gap of price
+prompt: ./prompt.md
+runtime: python
+dataset: ecommerce
+roles: []
+competencies:
+  - statistics
+  - python
+hints:
+  - Quartile gap
+check:
+  mode: variable
+  expected_variable: result
+  float_epsilon: 0.01
+  hidden_variants:
+    - ecommerce_v2
+solution:
+  python: ./solution.py
+answer: ./answers.json

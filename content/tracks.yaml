@@ -414,47 +414,64 @@ tracks:
     order: 4
     unlocked: true
     skills:
-      - slug: probability-fundamentals
-        title: Probability fundamentals
-        description: Distinguish a population parameter from a sample statistic. Condition on the right denominator and count outcomes at the unit of analysis.
-        theory: ./statistics/probability-fundamentals/theory.md
+      - slug: eda-fundamentals
+        title: EDA fundamentals
+        description: Summarize location, scale, shape and association before modeling. Prefer robust summaries for skewed metrics and never confuse correlation with causation.
+        theory: ./statistics/eda-fundamentals/theory.md
         order: 1
         mastery_kata_count: 5
         hard_difficulty_min: 4
         prerequisites: []
-
-      - slug: distributions-sampling
-        title: Distributions and sampling
-        description: Connect common distributions to product metrics and reason about sampling error.
-        theory: ./statistics/distributions-sampling/theory.md
+      - slug: probability-fundamentals
+        title: Probability fundamentals
+        description: Distinguish a population parameter from a sample statistic. Condition on the right denominator and count outcomes at the unit of analysis.
+        theory: ./statistics/probability-fundamentals/theory.md
         order: 2
         mastery_kata_count: 5
         hard_difficulty_min: 4
-        prerequisites: [probability-fundamentals]
-
-      - slug: inference-basics
-        title: Inference basics
-        description: Uncertainty depends on design and independence, not just row count. Specify the estimator and distinguish statistical evidence from practical importance.
-        theory: ./statistics/inference-basics/theory.md
+        prerequisites:
+          - eda-fundamentals
+      - slug: distributions-sampling
+        title: Distributions and sampling
+        description: Connect common distributions to product metrics and reason about sampling error, bootstrap uncertainty and long-tailed data.
+        theory: ./statistics/distributions-sampling/theory.md
         order: 3
         mastery_kata_count: 5
         hard_difficulty_min: 4
         prerequisites:
+          - probability-fundamentals
+      - slug: inference-basics
+        title: Inference basics
+        description: Uncertainty depends on design and independence, not just row count. Specify the estimator and distinguish statistical evidence from practical importance.
+        theory: ./statistics/inference-basics/theory.md
+        order: 4
+        mastery_kata_count: 5
+        hard_difficulty_min: 4
+        prerequisites:
           - distributions-sampling
-
       - slug: hypothesis-confidence
         title: Hypothesis tests and confidence intervals
         description: Design tests, interpret p-values and intervals, and separate statistical from practical significance.
         theory: ./statistics/hypothesis-confidence/theory.md
-        order: 4
+        order: 5
         mastery_kata_count: 5
         hard_difficulty_min: 4
-        prerequisites: [inference-basics]
+        prerequisites:
+          - inference-basics
+      - slug: classical-tests
+        title: Classical hypothesis tests
+        description: Choose permutation, t, ANOVA and χ² procedures with appropriate degrees of freedom, and size studies for power and MDE.
+        theory: ./statistics/classical-tests/theory.md
+        order: 6
+        mastery_kata_count: 5
+        hard_difficulty_min: 4
+        prerequisites:
+          - hypothesis-confidence
 
   - slug: ab-testing
     title: A/B testing
     description: Design experiments, assess their validity and interpret the decision.
-    order: 5
+    order: 7
     unlocked: true
     skills:
       - slug: metrics-fundamentals
@@ -463,9 +480,8 @@ tracks:
         theory: ./ab-testing/metrics-fundamentals/theory.md
         order: 1
         mastery_kata_count: 5
-        hard_difficulty_min: 3
+        hard_difficulty_min: 4
         prerequisites: []
-
       - slug: ab-design
         title: Experiment design
         description: Define assignment, eligibility, primary metric and a decision rule before exposure. Size the test for an effect important enough to act on.
@@ -473,8 +489,8 @@ tracks:
         order: 2
         mastery_kata_count: 5
         hard_difficulty_min: 4
-        prerequisites: [metrics-fundamentals]
-
+        prerequisites:
+          - metrics-fundamentals
       - slug: ab-analysis
         title: Experiment analysis
         description: Verify allocation and logging before evaluating lift. Report an interval, the absolute baseline and the guardrails alongside the decision.
@@ -488,7 +504,7 @@ tracks:
   - slug: excel
     title: Excel / Sheets
     description: Build and evaluate spreadsheet formulas for analyst workflows.
-    order: 6
+    order: 8
     unlocked: true
     skills:
       - slug: excel-basics
@@ -503,7 +519,7 @@ tracks:
   - slug: python-interview
     title: Python Interview
     description: Theory, code tracing, blind pandas problems, function tests and timed interviews.
-    order: 7
+    order: 9
     unlocked: true
     skills:
       - slug: pyiv-theory-core
@@ -590,7 +606,7 @@ tracks:
   - slug: viz
     title: Visualization
     description: Choose and build charts that support an explicit decision.
-    order: 8
+    order: 10
     unlocked: true
     skills:
       - slug: viz-chart-choice
@@ -598,7 +614,7 @@ tracks:
         description: "Start with the comparison: categories, trends, composition or association."
         theory: ./viz/viz-chart-choice/theory.md
         order: 1
-        mastery_kata_count: 5
+        mastery_kata_count: 2
         hard_difficulty_min: 4
         prerequisites: []
       - slug: viz-encodings
@@ -606,7 +622,7 @@ tracks:
         description: Position and length generally communicate quantities more precisely than area. Reserve categorical hues for labels without natural order.
         theory: ./viz/viz-encodings/theory.md
         order: 2
-        mastery_kata_count: 5
+        mastery_kata_count: 2
         hard_difficulty_min: 4
         prerequisites: []
       - slug: viz-timeseries
@@ -614,7 +630,7 @@ tracks:
         description: Define the time bucket and whether it is complete. Sort by date and keep missing observations distinct from measured zeros.
         theory: ./viz/viz-timeseries/theory.md
         order: 3
-        mastery_kata_count: 5
+        mastery_kata_count: 2
         hard_difficulty_min: 4
         prerequisites: []
       - slug: viz-distributions
@@ -622,7 +638,7 @@ tracks:
         description: A central estimate alone hides skew, multiple modes and tail risk. Choose comparable bins and sample units.
         theory: ./viz/viz-distributions/theory.md
         order: 4
-        mastery_kata_count: 5
+        mastery_kata_count: 2
         hard_difficulty_min: 4
         prerequisites: []
       - slug: viz-dashboards
@@ -630,7 +646,7 @@ tracks:
         description: Design the first screen around a concrete decision, its owner and the frequency at which action is possible.
         theory: ./viz/viz-dashboards/theory.md
         order: 5
-        mastery_kata_count: 5
+        mastery_kata_count: 2
         hard_difficulty_min: 4
         prerequisites: []
       - slug: viz-storytelling
@@ -638,14 +654,14 @@ tracks:
         description: State the finding, its uncertainty and the decision it supports. Distinguish an observed association from a causal claim.
         theory: ./viz/viz-storytelling/theory.md
         order: 6
-        mastery_kata_count: 5
+        mastery_kata_count: 2
         hard_difficulty_min: 4
         prerequisites: []
 
   - slug: viz-interview
     title: Visualization Interview
     description: Critique charts, defend encodings and design dashboards under time pressure.
-    order: 9
+    order: 11
     unlocked: true
     skills:
       - slug: viziv-critique
@@ -669,7 +685,7 @@ tracks:
         description: Identify the decision and the interpretation a viewer could reasonably take away. Recommend a specific change and explain what it fixes.
         theory: ./viz-interview/viziv-dashboard/theory.md
         order: 3
-        mastery_kata_count: 5
+        mastery_kata_count: 1
         hard_difficulty_min: 4
         prerequisites: []
       - slug: viziv-mock
@@ -677,14 +693,14 @@ tracks:
         description: Use the timebox to defend each chart choice, critique its risks and explain the decision it informs.
         theory: ./viz-interview/viziv-mock/theory.md
         order: 4
-        mastery_kata_count: 2
+        mastery_kata_count: 5
         hard_difficulty_min: 2
         prerequisites: []
 
   - slug: career-roles
     title: Analyst career modules
     description: Practice role-specific decisions, cases and mixed mock interviews.
-    order: 10
+    order: 12
     unlocked: true
     skills:
       - slug: role-product
@@ -692,7 +708,7 @@ tracks:
         description: "Signup volume is stable but fewer people see product value. Measure completion of a first value-delivering action. Registration alone does not demonstrate that a user experienced value. Apply the same discipline to the other decisions in this role: identify the business unit, choose a comparable denominator and name the decision owner."
         theory: ./roles/product/theory.md
         order: 1
-        mastery_kata_count: 5
+        mastery_kata_count: 1
         hard_difficulty_min: 4
         prerequisites: []
       - slug: role-bi
@@ -700,7 +716,7 @@ tracks:
         description: "Two boards disagree on the meaning of revenue. Write the inclusion, timing and currency rules once. Shared definitions make calculated metrics comparable. Apply the same discipline to the other decisions in this role: identify the business unit, choose a comparable denominator and name the decision owner."
         theory: ./roles/bi/theory.md
         order: 2
-        mastery_kata_count: 5
+        mastery_kata_count: 1
         hard_difficulty_min: 4
         prerequisites: []
       - slug: role-data
@@ -708,7 +724,7 @@ tracks:
         description: "A dimension advertised as one row per account starts duplicating joins. Test account-key uniqueness before publishing. A key contract protects downstream join cardinality. Apply the same discipline to the other decisions in this role: identify the business unit, choose a comparable denominator and name the decision owner."
         theory: ./roles/data/theory.md
         order: 3
-        mastery_kata_count: 5
+        mastery_kata_count: 1
         hard_difficulty_min: 4
         prerequisites: []
       - slug: role-marketing
@@ -716,7 +732,7 @@ tracks:
         description: "A retargeting campaign claims credit for almost every returning buyer. Estimate incremental conversions with a credible holdout. Attributed conversions include purchases that would have happened anyway. Apply the same discipline to the other decisions in this role: identify the business unit, choose a comparable denominator and name the decision owner."
         theory: ./roles/marketing/theory.md
         order: 4
-        mastery_kata_count: 5
+        mastery_kata_count: 1
         hard_difficulty_min: 4
         prerequisites: []
       - slug: role-financial
@@ -724,6 +740,63 @@ tracks:
         description: "Customers pay annually for a service delivered monthly. Recognize revenue over the service period when appropriate. Cash receipt and delivery of earned service occur on different schedules. Apply the same discipline to the other decisions in this role: identify the business unit, choose a comparable denominator and name the decision owner."
         theory: ./roles/financial/theory.md
         order: 5
+        mastery_kata_count: 1
+        hard_difficulty_min: 4
+        prerequisites: []
+
+  - slug: modeling
+    title: Modeling
+    description: Regression and classification for analyst decisions.
+    order: 5
+    unlocked: true
+    skills:
+      - slug: regression-basics
+        title: Regression basics
+        description: "Fit and interpret linear models: residuals, slopes, dummies, confounding and interactions — and know prediction versus explanation."
+        theory: ./modeling/regression-basics/theory.md
+        order: 1
         mastery_kata_count: 5
         hard_difficulty_min: 4
         prerequisites: []
+      - slug: regression-diagnostics
+        title: Regression diagnostics
+        description: Stress-test linear models for extrapolation, influence, unequal variance, nonlinearity and interval type before you trust coefficients.
+        theory: ./modeling/regression-diagnostics/theory.md
+        order: 2
+        mastery_kata_count: 5
+        hard_difficulty_min: 4
+        prerequisites:
+          - regression-basics
+      - slug: classification-basics
+        title: Classification basics
+        description: Use logistic thinking, confusion-matrix metrics, ROC/AUC and imbalance-aware thresholds for binary decisions.
+        theory: ./modeling/classification-basics/theory.md
+        order: 3
+        mastery_kata_count: 5
+        hard_difficulty_min: 4
+        prerequisites:
+          - regression-diagnostics
+
+  - slug: statistical-ml
+    title: Statistical ML
+    description: Supervised and unsupervised statistical learning for data analysts.
+    order: 6
+    unlocked: true
+    skills:
+      - slug: supervised-ml-basics
+        title: Supervised statistical ML
+        description: Apply KNN, trees, bagging/random forests and boosting at the decision level — distance, scaling, depth, importance and overfit controls.
+        theory: ./statistical-ml/supervised-ml-basics/theory.md
+        order: 1
+        mastery_kata_count: 5
+        hard_difficulty_min: 4
+        prerequisites: []
+      - slug: unsupervised-basics
+        title: Unsupervised learning basics
+        description: "Use PCA and clustering as exploratory tools: scale features, choose k thoughtfully, and validate whether segments are stable and actionable."
+        theory: ./statistical-ml/unsupervised-basics/theory.md
+        order: 2
+        mastery_kata_count: 5
+        hard_difficulty_min: 4
+        prerequisites:
+          - supervised-ml-basics

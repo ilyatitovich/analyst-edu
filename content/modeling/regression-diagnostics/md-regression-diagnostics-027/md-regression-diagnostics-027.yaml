@@ -1,0 +1,23 @@
+id: md-regression-diagnostics-027
+skill: regression-diagnostics
+kind: quiz
+difficulty: 3
+title: "Partial residual: explain the decision"
+prompt: ./prompt.md
+roles: []
+competencies:
+  - statistics
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Weighted least squares targets heteroskedastic designs.
+    - id: b
+      text: In-sample search inflates apparent fit.
+    - id: c
+      text: They reveal leftover structure vs one predictor.
+  correct:
+    - c
+  explanation: ./explanation.md
+check:
+  mode: choice

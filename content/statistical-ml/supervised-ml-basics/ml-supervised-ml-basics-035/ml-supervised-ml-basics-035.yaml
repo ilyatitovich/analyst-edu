@@ -1,0 +1,23 @@
+id: ml-supervised-ml-basics-035
+skill: supervised-ml-basics
+kind: kata
+difficulty: 3
+title: Z of median of salary
+prompt: ./prompt.md
+runtime: python
+dataset: interview
+roles: []
+competencies:
+  - statistics
+  - python
+hints:
+  - Z of median
+check:
+  mode: variable
+  expected_variable: result
+  float_epsilon: 0.01
+  hidden_variants:
+    - interview_v2
+solution:
+  python: ./solution.py
+answer: ./answers.json

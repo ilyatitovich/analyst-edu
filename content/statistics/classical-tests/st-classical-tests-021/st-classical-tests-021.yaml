@@ -1,0 +1,23 @@
+id: st-classical-tests-021
+skill: classical-tests
+kind: quiz
+difficulty: 1
+title: "Permutation test: explain the decision"
+prompt: ./prompt.md
+roles: []
+competencies:
+  - statistics
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Permutation builds a null by breaking the association of interest.
+    - id: b
+      text: t-tests studentize the mean difference with estimated variances.
+    - id: c
+      text: df reflects information left after estimating unknowns.
+  correct:
+    - a
+  explanation: ./explanation.md
+check:
+  mode: choice

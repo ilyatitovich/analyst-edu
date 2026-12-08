@@ -1,0 +1,30 @@
+id: path-shared-exam-modeling-q06
+skill: regression-basics
+kind: quiz
+difficulty: 2
+title: "Modeling block exam: Logistic"
+prompt: ./prompt.md
+roles:
+  - product
+  - bi
+  - data
+  - marketing
+  - financial
+competencies:
+  - statistics
+tags:
+  - path-exam
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Ordinary squared error only
+    - id: b
+      text: K-means clusters
+    - id: c
+      text: A logit link on log-odds
+  correct:
+    - c
+  explanation: ./explanation.md
+check:
+  mode: choice

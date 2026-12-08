@@ -2,7 +2,7 @@ id: st-distributions-sampling-003
 skill: distributions-sampling
 kind: quiz
 difficulty: 3
-title: "Heavy tails: next step"
+title: "Student t: next step"
 prompt: ./prompt.md
 roles: []
 competencies:
@@ -11,11 +11,11 @@ quiz:
   type: single
   options:
     - id: a
-      text: Robust summaries or transformations
+      text: Use a t reference distribution for the studentized mean.
     - id: b
-      text: Only the mean
+      text: Use a chi-square distribution with matching degrees of freedom.
     - id: c
-      text: Dropping all zeros
+      text: Use an F distribution for the variance ratio.
   correct:
     - a
   explanation: ./explanation.md

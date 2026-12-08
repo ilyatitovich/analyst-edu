@@ -1,0 +1,23 @@
+id: md-regression-basics-001
+skill: regression-basics
+kind: quiz
+difficulty: 1
+title: "Fitted vs residual: next step"
+prompt: ./prompt.md
+roles: []
+competencies:
+  - statistics
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Minimize the sum of squared residuals.
+    - id: b
+      text: The expected change in revenue for a one-unit spend increase, holding the model form.
+    - id: c
+      text: Interpret residual as y − ŷ, the leftover unexplained part.
+  correct:
+    - c
+  explanation: ./explanation.md
+check:
+  mode: choice

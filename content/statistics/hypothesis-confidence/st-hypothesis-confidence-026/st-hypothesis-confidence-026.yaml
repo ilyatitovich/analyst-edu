@@ -1,0 +1,23 @@
+id: st-hypothesis-confidence-026
+skill: hypothesis-confidence
+kind: quiz
+difficulty: 2
+title: "Multiple testing: explain the decision"
+prompt: ./prompt.md
+roles: []
+competencies:
+  - statistics
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Detectability is not the same as importance.
+    - id: b
+      text: Pairing removes stable user effects.
+    - id: c
+      text: Searching many nulls finds spurious wins.
+  correct:
+    - c
+  explanation: ./explanation.md
+check:
+  mode: choice

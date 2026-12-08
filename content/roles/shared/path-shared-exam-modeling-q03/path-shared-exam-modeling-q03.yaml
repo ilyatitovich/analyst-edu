@@ -1,0 +1,30 @@
+id: path-shared-exam-modeling-q03
+skill: regression-basics
+kind: quiz
+difficulty: 2
+title: "Modeling block exam: Confounding"
+prompt: ./prompt.md
+roles:
+  - product
+  - bi
+  - data
+  - marketing
+  - financial
+competencies:
+  - statistics
+tags:
+  - path-exam
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Proof the first predictor was causal
+    - id: b
+      text: That R² must be zero
+    - id: c
+      text: Possible confounding / omitted variable bias before
+  correct:
+    - c
+  explanation: ./explanation.md
+check:
+  mode: choice

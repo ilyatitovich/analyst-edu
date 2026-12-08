@@ -1,1 +1,1 @@
-Binary outcomes map to Bernoulli trials.
+Binary outcomes map to Bernoulli/Binomial structure.

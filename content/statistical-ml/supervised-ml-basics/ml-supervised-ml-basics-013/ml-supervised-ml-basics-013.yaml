@@ -1,0 +1,23 @@
+id: ml-supervised-ml-basics-013
+skill: supervised-ml-basics
+kind: quiz
+difficulty: 1
+title: "Choosing k: when to use it"
+prompt: ./prompt.md
+roles: []
+competencies:
+  - statistics
+quiz:
+  type: single
+  options:
+    - id: a
+      text: You want a nonlinear summary as an input to a linear model.
+    - id: b
+      text: A decision tree partitions on feature thresholds.
+    - id: c
+      text: k=1 memorizes noise; very large k oversmooths.
+  correct:
+    - c
+  explanation: ./explanation.md
+check:
+  mode: choice

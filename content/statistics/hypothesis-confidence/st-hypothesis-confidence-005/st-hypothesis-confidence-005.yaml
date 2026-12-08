@@ -11,11 +11,11 @@ quiz:
   type: single
   options:
     - id: a
-      text: Proof of practical importance
+      text: Adjust or pre-register a primary endpoint.
     - id: b
-      text: Bayesian posterior odds
+      text: Compare the interval to a decision threshold before shipping.
     - id: c
-      text: A two-sided test at α = 0.05 for the same estimand
+      text: Treat that as roughly matching a two-sided α = 0.05 test for the same estimand.
   correct:
     - c
   explanation: ./explanation.md

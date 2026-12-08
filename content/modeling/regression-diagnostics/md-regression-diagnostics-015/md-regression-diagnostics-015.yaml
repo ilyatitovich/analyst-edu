@@ -1,0 +1,23 @@
+id: md-regression-diagnostics-015
+skill: regression-diagnostics
+kind: quiz
+difficulty: 3
+title: "Normal errors: when to use it"
+prompt: ./prompt.md
+roles: []
+competencies:
+  - statistics
+quiz:
+  type: single
+  options:
+    - id: a
+      text: A point is far in y but typical in x.
+    - id: b
+      text: You suspect a nonlinear effect after adjusting for other predictors.
+    - id: c
+      text: Inference uses t-based intervals but residuals are heavy-tailed.
+  correct:
+    - c
+  explanation: ./explanation.md
+check:
+  mode: choice

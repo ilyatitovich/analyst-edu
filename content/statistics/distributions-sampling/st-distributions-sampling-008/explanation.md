@@ -1,1 +1,1 @@
-Averages stabilize around their expectation.
+Means are unstable under heavy tails.

@@ -1,0 +1,23 @@
+id: st-classical-tests-026
+skill: classical-tests
+kind: quiz
+difficulty: 2
+title: "Power and n: explain the decision"
+prompt: ./prompt.md
+roles: []
+competencies:
+  - statistics
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Resampling respects the assignment mechanism with fewer parametric claims.
+    - id: b
+      text: Multi-arm tests need multiplicity discipline.
+    - id: c
+      text: Sample size is a design input, not an afterthought.
+  correct:
+    - c
+  explanation: ./explanation.md
+check:
+  mode: choice

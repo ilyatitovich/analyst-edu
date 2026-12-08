@@ -1,1 +1,1 @@
-The empirical sampling distribution approximates variability.
+The exponential is the continuous waiting-time partner of Poisson events.

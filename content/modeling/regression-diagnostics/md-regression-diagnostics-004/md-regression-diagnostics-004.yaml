@@ -1,0 +1,23 @@
+id: md-regression-diagnostics-004
+skill: regression-diagnostics
+kind: quiz
+difficulty: 4
+title: "Nonlinearity: next step"
+prompt: ./prompt.md
+roles: []
+competencies:
+  - statistics
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Add nonlinear terms, splines, or transform x/y.
+    - id: b
+      text: Treat p-values cautiously; bootstrap or robust methods may help.
+    - id: c
+      text: It is an outlier in the response; check influence separately.
+  correct:
+    - a
+  explanation: ./explanation.md
+check:
+  mode: choice

@@ -1,0 +1,23 @@
+id: st-distributions-sampling-013
+skill: distributions-sampling
+kind: quiz
+difficulty: 1
+title: "Student t: when to use it"
+prompt: ./prompt.md
+roles: []
+competencies:
+  - statistics
+quiz:
+  type: single
+  options:
+    - id: a
+      text: You compare two independent variance estimates or ANOVA mean squares.
+    - id: b
+      text: n is modest and σ is estimated from the same sample.
+    - id: c
+      text: You need a reference law for a sum of squared standardized normals.
+  correct:
+    - b
+  explanation: ./explanation.md
+check:
+  mode: choice

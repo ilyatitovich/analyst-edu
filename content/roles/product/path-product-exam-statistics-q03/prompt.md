@@ -1,1 +1,1 @@
-Independent random sampling reduces:
+A strong correlation between spend and signups primarily shows:

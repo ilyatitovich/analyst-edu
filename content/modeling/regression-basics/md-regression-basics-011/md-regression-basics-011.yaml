@@ -1,0 +1,23 @@
+id: md-regression-basics-011
+skill: regression-basics
+kind: quiz
+difficulty: 3
+title: "Fitted vs residual: when to use it"
+prompt: ./prompt.md
+roles: []
+competencies:
+  - statistics
+quiz:
+  type: single
+  options:
+    - id: a
+      text: A linear model predicts ŷ for each row.
+    - id: b
+      text: You fit a simple line through noisy (x, y) points.
+    - id: c
+      text: "In revenue ~ β0 + β1·spend, β1 is:"
+  correct:
+    - a
+  explanation: ./explanation.md
+check:
+  mode: choice

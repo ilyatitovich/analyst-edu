@@ -1,1 +1,1 @@
-Collecting more i.i.d. samples mainly reduces:
+You compare two independent variance estimates or ANOVA mean squares. Which action best addresses this requirement?

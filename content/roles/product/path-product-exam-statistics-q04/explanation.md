@@ -1,1 +1,1 @@
-Coverage is a property of the procedure over repeated samples.
+More i.i.d. samples improve precision, not necessarily unbiasedness.

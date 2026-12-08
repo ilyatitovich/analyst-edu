@@ -1,0 +1,23 @@
+id: st-eda-fundamentals-002
+skill: eda-fundamentals
+kind: quiz
+difficulty: 2
+title: "Variability: next step"
+prompt: ./prompt.md
+roles: []
+competencies:
+  - statistics
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Report a positive correlation and inspect the scatter.
+    - id: b
+      text: Use the interquartile range (IQR).
+    - id: c
+      text: Describe the distribution as right-skewed and prefer robust summaries.
+  correct:
+    - b
+  explanation: ./explanation.md
+check:
+  mode: choice

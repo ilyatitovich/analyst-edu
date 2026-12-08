@@ -1,0 +1,23 @@
+id: ml-unsupervised-basics-010
+skill: unsupervised-basics
+kind: quiz
+difficulty: 2
+title: "When not to cluster: next step"
+prompt: ./prompt.md
+roles: []
+competencies:
+  - statistics
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Prefer supervised models over unsupervised segments.
+    - id: b
+      text: Use PCA to find orthogonal directions of maximum variance.
+    - id: c
+      text: Describe it as a general “spend intensity” axis, then validate.
+  correct:
+    - a
+  explanation: ./explanation.md
+check:
+  mode: choice

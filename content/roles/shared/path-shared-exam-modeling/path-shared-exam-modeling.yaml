@@ -1,0 +1,30 @@
+id: path-shared-exam-modeling
+skill: regression-basics
+kind: mock
+difficulty: 3
+title: Modeling block exam
+prompt: ./prompt.md
+roles:
+  - product
+  - bi
+  - data
+  - marketing
+  - financial
+competencies:
+  - statistics
+tags:
+  - path-exam
+  - block-assessment
+mock:
+  duration_min: 25
+  tasks:
+    - path-shared-exam-modeling-q01
+    - path-shared-exam-modeling-q02
+    - path-shared-exam-modeling-q03
+    - path-shared-exam-modeling-q04
+    - path-shared-exam-modeling-q05
+    - path-shared-exam-modeling-q06
+    - path-shared-exam-modeling-q07
+    - path-shared-exam-modeling-q08
+check:
+  mode: rubric

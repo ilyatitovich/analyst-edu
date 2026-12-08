@@ -1,0 +1,23 @@
+id: ml-unsupervised-basics-022
+skill: unsupervised-basics
+kind: quiz
+difficulty: 2
+title: "PCA interpret: explain the decision"
+prompt: ./prompt.md
+roles: []
+competencies:
+  - statistics
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Loadings guide interpretation but need domain checks.
+    - id: b
+      text: Variance-based methods are unit-sensitive.
+    - id: c
+      text: K-means finds spherical-ish partitions in feature space.
+  correct:
+    - a
+  explanation: ./explanation.md
+check:
+  mode: choice

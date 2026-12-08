@@ -1,0 +1,26 @@
+id: path-data-exam-statistical-ml-q01
+skill: role-data
+kind: quiz
+difficulty: 2
+title: "Data track · statistical ML block exam: KNN scale"
+prompt: ./prompt.md
+roles:
+  - data
+competencies:
+  - statistics
+tags:
+  - path-exam
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Drop all continuous features
+    - id: b
+      text: Always set k to 1
+    - id: c
+      text: Standardize features so distance is not unit-dominated
+  correct:
+    - c
+  explanation: ./explanation.md
+check:
+  mode: choice

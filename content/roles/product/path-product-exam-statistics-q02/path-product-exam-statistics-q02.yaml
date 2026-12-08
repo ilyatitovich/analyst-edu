@@ -2,7 +2,7 @@ id: path-product-exam-statistics-q02
 skill: role-product
 kind: quiz
 difficulty: 2
-title: "statistics exam: Distribution shape"
+title: "Product track · statistics block exam: Distribution shape"
 prompt: ./prompt.md
 roles:
   - product

@@ -1,0 +1,30 @@
+id: path-shared-exam-modeling-q05
+skill: regression-basics
+kind: quiz
+difficulty: 2
+title: "Modeling block exam: Prediction interval"
+prompt: ./prompt.md
+roles:
+  - product
+  - bi
+  - data
+  - marketing
+  - financial
+competencies:
+  - statistics
+tags:
+  - path-exam
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Identical by definition
+    - id: b
+      text: Wider because it includes residual noise
+    - id: c
+      text: Always narrower
+  correct:
+    - b
+  explanation: ./explanation.md
+check:
+  mode: choice

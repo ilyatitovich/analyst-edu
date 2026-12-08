@@ -1,0 +1,23 @@
+id: md-regression-basics-006
+skill: regression-basics
+kind: quiz
+difficulty: 2
+title: "Correlated predictors: next step"
+prompt: ./prompt.md
+roles: []
+competencies:
+  - statistics
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Include a product term (or stratified models) for the interaction.
+    - id: b
+      text: Expect unstable, hard-to-interpret individual coefficients.
+    - id: c
+      text: Add the confounder (or redesign) before claiming a direct effect.
+  correct:
+    - b
+  explanation: ./explanation.md
+check:
+  mode: choice
