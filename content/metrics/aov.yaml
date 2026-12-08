@@ -1,5 +1,5 @@
 slug: aov
-title: Average Order Value
+title: Average Order Value (AOV)
 domain: ecommerce
 dataset: ecommerce
 definition: Mean revenue per completed order over a period.

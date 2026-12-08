@@ -16,7 +16,14 @@ export function fuzzyScore(query: string, target: string): number | null {
     if (t[ti] === q[qi]) {
       consecutive += 1;
       score += 10 + consecutive * 2;
-      if (ti === 0 || t[ti - 1] === ' ' || t[ti - 1] === '-' || t[ti - 1] === '/') {
+      if (
+        ti === 0 ||
+        t[ti - 1] === ' ' ||
+        t[ti - 1] === '-' ||
+        t[ti - 1] === '/' ||
+        t[ti - 1] === '(' ||
+        t[ti - 1] === ':'
+      ) {
         score += 8;
       }
       if (ti === prevMatch + 1) {

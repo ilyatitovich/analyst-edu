@@ -1,5 +1,5 @@
 slug: revenue_per_install
-title: Revenue per Install
+title: Revenue Per Install (RPI)
 domain: gamedev
 dataset: mobile_game
 definition: Net in-app purchase revenue (excluding refunds) divided by the number of installs.

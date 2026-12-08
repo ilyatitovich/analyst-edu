@@ -1,5 +1,5 @@
 slug: forecast_absolute_error
-title: Mean absolute forecast error
+title: Mean Absolute Forecast Error (MAE)
 domain: finance
 dataset: finance
 roles:

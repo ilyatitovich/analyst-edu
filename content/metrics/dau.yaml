@@ -1,5 +1,5 @@
 slug: dau
-title: Daily Active Users
+title: Daily Active Users (DAU)
 domain: product
 dataset: ecommerce
 definition: Count of distinct users who performed a qualifying activity on a given calendar day.

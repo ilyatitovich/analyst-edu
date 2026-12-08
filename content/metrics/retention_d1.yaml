@@ -1,5 +1,5 @@
 slug: retention_d1
-title: Day-1 Retention
+title: Day-1 Retention (D1)
 domain: product
 dataset: mobile_game
 definition: Share of installs that have a session exactly one calendar day after their install day.

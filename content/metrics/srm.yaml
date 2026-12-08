@@ -1,5 +1,5 @@
 slug: srm
-title: Sample Ratio Mismatch
+title: Sample Ratio Mismatch (SRM)
 domain: ab_testing
 dataset: mobile_game
 definition: Test that observed assignment counts match the intended traffic split; a significant mismatch flags instrumentation bugs.

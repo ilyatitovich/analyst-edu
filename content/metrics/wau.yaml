@@ -1,5 +1,5 @@
 slug: wau
-title: Weekly Active Users
+title: Weekly Active Users (WAU)
 domain: product
 dataset: ecommerce
 definition: Count of distinct users who started at least one session in a given calendar week.

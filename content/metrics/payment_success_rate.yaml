@@ -1,5 +1,5 @@
 slug: payment_success_rate
-title: Payment Success Rate
+title: Payment Success Rate (PSR)
 domain: igaming
 dataset: igaming
 definition: Share of deposit attempts that settle as completed — successful payments divided by all attempted deposits in the period.

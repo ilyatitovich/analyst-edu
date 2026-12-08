@@ -1,5 +1,5 @@
 slug: mau
-title: Monthly Active Users
+title: Monthly Active Users (MAU)
 domain: product
 dataset: ecommerce
 definition: Count of distinct users active in a rolling or calendar month window.

@@ -1,5 +1,5 @@
 slug: recovery_time
-title: Mean time to recovery
+title: Mean Time To Recovery (MTTR)
 domain: data_quality
 dataset: saas
 roles:

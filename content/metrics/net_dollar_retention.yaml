@@ -1,5 +1,5 @@
 slug: net_dollar_retention
-title: Net Dollar Retention (Simplified)
+title: Net Dollar Retention (NDR, Simplified)
 domain: saas
 dataset: saas
 definition: Current MRR from accounts that were paying 90 days before the latest subscription start, as a share of what those accounts paid then.

@@ -1,5 +1,5 @@
 slug: ltv
-title: Customer Lifetime Value
+title: Customer Lifetime Value (LTV)
 domain: product
 dataset: ecommerce
 definition: Expected net revenue attributable to a customer over their lifetime with the product.

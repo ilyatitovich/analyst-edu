@@ -1,5 +1,5 @@
 slug: arpdau
-title: ARPDAU
+title: Average Revenue Per Daily Active User (ARPDAU)
 domain: gamedev
 dataset: mobile_game
 definition: Average net revenue per daily active user — non-refunded purchase revenue on a day divided by installs with a session that day.

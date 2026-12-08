@@ -1,5 +1,5 @@
 slug: retention_d30
-title: Day-30 Retention
+title: Day-30 Retention (D30)
 domain: product
 dataset: mobile_game
 definition: Share of installs that have a session exactly thirty calendar days after their install day.

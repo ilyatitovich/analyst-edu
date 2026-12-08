@@ -1,5 +1,5 @@
 slug: arppu
-title: Average Revenue Per Paying User
+title: Average Revenue Per Paying User (ARPPU)
 domain: product
 dataset: ecommerce
 definition: Revenue in a period divided by the number of users who generated revenue in that period (paying users only).

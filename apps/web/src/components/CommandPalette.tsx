@@ -22,6 +22,8 @@ type PaletteItem = {
   label: string;
   group: string;
   shortcut?: string;
+  /** Extra text matched by search (e.g. metric slug / short name). */
+  keywords?: string;
   run: () => void;
 };
 
@@ -133,6 +135,7 @@ function PaletteBody({ onClose }: { onClose: () => void }) {
         id: `metric:${metric.slug}`,
         label: metric.title,
         group: 'Metrics',
+        keywords: metric.slug,
         run: () => {
           onClose();
           void navigate(`/metrics/${metric.slug}`);
@@ -152,7 +155,12 @@ function PaletteBody({ onClose }: { onClose: () => void }) {
       });
     }
 
-    return fuzzyFilter(result, query, (item) => `${item.label} ${item.group}`);
+    return fuzzyFilter(
+      result,
+      query,
+      (item) =>
+        `${item.label} ${item.group}${item.keywords ? ` ${item.keywords}` : ''}`,
+    );
   }, [
     cheatsheets.data,
     getBindings,

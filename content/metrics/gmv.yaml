@@ -1,5 +1,5 @@
 slug: gmv
-title: Gross Merchandise Value
+title: Gross Merchandise Value (GMV)
 domain: ecommerce
 dataset: ecommerce
 definition: Total merchandise value of all placed orders (quantity × unit price) before cancellations or refunds are removed — definition varies by company.
