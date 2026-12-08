@@ -1,0 +1,26 @@
+id: sql-metadata-q-010
+skill: sql-metadata
+kind: quiz
+difficulty: 1
+title: Why not pg_catalog first
+prompt: ./prompt.md
+competencies:
+  - sql
+tags:
+  - metadata
+quiz:
+  type: single
+  options:
+    - id: a
+      text: It contains user passwords
+    - id: b
+      text: It replaces EXPLAIN
+    - id: c
+      text: It is SQL-standard and less engine-specific than pg_catalog
+    - id: d
+      text: It is faster than every index
+  correct:
+    - c
+  explanation: ./explanation.md
+check:
+  mode: choice

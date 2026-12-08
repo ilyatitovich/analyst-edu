@@ -109,6 +109,14 @@ const ContentTaskYamlSchema = z.object({
   chart: ChartYamlSchema.optional(),
   tests: FunctionTestsYamlSchema.optional(),
   notebook: z.unknown().optional(),
+  sandbox: z
+    .object({
+      mode: z.enum(['readonly', 'writable']).default('readonly'),
+      dialect: z.enum(['postgres', 'clickhouse', 'mysql']).default('postgres'),
+    })
+    .optional(),
+  seed: z.string().optional(),
+  assert: z.string().optional(),
   check: z.object({
     mode: z.enum([
       'resultset',
@@ -209,6 +217,15 @@ async function loadTaskFile(filePath: string): Promise<LoadedContentTask> {
       : (JSON.parse(testsText) as typeof tests);
   }
 
+  const seed =
+    parsed.seed !== undefined
+      ? await resolveMaybePath(baseDir, parsed.seed)
+      : undefined;
+  const assertSql =
+    parsed.assert !== undefined
+      ? await resolveMaybePath(baseDir, parsed.assert)
+      : undefined;
+
   const task = TaskSchema.parse({
     ...parsed,
     prompt,
@@ -216,6 +233,8 @@ async function loadTaskFile(filePath: string): Promise<LoadedContentTask> {
     answer,
     notebook,
     tests,
+    seed,
+    assert: assertSql,
     solution: Object.keys(solution).length > 0 ? solution : undefined,
   });
 

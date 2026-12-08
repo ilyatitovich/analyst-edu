@@ -1,0 +1,33 @@
+id: path-shared-exam-sql-foundations-q03
+skill: sql-foundations
+kind: quiz
+difficulty: 2
+title: "SQL foundations block exam: GROUP BY"
+prompt: ./prompt.md
+roles:
+  - product
+  - bi
+  - data
+  - marketing
+  - financial
+competencies:
+  - sql
+tags:
+  - path-exam
+  - aggregation
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Use OR in WHERE
+    - id: b
+      text: Be primary keys only
+    - id: c
+      text: Appear in GROUP BY (strict SQL)
+    - id: d
+      text: Be omitted from SELECT always
+  correct:
+    - c
+  explanation: ./explanation.md
+check:
+  mode: choice

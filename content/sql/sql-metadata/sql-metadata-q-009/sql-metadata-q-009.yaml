@@ -1,0 +1,26 @@
+id: sql-metadata-q-009
+skill: sql-metadata
+kind: quiz
+difficulty: 3
+title: is_nullable
+prompt: ./prompt.md
+competencies:
+  - sql
+tags:
+  - metadata
+quiz:
+  type: single
+  options:
+    - id: a
+      text: The column is a view
+    - id: b
+      text: The column is dropped
+    - id: c
+      text: The column has a NOT NULL constraint
+    - id: d
+      text: The column is unused
+  correct:
+    - c
+  explanation: ./explanation.md
+check:
+  mode: choice

@@ -1,0 +1,26 @@
+id: sql-transactions-q-007
+skill: sql-transactions
+kind: quiz
+difficulty: 1
+title: Dirty read
+prompt: ./prompt.md
+competencies:
+  - sql
+tags:
+  - transactions
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Reading another transaction’s uncommitted changes
+    - id: b
+      text: Reading only indexed columns
+    - id: c
+      text: A successful COMMIT
+    - id: d
+      text: VACUUM
+  correct:
+    - a
+  explanation: ./explanation.md
+check:
+  mode: choice

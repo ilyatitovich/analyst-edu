@@ -40,6 +40,13 @@ export const TaskCheckSchema = z.object({
 });
 export type TaskCheck = z.infer<typeof TaskCheckSchema>;
 
+/** Postgres ephemeral write sandbox for DDL/DML practice (default: readonly). */
+export const TaskSandboxSchema = z.object({
+  mode: z.enum(['readonly', 'writable']).default('readonly'),
+  dialect: DialectSchema.default('postgres'),
+});
+export type TaskSandbox = z.infer<typeof TaskSandboxSchema>;
+
 export const TaskKindSchema = z.enum([
   'kata',
   'project',
@@ -166,6 +173,12 @@ const TaskObjectSchema = z.object({
   tests: FunctionTestsSchema.optional(),
   /** Starter notebook cells JSON for kind=notebook. */
   notebook: z.unknown().optional(),
+  /** Optional write-sandbox config (DDL/DML katas). */
+  sandbox: TaskSandboxSchema.optional(),
+  /** Optional seed SQL applied before each writable run/submit. */
+  seed: z.string().optional(),
+  /** SELECT run after the learner/reference script to grade writable katas. */
+  assert: z.string().optional(),
   check: TaskCheckSchema,
 });
 
@@ -173,6 +186,31 @@ function refineTask(
   task: z.infer<typeof TaskObjectSchema>,
   ctx: z.RefinementCtx,
 ): void {
+  const writable = task.sandbox?.mode === 'writable';
+  if (writable) {
+    if (task.sandbox?.dialect && task.sandbox.dialect !== 'postgres') {
+      ctx.addIssue({
+        code: 'custom',
+        message: 'writable sandbox supports postgres only',
+        path: ['sandbox', 'dialect'],
+      });
+    }
+    if (!task.assert) {
+      ctx.addIssue({
+        code: 'custom',
+        message: 'writable tasks require an assert SELECT',
+        path: ['assert'],
+      });
+    }
+    if (!task.solution?.postgres) {
+      ctx.addIssue({
+        code: 'custom',
+        message: 'writable tasks require a postgres solution script',
+        path: ['solution'],
+      });
+    }
+  }
+
   if (task.kind === 'quiz') {
     if (!task.quiz) {
       ctx.addIssue({
@@ -267,7 +305,7 @@ function refineTask(
     return;
   }
 
-  if (!task.dataset) {
+  if (!task.dataset && !writable) {
     ctx.addIssue({
       code: 'custom',
       message: `${task.kind} tasks require a dataset`,
@@ -290,6 +328,8 @@ export type Task = z.infer<typeof TaskSchema>;
 export const PublicTaskSchema = TaskObjectSchema.omit({
   solution: true,
   answer: true,
+  seed: true,
+  assert: true,
 })
   .extend({
     quiz: PublicQuizSchema.optional(),
@@ -367,7 +407,8 @@ export const PublicTaskSchema = TaskObjectSchema.omit({
     if (task.kind === 'notebook') {
       return;
     }
-    if (!task.dataset) {
+    const writable = task.sandbox?.mode === 'writable';
+    if (!task.dataset && !writable) {
       ctx.addIssue({
         code: 'custom',
         message: `${task.kind} tasks require a dataset`,
@@ -386,7 +427,15 @@ export type PublicTask = z.infer<typeof PublicTaskSchema>;
 
 /** Strip answer fields from a full task for API responses. */
 export function toPublicTask(task: Task): PublicTask {
-  const { solution: _solution, answer: _answer, quiz, tests, ...rest } = task;
+  const {
+    solution: _solution,
+    answer: _answer,
+    seed: _seed,
+    assert: _assert,
+    quiz,
+    tests,
+    ...rest
+  } = task;
   const publicQuiz = quiz
     ? { type: quiz.type, options: quiz.options }
     : undefined;

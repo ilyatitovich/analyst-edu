@@ -5,22 +5,35 @@ import {
 } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import type { ExecutionLimits, QueryResult } from '@analyst-edu/shared';
-import { Pool, type FieldDef } from 'pg';
+import { Pool, type FieldDef, type QueryResult as PgQueryResult } from 'pg';
 import type { AppConfig } from '../../config/configuration.js';
 import { applyResultBudget } from '../result-budget.js';
+import { quoteIdent } from '../write-schema.js';
 import type { DialectAdapter, SandboxRole } from './dialect-adapter.js';
 
 const IDENTIFIER = /^[a-z_][a-z0-9_]*$/i;
+
+export interface WritableRunInput {
+  schema: string;
+  seedSql?: string;
+  statements: string[];
+  /** Optional final SELECT used when the script has no trailing SELECT. */
+  assertSql?: string;
+  limits: ExecutionLimits;
+  role: 'learner' | 'checker';
+}
 
 @Injectable()
 export class PostgresAdapter implements DialectAdapter, OnModuleDestroy {
   readonly dialect = 'postgres' as const;
   private readonly learnerPool: Pool;
+  private readonly learnerRwPool: Pool;
   private readonly checkerPool: Pool;
   private readonly ownerPool: Pool;
 
   constructor(config: ConfigService<AppConfig, true>) {
     const pg = config.get('pgSandbox', { infer: true });
+    const rw = config.get('pgSandboxRw', { infer: true });
     const checker = config.get('pgSandboxChecker', { infer: true });
     const loader = config.get('pgSandboxLoader', { infer: true });
     this.learnerPool = new Pool({
@@ -35,6 +48,18 @@ export class PostgresAdapter implements DialectAdapter, OnModuleDestroy {
       allowExitOnIdle: true,
       application_name: 'analyst-edu-execution',
     });
+    this.learnerRwPool = new Pool({
+      host: rw.host,
+      port: rw.port,
+      database: rw.database,
+      user: rw.user,
+      password: rw.password,
+      max: 6,
+      idleTimeoutMillis: 30_000,
+      connectionTimeoutMillis: 5_000,
+      allowExitOnIdle: true,
+      application_name: 'analyst-edu-execution-rw',
+    });
     this.checkerPool = new Pool({
       host: checker.host,
       port: checker.port,
@@ -47,7 +72,7 @@ export class PostgresAdapter implements DialectAdapter, OnModuleDestroy {
       allowExitOnIdle: true,
       application_name: 'analyst-edu-checker',
     });
-    // Private upload owner queries: loader credentials under BEGIN READ ONLY.
+    // Private upload owner queries + writable schema bootstrap.
     this.ownerPool = new Pool({
       host: loader.host,
       port: loader.port,
@@ -65,6 +90,7 @@ export class PostgresAdapter implements DialectAdapter, OnModuleDestroy {
   async onModuleDestroy(): Promise<void> {
     await Promise.all([
       this.learnerPool.end(),
+      this.learnerRwPool.end(),
       this.checkerPool.end(),
       this.ownerPool.end(),
     ]);
@@ -137,10 +163,119 @@ export class PostgresAdapter implements DialectAdapter, OnModuleDestroy {
       client.release();
     }
   }
-}
 
-function quoteIdent(ident: string): string {
-  return `"${ident.replaceAll('"', '""')}"`;
+  /**
+   * Reset an ephemeral w_* schema, apply seed, run a multi-statement script,
+   * then return the last SELECT result (script trailing SELECT, else assertSql).
+   */
+  async runWritable(input: WritableRunInput): Promise<QueryResult> {
+    if (!IDENTIFIER.test(input.schema)) {
+      throw new ServiceUnavailableException('Invalid write schema identifier');
+    }
+
+    await this.resetWriteSchema(input.schema);
+
+    const pool =
+      input.role === 'checker' ? this.checkerPool : this.learnerRwPool;
+    const client = await pool.connect();
+    const started = performance.now();
+
+    try {
+      await client.query('BEGIN');
+      await client.query(
+        `SET LOCAL search_path TO ${quoteIdent(input.schema)}`,
+      );
+      await client.query(
+        `SET LOCAL statement_timeout TO ${Math.max(1, Math.floor(input.limits.statementTimeoutMs))}`,
+      );
+
+      if (input.seedSql?.trim()) {
+        await client.query(input.seedSql);
+      }
+
+      let lastSelect: PgQueryResult<unknown[]> | null = null;
+      for (const statement of input.statements) {
+        const result = (await client.query({
+          text: statement,
+          values: [],
+          rowMode: 'array',
+        })) as PgQueryResult<unknown[]>;
+        if (/^(with|select)\b/i.test(statement.replace(/^\(+/, '').trimStart())) {
+          lastSelect = result;
+        }
+      }
+
+      if (!lastSelect && input.assertSql?.trim()) {
+        lastSelect = (await client.query({
+          text: wrapWithLimit(input.assertSql.trim(), input.limits.maxRows + 1),
+          values: [],
+          rowMode: 'array',
+        })) as PgQueryResult<unknown[]>;
+      }
+
+      await client.query('COMMIT');
+
+      if (!lastSelect) {
+        return {
+          columns: [],
+          rows: [],
+          truncated: false,
+          rowCount: 0,
+          durationMs: Math.round(performance.now() - started),
+        };
+      }
+
+      const columns = lastSelect.fields.map((field: FieldDef) => ({
+        name: field.name,
+        type: String(field.dataTypeID),
+      }));
+      const rawRows = (lastSelect.rows as unknown[][]).map((row) =>
+        Array.isArray(row) ? row : [],
+      );
+
+      return applyResultBudget(
+        columns,
+        rawRows,
+        input.limits,
+        Math.round(performance.now() - started),
+      );
+    } catch (error) {
+      try {
+        await client.query('ROLLBACK');
+      } catch {
+        // ignore
+      }
+      throw mapPgError(error);
+    } finally {
+      try {
+        await client.query('DISCARD ALL');
+      } catch {
+        // ignore
+      }
+      client.release();
+    }
+  }
+
+  /** Drop/recreate schema and grant to learner_rw + checker_ro. */
+  async resetWriteSchema(schema: string): Promise<void> {
+    if (!IDENTIFIER.test(schema)) {
+      throw new ServiceUnavailableException('Invalid write schema identifier');
+    }
+    const client = await this.ownerPool.connect();
+    try {
+      const q = quoteIdent(schema);
+      await client.query(`DROP SCHEMA IF EXISTS ${q} CASCADE`);
+      await client.query(`CREATE SCHEMA ${q}`);
+      // Grading runs assert SELECTs as learner_rw in the same session as the
+      // script, so checker_ro grants are unnecessary for writable practice.
+      await client.query(`GRANT USAGE, CREATE ON SCHEMA ${q} TO learner_rw`);
+      await client.query(
+        `GRANT USAGE ON SCHEMA ${q} TO checker_ro`,
+      );
+    } finally {
+      client.release();
+    }
+  }
 }
 
 /**
@@ -166,6 +301,18 @@ function mapPgError(error: unknown): Error {
   }
   if (code === '25006') {
     return new Error('Write operations are not allowed in the sandbox');
+  }
+  if (code === '23505') {
+    return new Error(`Unique constraint violation: ${error.message}`);
+  }
+  if (code === '23503') {
+    return new Error(`Foreign key violation: ${error.message}`);
+  }
+  if (code === '23514') {
+    return new Error(`Check constraint violation: ${error.message}`);
+  }
+  if (code === '23502') {
+    return new Error(`Not-null violation: ${error.message}`);
   }
   return error;
 }

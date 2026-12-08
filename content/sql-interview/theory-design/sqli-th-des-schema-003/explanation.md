@@ -1,0 +1,1 @@
+Views persist reusable logic.

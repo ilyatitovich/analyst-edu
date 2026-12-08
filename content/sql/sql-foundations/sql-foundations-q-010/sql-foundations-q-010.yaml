@@ -1,0 +1,26 @@
+id: sql-foundations-q-010
+skill: sql-foundations
+kind: quiz
+difficulty: 1
+title: OLTP vs OLAP
+prompt: ./prompt.md
+competencies:
+  - sql
+tags:
+  - design
+quiz:
+  type: single
+  options:
+    - id: a
+      text: OLTP — single-row updates by primary key
+    - id: b
+      text: Only graph queries
+    - id: c
+      text: Only DDL
+    - id: d
+      text: OLAP — scans and aggregates over large historical facts
+  correct:
+    - d
+  explanation: ./explanation.md
+check:
+  mode: choice

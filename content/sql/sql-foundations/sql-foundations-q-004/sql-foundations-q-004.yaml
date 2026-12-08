@@ -1,0 +1,26 @@
+id: sql-foundations-q-004
+skill: sql-foundations
+kind: quiz
+difficulty: 1
+title: Primary key
+prompt: ./prompt.md
+competencies:
+  - sql
+tags:
+  - constraints
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Nulls are allowed once
+    - id: b
+      text: It is only a performance hint
+    - id: c
+      text: Values are unique and not null for the key columns
+    - id: d
+      text: Values may repeat if indexed
+  correct:
+    - c
+  explanation: ./explanation.md
+check:
+  mode: choice

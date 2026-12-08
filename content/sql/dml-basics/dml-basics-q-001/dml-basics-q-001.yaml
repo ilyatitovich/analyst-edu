@@ -1,0 +1,26 @@
+id: dml-basics-q-001
+skill: dml-basics
+kind: quiz
+difficulty: 1
+title: INSERT form
+prompt: ./prompt.md
+competencies:
+  - sql
+tags:
+  - dml
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Two tables
+    - id: b
+      text: Only column defaults
+    - id: c
+      text: A view definition
+    - id: d
+      text: One row with a=1, b=2
+  correct:
+    - d
+  explanation: ./explanation.md
+check:
+  mode: choice

@@ -30,6 +30,9 @@ export class ExecutionProcessor extends WorkerHost {
 
   async process(job: Job<ExecutionJobData, ExecutionJobResult>): Promise<ExecutionJobResult> {
     const { request, limits, role } = job.data;
+    if (!request.dataset) {
+      throw new Error('Queued execution requires a dataset');
+    }
     const adapter = this.adapters.get(request.dialect);
     return adapter.run(request.sql, request.dataset, limits, role ?? 'learner');
   }

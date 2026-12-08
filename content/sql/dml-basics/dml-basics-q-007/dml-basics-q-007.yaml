@@ -1,0 +1,26 @@
+id: dml-basics-q-007
+skill: dml-basics
+kind: quiz
+difficulty: 1
+title: UPDATE join
+prompt: ./prompt.md
+competencies:
+  - sql
+tags:
+  - dml
+quiz:
+  type: single
+  options:
+    - id: a
+      text: GRANT
+    - id: b
+      text: UPDATE ... FROM / JOIN (dialect-specific) or correlated subquery
+    - id: c
+      text: Only CREATE INDEX
+    - id: d
+      text: DROP TABLE
+  correct:
+    - b
+  explanation: ./explanation.md
+check:
+  mode: choice

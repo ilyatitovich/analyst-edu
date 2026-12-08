@@ -1,0 +1,26 @@
+id: schema-ddl-q-002
+skill: schema-ddl
+kind: quiz
+difficulty: 2
+title: NOT NULL
+prompt: ./prompt.md
+competencies:
+  - sql
+tags:
+  - constraints
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Nulls are stored as empty strings
+    - id: b
+      text: The column is unique
+    - id: c
+      text: The column is hidden
+    - id: d
+      text: Inserts/updates must supply a non-null value
+  correct:
+    - d
+  explanation: ./explanation.md
+check:
+  mode: choice

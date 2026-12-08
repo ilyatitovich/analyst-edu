@@ -47,11 +47,42 @@ export const RunDatasetSchema = z.union([
 ]);
 export type RunDataset = z.infer<typeof RunDatasetSchema>;
 
-export const RunQueryRequestSchema = z.object({
-  dialect: DialectSchema,
-  dataset: RunDatasetSchema,
-  sql: z.string().min(1).max(50_000),
-});
+export const RunQueryRequestSchema = z
+  .object({
+    dialect: DialectSchema,
+    /** Required for readonly runs; ignored for writable task practice. */
+    dataset: RunDatasetSchema.optional(),
+    sql: z.string().min(1).max(50_000),
+    /** When set with sandbox_mode writable, runs against an ephemeral write schema. */
+    task_id: z.string().min(1).optional(),
+    sandbox_mode: z.enum(['readonly', 'writable']).default('readonly'),
+  })
+  .superRefine((value, ctx) => {
+    if (value.sandbox_mode === 'writable') {
+      if (!value.task_id) {
+        ctx.addIssue({
+          code: 'custom',
+          message: 'writable runs require task_id',
+          path: ['task_id'],
+        });
+      }
+      if (value.dialect !== 'postgres') {
+        ctx.addIssue({
+          code: 'custom',
+          message: 'writable sandbox supports postgres only',
+          path: ['dialect'],
+        });
+      }
+      return;
+    }
+    if (!value.dataset) {
+      ctx.addIssue({
+        code: 'custom',
+        message: 'dataset is required for readonly runs',
+        path: ['dataset'],
+      });
+    }
+  });
 export type RunQueryRequest = z.infer<typeof RunQueryRequestSchema>;
 
 export const RunQueryResponseSchema = QueryResultSchema;

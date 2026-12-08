@@ -1,0 +1,1 @@
+CTEs structure complex queries.

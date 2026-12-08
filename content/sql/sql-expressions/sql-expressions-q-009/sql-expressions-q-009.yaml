@@ -1,0 +1,26 @@
+id: sql-expressions-q-009
+skill: sql-expressions
+kind: quiz
+difficulty: 3
+title: ABS
+prompt: ./prompt.md
+competencies:
+  - sql
+tags:
+  - numeric
+quiz:
+  type: single
+  options:
+    - id: a
+      text: "3"
+    - id: b
+      text: "-3"
+    - id: c
+      text: "0"
+    - id: d
+      text: "NULL"
+  correct:
+    - a
+  explanation: ./explanation.md
+check:
+  mode: choice

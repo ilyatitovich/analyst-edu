@@ -1,0 +1,26 @@
+id: sql-indexes-constraints-q-006
+skill: sql-indexes-constraints
+kind: quiz
+difficulty: 3
+title: Unique index
+prompt: ./prompt.md
+competencies:
+  - sql
+tags:
+  - indexes
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Only sort order without uniqueness
+    - id: b
+      text: NULL = NULL matches
+    - id: c
+      text: Foreign keys alone
+    - id: d
+      text: Uniqueness (and is used for lookups)
+  correct:
+    - d
+  explanation: ./explanation.md
+check:
+  mode: choice

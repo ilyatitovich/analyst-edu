@@ -1,0 +1,33 @@
+id: path-shared-exam-sql-analytics-q03
+skill: sql-indexes-constraints
+kind: quiz
+difficulty: 2
+title: "SQL analytics block exam: View role"
+prompt: ./prompt.md
+roles:
+  - product
+  - bi
+  - data
+  - marketing
+  - financial
+competencies:
+  - sql
+tags:
+  - path-exam
+  - views
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Hiding join complexity behind a stable interface
+    - id: b
+      text: Deleting fact tables
+    - id: c
+      text: Removing date types
+    - id: d
+      text: Blocking SELECT
+  correct:
+    - a
+  explanation: ./explanation.md
+check:
+  mode: choice

@@ -1,0 +1,26 @@
+id: sql-expressions-q-006
+skill: sql-expressions
+kind: quiz
+difficulty: 3
+title: Timezone awareness
+prompt: ./prompt.md
+competencies:
+  - sql
+tags:
+  - dates
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Integers of local hours
+    - id: b
+      text: timestamptz (UTC instants) and convert for display
+    - id: c
+      text: Plain text only
+    - id: d
+      text: Local time without zone
+  correct:
+    - b
+  explanation: ./explanation.md
+check:
+  mode: choice

@@ -1,0 +1,26 @@
+id: schema-ddl-q-006
+skill: schema-ddl
+kind: quiz
+difficulty: 3
+title: Composite primary key
+prompt: ./prompt.md
+competencies:
+  - sql
+tags:
+  - constraints
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Either column alone is unique
+    - id: b
+      text: Only a is unique
+    - id: c
+      text: Null pairs are allowed
+    - id: d
+      text: The pair (a,b) is unique; neither may be null
+  correct:
+    - d
+  explanation: ./explanation.md
+check:
+  mode: choice

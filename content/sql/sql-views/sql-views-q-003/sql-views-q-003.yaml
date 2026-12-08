@@ -1,0 +1,26 @@
+id: sql-views-q-003
+skill: sql-views
+kind: quiz
+difficulty: 3
+title: Updatable views
+prompt: ./prompt.md
+competencies:
+  - sql
+tags:
+  - views
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Delete the base tables
+    - id: b
+      text: Are read-only unless INSTEAD OF triggers exist
+    - id: c
+      text: Are always updatable
+    - id: d
+      text: Cannot be selected
+  correct:
+    - b
+  explanation: ./explanation.md
+check:
+  mode: choice

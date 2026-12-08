@@ -14,6 +14,16 @@ export interface CheckSubmissionInput {
   check: TaskCheck;
 }
 
+export interface WritableCheckSubmissionInput {
+  taskSlug: string;
+  userId: string;
+  userSql: string;
+  referenceSql: string;
+  seedSql?: string | null;
+  assertSql: string;
+  check: TaskCheck;
+}
+
 export interface VariantCheckDetail {
   dataset: DatasetSlug;
   passed: boolean;

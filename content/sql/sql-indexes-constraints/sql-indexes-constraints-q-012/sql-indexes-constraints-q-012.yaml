@@ -1,0 +1,26 @@
+id: sql-indexes-constraints-q-012
+skill: sql-indexes-constraints
+kind: quiz
+difficulty: 3
+title: Hash index use
+prompt: ./prompt.md
+competencies:
+  - sql
+tags:
+  - indexes
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Equality lookups, not ranges
+    - id: b
+      text: BETWEEN ranges best
+    - id: c
+      text: Prefix LIKE best always
+    - id: d
+      text: Full text ranking
+  correct:
+    - a
+  explanation: ./explanation.md
+check:
+  mode: choice

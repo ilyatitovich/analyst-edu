@@ -1,0 +1,26 @@
+id: sql-foundations-q-014
+skill: sql-foundations
+kind: quiz
+difficulty: 2
+title: Constraint failure
+prompt: ./prompt.md
+competencies:
+  - sql
+tags:
+  - constraints
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Silently keep both rows
+    - id: b
+      text: Convert the key to NULL
+    - id: c
+      text: Drop the table
+    - id: d
+      text: Fail the statement with a uniqueness error
+  correct:
+    - d
+  explanation: ./explanation.md
+check:
+  mode: choice

@@ -1,0 +1,33 @@
+id: path-shared-exam-sql-analytics-q02
+skill: sql-indexes-constraints
+kind: quiz
+difficulty: 2
+title: "SQL analytics block exam: CTE use"
+prompt: ./prompt.md
+roles:
+  - product
+  - bi
+  - data
+  - marketing
+  - financial
+competencies:
+  - sql
+tags:
+  - path-exam
+  - cte
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Replace indexes
+    - id: b
+      text: Disable NULL
+    - id: c
+      text: Force nested loops
+    - id: d
+      text: Name intermediate result sets for readable multi-step logic
+  correct:
+    - d
+  explanation: ./explanation.md
+check:
+  mode: choice

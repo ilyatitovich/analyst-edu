@@ -1,0 +1,24 @@
+id: schema-ddl-008
+skill: schema-ddl
+kind: kata
+difficulty: 2
+title: Serial-like identity
+prompt: ./prompt.md
+dialects:
+  - postgres
+competencies:
+  - sql
+tags:
+  - ddl
+check:
+  mode: resultset
+  order_sensitive: false
+  float_epsilon: 0.01
+  match_column_names: true
+  hidden_variants: []
+solution:
+  postgres: ./solution.pg.sql
+sandbox:
+  mode: writable
+  dialect: postgres
+assert: ./assert.sql

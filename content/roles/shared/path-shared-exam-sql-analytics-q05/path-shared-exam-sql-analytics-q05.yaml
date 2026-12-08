@@ -1,0 +1,33 @@
+id: path-shared-exam-sql-analytics-q05
+skill: sql-indexes-constraints
+kind: quiz
+difficulty: 2
+title: "SQL analytics block exam: Index selectivity"
+prompt: ./prompt.md
+roles:
+  - product
+  - bi
+  - data
+  - marketing
+  - financial
+competencies:
+  - sql
+tags:
+  - path-exam
+  - indexes
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Always true
+    - id: b
+      text: Only on booleans that are half/half with no other filters
+    - id: c
+      text: Highly selective (few matching rows)
+    - id: d
+      text: Always SELECT *
+  correct:
+    - c
+  explanation: ./explanation.md
+check:
+  mode: choice

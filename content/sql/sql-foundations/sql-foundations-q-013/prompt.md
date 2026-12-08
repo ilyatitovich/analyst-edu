@@ -1,0 +1,1 @@
+SQL operates primarily on:

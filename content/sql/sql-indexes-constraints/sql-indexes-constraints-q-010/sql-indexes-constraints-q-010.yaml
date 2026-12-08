@@ -1,0 +1,26 @@
+id: sql-indexes-constraints-q-010
+skill: sql-indexes-constraints
+kind: quiz
+difficulty: 1
+title: Partitioning benefit
+prompt: ./prompt.md
+competencies:
+  - sql
+tags:
+  - performance
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Making OLTP slower always on purpose
+    - id: b
+      text: Deleting constraints
+    - id: c
+      text: Pruning irrelevant partitions during scans
+    - id: d
+      text: Removing the need for SQL
+  correct:
+    - c
+  explanation: ./explanation.md
+check:
+  mode: choice

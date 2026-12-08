@@ -1,0 +1,26 @@
+id: sql-expressions-q-010
+skill: sql-expressions
+kind: quiz
+difficulty: 1
+title: Modulo
+prompt: ./prompt.md
+competencies:
+  - sql
+tags:
+  - numeric
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Bucketing ids or detecting even/odd partitions
+    - id: b
+      text: Joining tables by name
+    - id: c
+      text: Creating foreign keys
+    - id: d
+      text: Replacing GROUP BY
+  correct:
+    - a
+  explanation: ./explanation.md
+check:
+  mode: choice

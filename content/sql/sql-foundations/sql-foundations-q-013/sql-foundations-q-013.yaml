@@ -1,0 +1,26 @@
+id: sql-foundations-q-013
+skill: sql-foundations
+kind: quiz
+difficulty: 1
+title: Set orientation
+prompt: ./prompt.md
+competencies:
+  - sql
+tags:
+  - foundations
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Only scalar variables
+    - id: b
+      text: Binary BLOBs
+    - id: c
+      text: Sets (or multisets) of rows
+    - id: d
+      text: One cursor row unless you write Java
+  correct:
+    - c
+  explanation: ./explanation.md
+check:
+  mode: choice

@@ -17,23 +17,47 @@ competencies:
     weight: 0.15
 items: []
 blocks:
-  - slug: sql
-    title: SQL
-    description: Query finance tables from SELECT through windows and analytics patterns.
+  - slug: sql-foundations
+    title: SQL foundations
+    description: Querying core plus schema and DML — SELECT through subqueries, then writable DDL/DML practice.
     competency: financial-analysis
     order: 1
     skills:
+      - sql-foundations
       - select-where
+      - strings-patterns
+      - sql-expressions
+      - group-by
       - joins
+      - set-operations
+      - case-conditional
+      - subqueries
+      - schema-ddl
+      - dml-basics
+    assessment: path-shared-exam-sql-foundations
+  - slug: sql-analytics
+    title: SQL analytics
+    description: CTEs, windows, views, metadata, transactions, indexes, and product analytics patterns.
+    competency: financial-analysis
+    order: 2
+    skills:
       - ctes
       - window-ranking
+      - window-frames
+      - dates-timeseries
+      - nulls-quality
+      - sql-views
+      - sql-metadata
+      - sql-transactions
+      - sql-indexes-constraints
+      - analyst-patterns
       - product-analytics
-    assessment: path-product-exam-sql
+    assessment: path-shared-exam-sql-analytics
   - slug: python
     title: Python
     description: Analyze tables with pandas — from core Python through grouped summaries and merges.
     competency: financial-analysis
-    order: 2
+    order: 3
     skills:
       - python-core
       - pandas-basics
@@ -45,7 +69,7 @@ blocks:
     title: Spreadsheets
     description: Build and evaluate spreadsheet formulas for financial models and reporting.
     competency: spreadsheets
-    order: 3
+    order: 4
     skills:
       - excel-basics
     assessment: path-shared-exam-spreadsheets
@@ -53,7 +77,7 @@ blocks:
     title: Statistics
     description: Probability, distributions, inference, hypothesis tests and confidence intervals.
     competency: statistics
-    order: 4
+    order: 5
     skills:
       - probability-fundamentals
       - distributions-sampling
@@ -64,7 +88,7 @@ blocks:
     title: Visualization
     description: Choose charts, design dashboards and tell a clear financial story.
     competency: visualization
-    order: 5
+    order: 6
     skills:
       - viz-chart-choice
       - viz-dashboards
@@ -74,7 +98,7 @@ blocks:
     title: Financial craft
     description: Practice financial analyst decisions — variance, forecasting, unit economics and tradeoffs.
     competency: financial-analysis
-    order: 6
+    order: 7
     skills:
       - role-financial
     mastery_required: 1
@@ -83,7 +107,7 @@ blocks:
     title: Portfolio cases
     description: Ship three portfolio artifacts — catalog notebook, funnel project and experiment readout.
     competency: financial-analysis
-    order: 7
+    order: 8
     skills: []
     portfolio_tasks:
       - role-financial-nb-001
@@ -93,6 +117,6 @@ blocks:
     title: Capstone mock
     description: Timed financial analyst mock interview after your portfolio is published.
     competency: financial-analysis
-    order: 8
+    order: 9
     skills: []
     assessment: path-financial-exam-capstone

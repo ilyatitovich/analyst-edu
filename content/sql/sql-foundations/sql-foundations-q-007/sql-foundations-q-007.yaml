@@ -1,0 +1,26 @@
+id: sql-foundations-q-007
+skill: sql-foundations
+kind: quiz
+difficulty: 1
+title: Schema vs database
+prompt: ./prompt.md
+competencies:
+  - sql
+tags:
+  - foundations
+quiz:
+  type: single
+  options:
+    - id: a
+      text: A synonym for a single column
+    - id: b
+      text: A namespace inside a database that holds tables and views
+    - id: c
+      text: Always the same as the server host
+    - id: d
+      text: Only used by MySQL
+  correct:
+    - b
+  explanation: ./explanation.md
+check:
+  mode: choice

@@ -1,0 +1,26 @@
+id: sql-indexes-constraints-q-013
+skill: sql-indexes-constraints
+kind: quiz
+difficulty: 1
+title: Constraint vs index
+prompt: ./prompt.md
+competencies:
+  - sql
+tags:
+  - constraints
+quiz:
+  type: single
+  options:
+    - id: a
+      text: A foreign server
+    - id: b
+      text: A uniqueness constraint and usually an underlying unique index
+    - id: c
+      text: No storage structure
+    - id: d
+      text: A view
+  correct:
+    - b
+  explanation: ./explanation.md
+check:
+  mode: choice

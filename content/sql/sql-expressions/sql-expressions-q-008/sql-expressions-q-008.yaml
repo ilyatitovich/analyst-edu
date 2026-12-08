@@ -1,0 +1,26 @@
+id: sql-expressions-q-008
+skill: sql-expressions
+kind: quiz
+difficulty: 2
+title: String to number
+prompt: ./prompt.md
+competencies:
+  - sql
+tags:
+  - cast
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Always use MAX instead
+    - id: b
+      text: Concatenate with commas
+    - id: c
+      text: Ignore currency symbols forever
+    - id: d
+      text: Cast/parse to a numeric type after validating formats
+  correct:
+    - d
+  explanation: ./explanation.md
+check:
+  mode: choice

@@ -1,0 +1,1 @@
+COALESCE(NULL, NULL, 5) returns:

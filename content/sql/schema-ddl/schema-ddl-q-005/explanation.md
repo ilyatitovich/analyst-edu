@@ -1,0 +1,1 @@
+Dropping is destructive DDL.

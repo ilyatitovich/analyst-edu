@@ -1,0 +1,26 @@
+id: sql-metadata-q-012
+skill: sql-metadata
+kind: quiz
+difficulty: 3
+title: Schema filter
+prompt: ./prompt.md
+competencies:
+  - sql
+tags:
+  - metadata
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Catalogs include many schemas; you usually want yours
+    - id: b
+      text: Schemas cannot contain tables
+    - id: c
+      text: Filters disable indexes
+    - id: d
+      text: SQL forbids unqualified names
+  correct:
+    - a
+  explanation: ./explanation.md
+check:
+  mode: choice

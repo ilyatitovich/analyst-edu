@@ -1,0 +1,26 @@
+id: schema-ddl-q-009
+skill: schema-ddl
+kind: quiz
+difficulty: 3
+title: ON DELETE CASCADE
+prompt: ./prompt.md
+competencies:
+  - sql
+tags:
+  - constraints
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Only updates cascade
+    - id: b
+      text: The parent row is copied
+    - id: c
+      text: Deleting a parent deletes matching children
+    - id: d
+      text: Children block parent deletes forever
+  correct:
+    - c
+  explanation: ./explanation.md
+check:
+  mode: choice

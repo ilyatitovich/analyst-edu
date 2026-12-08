@@ -356,6 +356,36 @@ function assertBalancedParens(statement: string): void {
   }
 }
 
+/**
+ * Validate a post-script assert SELECT. Allows information_schema / pg_indexes
+ * so writable katas can grade schema state without opening general catalog access
+ * to arbitrary learner scripts beyond the writable allowlist.
+ */
+export function assertSafeAssertQuery(sql: string): string {
+  const withoutComments = stripSqlComments(sql).trim();
+  if (withoutComments.length === 0) {
+    throw new BadRequestException('Assert SQL is empty');
+  }
+  const statements = splitStatements(withoutComments);
+  if (statements.length !== 1) {
+    throw new BadRequestException('Assert SQL must be a single SELECT');
+  }
+  const statement = statements[0]!;
+  if (BLOCKED_CALL.test(statement)) {
+    throw new BadRequestException('Blocked function in assert SQL');
+  }
+  if (
+    /\b(pg_authid|pg_shadow|pg_roles|pg_user|pg_stat_activity|mysql\.|performance_schema|sys\.|system\.)\b/i.test(
+      statement,
+    )
+  ) {
+    throw new BadRequestException('Blocked catalog in assert SQL');
+  }
+  assertReadOnlyShape(statement);
+  assertBalancedParens(statement);
+  return statement;
+}
+
 /** Validate learner SQL: exactly one statement, no obvious write/DDL/exfil. */
 export function assertSafeSingleStatement(sql: string): string {
   const withoutComments = stripSqlComments(sql).trim();
@@ -389,4 +419,79 @@ export function assertSafeSingleStatement(sql: string): string {
   assertBalancedParens(statement);
 
   return statement;
+}
+
+/** Keywords still banned inside the writable practice sandbox. */
+const WRITABLE_BLOCKED =
+  /\b(merge|copy|call|do|execute|prepare|deallocate|listen|notify|load|attach|detach|optimize|begin|commit|rollback|end|vacuum|analyze|reindex|cluster|security\s+label|grant|revoke)\b/i;
+
+/** Session SET/RESET must not appear as the statement verb (UPDATE SET is fine). */
+const WRITABLE_BLOCKED_SESSION =
+  /^(set|reset|show)\b/i;
+
+const WRITABLE_BLOCKED_INTO =
+  /\binto\s+(outfile|dumpfile)\b/i;
+
+const WRITABLE_BLOCKED_CREATE =
+  /\bcreate\s+(database|role|user|group|schema|extension|tablespace|publication|subscription|server|foreign\s+data\s+wrapper|policy|event\s+trigger)\b/i;
+
+const WRITABLE_ALLOWED_START =
+  /^(with|select|insert|update|delete|create|alter|drop|truncate|comment)\b/i;
+
+/**
+ * Validate a multi-statement DDL/DML practice script for the ephemeral write sandbox.
+ * Returns cleaned statements (comments stripped).
+ */
+export function assertSafeWritableScript(sql: string): string[] {
+  const withoutComments = stripSqlComments(sql).trim();
+  if (withoutComments.length === 0) {
+    throw new BadRequestException('SQL script is empty');
+  }
+
+  const statements = splitStatements(withoutComments);
+  if (statements.length === 0) {
+    throw new BadRequestException('SQL script is empty');
+  }
+  if (statements.length > 40) {
+    throw new BadRequestException('Writable scripts may contain at most 40 statements');
+  }
+
+  for (const statement of statements) {
+    const normalized = statement.replace(/^\(+/, '').trimStart();
+    if (!WRITABLE_ALLOWED_START.test(normalized)) {
+      throw new BadRequestException(
+        'Writable sandbox allows SELECT/WITH/INSERT/UPDATE/DELETE/CREATE/ALTER/DROP/TRUNCATE only',
+      );
+    }
+    if (WRITABLE_BLOCKED_SESSION.test(normalized)) {
+      throw new BadRequestException(
+        'Session SET/RESET/SHOW is not allowed in writable sandbox SQL',
+      );
+    }
+    if (
+      WRITABLE_BLOCKED.test(statement) ||
+      WRITABLE_BLOCKED_CREATE.test(statement) ||
+      WRITABLE_BLOCKED_INTO.test(statement)
+    ) {
+      throw new BadRequestException(
+        'Blocked keyword or privilege operation in writable sandbox SQL',
+      );
+    }
+    if (BLOCKED_CALL.test(statement)) {
+      throw new BadRequestException(
+        'Blocked function or table function in sandbox SQL',
+      );
+    }
+    // Allow information_schema for metadata drills; still block pg_catalog / mysql.
+    if (
+      /\b(pg_catalog|mysql\.|performance_schema|sys\.|system\.|pg_stat_activity|pg_authid|pg_shadow|pg_roles|pg_user)\b/i.test(
+        statement,
+      )
+    ) {
+      throw new BadRequestException('Catalog and system schemas are not allowed');
+    }
+    assertBalancedParens(statement);
+  }
+
+  return statements;
 }

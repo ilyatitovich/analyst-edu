@@ -1,0 +1,26 @@
+id: sql-views-q-001
+skill: sql-views
+kind: quiz
+difficulty: 1
+title: Why views
+prompt: ./prompt.md
+competencies:
+  - sql
+tags:
+  - views
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Replace all indexes
+    - id: b
+      text: Disable SELECT
+    - id: c
+      text: Store passwords
+    - id: d
+      text: Hide join complexity and expose a stable analyst-facing shape
+  correct:
+    - d
+  explanation: ./explanation.md
+check:
+  mode: choice

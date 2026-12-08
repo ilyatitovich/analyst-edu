@@ -1,0 +1,26 @@
+id: sql-metadata-q-002
+skill: sql-metadata
+kind: quiz
+difficulty: 2
+title: columns view
+prompt: ./prompt.md
+competencies:
+  - sql
+tags:
+  - metadata
+quiz:
+  type: single
+  options:
+    - id: a
+      text: pg_sleep
+    - id: b
+      text: ONLY pg_authid
+    - id: c
+      text: mysql.user always
+    - id: d
+      text: information_schema.columns
+  correct:
+    - d
+  explanation: ./explanation.md
+check:
+  mode: choice

@@ -1,0 +1,1 @@
+Metadata checks catch drift.

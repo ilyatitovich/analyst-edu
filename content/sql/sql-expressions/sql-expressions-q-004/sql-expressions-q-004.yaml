@@ -1,0 +1,26 @@
+id: sql-expressions-q-004
+skill: sql-expressions
+kind: quiz
+difficulty: 1
+title: COALESCE
+prompt: ./prompt.md
+competencies:
+  - sql
+tags:
+  - nulls
+quiz:
+  type: single
+  options:
+    - id: a
+      text: "NULL"
+    - id: b
+      text: "0"
+    - id: c
+      text: An error
+    - id: d
+      text: "5"
+  correct:
+    - d
+  explanation: ./explanation.md
+check:
+  mode: choice

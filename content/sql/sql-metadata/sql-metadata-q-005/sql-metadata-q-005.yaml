@@ -1,0 +1,26 @@
+id: sql-metadata-q-005
+skill: sql-metadata
+kind: quiz
+difficulty: 2
+title: current_schema
+prompt: ./prompt.md
+competencies:
+  - sql
+tags:
+  - metadata
+quiz:
+  type: single
+  options:
+    - id: a
+      text: The OS user
+    - id: b
+      text: A random table
+    - id: c
+      text: The first schema in search_path that exists
+    - id: d
+      text: The server version
+  correct:
+    - c
+  explanation: ./explanation.md
+check:
+  mode: choice

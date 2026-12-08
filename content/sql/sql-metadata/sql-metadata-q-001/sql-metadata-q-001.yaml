@@ -1,0 +1,26 @@
+id: sql-metadata-q-001
+skill: sql-metadata
+kind: quiz
+difficulty: 1
+title: information_schema
+prompt: ./prompt.md
+competencies:
+  - sql
+tags:
+  - metadata
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Only MySQL binary logs
+    - id: b
+      text: OS file permissions
+    - id: c
+      text: Standard SQL views describing tables, columns, and constraints
+    - id: d
+      text: Application business metrics
+  correct:
+    - c
+  explanation: ./explanation.md
+check:
+  mode: choice

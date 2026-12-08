@@ -1,33 +1,51 @@
 tracks:
   - slug: sql
     title: Learn SQL
-    description: From SELECT to product analytics and A/B SQL — short katas with automatic checks on Postgres and ClickHouse.
+    description: Complete SQL trainer — foundations through DDL/DML, views, and analytics katas on Postgres and ClickHouse.
     order: 1
     unlocked: true
     skills:
+      - slug: sql-foundations
+        title: SQL foundations
+        description: Relational model, DDL vs DML, keys, and how SQL statements fit together.
+        theory: ./sql/sql-foundations/theory.md
+        order: 1
+        mastery_kata_count: 5
+        hard_difficulty_min: 3
+        prerequisites: []
+
       - slug: select-where
         title: SELECT and WHERE
         description: Filter and project rows with SELECT, WHERE, and basic aggregates.
         theory: ./sql/select-where/theory.md
-        order: 1
+        order: 2
         mastery_kata_count: 5
         hard_difficulty_min: 4
-        prerequisites: []
+        prerequisites: [sql-foundations]
 
       - slug: strings-patterns
         title: Strings and patterns
         description: LIKE, ILIKE, regex, split, concat, trim, and case folding.
         theory: ./sql/strings-patterns/theory.md
-        order: 2
+        order: 3
         mastery_kata_count: 5
         hard_difficulty_min: 4
         prerequisites: [select-where]
+
+      - slug: sql-expressions
+        title: Expressions and conversion
+        description: Casts, numeric helpers, null-safe expressions, and careful temporal conversions.
+        theory: ./sql/sql-expressions/theory.md
+        order: 4
+        mastery_kata_count: 5
+        hard_difficulty_min: 3
+        prerequisites: [strings-patterns]
 
       - slug: group-by
         title: GROUP BY and HAVING
         description: Aggregate with GROUP BY and filter groups with HAVING.
         theory: ./sql/group-by/theory.md
-        order: 3
+        order: 5
         mastery_kata_count: 5
         hard_difficulty_min: 4
         prerequisites: [select-where]
@@ -36,7 +54,7 @@ tracks:
         title: JOINs
         description: Inner, outer, anti-joins, and self-joins.
         theory: ./sql/joins/theory.md
-        order: 4
+        order: 6
         mastery_kata_count: 5
         hard_difficulty_min: 4
         prerequisites: [group-by]
@@ -45,7 +63,7 @@ tracks:
         title: Set operations
         description: UNION, UNION ALL, INTERSECT, EXCEPT, and symmetric difference.
         theory: ./sql/set-operations/theory.md
-        order: 5
+        order: 7
         mastery_kata_count: 5
         hard_difficulty_min: 4
         prerequisites: [joins]
@@ -54,7 +72,7 @@ tracks:
         title: CASE and conditional aggregation
         description: Branching logic and counting or summing with CASE.
         theory: ./sql/case-conditional/theory.md
-        order: 6
+        order: 8
         mastery_kata_count: 5
         hard_difficulty_min: 4
         prerequisites: [joins]
@@ -63,16 +81,34 @@ tracks:
         title: Subqueries
         description: Scalar, IN, EXISTS, and correlated subqueries.
         theory: ./sql/subqueries/theory.md
-        order: 7
+        order: 9
         mastery_kata_count: 5
         hard_difficulty_min: 4
         prerequisites: [case-conditional]
+
+      - slug: schema-ddl
+        title: Schema and DDL
+        description: Design tables, types, and constraints — CREATE/ALTER/DROP in a private write sandbox.
+        theory: ./sql/schema-ddl/theory.md
+        order: 10
+        mastery_kata_count: 5
+        hard_difficulty_min: 3
+        prerequisites: [subqueries]
+
+      - slug: dml-basics
+        title: DML basics
+        description: INSERT, UPDATE, and DELETE with constraint-aware patterns in the writable sandbox.
+        theory: ./sql/dml-basics/theory.md
+        order: 11
+        mastery_kata_count: 5
+        hard_difficulty_min: 3
+        prerequisites: [schema-ddl]
 
       - slug: ctes
         title: CTEs
         description: Common table expressions, including recursive CTEs.
         theory: ./sql/ctes/theory.md
-        order: 8
+        order: 12
         mastery_kata_count: 5
         hard_difficulty_min: 4
         prerequisites: [subqueries]
@@ -81,7 +117,7 @@ tracks:
         title: Window functions — ranking
         description: ROW_NUMBER, RANK, DENSE_RANK, and NTILE.
         theory: ./sql/window-ranking/theory.md
-        order: 9
+        order: 13
         mastery_kata_count: 5
         hard_difficulty_min: 4
         prerequisites: [ctes]
@@ -90,7 +126,7 @@ tracks:
         title: Window functions — LAG/LEAD and frames
         description: Offset windows and running aggregates with frames.
         theory: ./sql/window-frames/theory.md
-        order: 10
+        order: 14
         mastery_kata_count: 5
         hard_difficulty_min: 4
         prerequisites: [window-ranking]
@@ -99,7 +135,7 @@ tracks:
         title: Dates and time series
         description: Truncation, ranges, and calendar-aware analytics.
         theory: ./sql/dates-timeseries/theory.md
-        order: 11
+        order: 15
         mastery_kata_count: 5
         hard_difficulty_min: 4
         prerequisites: [window-frames]
@@ -108,25 +144,61 @@ tracks:
         title: NULLs and data quality
         description: NULL semantics, coalescing, and quality checks.
         theory: ./sql/nulls-quality/theory.md
-        order: 12
+        order: 16
         mastery_kata_count: 5
         hard_difficulty_min: 4
         prerequisites: [dates-timeseries]
+
+      - slug: sql-views
+        title: Views
+        description: Encapsulate queries and practice CREATE/REPLACE/DROP VIEW in the write sandbox.
+        theory: ./sql/sql-views/theory.md
+        order: 17
+        mastery_kata_count: 5
+        hard_difficulty_min: 3
+        prerequisites: [nulls-quality]
+
+      - slug: sql-metadata
+        title: SQL metadata
+        description: Inspect tables, columns, and constraints with information_schema.
+        theory: ./sql/sql-metadata/theory.md
+        order: 18
+        mastery_kata_count: 5
+        hard_difficulty_min: 3
+        prerequisites: [sql-views]
+
+      - slug: sql-transactions
+        title: Transactions
+        description: ACID, isolation anomalies, and short write transactions (quiz-first).
+        theory: ./sql/sql-transactions/theory.md
+        order: 19
+        mastery_kata_count: 5
+        hard_difficulty_min: 3
+        prerequisites: [sql-metadata]
+
+      - slug: sql-indexes-constraints
+        title: Indexes and constraints
+        description: How indexes speed lookups, when they hurt writes, and integrity constraints.
+        theory: ./sql/sql-indexes-constraints/theory.md
+        order: 20
+        mastery_kata_count: 5
+        hard_difficulty_min: 3
+        prerequisites: [sql-transactions]
 
       - slug: analyst-patterns
         title: Analyst patterns
         description: Top-N per group, deduplication, running totals, gaps and islands, sessionization.
         theory: ./sql/analyst-patterns/theory.md
-        order: 13
+        order: 21
         mastery_kata_count: 5
         hard_difficulty_min: 4
-        prerequisites: [nulls-quality]
+        prerequisites: [sql-indexes-constraints]
 
       - slug: product-analytics
         title: Product analytics SQL
         description: DAU/MAU, cohorts and retention, funnels, ARPU/LTV.
         theory: ./sql/product-analytics/theory.md
-        order: 14
+        order: 22
         mastery_kata_count: 5
         hard_difficulty_min: 4
         prerequisites: [analyst-patterns]
@@ -135,7 +207,7 @@ tracks:
         title: A/B test SQL
         description: Assignment sanity checks, sample ratio mismatch, conversion per variant.
         theory: ./sql/ab-test-sql/theory.md
-        order: 15
+        order: 23
         mastery_kata_count: 5
         hard_difficulty_min: 4
         prerequisites: [product-analytics]

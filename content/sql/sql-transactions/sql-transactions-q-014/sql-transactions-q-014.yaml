@@ -1,0 +1,26 @@
+id: sql-transactions-q-014
+skill: sql-transactions
+kind: quiz
+difficulty: 2
+title: Long transactions risk
+prompt: ./prompt.md
+competencies:
+  - sql
+tags:
+  - transactions
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Remove the need for indexes
+    - id: b
+      text: Disable networking
+    - id: c
+      text: Block others and bloat version storage / vacuum work
+    - id: d
+      text: Improve all SELECTs
+  correct:
+    - c
+  explanation: ./explanation.md
+check:
+  mode: choice

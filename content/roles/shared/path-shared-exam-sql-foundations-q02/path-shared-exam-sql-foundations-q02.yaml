@@ -1,0 +1,33 @@
+id: path-shared-exam-sql-foundations-q02
+skill: sql-foundations
+kind: quiz
+difficulty: 2
+title: "SQL foundations block exam: JOIN type"
+prompt: ./prompt.md
+roles:
+  - product
+  - bi
+  - data
+  - marketing
+  - financial
+competencies:
+  - sql
+tags:
+  - path-exam
+  - joins
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Cartesian product only
+    - id: b
+      text: All left rows, with nulls when the right side has no match
+    - id: c
+      text: Only matches
+    - id: d
+      text: Only right rows
+  correct:
+    - b
+  explanation: ./explanation.md
+check:
+  mode: choice

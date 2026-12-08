@@ -1,0 +1,26 @@
+id: dml-basics-q-004
+skill: dml-basics
+kind: quiz
+difficulty: 1
+title: DELETE vs TRUNCATE
+prompt: ./prompt.md
+competencies:
+  - sql
+tags:
+  - dml
+quiz:
+  type: single
+  options:
+    - id: a
+      text: TRUNCATE keeps all rows
+    - id: b
+      text: They are identical
+    - id: c
+      text: DELETE can filter rows and fires per-row triggers; TRUNCATE empties quickly
+    - id: d
+      text: DELETE cannot use WHERE
+  correct:
+    - c
+  explanation: ./explanation.md
+check:
+  mode: choice

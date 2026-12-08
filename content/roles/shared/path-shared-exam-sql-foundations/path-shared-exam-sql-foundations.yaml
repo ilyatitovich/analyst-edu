@@ -1,0 +1,27 @@
+id: path-shared-exam-sql-foundations
+skill: sql-foundations
+kind: mock
+difficulty: 3
+title: SQL foundations block exam
+prompt: ./prompt.md
+roles:
+  - product
+  - bi
+  - data
+  - marketing
+  - financial
+competencies:
+  - sql
+tags:
+  - path-exam
+  - block-assessment
+mock:
+  duration_min: 25
+  tasks:
+    - path-shared-exam-sql-foundations-q01
+    - path-shared-exam-sql-foundations-q02
+    - path-shared-exam-sql-foundations-q03
+    - path-shared-exam-sql-foundations-q04
+    - path-shared-exam-sql-foundations-q05
+check:
+  mode: rubric

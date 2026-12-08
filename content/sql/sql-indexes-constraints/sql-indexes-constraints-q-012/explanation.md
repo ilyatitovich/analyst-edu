@@ -1,0 +1,1 @@
+Know index type strengths.

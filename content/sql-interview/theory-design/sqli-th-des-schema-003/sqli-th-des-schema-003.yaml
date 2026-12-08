@@ -1,0 +1,26 @@
+id: sqli-th-des-schema-003
+skill: iv-theory-design
+kind: quiz
+difficulty: 2
+title: "Schema literacy: View vs CTE verbal"
+prompt: ./prompt.md
+competencies:
+  - sql
+tags:
+  - views
+quiz:
+  type: single
+  options:
+    - id: a
+      text: You dislike names
+    - id: b
+      text: Many queries/jobs should reuse the same definition
+    - id: c
+      text: The logic runs once in a single query only
+    - id: d
+      text: You need a temp column for one SELECT
+  correct:
+    - b
+  explanation: ./explanation.md
+check:
+  mode: choice

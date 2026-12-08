@@ -152,6 +152,7 @@ export interface PublicTaskDetail {
   difficulty: number;
   dataset: string | null;
   dialects: string[];
+  sandboxMode?: 'readonly' | 'writable';
   prompt: string;
   hints: string[];
   theoryRefs: string[];

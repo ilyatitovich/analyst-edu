@@ -1,0 +1,24 @@
+id: schema-ddl-005
+skill: schema-ddl
+kind: kata
+difficulty: 2
+title: Unique nickname
+prompt: ./prompt.md
+dialects:
+  - postgres
+competencies:
+  - sql
+tags:
+  - constraints
+check:
+  mode: resultset
+  order_sensitive: false
+  float_epsilon: 0.01
+  match_column_names: true
+  hidden_variants: []
+solution:
+  postgres: ./solution.pg.sql
+sandbox:
+  mode: writable
+  dialect: postgres
+assert: ./assert.sql

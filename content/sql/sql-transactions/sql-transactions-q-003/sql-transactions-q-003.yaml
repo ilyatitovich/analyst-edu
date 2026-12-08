@@ -1,0 +1,26 @@
+id: sql-transactions-q-003
+skill: sql-transactions
+kind: quiz
+difficulty: 3
+title: Isolation
+prompt: ./prompt.md
+competencies:
+  - sql
+tags:
+  - transactions
+quiz:
+  type: single
+  options:
+    - id: a
+      text: How concurrent transactions see each other’s uncommitted/committed data
+    - id: b
+      text: Only backup schedules
+    - id: c
+      text: SSL certificates
+    - id: d
+      text: Column types
+  correct:
+    - a
+  explanation: ./explanation.md
+check:
+  mode: choice

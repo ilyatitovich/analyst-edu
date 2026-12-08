@@ -51,10 +51,17 @@ export async function writeQuiz(dir, t) {
     correct:[options[shift].id], explanation:'./explanation.md' }, check:{ mode:'choice' } });
 }
 export async function writeKata(dir, t) {
-  const key = t.runtime === 'sql' ? 'postgres' : (t.runtime ?? 'python');
+  const key =
+    t.runtime === 'sql' ||
+    t.sandbox?.mode === 'writable' ||
+    (Array.isArray(t.dialects) && t.dialects.includes('postgres'))
+      ? 'postgres'
+      : (t.runtime ?? 'python');
   const file = { postgres:'solution.pg.sql', clickhouse:'solution.ch.sql', python:'solution.py', excel:'solution.txt' }[key] ?? 'solution.txt';
   if (t.code) await writeText(join(dir, file), t.code);
   if (t.answers) await writeText(join(dir,'answers.json'), JSON.stringify(t.answers, null, 2));
+  if (t.seed) await writeText(join(dir, 'seed.sql'), t.seed);
+  if (t.assert) await writeText(join(dir, 'assert.sql'), t.assert);
   const data = {
     ...base(dir, t, t.kind ?? 'kata'),
     check: t.check,
@@ -63,6 +70,9 @@ export async function writeKata(dir, t) {
   if (t.answers) data.answer = './answers.json';
   if (t.chart) data.chart = t.chart;
   if (t.tests) data.tests = t.tests;
+  if (t.sandbox) data.sandbox = t.sandbox;
+  if (t.seed) data.seed = './seed.sql';
+  if (t.assert) data.assert = './assert.sql';
   if (t.notebook) {
     await writeText(join(dir,'notebook.json'), JSON.stringify(t.notebook,null,2));
     data.notebook='./notebook.json';

@@ -1,0 +1,27 @@
+id: sqli-th-des-schema-001
+skill: iv-theory-design
+kind: quiz
+difficulty: 2
+title: "Schema literacy: DDL in interviews"
+prompt: ./prompt.md
+competencies:
+  - sql
+tags:
+  - ddl
+  - design
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Only ClickHouse codecs
+    - id: b
+      text: Random wide tables without keys
+    - id: c
+      text: Skipping nullability
+    - id: d
+      text: Grain, keys, and relationships before diving into indexes
+  correct:
+    - d
+  explanation: ./explanation.md
+check:
+  mode: choice

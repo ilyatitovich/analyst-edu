@@ -1,0 +1,26 @@
+id: sql-metadata-q-003
+skill: sql-metadata
+kind: quiz
+difficulty: 3
+title: tables view
+prompt: ./prompt.md
+competencies:
+  - sql
+tags:
+  - metadata
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Base tables and views (with table_type)
+    - id: b
+      text: Only indexes
+    - id: c
+      text: Only roles
+    - id: d
+      text: Only sequences in every engine
+  correct:
+    - a
+  explanation: ./explanation.md
+check:
+  mode: choice

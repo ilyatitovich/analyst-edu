@@ -1,0 +1,26 @@
+id: sql-indexes-constraints-q-008
+skill: sql-indexes-constraints
+kind: quiz
+difficulty: 2
+title: EXPLAIN
+prompt: ./prompt.md
+competencies:
+  - sql
+tags:
+  - performance
+quiz:
+  type: single
+  options:
+    - id: a
+      text: TLS keys
+    - id: b
+      text: "The chosen plan: scans, joins, estimated costs"
+    - id: c
+      text: User passwords
+    - id: d
+      text: Disk SMART data
+  correct:
+    - b
+  explanation: ./explanation.md
+check:
+  mode: choice

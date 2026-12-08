@@ -1,0 +1,26 @@
+id: dml-basics-q-003
+skill: dml-basics
+kind: quiz
+difficulty: 3
+title: UPDATE filter
+prompt: ./prompt.md
+competencies:
+  - sql
+tags:
+  - dml
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Only updates indexed rows
+    - id: b
+      text: Updates every row in the table
+    - id: c
+      text: Updates one random row
+    - id: d
+      text: Is a syntax error always
+  correct:
+    - b
+  explanation: ./explanation.md
+check:
+  mode: choice

@@ -1,0 +1,26 @@
+id: sql-metadata-q-007
+skill: sql-metadata
+kind: quiz
+difficulty: 1
+title: Dynamic SQL risk
+prompt: ./prompt.md
+competencies:
+  - sql
+tags:
+  - metadata
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Quote identifiers safely and avoid string-concatenating untrusted input
+    - id: b
+      text: Disable all constraints
+    - id: c
+      text: Run as superuser always
+    - id: d
+      text: Ignore search_path
+  correct:
+    - a
+  explanation: ./explanation.md
+check:
+  mode: choice

@@ -1,0 +1,26 @@
+id: sql-indexes-constraints-q-011
+skill: sql-indexes-constraints
+kind: quiz
+difficulty: 2
+title: FK index tip
+prompt: ./prompt.md
+competencies:
+  - sql
+tags:
+  - indexes
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Prevent SELECT
+    - id: b
+      text: Replace CASCADE
+    - id: c
+      text: Store JSON only
+    - id: d
+      text: Joins and ON DELETE/UPDATE checks find children quickly
+  correct:
+    - d
+  explanation: ./explanation.md
+check:
+  mode: choice

@@ -1,0 +1,33 @@
+id: path-shared-exam-sql-analytics-q01
+skill: sql-indexes-constraints
+kind: quiz
+difficulty: 2
+title: "SQL analytics block exam: Window rank"
+prompt: ./prompt.md
+roles:
+  - product
+  - bi
+  - data
+  - marketing
+  - financial
+competencies:
+  - sql
+tags:
+  - path-exam
+  - window
+quiz:
+  type: single
+  options:
+    - id: a
+      text: They are identical
+    - id: b
+      text: ROW_NUMBER needs GROUP BY
+    - id: c
+      text: ROW_NUMBER never ties; RANK leaves gaps after ties
+    - id: d
+      text: RANK never ties
+  correct:
+    - c
+  explanation: ./explanation.md
+check:
+  mode: choice

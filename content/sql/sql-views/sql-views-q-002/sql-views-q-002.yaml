@@ -1,0 +1,26 @@
+id: sql-views-q-002
+skill: sql-views
+kind: quiz
+difficulty: 2
+title: Querying a view
+prompt: ./prompt.md
+competencies:
+  - sql
+tags:
+  - views
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Runs the view’s stored query (possibly optimized/merged)
+    - id: b
+      text: Always materializes a new physical table
+    - id: c
+      text: Ignores WHERE clauses
+    - id: d
+      text: Requires INSERT privileges
+  correct:
+    - a
+  explanation: ./explanation.md
+check:
+  mode: choice

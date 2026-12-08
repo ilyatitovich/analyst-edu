@@ -138,8 +138,11 @@ function TaskWorkspace({ task }: { task: PublicTaskDetail }) {
   const runButtonRef = useRef<HTMLButtonElement>(null);
   const [leftTab, setLeftTab] = useState<LeftTab>('prompt');
   const [listOpen, setListOpen] = useState(false);
-  const [sql, setSql] = useState(
-    () => `-- ${task.title}\nSELECT\n  *\nFROM\n  \nLIMIT 20;\n`,
+  const writable = task.sandboxMode === 'writable';
+  const [sql, setSql] = useState(() =>
+    writable
+      ? `-- ${task.title}\n-- Writable practice: submit a full script (DDL/DML).\n-- The sandbox resets and re-seeds on every Run / Submit.\n`
+      : `-- ${task.title}\nSELECT\n  *\nFROM\n  \nLIMIT 20;\n`,
   );
   const [dialect, setDialect] = useState<SqlDialect>(() =>
     preferredDialect(task.dialects),
@@ -214,11 +217,18 @@ function TaskWorkspace({ task }: { task: PublicTaskDetail }) {
 
   const runMutation = useMutation({
     mutationFn: () =>
-      api.runQuery({
-        dialect,
-        dataset,
-        sql,
-      }),
+      writable
+        ? api.runQuery({
+            dialect: 'postgres',
+            sql,
+            task_id: task.id,
+            sandbox_mode: 'writable',
+          })
+        : api.runQuery({
+            dialect,
+            dataset,
+            sql,
+          }),
     onSuccess: (data) => {
       setResult(data);
       setRunError(null);
@@ -432,13 +442,17 @@ function TaskWorkspace({ task }: { task: PublicTaskDetail }) {
           </div>
           <p className="mt-1 text-sm text-slate-500">
             Difficulty {task.difficulty}/5
-            {task.dataset ? ` · ${task.dataset}` : ` · ${task.kind}`}
+            {writable
+              ? ' · writable Postgres'
+              : task.dataset
+                ? ` · ${task.dataset}`
+                : ` · ${task.kind}`}
             {currentIndex >= 0
               ? ` · ${currentIndex + 1} of ${skillTasks.length}`
               : ''}
           </p>
         </div>
-        {!isQuiz && !isMock ? (
+        {!isQuiz && !isMock && !writable ? (
           <DialectDatasetPicker
             dialect={dialect}
             dataset={dataset}
@@ -447,6 +461,11 @@ function TaskWorkspace({ task }: { task: PublicTaskDetail }) {
             onDatasetChange={() => undefined}
             datasetLocked
           />
+        ) : null}
+        {writable ? (
+          <span className="rounded-md border border-amber-200 bg-amber-50 px-3 py-1.5 text-xs font-medium text-amber-900">
+            Writable practice
+          </span>
         ) : null}
       </div>
 
@@ -526,6 +545,13 @@ function TaskWorkspace({ task }: { task: PublicTaskDetail }) {
                 {tab === 'schema' ? (
                   isQuiz ? (
                     <p>Quizzes do not use a sandbox schema.</p>
+                  ) : writable ? (
+                    <p>
+                      Writable practice uses a private ephemeral Postgres schema.
+                      It is reset and re-seeded on every Run or Submit. Create the
+                      tables the prompt asks for — there is no shared catalog to
+                      explore.
+                    </p>
                   ) : (
                   <SchemaExplorer
                     dataset={dataset}

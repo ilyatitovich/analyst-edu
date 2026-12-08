@@ -1,0 +1,26 @@
+id: sql-metadata-q-013
+skill: sql-metadata
+kind: quiz
+difficulty: 1
+title: Check constraints list
+prompt: ./prompt.md
+competencies:
+  - sql
+tags:
+  - metadata
+quiz:
+  type: single
+  options:
+    - id: a
+      text: ClickHouse system.numbers
+    - id: b
+      text: information_schema.check_constraints (joined to table_constraints)
+    - id: c
+      text: ONLY pg_stat_activity
+    - id: d
+      text: mysql.proc exclusively
+  correct:
+    - b
+  explanation: ./explanation.md
+check:
+  mode: choice

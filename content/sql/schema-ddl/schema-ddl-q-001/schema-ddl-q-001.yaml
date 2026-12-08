@@ -1,0 +1,26 @@
+id: schema-ddl-q-001
+skill: schema-ddl
+kind: quiz
+difficulty: 1
+title: CREATE TABLE pieces
+prompt: ./prompt.md
+competencies:
+  - sql
+tags:
+  - ddl
+quiz:
+  type: single
+  options:
+    - id: a
+      text: A SELECT without columns
+    - id: b
+      text: A GRANT
+    - id: c
+      text: A table name and at least one column definition
+    - id: d
+      text: Only an index
+  correct:
+    - c
+  explanation: ./explanation.md
+check:
+  mode: choice

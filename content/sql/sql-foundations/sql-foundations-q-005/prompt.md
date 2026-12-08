@@ -1,0 +1,1 @@
+A FOREIGN KEY enforces:

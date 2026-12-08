@@ -1,6 +1,11 @@
 import { BadRequestException } from '@nestjs/common';
 import { describe, expect, it } from 'vitest';
-import { assertSafeSingleStatement, stripSqlComments } from './sql-guard.js';
+import {
+  assertSafeAssertQuery,
+  assertSafeSingleStatement,
+  assertSafeWritableScript,
+  stripSqlComments,
+} from './sql-guard.js';
 
 describe('stripSqlComments', () => {
   it('removes line and block comments', () => {
@@ -116,5 +121,33 @@ describe('assertSafeSingleStatement', () => {
     expect(() => assertSafeSingleStatement('EXPLAIN SELECT 1')).toThrow(
       BadRequestException,
     );
+  });
+});
+
+describe('assertSafeWritableScript', () => {
+  it('accepts multi-statement DDL/DML', () => {
+    const stmts = assertSafeWritableScript(`
+      CREATE TABLE t (id INT PRIMARY KEY);
+      INSERT INTO t VALUES (1);
+      SELECT id FROM t;
+    `);
+    expect(stmts).toHaveLength(3);
+  });
+
+  it('rejects GRANT and BEGIN', () => {
+    expect(() => assertSafeWritableScript('GRANT SELECT ON t TO public')).toThrow(
+      BadRequestException,
+    );
+    expect(() =>
+      assertSafeWritableScript('BEGIN; INSERT INTO t VALUES (1); COMMIT;'),
+    ).toThrow(BadRequestException);
+  });
+});
+
+describe('assertSafeAssertQuery', () => {
+  it('allows information_schema selects', () => {
+    const sql =
+      "SELECT column_name FROM information_schema.columns WHERE table_name = 't'";
+    expect(assertSafeAssertQuery(sql)).toBe(sql);
   });
 });

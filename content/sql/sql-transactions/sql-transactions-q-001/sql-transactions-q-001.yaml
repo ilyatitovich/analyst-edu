@@ -1,0 +1,26 @@
+id: sql-transactions-q-001
+skill: sql-transactions
+kind: quiz
+difficulty: 1
+title: ACID Atomicity
+prompt: ./prompt.md
+competencies:
+  - sql
+tags:
+  - transactions
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Indexes are optional
+    - id: b
+      text: DDL cannot run
+    - id: c
+      text: A transaction takes the DB from one valid state to another — all or nothing
+    - id: d
+      text: Reads are never allowed
+  correct:
+    - c
+  explanation: ./explanation.md
+check:
+  mode: choice

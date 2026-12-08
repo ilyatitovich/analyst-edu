@@ -1,0 +1,26 @@
+id: sql-transactions-q-015
+skill: sql-transactions
+kind: quiz
+difficulty: 3
+title: Sandbox note
+prompt: ./prompt.md
+competencies:
+  - sql
+tags:
+  - transactions
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Transactions do not exist in Postgres
+    - id: b
+      text: ACID is unimportant
+    - id: c
+      text: DDL is impossible
+    - id: d
+      text: Each practice script resets cleanly without multi-session lock demos
+  correct:
+    - d
+  explanation: ./explanation.md
+check:
+  mode: choice

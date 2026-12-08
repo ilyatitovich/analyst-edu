@@ -1,0 +1,26 @@
+id: sql-foundations-q-012
+skill: sql-foundations
+kind: quiz
+difficulty: 3
+title: Surrogate key
+prompt: ./prompt.md
+competencies:
+  - sql
+tags:
+  - design
+quiz:
+  type: single
+  options:
+    - id: a
+      text: The same as a natural composite key
+    - id: b
+      text: A system-generated identifier unrelated to business attributes
+    - id: c
+      text: Always the customer email
+    - id: d
+      text: Forbidden in star schemas
+  correct:
+    - b
+  explanation: ./explanation.md
+check:
+  mode: choice

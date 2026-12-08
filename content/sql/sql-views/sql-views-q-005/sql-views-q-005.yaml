@@ -1,0 +1,26 @@
+id: sql-views-q-005
+skill: sql-views
+kind: quiz
+difficulty: 2
+title: CREATE OR REPLACE
+prompt: ./prompt.md
+competencies:
+  - sql
+tags:
+  - views
+quiz:
+  type: single
+  options:
+    - id: a
+      text: All base table data
+    - id: b
+      text: Only indexes
+    - id: c
+      text: User passwords
+    - id: d
+      text: The view definition in place (with compatibility limits)
+  correct:
+    - d
+  explanation: ./explanation.md
+check:
+  mode: choice

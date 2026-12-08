@@ -1,0 +1,26 @@
+id: sql-foundations-q-006
+skill: sql-foundations
+kind: quiz
+difficulty: 3
+title: Nonprocedural SQL
+prompt: ./prompt.md
+competencies:
+  - sql
+tags:
+  - foundations
+quiz:
+  type: single
+  options:
+    - id: a
+      text: You declare what result you want; the engine chooses an access plan
+    - id: b
+      text: You must write loops for every join
+    - id: c
+      text: Statements cannot nest
+    - id: d
+      text: Only MySQL supports it
+  correct:
+    - a
+  explanation: ./explanation.md
+check:
+  mode: choice

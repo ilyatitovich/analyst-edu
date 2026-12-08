@@ -1,0 +1,2 @@
+CREATE TABLE events (id INT PRIMARY KEY);
+INSERT INTO events VALUES (1), (2), (3);

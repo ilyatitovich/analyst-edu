@@ -1,0 +1,26 @@
+id: sql-indexes-constraints-q-001
+skill: sql-indexes-constraints
+kind: quiz
+difficulty: 1
+title: Index purpose
+prompt: ./prompt.md
+competencies:
+  - sql
+tags:
+  - indexes
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Replace NOT NULL
+    - id: b
+      text: Store CSV files
+    - id: c
+      text: Speed equality/range lookups and some ORDER BY/joins
+    - id: d
+      text: Guarantee correct JOINs without keys
+  correct:
+    - c
+  explanation: ./explanation.md
+check:
+  mode: choice

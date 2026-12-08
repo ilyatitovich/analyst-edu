@@ -1,0 +1,26 @@
+id: dml-basics-q-010
+skill: dml-basics
+kind: quiz
+difficulty: 1
+title: Transaction wrapping
+prompt: ./prompt.md
+competencies:
+  - sql
+tags:
+  - transactions
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Faster indexes always
+    - id: b
+      text: No locks ever
+    - id: c
+      text: DDL becomes unnecessary
+    - id: d
+      text: All succeed or all roll back together (atomicity)
+  correct:
+    - d
+  explanation: ./explanation.md
+check:
+  mode: choice

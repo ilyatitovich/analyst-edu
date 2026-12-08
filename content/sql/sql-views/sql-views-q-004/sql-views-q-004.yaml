@@ -1,0 +1,26 @@
+id: sql-views-q-004
+skill: sql-views
+kind: quiz
+difficulty: 1
+title: Security view
+prompt: ./prompt.md
+competencies:
+  - sql
+tags:
+  - views
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Removing PRIMARY KEYs
+    - id: b
+      text: Disabling WAL
+    - id: c
+      text: Column-level data security for less-privileged roles
+    - id: d
+      text: Faster VACUUM only
+  correct:
+    - c
+  explanation: ./explanation.md
+check:
+  mode: choice

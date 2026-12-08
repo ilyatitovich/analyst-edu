@@ -179,6 +179,10 @@ model Task {
   floatEpsilon      Float     @default(0.01)
   matchColumnNames  Boolean   @default(true)
   hiddenVariants    String[]  @default([])
+  /** readonly (default) or writable ephemeral Postgres practice. */
+  sandboxMode    String    @default("readonly")
+  seedSql        String?
+  assertSql      String?
   skillId        String
   skill          Skill     @relation(fields: [skillId], references: [id], onDelete: Cascade)
   datasetId      String?

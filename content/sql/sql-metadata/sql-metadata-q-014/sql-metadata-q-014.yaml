@@ -1,0 +1,26 @@
+id: sql-metadata-q-014
+skill: sql-metadata
+kind: quiz
+difficulty: 2
+title: Generate CREATE sketch
+prompt: ./prompt.md
+competencies:
+  - sql
+tags:
+  - metadata
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Set GUCs randomly
+    - id: b
+      text: Drop roles nightly
+    - id: c
+      text: Emit CREATE TABLE statements for documentation or rebuilds
+    - id: d
+      text: Train GANs
+  correct:
+    - c
+  explanation: ./explanation.md
+check:
+  mode: choice

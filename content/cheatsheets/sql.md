@@ -265,3 +265,81 @@ FROM orders;
 | Final tables | — | ReplacingMergeTree + `FINAL` caveats |
 
 When dialects diverge, write the logic in CTEs first, then adapt function names.
+
+## DDL (schema)
+
+```sql
+CREATE TABLE customers (
+  customer_id INT PRIMARY KEY,
+  email TEXT NOT NULL UNIQUE,
+  created_at TIMESTAMPTZ NOT NULL DEFAULT now()
+);
+
+ALTER TABLE customers ADD COLUMN active BOOLEAN NOT NULL DEFAULT TRUE;
+
+CREATE TABLE orders (
+  order_id INT PRIMARY KEY,
+  customer_id INT NOT NULL REFERENCES customers (customer_id),
+  amount NUMERIC(12, 2) NOT NULL CHECK (amount >= 0)
+);
+```
+
+| Kind | Examples |
+| --- | --- |
+| DDL | `CREATE` / `ALTER` / `DROP` table, view, index |
+| DML | `INSERT` / `UPDATE` / `DELETE` |
+| Constraints | `PRIMARY KEY`, `UNIQUE`, `FOREIGN KEY`, `CHECK`, `NOT NULL` |
+
+## DML
+
+```sql
+INSERT INTO customers (customer_id, email) VALUES (1, 'a@x.com');
+INSERT INTO customers (customer_id, email)
+SELECT customer_id, email FROM staging;
+
+UPDATE orders SET status = 'shipped' WHERE order_id = 2;
+DELETE FROM orders WHERE status = 'cancelled';
+```
+
+Always scope `UPDATE`/`DELETE` with `WHERE`. Prefer insert-select for bulk loads.
+
+## Views
+
+```sql
+CREATE VIEW v_order_customer AS
+SELECT o.order_id, c.email, o.amount
+FROM orders o
+JOIN customers c ON c.customer_id = o.customer_id;
+
+CREATE OR REPLACE VIEW v_names AS SELECT upper(name) AS name FROM people;
+DROP VIEW v_old;
+```
+
+Views encapsulate joins and column security. Complex views are usually read-only.
+
+## Metadata (`information_schema`)
+
+```sql
+SELECT column_name, data_type, is_nullable
+FROM information_schema.columns
+WHERE table_schema = current_schema()
+  AND table_name = 'orders'
+ORDER BY ordinal_position;
+
+SELECT constraint_name, constraint_type
+FROM information_schema.table_constraints
+WHERE table_schema = current_schema()
+  AND table_name = 'orders';
+```
+
+Filter by schema. Prefer standard `information_schema` in portable drills; engine catalogs (`pg_catalog`) are richer but vendor-specific.
+
+## Indexes
+
+```sql
+CREATE INDEX orders_customer_created_idx ON orders (customer_id, created_at);
+CREATE UNIQUE INDEX products_sku_uidx ON products (sku);
+CREATE INDEX tickets_open_idx ON tickets (id) WHERE status = 'open';  -- partial
+```
+
+Indexes speed selective lookups and some joins/`ORDER BY`; they slow writes. Prefer sargable predicates (`ts >= … AND ts < …`) over wrapping columns in functions.

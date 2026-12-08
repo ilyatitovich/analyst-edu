@@ -54,6 +54,14 @@ const configuration = () => ({
     user: process.env.PG_SANDBOX_LEARNER_USER ?? 'learner_ro',
     password: process.env.PG_SANDBOX_LEARNER_PASSWORD ?? 'learner',
   },
+  /** Ephemeral DDL/DML practice schemas (w_*). */
+  pgSandboxRw: {
+    host: process.env.PG_SANDBOX_HOST ?? 'localhost',
+    port: num(process.env.PG_SANDBOX_PORT, 5433),
+    database: process.env.PG_SANDBOX_DB ?? 'sandbox',
+    user: process.env.PG_SANDBOX_LEARNER_RW_USER ?? 'learner_rw',
+    password: process.env.PG_SANDBOX_LEARNER_RW_PASSWORD ?? 'learner_rw',
+  },
   /** Separate role so reference SQL is not visible via pg_stat_activity. */
   pgSandboxChecker: {
     host: process.env.PG_SANDBOX_HOST ?? 'localhost',

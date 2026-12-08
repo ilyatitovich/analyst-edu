@@ -1,0 +1,26 @@
+id: sql-views-q-007
+skill: sql-views
+kind: quiz
+difficulty: 1
+title: Aggregation view
+prompt: ./prompt.md
+competencies:
+  - sql
+tags:
+  - views
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Avoid CAST forever
+    - id: b
+      text: Reuse the same aggregate logic across dashboards
+    - id: c
+      text: Guarantee row-level OLTP locks
+    - id: d
+      text: Replace PRIMARY KEY
+  correct:
+    - b
+  explanation: ./explanation.md
+check:
+  mode: choice

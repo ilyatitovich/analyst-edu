@@ -1,0 +1,1 @@
+Referential integrity rejects orphans.

@@ -1,0 +1,26 @@
+id: sql-views-q-006
+skill: sql-views
+kind: quiz
+difficulty: 3
+title: Dependency
+prompt: ./prompt.md
+competencies:
+  - sql
+tags:
+  - views
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Fails or invalidates the view depending on CASCADE options
+    - id: b
+      text: Silently keeps serving old rows forever without storage
+    - id: c
+      text: Converts the view to a table automatically
+    - id: d
+      text: Has no effect
+  correct:
+    - a
+  explanation: ./explanation.md
+check:
+  mode: choice

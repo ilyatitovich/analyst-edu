@@ -1,0 +1,26 @@
+id: sql-indexes-constraints-q-004
+skill: sql-indexes-constraints
+kind: quiz
+difficulty: 1
+title: Covering index idea
+prompt: ./prompt.md
+competencies:
+  - sql
+tags:
+  - indexes
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Remove SQL
+    - id: b
+      text: Satisfy a query without heap fetches (index-only scan)
+    - id: c
+      text: Delete the table
+    - id: d
+      text: Disable MVCC
+  correct:
+    - b
+  explanation: ./explanation.md
+check:
+  mode: choice

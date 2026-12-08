@@ -1,0 +1,26 @@
+id: sql-indexes-constraints-q-009
+skill: sql-indexes-constraints
+kind: quiz
+difficulty: 3
+title: Seq scan when OK
+prompt: ./prompt.md
+competencies:
+  - sql
+tags:
+  - performance
+quiz:
+  type: single
+  options:
+    - id: a
+      text: The table is empty of indexes only by law
+    - id: b
+      text: Networking is down
+    - id: c
+      text: You need most/all rows anyway
+    - id: d
+      text: You always filter one primary key
+  correct:
+    - c
+  explanation: ./explanation.md
+check:
+  mode: choice

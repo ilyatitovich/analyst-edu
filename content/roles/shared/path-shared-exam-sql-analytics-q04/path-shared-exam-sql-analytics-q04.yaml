@@ -1,0 +1,33 @@
+id: path-shared-exam-sql-analytics-q04
+skill: sql-indexes-constraints
+kind: quiz
+difficulty: 2
+title: "SQL analytics block exam: Isolation"
+prompt: ./prompt.md
+roles:
+  - product
+  - bi
+  - data
+  - marketing
+  - financial
+competencies:
+  - sql
+tags:
+  - path-exam
+  - transactions
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Using LIMIT
+    - id: b
+      text: Seeing another transaction’s uncommitted data
+    - id: c
+      text: Reading only PK columns
+    - id: d
+      text: A successful vacuum
+  correct:
+    - b
+  explanation: ./explanation.md
+check:
+  mode: choice

@@ -161,10 +161,6 @@ export class ProgressService {
         `Dialect ${input.dialect} is not supported for this task`,
       );
     }
-    if (!task.dataset) {
-      throw new BadRequestException(`Task ${task.slug} has no dataset`);
-    }
-
     const solutions = task.solutions as Partial<Record<SharedDialect, string>>;
     const referenceSql = solutions[input.dialect];
     if (!referenceSql) {
@@ -180,6 +176,17 @@ export class ProgressService {
       match_column_names: task.matchColumnNames,
       hidden_variants: task.hiddenVariants,
     };
+
+    const writable = task.sandboxMode === 'writable';
+    if (!writable && !task.dataset) {
+      throw new BadRequestException(`Task ${task.slug} has no dataset`);
+    }
+    if (writable && input.dialect !== 'postgres') {
+      throw new BadRequestException('Writable tasks require postgres');
+    }
+    if (writable && !task.assertSql) {
+      throw new BadRequestException(`Task ${task.slug} has no assert SQL`);
+    }
 
     const submission = await this.prisma.submission.create({
       data: {
@@ -200,13 +207,23 @@ export class ProgressService {
     let masteredSkill = false;
 
     try {
-      check = await this.checker.check({
-        dialect: input.dialect,
-        dataset: DatasetSlugSchema.parse(task.dataset.slug),
-        userSql: input.sql,
-        referenceSql,
-        check: checkConfig,
-      });
+      check = writable
+        ? await this.checker.checkWritable({
+            taskSlug: task.slug,
+            userId: user.id,
+            userSql: input.sql,
+            referenceSql,
+            seedSql: task.seedSql,
+            assertSql: task.assertSql!,
+            check: checkConfig,
+          })
+        : await this.checker.check({
+            dialect: input.dialect,
+            dataset: DatasetSlugSchema.parse(task.dataset!.slug),
+            userSql: input.sql,
+            referenceSql,
+            check: checkConfig,
+          });
       status = check.passed ? 'passed' : 'failed';
       message = check.diff?.message;
       diffJson = check.diff;

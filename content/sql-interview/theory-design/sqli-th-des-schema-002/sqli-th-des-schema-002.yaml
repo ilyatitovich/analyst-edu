@@ -1,0 +1,26 @@
+id: sqli-th-des-schema-002
+skill: iv-theory-design
+kind: quiz
+difficulty: 2
+title: "Schema literacy: Upsert verbal"
+prompt: ./prompt.md
+competencies:
+  - sql
+tags:
+  - dml
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Insert a row, or update it when a uniqueness conflict occurs
+    - id: b
+      text: Drop and recreate the database
+    - id: c
+      text: Only DELETE
+    - id: d
+      text: Disable FKs
+  correct:
+    - a
+  explanation: ./explanation.md
+check:
+  mode: choice

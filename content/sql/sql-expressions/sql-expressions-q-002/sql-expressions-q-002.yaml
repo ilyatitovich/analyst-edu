@@ -1,0 +1,26 @@
+id: sql-expressions-q-002
+skill: sql-expressions
+kind: quiz
+difficulty: 2
+title: CAST purpose
+prompt: ./prompt.md
+competencies:
+  - sql
+tags:
+  - cast
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Rename a column permanently
+    - id: b
+      text: Convert a value to another type for calculation or comparison
+    - id: c
+      text: Create an index automatically
+    - id: d
+      text: Drop nulls
+  correct:
+    - b
+  explanation: ./explanation.md
+check:
+  mode: choice

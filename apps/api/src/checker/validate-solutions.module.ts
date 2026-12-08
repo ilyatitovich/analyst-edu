@@ -10,6 +10,11 @@ import type { DialectAdapter } from '../execution/adapters/dialect-adapter.js';
 import { PostgresAdapter } from '../execution/adapters/postgres.adapter.js';
 import { DIALECT_ADAPTERS } from '../execution/constants.js';
 import { ExecutionService } from '../execution/execution.service.js';
+import {
+  assertSafeAssertQuery,
+  assertSafeWritableScript,
+} from '../execution/sql-guard.js';
+import { writeSchemaName } from '../execution/write-schema.js';
 import { CheckerService } from './checker.service.js';
 
 const here = fileURLToPath(new URL('.', import.meta.url));
@@ -45,9 +50,10 @@ const repoRootEnv = join(here, '../../../../.env');
     AdapterRegistry,
     {
       provide: ExecutionService,
-      inject: [AdapterRegistry, ConfigService],
+      inject: [AdapterRegistry, PostgresAdapter, ConfigService],
       useFactory: (
         adapters: AdapterRegistry,
+        postgres: PostgresAdapter,
         config: ConfigService<AppConfig, true>,
       ) => {
         const limits = {
@@ -68,7 +74,29 @@ const repoRootEnv = join(here, '../../../../.env');
             adapters
               .get(request.dialect)
               .run(request.sql, request.dataset, limits),
-        };
+          runWritableScript: (input: {
+            ownerKey: string;
+            taskSlug: string;
+            script: string;
+            seedSql?: string | null;
+            assertSql?: string | null;
+            role: 'learner' | 'checker';
+          }) => {
+            const statements = assertSafeWritableScript(input.script);
+            const assertSql = input.assertSql
+              ? assertSafeAssertQuery(input.assertSql)
+              : undefined;
+            const schema = writeSchemaName(input.ownerKey, input.taskSlug);
+            return postgres.runWritable({
+              schema,
+              seedSql: input.seedSql ?? undefined,
+              statements,
+              assertSql,
+              limits,
+              role: input.role,
+            });
+          },
+        } as Pick<ExecutionService, 'runSync' | 'runWritableScript'>;
       },
     },
     CheckerService,

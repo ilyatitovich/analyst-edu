@@ -1,0 +1,26 @@
+id: schema-ddl-q-004
+skill: schema-ddl
+kind: quiz
+difficulty: 1
+title: ALTER TABLE
+prompt: ./prompt.md
+competencies:
+  - sql
+tags:
+  - ddl
+quiz:
+  type: single
+  options:
+    - id: a
+      text: TRUNCATE
+    - id: b
+      text: ALTER TABLE ... ADD COLUMN
+    - id: c
+      text: UPDATE COLUMN
+    - id: d
+      text: CREATE INDEX ONLY
+  correct:
+    - b
+  explanation: ./explanation.md
+check:
+  mode: choice

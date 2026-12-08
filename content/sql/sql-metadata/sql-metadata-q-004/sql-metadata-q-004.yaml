@@ -1,0 +1,26 @@
+id: sql-metadata-q-004
+skill: sql-metadata
+kind: quiz
+difficulty: 1
+title: Deployment check
+prompt: ./prompt.md
+competencies:
+  - sql
+tags:
+  - metadata
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Delete WAL
+    - id: b
+      text: Confirm expected tables/columns exist after deploy
+    - id: c
+      text: Train ML models
+    - id: d
+      text: Bypass RLS always
+  correct:
+    - b
+  explanation: ./explanation.md
+check:
+  mode: choice

@@ -1,0 +1,33 @@
+id: path-shared-exam-sql-foundations-q04
+skill: sql-foundations
+kind: quiz
+difficulty: 2
+title: "SQL foundations block exam: DDL class"
+prompt: ./prompt.md
+roles:
+  - product
+  - bi
+  - data
+  - marketing
+  - financial
+competencies:
+  - sql
+tags:
+  - path-exam
+  - ddl
+quiz:
+  type: single
+  options:
+    - id: a
+      text: DML
+    - id: b
+      text: DCL only
+    - id: c
+      text: A window function
+    - id: d
+      text: DDL
+  correct:
+    - d
+  explanation: ./explanation.md
+check:
+  mode: choice

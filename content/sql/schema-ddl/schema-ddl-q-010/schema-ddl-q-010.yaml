@@ -1,0 +1,26 @@
+id: schema-ddl-q-010
+skill: schema-ddl
+kind: quiz
+difficulty: 1
+title: Table design step
+prompt: ./prompt.md
+competencies:
+  - sql
+tags:
+  - design
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Skip keys until production
+    - id: b
+      text: Only model indexes
+    - id: c
+      text: Decide grain, keys, and nullability from the business process
+    - id: d
+      text: Pick random column types
+  correct:
+    - c
+  explanation: ./explanation.md
+check:
+  mode: choice

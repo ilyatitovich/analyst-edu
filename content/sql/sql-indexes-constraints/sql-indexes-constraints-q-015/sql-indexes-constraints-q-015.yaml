@@ -1,0 +1,26 @@
+id: sql-indexes-constraints-q-015
+skill: sql-indexes-constraints
+kind: quiz
+difficulty: 3
+title: Clustering note
+prompt: ./prompt.md
+competencies:
+  - sql
+tags:
+  - performance
+quiz:
+  type: single
+  options:
+    - id: a
+      text: SQL stops working
+    - id: b
+      text: All tables are temporary
+    - id: c
+      text: Foreign keys vanish
+    - id: d
+      text: Heap/index layout keeps rows ordered by a key physically
+  correct:
+    - d
+  explanation: ./explanation.md
+check:
+  mode: choice

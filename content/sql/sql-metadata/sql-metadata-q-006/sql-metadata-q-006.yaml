@@ -1,0 +1,26 @@
+id: sql-metadata-q-006
+skill: sql-metadata
+kind: quiz
+difficulty: 3
+title: Constraint catalog
+prompt: ./prompt.md
+competencies:
+  - sql
+tags:
+  - metadata
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Only EXPLAIN
+    - id: b
+      text: SELECT INTO OUTFILE
+    - id: c
+      text: LISTEN/NOTIFY
+    - id: d
+      text: information_schema.table_constraints / key_column_usage / referential_constraints
+  correct:
+    - d
+  explanation: ./explanation.md
+check:
+  mode: choice

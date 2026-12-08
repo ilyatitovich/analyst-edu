@@ -1,0 +1,26 @@
+id: sql-transactions-q-011
+skill: sql-transactions
+kind: quiz
+difficulty: 2
+title: Locking purpose
+prompt: ./prompt.md
+competencies:
+  - sql
+tags:
+  - transactions
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Speed up SELECT 1
+    - id: b
+      text: Replace primary keys
+    - id: c
+      text: Store JSON
+    - id: d
+      text: Protect concurrent access so isolation semantics hold
+  correct:
+    - d
+  explanation: ./explanation.md
+check:
+  mode: choice

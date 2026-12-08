@@ -1,0 +1,1 @@
+Structure changes are DDL.

@@ -1,0 +1,26 @@
+id: sql-transactions-q-008
+skill: sql-transactions
+kind: quiz
+difficulty: 2
+title: Nonrepeatable read
+prompt: ./prompt.md
+competencies:
+  - sql
+tags:
+  - transactions
+quiz:
+  type: single
+  options:
+    - id: a
+      text: You SELECT 1
+    - id: b
+      text: A row you read changes because another transaction committed an update
+    - id: c
+      text: You use LIMIT
+    - id: d
+      text: You create an index
+  correct:
+    - b
+  explanation: ./explanation.md
+check:
+  mode: choice

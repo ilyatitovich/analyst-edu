@@ -1,0 +1,26 @@
+id: sql-transactions-q-013
+skill: sql-transactions
+kind: quiz
+difficulty: 1
+title: Autocommit
+prompt: ./prompt.md
+competencies:
+  - sql
+tags:
+  - transactions
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Disables constraints
+    - id: b
+      text: Is its own short transaction unless you open an explicit one
+    - id: c
+      text: Shares one global transaction forever
+    - id: d
+      text: Cannot fail
+  correct:
+    - b
+  explanation: ./explanation.md
+check:
+  mode: choice

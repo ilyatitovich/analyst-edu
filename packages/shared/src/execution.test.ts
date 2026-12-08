@@ -47,3 +47,14 @@ test('RunQueryRequestSchema rejects hidden *_v2 variants for learners', () => {
     }),
   );
 });
+
+test('RunQueryRequestSchema accepts writable practice payload', () => {
+  const parsed = RunQueryRequestSchema.parse({
+    dialect: 'postgres',
+    sql: 'CREATE TABLE t (id INT)',
+    task_id: 'schema-ddl-001',
+    sandbox_mode: 'writable',
+  });
+  assert.equal(parsed.sandbox_mode, 'writable');
+  assert.equal(parsed.task_id, 'schema-ddl-001');
+});

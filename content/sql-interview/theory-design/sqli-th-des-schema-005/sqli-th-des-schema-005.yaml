@@ -1,0 +1,26 @@
+id: sqli-th-des-schema-005
+skill: iv-theory-design
+kind: quiz
+difficulty: 2
+title: "Schema literacy: Index interview trap"
+prompt: ./prompt.md
+competencies:
+  - sql
+tags:
+  - indexes
+quiz:
+  type: single
+  options:
+    - id: a
+      text: SELECT becomes illegal
+    - id: b
+      text: Primary keys vanish
+    - id: c
+      text: SQL parsers crash
+    - id: d
+      text: Write amplification and storage grow while many indexes stay unused
+  correct:
+    - d
+  explanation: ./explanation.md
+check:
+  mode: choice

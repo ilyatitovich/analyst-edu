@@ -1,0 +1,26 @@
+id: sqli-th-des-schema-004
+skill: iv-theory-design
+kind: quiz
+difficulty: 2
+title: "Schema literacy: Catalog verbal"
+prompt: ./prompt.md
+competencies:
+  - sql
+tags:
+  - metadata
+quiz:
+  type: single
+  options:
+    - id: a
+      text: SELECT from pg_authid
+    - id: b
+      text: Disable monitoring
+    - id: c
+      text: Query information_schema.columns (or the engine catalog) filtered to the schema
+    - id: d
+      text: Guess from memory only
+  correct:
+    - c
+  explanation: ./explanation.md
+check:
+  mode: choice

@@ -1,0 +1,1 @@
+Selectivity drives plans.

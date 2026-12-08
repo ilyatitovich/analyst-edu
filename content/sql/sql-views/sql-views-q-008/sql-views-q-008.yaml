@@ -1,0 +1,26 @@
+id: sql-views-q-008
+skill: sql-views
+kind: quiz
+difficulty: 2
+title: Name collision
+prompt: ./prompt.md
+competencies:
+  - sql
+tags:
+  - views
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Names may freely collide
+    - id: b
+      text: Only indexes collide
+    - id: c
+      text: You cannot have both with the same name in one schema
+    - id: d
+      text: Views live in a separate server
+  correct:
+    - c
+  explanation: ./explanation.md
+check:
+  mode: choice

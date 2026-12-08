@@ -1,0 +1,1 @@
+Partition pruning cuts IO.

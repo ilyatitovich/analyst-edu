@@ -1,0 +1,26 @@
+id: dml-basics-q-009
+skill: dml-basics
+kind: quiz
+difficulty: 3
+title: Idempotent upsert idea
+prompt: ./prompt.md
+competencies:
+  - sql
+tags:
+  - dml
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Drop duplicates from SELECT
+    - id: b
+      text: Create schemas
+    - id: c
+      text: Ignore CHECK failures
+    - id: d
+      text: Insert or update when a uniqueness conflict occurs
+  correct:
+    - d
+  explanation: ./explanation.md
+check:
+  mode: choice

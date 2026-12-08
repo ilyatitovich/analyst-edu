@@ -1,0 +1,26 @@
+id: sql-transactions-q-010
+skill: sql-transactions
+kind: quiz
+difficulty: 1
+title: Savepoint
+prompt: ./prompt.md
+competencies:
+  - sql
+tags:
+  - transactions
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Disable FKs permanently
+    - id: b
+      text: Skip durability
+    - id: c
+      text: Roll back part of a transaction without aborting all work
+    - id: d
+      text: Create a new database
+  correct:
+    - c
+  explanation: ./explanation.md
+check:
+  mode: choice

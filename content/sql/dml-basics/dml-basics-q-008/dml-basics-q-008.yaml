@@ -1,0 +1,26 @@
+id: dml-basics-q-008
+skill: dml-basics
+kind: quiz
+difficulty: 2
+title: Returning clause
+prompt: ./prompt.md
+competencies:
+  - sql
+tags:
+  - dml
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Is required always
+    - id: b
+      text: Only works on views
+    - id: c
+      text: Yields affected rows as a result set
+    - id: d
+      text: Disables constraints
+  correct:
+    - c
+  explanation: ./explanation.md
+check:
+  mode: choice

@@ -16,6 +16,7 @@ import type {
   CheckerCheckResult,
   CheckSubmissionInput,
   VariantCheckDetail,
+  WritableCheckSubmissionInput,
 } from './checker.types.js';
 
 @Injectable()
@@ -87,6 +88,65 @@ export class CheckerService {
       visible: visible.userResult,
       durationMs: Math.round(performance.now() - started),
       variants,
+    };
+  }
+
+  /** Grade DDL/DML scripts by comparing assert SELECT results after each script. */
+  async checkWritable(
+    input: WritableCheckSubmissionInput,
+  ): Promise<CheckerCheckResult> {
+    if (input.check.mode === 'rubric') {
+      throw new BadRequestException(
+        'Rubric checks are not supported by the SQL checker',
+      );
+    }
+    if (!input.assertSql?.trim()) {
+      throw new BadRequestException('Writable checks require assert SQL');
+    }
+
+    const started = performance.now();
+    const [referenceResult, userResult] = await Promise.all([
+      this.execution.runWritableScript({
+        ownerKey: `ref_${input.taskSlug}`,
+        taskSlug: input.taskSlug,
+        script: input.referenceSql,
+        seedSql: input.seedSql,
+        assertSql: input.assertSql,
+        role: 'learner',
+      }),
+      this.execution.runWritableScript({
+        ownerKey: input.userId,
+        taskSlug: input.taskSlug,
+        script: input.userSql,
+        seedSql: input.seedSql,
+        assertSql: input.assertSql,
+        role: 'learner',
+      }),
+    ]);
+
+    if (input.check.mode === 'scalar') {
+      const outcome = compareScalar(referenceResult, userResult, input.check);
+      return {
+        ...outcome,
+        visible: userResult,
+        durationMs: Math.round(performance.now() - started),
+      };
+    }
+
+    const outcome = compareWithTaskCheck(
+      referenceResult,
+      userResult,
+      input.check,
+    );
+    if (!outcome.passed) {
+      this.logger.debug(
+        `Writable check failed (${input.taskSlug}): ${outcome.diff.message}`,
+      );
+    }
+    return {
+      ...outcome,
+      visible: userResult,
+      durationMs: Math.round(performance.now() - started),
     };
   }
 

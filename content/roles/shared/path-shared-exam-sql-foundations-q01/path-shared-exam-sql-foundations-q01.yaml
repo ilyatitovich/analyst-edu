@@ -1,0 +1,33 @@
+id: path-shared-exam-sql-foundations-q01
+skill: sql-foundations
+kind: quiz
+difficulty: 2
+title: "SQL foundations block exam: Execution order"
+prompt: ./prompt.md
+roles:
+  - product
+  - bi
+  - data
+  - marketing
+  - financial
+competencies:
+  - sql
+tags:
+  - path-exam
+  - execution-order
+quiz:
+  type: single
+  options:
+    - id: a
+      text: FROM/JOIN then WHERE then GROUP BY/HAVING then SELECT then ORDER BY
+    - id: b
+      text: SELECT first always
+    - id: c
+      text: ORDER BY before WHERE
+    - id: d
+      text: LIMIT before FROM
+  correct:
+    - a
+  explanation: ./explanation.md
+check:
+  mode: choice

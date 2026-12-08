@@ -1,0 +1,26 @@
+id: sql-indexes-constraints-q-007
+skill: sql-indexes-constraints
+kind: quiz
+difficulty: 1
+title: Partial index
+prompt: ./prompt.md
+competencies:
+  - sql
+tags:
+  - indexes
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Partial index — smaller, specialized to a predicate
+    - id: b
+      text: Materialized view
+    - id: c
+      text: Foreign table
+    - id: d
+      text: Sequence
+  correct:
+    - a
+  explanation: ./explanation.md
+check:
+  mode: choice

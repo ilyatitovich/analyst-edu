@@ -1,0 +1,26 @@
+id: sql-transactions-q-004
+skill: sql-transactions
+kind: quiz
+difficulty: 1
+title: Durability
+prompt: ./prompt.md
+competencies:
+  - sql
+tags:
+  - transactions
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Replicas are forbidden
+    - id: b
+      text: Committed data survives crashes (within the durability model)
+    - id: c
+      text: Uncommitted data is kept forever
+    - id: d
+      text: RAM is enough
+  correct:
+    - b
+  explanation: ./explanation.md
+check:
+  mode: choice

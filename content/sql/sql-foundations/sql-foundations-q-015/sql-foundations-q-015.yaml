@@ -1,0 +1,26 @@
+id: sql-foundations-q-015
+skill: sql-foundations
+kind: quiz
+difficulty: 3
+title: View vs table
+prompt: ./prompt.md
+competencies:
+  - sql
+tags:
+  - views
+quiz:
+  type: single
+  options:
+    - id: a
+      text: A stored query presented as a virtual table
+    - id: b
+      text: A physical copy that always duplicates storage
+    - id: c
+      text: A synonym for an index
+    - id: d
+      text: A transaction log
+  correct:
+    - a
+  explanation: ./explanation.md
+check:
+  mode: choice

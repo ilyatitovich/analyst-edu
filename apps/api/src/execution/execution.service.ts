@@ -14,13 +14,20 @@ import {
 import { Queue, QueueEvents } from 'bullmq';
 import { ZodError } from 'zod';
 import type { AppConfig } from '../config/configuration.js';
+import { PrismaService } from '../prisma/prisma.service.js';
 import { AdapterRegistry } from './adapters/adapter.registry.js';
+import { PostgresAdapter } from './adapters/postgres.adapter.js';
 import type { SandboxRole } from './adapters/dialect-adapter.js';
 import { EXECUTION_QUEUE } from './constants.js';
 import { DatasetAccessService } from './dataset-access.service.js';
 import type { ExecutionJobData, ExecutionRunOptions } from './execution.types.js';
 import { RateLimiterService } from './limits/rate-limiter.service.js';
-import { assertSafeSingleStatement } from './sql-guard.js';
+import {
+  assertSafeAssertQuery,
+  assertSafeSingleStatement,
+  assertSafeWritableScript,
+} from './sql-guard.js';
+import { writeSchemaName } from './write-schema.js';
 
 @Injectable()
 export class ExecutionService implements OnModuleInit, OnModuleDestroy {
@@ -32,8 +39,10 @@ export class ExecutionService implements OnModuleInit, OnModuleDestroy {
   constructor(
     @InjectQueue(EXECUTION_QUEUE) private readonly queue: Queue<ExecutionJobData>,
     private readonly adapters: AdapterRegistry,
+    private readonly postgres: PostgresAdapter,
     private readonly rateLimiter: RateLimiterService,
     private readonly datasetAccess: DatasetAccessService,
+    private readonly prisma: PrismaService,
     config: ConfigService<AppConfig, true>,
   ) {
     this.limits = {
@@ -65,7 +74,15 @@ export class ExecutionService implements OnModuleInit, OnModuleDestroy {
     options: ExecutionRunOptions,
   ): Promise<QueryResult> {
     const request = this.parseRequest(rawRequest);
+
+    if (request.sandbox_mode === 'writable') {
+      return this.runWritableRequest(request, options);
+    }
+
     request.sql = assertSafeSingleStatement(request.sql);
+    if (!request.dataset) {
+      throw new BadRequestException('dataset is required for readonly runs');
+    }
 
     const role =
       options.role ??
@@ -75,9 +92,24 @@ export class ExecutionService implements OnModuleInit, OnModuleDestroy {
     await this.rateLimiter.acquire(options.userKey);
     try {
       if (options.sync) {
-        return this.runSync(request, role);
+        return this.runSync(
+          {
+            dialect: request.dialect,
+            dataset: request.dataset,
+            sql: request.sql,
+          },
+          role,
+        );
       }
-      return await this.enqueueAndWait(request, options.userKey, role);
+      return await this.enqueueAndWait(
+        {
+          dialect: request.dialect,
+          dataset: request.dataset,
+          sql: request.sql,
+        },
+        options.userKey,
+        role,
+      );
     } finally {
       await this.rateLimiter.release(options.userKey);
     }
@@ -101,6 +133,74 @@ export class ExecutionService implements OnModuleInit, OnModuleDestroy {
     return adapter.run(request.sql, request.dataset, limits, role);
   }
 
+  /** Run a writable DDL/DML script in an ephemeral schema (checker / submit). */
+  async runWritableScript(input: {
+    ownerKey: string;
+    taskSlug: string;
+    script: string;
+    seedSql?: string | null;
+    assertSql?: string | null;
+    role: 'learner' | 'checker';
+  }): Promise<QueryResult> {
+    const statements = assertSafeWritableScript(input.script);
+    const assertSql = input.assertSql
+      ? assertSafeAssertQuery(input.assertSql)
+      : undefined;
+    const schema = writeSchemaName(input.ownerKey, input.taskSlug);
+    return this.postgres.runWritable({
+      schema,
+      seedSql: input.seedSql ?? undefined,
+      statements,
+      assertSql,
+      limits: this.limits,
+      role: input.role,
+    });
+  }
+
+  private async runWritableRequest(
+    request: RunQueryRequest,
+    options: ExecutionRunOptions,
+  ): Promise<QueryResult> {
+    if (!options.user) {
+      throw new BadRequestException('Sign in to use writable SQL practice');
+    }
+    const taskId = request.task_id;
+    if (!taskId) {
+      throw new BadRequestException('writable runs require task_id');
+    }
+
+    const task = await this.prisma.task.findUnique({
+      where: { slug: taskId },
+      select: {
+        slug: true,
+        sandboxMode: true,
+        seedSql: true,
+        assertSql: true,
+        dialects: true,
+      },
+    });
+    if (!task || task.sandboxMode !== 'writable') {
+      throw new BadRequestException(`Task ${taskId} is not a writable kata`);
+    }
+    if (!task.dialects.includes('postgres')) {
+      throw new BadRequestException('Writable tasks require postgres');
+    }
+
+    await this.rateLimiter.acquire(options.userKey);
+    try {
+      return await this.runWritableScript({
+        ownerKey: options.user.id,
+        taskSlug: task.slug,
+        script: request.sql,
+        seedSql: task.seedSql,
+        assertSql: task.assertSql,
+        role: 'learner',
+      });
+    } finally {
+      await this.rateLimiter.release(options.userKey);
+    }
+  }
+
   private parseRequest(rawRequest: unknown): RunQueryRequest {
     try {
       return RunQueryRequestSchema.parse(rawRequest);
@@ -116,14 +216,23 @@ export class ExecutionService implements OnModuleInit, OnModuleDestroy {
   }
 
   private async enqueueAndWait(
-    request: RunQueryRequest,
+    request: {
+      dialect: RunQueryRequest['dialect'];
+      dataset: string;
+      sql: string;
+    },
     userKey: string,
     role: SandboxRole,
   ): Promise<QueryResult> {
     const job = await this.queue.add(
       'run',
       {
-        request,
+        request: {
+          dialect: request.dialect,
+          dataset: request.dataset,
+          sql: request.sql,
+          sandbox_mode: 'readonly' as const,
+        },
         userKey,
         limits: this.limits,
         role,

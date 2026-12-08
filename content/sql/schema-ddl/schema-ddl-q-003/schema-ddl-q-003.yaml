@@ -1,0 +1,26 @@
+id: schema-ddl-q-003
+skill: schema-ddl
+kind: quiz
+difficulty: 3
+title: DEFAULT
+prompt: ./prompt.md
+competencies:
+  - sql
+tags:
+  - ddl
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Fills 0 when the insert omits the column
+    - id: b
+      text: Blocks all inserts
+    - id: c
+      text: Creates a foreign key
+    - id: d
+      text: Forces updates to 0 nightly
+  correct:
+    - a
+  explanation: ./explanation.md
+check:
+  mode: choice

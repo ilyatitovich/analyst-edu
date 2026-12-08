@@ -1,0 +1,26 @@
+id: sql-transactions-q-002
+skill: sql-transactions
+kind: quiz
+difficulty: 2
+title: Consistency
+prompt: ./prompt.md
+competencies:
+  - sql
+tags:
+  - transactions
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Every query uses the same plan
+    - id: b
+      text: Networks never fail
+    - id: c
+      text: Disks are infinite
+    - id: d
+      text: Constraints remain satisfied when a transaction commits
+  correct:
+    - d
+  explanation: ./explanation.md
+check:
+  mode: choice

@@ -1,0 +1,26 @@
+id: schema-ddl-q-005
+skill: schema-ddl
+kind: quiz
+difficulty: 2
+title: DROP TABLE
+prompt: ./prompt.md
+competencies:
+  - sql
+tags:
+  - ddl
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Only one row
+    - id: b
+      text: The database cluster
+    - id: c
+      text: The table definition and its data
+    - id: d
+      text: Only indexes
+  correct:
+    - c
+  explanation: ./explanation.md
+check:
+  mode: choice

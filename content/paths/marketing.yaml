@@ -17,23 +17,47 @@ competencies:
     weight: 0.15
 items: []
 blocks:
-  - slug: sql
-    title: SQL
-    description: Query marketing tables from SELECT through windows and funnel patterns.
+  - slug: sql-foundations
+    title: SQL foundations
+    description: Querying core plus schema and DML — SELECT through subqueries, then writable DDL/DML practice.
     competency: marketing-analytics
     order: 1
     skills:
+      - sql-foundations
       - select-where
+      - strings-patterns
+      - sql-expressions
+      - group-by
       - joins
+      - set-operations
+      - case-conditional
+      - subqueries
+      - schema-ddl
+      - dml-basics
+    assessment: path-shared-exam-sql-foundations
+  - slug: sql-analytics
+    title: SQL analytics
+    description: CTEs, windows, views, metadata, transactions, indexes, and product analytics patterns.
+    competency: marketing-analytics
+    order: 2
+    skills:
       - ctes
       - window-ranking
+      - window-frames
+      - dates-timeseries
+      - nulls-quality
+      - sql-views
+      - sql-metadata
+      - sql-transactions
+      - sql-indexes-constraints
+      - analyst-patterns
       - product-analytics
-    assessment: path-product-exam-sql
+    assessment: path-shared-exam-sql-analytics
   - slug: python
     title: Python
     description: Analyze tables with pandas — from core Python through grouped summaries and merges.
     competency: marketing-analytics
-    order: 2
+    order: 3
     skills:
       - python-core
       - pandas-basics
@@ -45,7 +69,7 @@ blocks:
     title: Statistics
     description: Probability, distributions, inference, hypothesis tests and confidence intervals for campaigns.
     competency: statistics
-    order: 3
+    order: 4
     skills:
       - probability-fundamentals
       - distributions-sampling
@@ -56,7 +80,7 @@ blocks:
     title: Metrics and A/B
     description: Marketing metrics vocabulary plus experiment design and analysis.
     competency: experimentation
-    order: 4
+    order: 5
     skills:
       - metrics-fundamentals
       - ab-design
@@ -66,7 +90,7 @@ blocks:
     title: Visualization
     description: Choose charts, design dashboards and tell a clear marketing story.
     competency: visualization
-    order: 5
+    order: 6
     skills:
       - viz-chart-choice
       - viz-dashboards
@@ -76,7 +100,7 @@ blocks:
     title: Marketing craft
     description: Practice marketing analyst decisions — attribution, channels, CAC/LTV and experiments.
     competency: marketing-analytics
-    order: 6
+    order: 7
     skills:
       - role-marketing
     mastery_required: 1
@@ -85,7 +109,7 @@ blocks:
     title: Portfolio cases
     description: Ship three portfolio artifacts — catalog notebook, funnel project and experiment readout.
     competency: marketing-analytics
-    order: 7
+    order: 8
     skills: []
     portfolio_tasks:
       - role-marketing-nb-001
@@ -95,6 +119,6 @@ blocks:
     title: Capstone mock
     description: Timed marketing analyst mock interview after your portfolio is published.
     competency: marketing-analytics
-    order: 8
+    order: 9
     skills: []
     assessment: path-marketing-exam-capstone

@@ -1,0 +1,26 @@
+id: sql-expressions-q-005
+skill: sql-expressions
+kind: quiz
+difficulty: 2
+title: NULLIF
+prompt: ./prompt.md
+competencies:
+  - sql
+tags:
+  - nulls
+quiz:
+  type: single
+  options:
+    - id: a
+      text: a equals b
+    - id: b
+      text: a is greater than b
+    - id: c
+      text: Either is NULL only
+    - id: d
+      text: a is text
+  correct:
+    - a
+  explanation: ./explanation.md
+check:
+  mode: choice

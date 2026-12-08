@@ -1,0 +1,26 @@
+id: schema-ddl-q-008
+skill: schema-ddl
+kind: quiz
+difficulty: 2
+title: Unique vs primary
+prompt: ./prompt.md
+competencies:
+  - sql
+tags:
+  - constraints
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Cannot be composite
+    - id: b
+      text: Disallows nulls and identifies the row
+    - id: c
+      text: Allows duplicate non-nulls
+    - id: d
+      text: Is slower by definition
+  correct:
+    - b
+  explanation: ./explanation.md
+check:
+  mode: choice

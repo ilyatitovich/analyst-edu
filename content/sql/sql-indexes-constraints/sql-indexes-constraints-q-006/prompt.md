@@ -1,0 +1,1 @@
+A UNIQUE index enforces:

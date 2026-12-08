@@ -1,0 +1,26 @@
+id: sql-indexes-constraints-q-014
+skill: sql-indexes-constraints
+kind: quiz
+difficulty: 2
+title: Too many indexes
+prompt: ./prompt.md
+competencies:
+  - sql
+tags:
+  - indexes
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Automatic correctness
+    - id: b
+      text: Free replicas
+    - id: c
+      text: Slower writes and bloated storage for little read gain
+    - id: d
+      text: Faster every INSERT
+  correct:
+    - c
+  explanation: ./explanation.md
+check:
+  mode: choice

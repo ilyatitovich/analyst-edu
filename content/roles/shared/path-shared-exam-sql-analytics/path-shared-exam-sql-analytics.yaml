@@ -1,0 +1,27 @@
+id: path-shared-exam-sql-analytics
+skill: sql-indexes-constraints
+kind: mock
+difficulty: 3
+title: SQL analytics block exam
+prompt: ./prompt.md
+roles:
+  - product
+  - bi
+  - data
+  - marketing
+  - financial
+competencies:
+  - sql
+tags:
+  - path-exam
+  - block-assessment
+mock:
+  duration_min: 25
+  tasks:
+    - path-shared-exam-sql-analytics-q01
+    - path-shared-exam-sql-analytics-q02
+    - path-shared-exam-sql-analytics-q03
+    - path-shared-exam-sql-analytics-q04
+    - path-shared-exam-sql-analytics-q05
+check:
+  mode: rubric

@@ -1,0 +1,26 @@
+id: sql-transactions-q-009
+skill: sql-transactions
+kind: quiz
+difficulty: 3
+title: Phantom read
+prompt: ./prompt.md
+competencies:
+  - sql
+tags:
+  - transactions
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Missing schemas
+    - id: b
+      text: SSL errors
+    - id: c
+      text: New rows appearing in a re-executed range query due to concurrent inserts
+    - id: d
+      text: Corrupt pages only
+  correct:
+    - c
+  explanation: ./explanation.md
+check:
+  mode: choice

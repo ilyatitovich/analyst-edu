@@ -1,0 +1,26 @@
+id: sql-foundations-q-001
+skill: sql-foundations
+kind: quiz
+difficulty: 1
+title: Relational model
+prompt: ./prompt.md
+competencies:
+  - sql
+tags:
+  - foundations
+quiz:
+  type: single
+  options:
+    - id: a
+      text: A nested document store
+    - id: b
+      text: A graph of arbitrary edges
+    - id: c
+      text: A single binary file
+    - id: d
+      text: "A relation: a set of tuples with a fixed set of named attributes"
+  correct:
+    - d
+  explanation: ./explanation.md
+check:
+  mode: choice

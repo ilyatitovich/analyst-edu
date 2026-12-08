@@ -82,3 +82,7 @@ JOIN employees m ON e.manager_id = m.emp_id;
 
 Use two aliases for the same table. An inner join drops rows with a NULL `manager_id` (roots of the tree). For "employees who earn more than their manager", compare `e.salary` to `m.salary` after the same join.
 
+## NATURAL JOIN (avoid)
+
+`NATURAL JOIN` matches columns that share names automatically. It is fragile: adding a column can silently change the join key. Prefer explicit `JOIN ... ON` (or `USING (col)`) so the match stays obvious in review.
+

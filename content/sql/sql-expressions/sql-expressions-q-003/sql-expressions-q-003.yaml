@@ -1,0 +1,26 @@
+id: sql-expressions-q-003
+skill: sql-expressions
+kind: quiz
+difficulty: 3
+title: ROUND
+prompt: ./prompt.md
+competencies:
+  - sql
+tags:
+  - numeric
+quiz:
+  type: single
+  options:
+    - id: a
+      text: "12"
+    - id: b
+      text: "NULL"
+    - id: c
+      text: "12.35"
+    - id: d
+      text: 12.34 always on every engine
+  correct:
+    - c
+  explanation: ./explanation.md
+check:
+  mode: choice

@@ -1,0 +1,26 @@
+id: sql-metadata-q-008
+skill: sql-metadata
+kind: quiz
+difficulty: 2
+title: Ordinal position
+prompt: ./prompt.md
+competencies:
+  - sql
+tags:
+  - metadata
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Vacuum age
+    - id: b
+      text: The 1-based order of the column in the table definition
+    - id: c
+      text: Primary key rank only
+    - id: d
+      text: Index selectivity
+  correct:
+    - b
+  explanation: ./explanation.md
+check:
+  mode: choice

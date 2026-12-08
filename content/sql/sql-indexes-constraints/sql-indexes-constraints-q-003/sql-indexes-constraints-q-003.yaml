@@ -1,0 +1,26 @@
+id: sql-indexes-constraints-q-003
+skill: sql-indexes-constraints
+kind: quiz
+difficulty: 3
+title: Composite order
+prompt: ./prompt.md
+competencies:
+  - sql
+tags:
+  - indexes
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Useful; leading column a supports the equality
+    - id: b
+      text: Useless unless b is first always
+    - id: c
+      text: Identical to two unrelated heaps
+    - id: d
+      text: Forbidden
+  correct:
+    - a
+  explanation: ./explanation.md
+check:
+  mode: choice

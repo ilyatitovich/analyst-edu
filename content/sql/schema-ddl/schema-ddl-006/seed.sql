@@ -1,0 +1,2 @@
+CREATE TABLE legacy_events (id INT PRIMARY KEY);
+CREATE TABLE keep_me (id INT PRIMARY KEY);

@@ -78,6 +78,45 @@ async function main(): Promise<void> {
         continue;
       }
 
+      if (task.sandbox?.mode === 'writable') {
+        const referenceSql = task.solution?.postgres;
+        if (!referenceSql || !task.assert) {
+          failures += 1;
+          logger.error(
+            `FAIL ${task.id}: writable task missing postgres solution or assert (${sourcePath})`,
+          );
+          continue;
+        }
+        checks += 1;
+        try {
+          const result = await checker.checkWritable({
+            taskSlug: task.id,
+            userId: 'validate',
+            userSql: referenceSql,
+            referenceSql,
+            seedSql: task.seed,
+            assertSql: task.assert,
+            check: task.check,
+          });
+          if (!result.passed) {
+            failures += 1;
+            logger.error(
+              `FAIL ${task.id}/writable: ${result.diff?.message ?? 'check failed'}`,
+            );
+          } else {
+            logger.log(
+              `ok   ${task.id}/writable (${result.durationMs ?? '?'}ms)`,
+            );
+          }
+        } catch (error) {
+          failures += 1;
+          const message =
+            error instanceof Error ? error.message : String(error);
+          logger.error(`FAIL ${task.id}/writable: ${message}`);
+        }
+        continue;
+      }
+
       if (!task.dataset) {
         failures += 1;
         logger.error(`FAIL ${task.id}: missing dataset (${sourcePath})`);

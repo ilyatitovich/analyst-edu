@@ -1,0 +1,26 @@
+id: sql-metadata-q-011
+skill: sql-metadata
+kind: quiz
+difficulty: 2
+title: Views metadata
+prompt: ./prompt.md
+competencies:
+  - sql
+tags:
+  - metadata
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Only materialized scan costs
+    - id: b
+      text: Replication slots
+    - id: c
+      text: TCP settings
+    - id: d
+      text: View names and their definitions (where exposed)
+  correct:
+    - d
+  explanation: ./explanation.md
+check:
+  mode: choice

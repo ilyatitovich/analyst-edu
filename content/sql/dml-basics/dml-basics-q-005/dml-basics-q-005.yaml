@@ -1,0 +1,26 @@
+id: dml-basics-q-005
+skill: dml-basics
+kind: quiz
+difficulty: 2
+title: Multi-row insert
+prompt: ./prompt.md
+competencies:
+  - sql
+tags:
+  - dml
+quiz:
+  type: single
+  options:
+    - id: a
+      text: One row with array
+    - id: b
+      text: Zero rows
+    - id: c
+      text: A syntax error in SQL
+    - id: d
+      text: Three rows
+  correct:
+    - d
+  explanation: ./explanation.md
+check:
+  mode: choice

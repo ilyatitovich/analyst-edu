@@ -1,0 +1,26 @@
+id: sql-transactions-q-012
+skill: sql-transactions
+kind: quiz
+difficulty: 3
+title: DDL in transactions
+prompt: ./prompt.md
+competencies:
+  - sql
+tags:
+  - transactions
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Can run inside a transaction and roll back on failure
+    - id: b
+      text: Never lock
+    - id: c
+      text: Are forbidden always
+    - id: d
+      text: Skip WAL
+  correct:
+    - a
+  explanation: ./explanation.md
+check:
+  mode: choice

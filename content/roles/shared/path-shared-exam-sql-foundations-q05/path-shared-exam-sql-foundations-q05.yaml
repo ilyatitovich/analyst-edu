@@ -1,0 +1,33 @@
+id: path-shared-exam-sql-foundations-q05
+skill: sql-foundations
+kind: quiz
+difficulty: 2
+title: "SQL foundations block exam: INSERT safety"
+prompt: ./prompt.md
+roles:
+  - product
+  - bi
+  - data
+  - marketing
+  - financial
+competencies:
+  - sql
+tags:
+  - path-exam
+  - dml
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Fails with a referential integrity error
+    - id: b
+      text: Creates the parent
+    - id: c
+      text: Ignores the value
+    - id: d
+      text: Drops the child table
+  correct:
+    - a
+  explanation: ./explanation.md
+check:
+  mode: choice

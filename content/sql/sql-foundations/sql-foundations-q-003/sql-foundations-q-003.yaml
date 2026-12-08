@@ -1,0 +1,26 @@
+id: sql-foundations-q-003
+skill: sql-foundations
+kind: quiz
+difficulty: 3
+title: DML vs DDL
+prompt: ./prompt.md
+competencies:
+  - sql
+tags:
+  - dml
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Only allowed in views
+    - id: b
+      text: DML — they change row data inside existing tables
+    - id: c
+      text: DDL — they redefine columns
+    - id: d
+      text: TCL — they always commit
+  correct:
+    - b
+  explanation: ./explanation.md
+check:
+  mode: choice

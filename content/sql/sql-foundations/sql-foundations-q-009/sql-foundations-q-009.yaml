@@ -1,0 +1,26 @@
+id: sql-foundations-q-009
+skill: sql-foundations
+kind: quiz
+difficulty: 3
+title: Candidate key
+prompt: ./prompt.md
+competencies:
+  - sql
+tags:
+  - design
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Only the first column
+    - id: b
+      text: A non-unique index
+    - id: c
+      text: A foreign key without a parent
+    - id: d
+      text: Any minimal set of columns that uniquely identifies a row
+  correct:
+    - d
+  explanation: ./explanation.md
+check:
+  mode: choice

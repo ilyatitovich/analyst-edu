@@ -45,6 +45,7 @@ export interface PublicTaskDetail {
   difficulty: number;
   dataset: string | null;
   dialects: string[];
+  sandboxMode: 'readonly' | 'writable';
   prompt: string;
   hints: string[];
   theoryRefs: string[];
@@ -239,6 +240,8 @@ export class CurriculumService {
       difficulty: task.difficulty,
       dataset: task.dataset?.slug ?? null,
       dialects: task.dialects,
+      sandboxMode:
+        task.sandboxMode === 'writable' ? 'writable' : 'readonly',
       prompt: task.promptMd,
       hints: task.hints,
       theoryRefs: task.theoryRefs,

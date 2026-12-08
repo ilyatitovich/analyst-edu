@@ -1,0 +1,26 @@
+id: sql-transactions-q-006
+skill: sql-transactions
+kind: quiz
+difficulty: 3
+title: ROLLBACK
+prompt: ./prompt.md
+competencies:
+  - sql
+tags:
+  - transactions
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Deletes all tables
+    - id: b
+      text: Vacums the cluster
+    - id: c
+      text: Grants superuser
+    - id: d
+      text: Discards the transaction’s uncommitted changes
+  correct:
+    - d
+  explanation: ./explanation.md
+check:
+  mode: choice

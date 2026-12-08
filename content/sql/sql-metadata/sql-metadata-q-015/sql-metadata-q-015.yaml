@@ -1,0 +1,26 @@
+id: sql-metadata-q-015
+skill: sql-metadata
+kind: quiz
+difficulty: 3
+title: Privileges note
+prompt: ./prompt.md
+competencies:
+  - sql
+tags:
+  - metadata
+quiz:
+  type: single
+  options:
+    - id: a
+      text: SELECT becomes impossible
+    - id: b
+      text: DDL is required for SELECT
+    - id: c
+      text: Indexes stop working
+    - id: d
+      text: Learners cannot probe unrelated schemas or roles
+  correct:
+    - d
+  explanation: ./explanation.md
+check:
+  mode: choice

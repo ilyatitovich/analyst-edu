@@ -1,0 +1,1 @@
+Always scope UPDATEs carefully.

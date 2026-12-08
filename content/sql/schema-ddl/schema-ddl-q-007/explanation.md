@@ -1,0 +1,1 @@
+CHECK encodes domain rules.

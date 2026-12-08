@@ -1,0 +1,25 @@
+id: sql-indexes-constraints-004
+skill: sql-indexes-constraints
+kind: kata
+difficulty: 2
+title: Partial open tickets index
+prompt: ./prompt.md
+dialects:
+  - postgres
+competencies:
+  - sql
+tags:
+  - indexes
+check:
+  mode: resultset
+  order_sensitive: false
+  float_epsilon: 0.01
+  match_column_names: true
+  hidden_variants: []
+solution:
+  postgres: ./solution.pg.sql
+sandbox:
+  mode: writable
+  dialect: postgres
+seed: ./seed.sql
+assert: ./assert.sql

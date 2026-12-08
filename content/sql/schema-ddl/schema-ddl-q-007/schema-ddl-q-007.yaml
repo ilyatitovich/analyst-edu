@@ -1,0 +1,26 @@
+id: schema-ddl-q-007
+skill: schema-ddl
+kind: quiz
+difficulty: 1
+title: CHECK constraint
+prompt: ./prompt.md
+competencies:
+  - sql
+tags:
+  - constraints
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Rows where price is negative
+    - id: b
+      text: All null prices always
+    - id: c
+      text: Positive prices
+    - id: d
+      text: Joins
+  correct:
+    - a
+  explanation: ./explanation.md
+check:
+  mode: choice
