@@ -1,5 +1,5 @@
 import { Link, useParams } from 'react-router';
-import { useQuery } from '@tanstack/react-query';
+import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { ApiError, api } from '../lib/api';
 import { ActivityHeatmap } from '../components/profile/ActivityHeatmap';
 import { LanguagesPanel } from '../components/profile/LanguagesPanel';
@@ -9,12 +9,28 @@ import { SolvedByDifficulty } from '../components/profile/SolvedByDifficulty';
 
 export function ProfilePage() {
   const { username = '' } = useParams();
+  const queryClient = useQueryClient();
   const profile = useQuery({
     queryKey: ['profiles', username],
     queryFn: () => api.getProfile(username),
     enabled: Boolean(username),
     retry: false,
   });
+  const isOwner = Boolean(profile.data?.user.isOwner);
+  const progress = useQuery({
+    queryKey: ['progress', 'me'],
+    queryFn: api.progress,
+    enabled: isOwner,
+    retry: false,
+  });
+
+  function handleLogout() {
+    void api.logout().then(() => {
+      void queryClient.invalidateQueries({ queryKey: ['auth'] });
+      void queryClient.invalidateQueries({ queryKey: ['progress'] });
+      void queryClient.invalidateQueries({ queryKey: ['profiles', username] });
+    });
+  }
 
   if (profile.isLoading) {
     return (
@@ -64,6 +80,31 @@ export function ProfilePage() {
 
   return (
     <main className="mx-auto max-w-7xl px-4 py-10 sm:px-6">
+      {isOwner && progress.data ? (
+        <section className="mb-6 flex flex-wrap items-center gap-4 rounded-xl border border-[var(--ds-border-color)] bg-[var(--ds-background-100)] px-5 py-4 shadow-[var(--ds-shadow-sm)]">
+          <div>
+            <p className="text-xs font-medium tracking-wide text-[var(--ds-gray-900)] uppercase">
+              Continue
+            </p>
+            <p className="mt-1 text-[var(--ds-gray-1000)]">
+              {progress.data.rank} · {progress.data.xp} XP ·{' '}
+              {progress.data.streakDays}-day streak
+            </p>
+          </div>
+          {progress.data.continueTaskId ? (
+            <Link
+              to={`/tasks/${progress.data.continueTaskId}`}
+              className="btn-primary btn-sm"
+            >
+              Resume task
+            </Link>
+          ) : (
+            <Link to="/learn/sql" className="btn-primary btn-sm">
+              Open skill tree
+            </Link>
+          )}
+        </section>
+      ) : null}
       <div className="grid gap-6 lg:grid-cols-[280px_minmax(0,1fr)]">
         <aside className="space-y-4">
           <section className="rounded-xl border border-[var(--ds-border-color)] bg-[var(--ds-background-100)] p-5 shadow-[var(--ds-shadow-sm)]">
@@ -142,12 +183,21 @@ export function ProfilePage() {
             </div>
 
             {user.isOwner ? (
-              <Link
-                to="/settings/profile"
-                className="btn-secondary btn-sm mt-5 inline-flex"
-              >
-                Edit profile
-              </Link>
+              <div className="mt-5 flex flex-wrap gap-2">
+                <Link
+                  to="/settings/profile"
+                  className="btn-secondary btn-sm inline-flex"
+                >
+                  Edit profile
+                </Link>
+                <button
+                  type="button"
+                  className="btn-secondary btn-sm"
+                  onClick={handleLogout}
+                >
+                  Log out
+                </button>
+              </div>
             ) : null}
           </section>
 

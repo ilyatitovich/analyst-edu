@@ -41,6 +41,9 @@ function AppShellInner() {
     me.isError && me.error instanceof ApiError && me.error.status === 401
       ? null
       : me.data;
+  const initial =
+    (user?.email ?? user?.displayName ?? "").trim().charAt(0).toUpperCase() ||
+    "?";
 
   return (
     <div className="flex min-h-svh flex-col">
@@ -90,25 +93,20 @@ function AppShellInner() {
           <div className="ms-auto flex items-center gap-3 text-sm text-[var(--ds-gray-900)]">
             <ShortcutsButton />
             {user ? (
-              <>
-                <Link
-                  to={`/u/${user.username}`}
-                  className="hidden sm:inline hover:underline"
-                >
-                  {user.displayName} · {user.rank} · {user.streakDays}d streak
-                </Link>
-                <button
-                  type="button"
-                  className="btn-secondary btn-sm"
-                  onClick={() => {
-                    void api.logout().then(() => {
-                      void me.refetch();
-                    });
-                  }}
-                >
-                  Log out
-                </button>
-              </>
+              <NavLink
+                to={`/u/${user.username}`}
+                aria-label={`${initial} profile`}
+                className={({ isActive }) =>
+                  [
+                    "inline-grid min-h-8 min-w-8 place-items-center rounded-full bg-[var(--ds-gray-1000)] text-sm font-semibold text-white pointer-coarse:min-h-11 pointer-coarse:min-w-11",
+                    isActive
+                      ? "ring-2 ring-[var(--ds-gray-1000)] ring-offset-2"
+                      : "",
+                  ].join(" ")
+                }
+              >
+                {initial}
+              </NavLink>
             ) : (
               <Link to="/login" className="btn-primary btn-sm">
                 Log in
