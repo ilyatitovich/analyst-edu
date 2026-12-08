@@ -1,0 +1,32 @@
+id: path-domain-igaming-lifecycle-exam-q02
+skill: domain-igaming-lifecycle
+kind: quiz
+difficulty: 3
+title: "Player lifecycle exam: Cohort retention"
+prompt: ./prompt.md
+roles:
+  - product
+  - data
+  - marketing
+competencies:
+  - product-sense
+tags:
+  - path-exam
+  - block-assessment
+  - domain
+  - igaming
+  - igaming-lifecycle
+quiz:
+  type: single
+  options:
+    - id: a
+      text: What share of each signup cohort is still active on day N
+    - id: b
+      text: Only how many FTDs arrived yesterday
+    - id: c
+      text: Only Hold % by product
+  correct:
+    - a
+  explanation: ./explanation.md
+check:
+  mode: choice

@@ -1,0 +1,32 @@
+id: path-domain-igaming-lifecycle-exam-q04
+skill: domain-igaming-lifecycle
+kind: quiz
+difficulty: 3
+title: "Player lifecycle exam: One-and-done"
+prompt: ./prompt.md
+roles:
+  - product
+  - data
+  - marketing
+competencies:
+  - product-sense
+tags:
+  - path-exam
+  - block-assessment
+  - domain
+  - igaming
+  - igaming-lifecycle
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Perfect VIP health
+    - id: b
+      text: That Hold % is too high
+    - id: c
+      text: Weak activation or bonus-driven acquisition quality issues
+  correct:
+    - c
+  explanation: ./explanation.md
+check:
+  mode: choice

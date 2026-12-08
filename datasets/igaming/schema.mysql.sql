@@ -16,6 +16,13 @@ CREATE TABLE IF NOT EXISTS deposits (
   is_first_deposit TINYINT(1) NOT NULL DEFAULT 0
 );
 
+CREATE TABLE IF NOT EXISTS ab_assignments (
+  player_id BIGINT PRIMARY KEY,
+  experiment_id TEXT NOT NULL,
+  variant TEXT NOT NULL,
+  assigned_at TIMESTAMP(3) NOT NULL
+);
+
 CREATE TABLE IF NOT EXISTS bets (
   bet_id BIGINT PRIMARY KEY,
   player_id BIGINT NOT NULL,

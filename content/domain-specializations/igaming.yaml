@@ -1,8 +1,10 @@
 slug: igaming
 title: iGaming
-description: Online casino and sportsbook analytics — FTD, GGR, NGR, and player value.
+description: Online casino and sportsbook analytics — FTD, GGR, NGR, lifecycle, RG, and experiments.
 roles:
   - product
+  - data
+  - marketing
 dataset: igaming
 metric_slugs:
   - ggr
@@ -10,19 +12,41 @@ metric_slugs:
   - ftd
   - active_players
   - deposit_conversion
+  - hold_pct
+  - bonus_efficiency
+  - reactivation_rate
+  - vip_share
 insert_after: metrics-ab
 portfolio_tasks:
-  - role-product-nb-001
-  - proj-ab-readout
-  - proj-ecommerce-funnel
+  - proj-igaming-funnel
+  - proj-igaming-ab-bonus
+  - role-igaming-nb-001
 order: 3
 blocks:
   - slug: domain-igaming
     title: iGaming metrics
-    description: FTD, GGR, NGR and player-value judgment for iGaming product analysts.
+    description: FTD, GGR, NGR, hold, bonus efficiency, reactivation, and VIP concentration.
     competency: product-sense
     order: 1
     skills:
       - domain-igaming
     mastery_required: 3
     assessment: path-domain-igaming-exam
+  - slug: domain-igaming-lifecycle
+    title: Player lifecycle
+    description: RFM, cohorts, one-and-done, and churn-propensity judgment for iGaming.
+    competency: product-sense
+    order: 2
+    skills:
+      - domain-igaming-lifecycle
+    mastery_required: 2
+    assessment: path-domain-igaming-lifecycle-exam
+  - slug: domain-igaming-rg
+    title: Responsible gaming
+    description: Self-exclusion filters, deposit-velocity review queues, and conceptual affordability.
+    competency: product-sense
+    order: 3
+    skills:
+      - domain-igaming-rg
+    mastery_required: 2
+    assessment: path-domain-igaming-rg-exam

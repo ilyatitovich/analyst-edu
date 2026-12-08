@@ -1,0 +1,32 @@
+id: path-domain-igaming-rg-exam-q03
+skill: domain-igaming-rg
+kind: quiz
+difficulty: 3
+title: "Responsible gaming exam: RG vs marketing"
+prompt: ./prompt.md
+roles:
+  - product
+  - data
+  - marketing
+competencies:
+  - product-sense
+tags:
+  - path-exam
+  - block-assessment
+  - domain
+  - igaming
+  - igaming-rg
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Suppress promotional outreach and respect exclusion
+    - id: b
+      text: Increase bonus intensity to win them back immediately
+    - id: c
+      text: Ignore the flag in dashboards
+  correct:
+    - a
+  explanation: ./explanation.md
+check:
+  mode: choice

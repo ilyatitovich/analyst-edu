@@ -1,0 +1,1 @@
+Build a simple RFM cut on completed deposits: Recency = days since last completed deposit vs max deposit day in the table; Frequency = completed deposit count; Monetary = sum amount_usd. Return one row with columns `hot` (recency ≤ 30 AND frequency ≥ 3), `warm` (not hot, recency ≤ 90), and `cold` (everyone else among depositors). Counts are distinct players.

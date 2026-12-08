@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-"""Deterministic iGaming dataset (players, deposits, bets, bonuses)."""
+"""Deterministic iGaming dataset (players, deposits, A/B, bets, bonuses)."""
 
 from __future__ import annotations
 
 import sys
-from datetime import timedelta
+from datetime import datetime, timedelta
 from pathlib import Path
 from typing import Any
 
@@ -40,13 +40,17 @@ def generate(out_dir: Path, variant: dict[str, Any], scale: dict[str, int]) -> d
     bonus_cost_share = float(effects["bonus_cost_share"])
     ftd_rate = float(effects["ftd_rate"])
     self_excl = float(effects["self_exclusion_rate"])
+    experiment_id = str(effects.get("experiment_id", "welcome_bonus_v2"))
+    treatment_share = float(effects.get("treatment_share", 0.5))
+    control_repeat = float(effects.get("control_repeat_rate", 0.3))
+    treatment_lift = float(effects.get("treatment_lift", 0.15))
+    treatment_repeat = control_repeat * (1.0 + treatment_lift)
 
     registered = random_timestamps(rng, n_players, start, end - timedelta(days=14))
     players: list[dict[str, Any]] = []
     for i in range(1, n_players + 1):
         country = str(COUNTRIES[rng.integers(0, len(COUNTRIES))])
         jurisdiction = str(JURISDICTIONS[rng.integers(0, len(JURISDICTIONS))])
-        # Soft map: UK players often UK jurisdiction.
         if country == "GB" and rng.random() < 0.7:
             jurisdiction = "UK"
         players.append(
@@ -60,7 +64,6 @@ def generate(out_dir: Path, variant: dict[str, Any], scale: dict[str, int]) -> d
             }
         )
 
-    # Choose FTD candidates among non-excluded players.
     eligible = [p for p in players if not p["is_self_excluded"]]
     n_ftd = min(len(eligible), max(1, int(round(n_players * ftd_rate))))
     ftd_ids = set(
@@ -73,14 +76,15 @@ def generate(out_dir: Path, variant: dict[str, Any], scale: dict[str, int]) -> d
     )
 
     deposits: list[dict[str, Any]] = []
-    # Ensure each FTD has a completed first deposit.
     dep_id = 1
+    ftd_deposit_at: dict[int, datetime] = {}
     for pid in sorted(ftd_ids):
         player = players[pid - 1]
         reg = parse_iso(player["registered_at"])
         deposited_at = reg + timedelta(hours=float(rng.uniform(1, 72)))
         if deposited_at > end:
             deposited_at = end - timedelta(hours=1)
+        ftd_deposit_at[pid] = deposited_at
         deposits.append(
             {
                 "deposit_id": dep_id,
@@ -93,6 +97,54 @@ def generate(out_dir: Path, variant: dict[str, Any], scale: dict[str, int]) -> d
         )
         dep_id += 1
 
+    # Assign FTD players to welcome-bonus experiment; inject repeat depositors.
+    assignments: list[dict[str, Any]] = []
+    repeat_flags: dict[int, bool] = {}
+    control_n = 0
+    treatment_n = 0
+    ftd_list = sorted(ftd_ids)
+    is_treatment = rng.random(len(ftd_list)) < treatment_share
+    for i, pid in enumerate(ftd_list):
+        variant_name = "treatment" if is_treatment[i] else "control"
+        if variant_name == "treatment":
+            treatment_n += 1
+            will_repeat = bool(rng.random() < treatment_repeat)
+        else:
+            control_n += 1
+            will_repeat = bool(rng.random() < control_repeat)
+        repeat_flags[pid] = will_repeat
+        assigned_at = ftd_deposit_at[pid] + timedelta(minutes=int(rng.integers(5, 180)))
+        if assigned_at > end:
+            assigned_at = end - timedelta(minutes=5)
+        assignments.append(
+            {
+                "player_id": pid,
+                "experiment_id": experiment_id,
+                "variant": variant_name,
+                "assigned_at": fmt_ts(assigned_at),
+            }
+        )
+
+    # Guaranteed second completed deposit for intended repeaters (after assignment).
+    for pid, will_repeat in repeat_flags.items():
+        if not will_repeat:
+            continue
+        assigned = parse_iso(next(a["assigned_at"] for a in assignments if a["player_id"] == pid))
+        second_at = assigned + timedelta(days=float(rng.uniform(1, 21)))
+        if second_at > end:
+            second_at = end - timedelta(hours=2)
+        deposits.append(
+            {
+                "deposit_id": dep_id,
+                "player_id": pid,
+                "deposited_at": fmt_ts(second_at),
+                "amount_usd": round(float(rng.lognormal(3.4, 0.6)), 2),
+                "status": "completed",
+                "is_first_deposit": False,
+            }
+        )
+        dep_id += 1
+
     while len(deposits) < n_deposits:
         player = players[int(rng.integers(0, n_players))]
         pid = int(player["player_id"])
@@ -100,10 +152,7 @@ def generate(out_dir: Path, variant: dict[str, Any], scale: dict[str, int]) -> d
         deposited_at = reg + timedelta(days=float(rng.uniform(0, max(1, (end - reg).days))))
         if deposited_at > end:
             continue
-        status = str(
-            rng.choice(DEPOSIT_STATUSES, p=[0.92, 0.05, 0.03])
-        )
-        # Only the dedicated FTD rows are first deposits.
+        status = str(rng.choice(DEPOSIT_STATUSES, p=[0.92, 0.05, 0.03]))
         deposits.append(
             {
                 "deposit_id": dep_id,
@@ -120,20 +169,16 @@ def generate(out_dir: Path, variant: dict[str, Any], scale: dict[str, int]) -> d
     for i in range(1, n_bets + 1):
         player = players[int(rng.integers(0, n_players))]
         if player["is_self_excluded"] and rng.random() < 0.9:
-            # Mostly no bets after self-exclusion.
             player = players[int(rng.integers(0, n_players))]
         reg = parse_iso(player["registered_at"])
         placed_at = reg + timedelta(days=float(rng.uniform(0, max(1, (end - reg).days))))
         if placed_at > end:
             placed_at = end - timedelta(minutes=30)
         stake = float(rng.lognormal(2.8, 0.9))
-        # Keep mean payout below 1 so GGR stays positive around house_edge.
-        # Most bets lose or push; a minority pay out larger.
         if rng.random() < 0.42:
             win_ratio = float(rng.uniform(1.05, 2.4))
         else:
             win_ratio = float(rng.uniform(0.0, 0.85))
-        # Scale so expected win_ratio ≈ 1 - house_edge.
         target = 1.0 - house_edge
         win_ratio *= target / 0.95
         winnings = max(0.0, stake * win_ratio)
@@ -153,7 +198,6 @@ def generate(out_dir: Path, variant: dict[str, Any], scale: dict[str, int]) -> d
         )
 
     bonuses: list[dict[str, Any]] = []
-    # Target total bonus cost ≈ bonus_cost_share * GGR (approx via stakes * edge).
     approx_ggr = sum(b["stake_usd"] - b["winnings_usd"] for b in bets)
     target_bonus = max(0.0, approx_ggr * bonus_cost_share)
     cost_left = target_bonus
@@ -178,8 +222,6 @@ def generate(out_dir: Path, variant: dict[str, Any], scale: dict[str, int]) -> d
         )
         cost_left -= chunk
         bonus_id += 1
-
-    # Keep bonus volume near target share of GGR — do not pad with extra cost.
 
     out_dir.mkdir(parents=True, exist_ok=True)
     write_csv(
@@ -207,6 +249,11 @@ def generate(out_dir: Path, variant: dict[str, Any], scale: dict[str, int]) -> d
         ],
     )
     write_csv(
+        out_dir / "ab_assignments.csv",
+        assignments,
+        ["player_id", "experiment_id", "variant", "assigned_at"],
+    )
+    write_csv(
         out_dir / "bets.csv",
         bets,
         [
@@ -228,10 +275,27 @@ def generate(out_dir: Path, variant: dict[str, Any], scale: dict[str, int]) -> d
     ggr = sum(b["stake_usd"] - b["winnings_usd"] for b in bets)
     bonus_cost = sum(b["bonus_cost_usd"] for b in bonuses)
     ftd_count = sum(
-        1
-        for d in deposits
-        if d["is_first_deposit"] and d["status"] == "completed"
+        1 for d in deposits if d["is_first_deposit"] and d["status"] == "completed"
     )
+
+    # Observed repeat deposit after assignment (A/B outcome).
+    assign_at = {a["player_id"]: parse_iso(a["assigned_at"]) for a in assignments}
+    variant_of = {a["player_id"]: a["variant"] for a in assignments}
+    repeaters = set()
+    for d in deposits:
+        if d["status"] != "completed" or d["is_first_deposit"]:
+            continue
+        pid = int(d["player_id"])
+        if pid in assign_at and parse_iso(d["deposited_at"]) > assign_at[pid]:
+            repeaters.add(pid)
+
+    control_assigned = sum(1 for v in variant_of.values() if v == "control")
+    treatment_assigned = sum(1 for v in variant_of.values() if v == "treatment")
+    control_repeaters = sum(1 for pid, v in variant_of.items() if v == "control" and pid in repeaters)
+    treatment_repeaters = sum(
+        1 for pid, v in variant_of.items() if v == "treatment" and pid in repeaters
+    )
+
     manifest = {
         "domain": "igaming",
         "variant": variant["name"],
@@ -241,6 +305,7 @@ def generate(out_dir: Path, variant: dict[str, Any], scale: dict[str, int]) -> d
         "row_counts": {
             "players": len(players),
             "deposits": len(deposits),
+            "ab_assignments": len(assignments),
             "bets": len(bets),
             "bonuses": len(bonuses),
         },
@@ -249,6 +314,14 @@ def generate(out_dir: Path, variant: dict[str, Any], scale: dict[str, int]) -> d
             "ngr": round(ggr - bonus_cost, 2),
             "ftd_count": ftd_count,
             "bonus_cost": round(bonus_cost, 2),
+            "experiment_id": experiment_id,
+            "control_n": control_n,
+            "treatment_n": treatment_n,
+            "control_assigned": control_assigned,
+            "treatment_assigned": treatment_assigned,
+            "control_repeaters": control_repeaters,
+            "treatment_repeaters": treatment_repeaters,
+            "srm_injected": bool(effects.get("srm", False)),
         },
     }
     write_json(out_dir / "manifest.json", manifest)

@@ -3,11 +3,15 @@ skill: domain-igaming
 kind: kata
 difficulty: 3
 dataset: igaming
-dialects: [postgres, clickhouse]
-title: "Overall NGR"
+dialects:
+  - postgres
+  - clickhouse
+title: Overall NGR
 prompt: ./prompt.md
 roles:
   - product
+  - data
+  - marketing
 competencies:
   - product-sense
 tags:
@@ -15,8 +19,8 @@ tags:
   - igaming
   - metrics
 hints:
-  - "NGR = GGR - bonus cost"
-  - "Aggregate bets and bonuses separately, then subtract"
+  - NGR = GGR - bonus cost
+  - Aggregate bets and bonuses separately, then subtract
 solution:
   postgres: ./solution.pg.sql
   clickhouse: ./solution.ch.sql
@@ -24,4 +28,5 @@ check:
   mode: resultset
   order_sensitive: false
   float_epsilon: 0.05
-  hidden_variants: [igaming_v2]
+  hidden_variants:
+    - igaming_v2

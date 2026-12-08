@@ -2,10 +2,12 @@ id: path-domain-igaming-exam
 skill: domain-igaming
 kind: mock
 difficulty: 3
-title: Product track · iGaming domain exam
+title: iGaming · metrics domain exam
 prompt: ./prompt.md
 roles:
   - product
+  - data
+  - marketing
 competencies:
   - product-sense
 tags:

@@ -3,11 +3,15 @@ skill: domain-igaming
 kind: kata
 difficulty: 2
 dataset: igaming
-dialects: [postgres, clickhouse]
-title: "Daily GGR"
+dialects:
+  - postgres
+  - clickhouse
+title: Daily GGR
 prompt: ./prompt.md
 roles:
   - product
+  - data
+  - marketing
 competencies:
   - product-sense
 tags:
@@ -15,8 +19,8 @@ tags:
   - igaming
   - metrics
 hints:
-  - "GGR is stake minus winnings before bonuses"
-  - "Group by the calendar day of placed_at"
+  - GGR is stake minus winnings before bonuses
+  - Group by the calendar day of placed_at
 solution:
   postgres: ./solution.pg.sql
   clickhouse: ./solution.ch.sql
@@ -24,4 +28,5 @@ check:
   mode: resultset
   order_sensitive: true
   float_epsilon: 0.02
-  hidden_variants: [igaming_v2]
+  hidden_variants:
+    - igaming_v2

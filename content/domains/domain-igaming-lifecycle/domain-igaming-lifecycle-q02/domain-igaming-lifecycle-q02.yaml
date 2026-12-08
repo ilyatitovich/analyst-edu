@@ -1,0 +1,30 @@
+id: domain-igaming-lifecycle-q02
+skill: domain-igaming-lifecycle
+kind: quiz
+difficulty: 2
+title: "iGaming lifecycle: Cohort retention"
+prompt: ./prompt.md
+roles:
+  - product
+  - data
+  - marketing
+competencies:
+  - product-sense
+tags:
+  - domain
+  - igaming
+  - domain-igaming-lifecycle
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Only how many FTDs arrived yesterday
+    - id: b
+      text: Only Hold % by product
+    - id: c
+      text: What share of each signup cohort is still active on day N
+  correct:
+    - c
+  explanation: ./explanation.md
+check:
+  mode: choice

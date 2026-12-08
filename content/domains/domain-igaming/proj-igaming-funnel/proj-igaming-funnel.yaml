@@ -1,0 +1,28 @@
+id: proj-igaming-funnel
+skill: domain-igaming
+kind: project
+difficulty: 4
+dataset: igaming
+dialects:
+  - postgres
+  - clickhouse
+title: iGaming acquisition funnel
+prompt: ./prompt.md
+roles:
+  - product
+  - data
+  - marketing
+competencies:
+  - product-sense
+tags:
+  - domain
+  - igaming
+  - project
+hints:
+  - Count distinct players, not deposit rows
+  - Keep each step a subset of the previous
+check:
+  mode: rubric
+  order_sensitive: false
+  float_epsilon: 0.01
+  hidden_variants: []

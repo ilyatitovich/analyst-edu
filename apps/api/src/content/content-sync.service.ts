@@ -561,7 +561,8 @@ const DOMAIN_META: Record<
   },
   igaming: {
     title: 'iGaming',
-    description: 'FTD, GGR, NGR, and player-value metrics.',
+    description:
+      'FTD, GGR, NGR, hold, bonus efficiency, reactivation, VIP, and player-value metrics.',
     sortOrder: 4,
   },
   saas: {

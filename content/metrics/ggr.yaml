@@ -12,8 +12,8 @@ pitfalls:
   - Mixing jurisdictions without filters breaks finance reconciliation.
   - Free-round or free-bet accounting differs by operator — document the rule.
 tags: [igaming, revenue, monetization]
-roles: [product, financial]
-related: [ngr, ftd, active_players]
+roles: [product, data, marketing, financial]
+related: [ngr, ftd, active_players, hold_pct, bonus_efficiency, vip_share]
 sql:
   postgres: |
     SELECT DATE(placed_at) AS day,

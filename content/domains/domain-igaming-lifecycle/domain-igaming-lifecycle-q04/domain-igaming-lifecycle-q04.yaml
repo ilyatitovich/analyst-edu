@@ -1,0 +1,30 @@
+id: domain-igaming-lifecycle-q04
+skill: domain-igaming-lifecycle
+kind: quiz
+difficulty: 2
+title: "iGaming lifecycle: One-and-done"
+prompt: ./prompt.md
+roles:
+  - product
+  - data
+  - marketing
+competencies:
+  - product-sense
+tags:
+  - domain
+  - igaming
+  - domain-igaming-lifecycle
+quiz:
+  type: single
+  options:
+    - id: a
+      text: That Hold % is too high
+    - id: b
+      text: Weak activation or bonus-driven acquisition quality issues
+    - id: c
+      text: Perfect VIP health
+  correct:
+    - b
+  explanation: ./explanation.md
+check:
+  mode: choice

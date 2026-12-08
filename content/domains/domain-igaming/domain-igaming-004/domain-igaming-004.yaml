@@ -1,0 +1,31 @@
+id: domain-igaming-004
+skill: domain-igaming
+kind: kata
+difficulty: 2
+dataset: igaming
+dialects:
+  - postgres
+  - clickhouse
+title: Hold % by product
+prompt: ./prompt.md
+roles:
+  - product
+  - data
+  - marketing
+competencies:
+  - product-sense
+tags:
+  - domain
+  - igaming
+hints:
+  - Hold % is GGR as a percent of stakes
+  - Group by product so casino and sports stay separate
+solution:
+  postgres: ./solution.pg.sql
+  clickhouse: ./solution.ch.sql
+check:
+  mode: resultset
+  order_sensitive: true
+  float_epsilon: 0.02
+  hidden_variants:
+    - igaming_v2

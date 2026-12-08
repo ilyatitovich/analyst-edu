@@ -1,0 +1,32 @@
+id: proj-igaming-ab-bonus-s4
+skill: ab-test-sql
+kind: kata
+difficulty: 3
+dataset: igaming
+dialects:
+  - postgres
+  - clickhouse
+title: "Bonus A/B step 4: lift"
+prompt: ./prompt.md
+roles:
+  - product
+  - data
+  - marketing
+competencies:
+  - sql
+  - product-sense
+tags:
+  - domain
+  - igaming
+  - ab
+  - project
+hints: []
+solution:
+  postgres: ./solution.pg.sql
+  clickhouse: ./solution.ch.sql
+check:
+  mode: resultset
+  order_sensitive: false
+  float_epsilon: 0.02
+  hidden_variants:
+    - igaming_v2

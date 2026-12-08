@@ -6,6 +6,8 @@ title: "iGaming: GGR definition"
 prompt: ./prompt.md
 roles:
   - product
+  - data
+  - marketing
 competencies:
   - product-sense
 tags:

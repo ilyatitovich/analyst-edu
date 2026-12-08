@@ -6,6 +6,8 @@ title: "iGaming: Compliance lens"
 prompt: ./prompt.md
 roles:
   - product
+  - data
+  - marketing
 competencies:
   - product-sense
 tags:

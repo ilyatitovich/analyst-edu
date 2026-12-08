@@ -1,0 +1,32 @@
+id: path-domain-igaming-lifecycle-exam-q05
+skill: domain-igaming-lifecycle
+kind: quiz
+difficulty: 3
+title: "Player lifecycle exam: Lifecycle vs acquisition"
+prompt: ./prompt.md
+roles:
+  - product
+  - data
+  - marketing
+competencies:
+  - product-sense
+tags:
+  - path-exam
+  - block-assessment
+  - domain
+  - igaming
+  - igaming-lifecycle
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Retention, reactivation, and NGR quality alongside FTD volume
+    - id: b
+      text: Only registration counts
+    - id: c
+      text: Only sportsbook odds
+  correct:
+    - a
+  explanation: ./explanation.md
+check:
+  mode: choice

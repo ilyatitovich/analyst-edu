@@ -1,0 +1,31 @@
+id: domain-igaming-007
+skill: domain-igaming
+kind: kata
+difficulty: 4
+dataset: igaming
+dialects:
+  - postgres
+  - clickhouse
+title: VIP share of stake
+prompt: ./prompt.md
+roles:
+  - product
+  - data
+  - marketing
+competencies:
+  - product-sense
+tags:
+  - domain
+  - igaming
+hints:
+  - Aggregate GGR per player first
+  - Take the top CEIL(5% of players) by GGR
+solution:
+  postgres: ./solution.pg.sql
+  clickhouse: ./solution.ch.sql
+check:
+  mode: scalar
+  order_sensitive: false
+  float_epsilon: 0.02
+  hidden_variants:
+    - igaming_v2

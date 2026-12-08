@@ -1,0 +1,30 @@
+id: domain-igaming-lifecycle-q03
+skill: domain-igaming-lifecycle
+kind: quiz
+difficulty: 2
+title: "iGaming lifecycle: Churn propensity"
+prompt: ./prompt.md
+roles:
+  - product
+  - data
+  - marketing
+competencies:
+  - product-sense
+tags:
+  - domain
+  - igaming
+  - domain-igaming-lifecycle
+quiz:
+  type: single
+  options:
+    - id: a
+      text: You rank players for win-back or RG review before they fully lapse
+    - id: b
+      text: You replace NGR reporting entirely
+    - id: c
+      text: You ban all low-frequency players
+  correct:
+    - a
+  explanation: ./explanation.md
+check:
+  mode: choice

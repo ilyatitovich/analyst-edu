@@ -1,0 +1,1 @@
+Define VIP players as the top 5% by player stake (`SUM(stake_usd)`). Return one row with `vip_share_pct` = `100 * VIP stake / total stake`, rounded to 2 decimals. Use `CEIL(0.05 * player_count)` as the VIP headcount (at least 1).

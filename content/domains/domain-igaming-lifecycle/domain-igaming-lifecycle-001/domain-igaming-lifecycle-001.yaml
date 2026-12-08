@@ -1,0 +1,32 @@
+id: domain-igaming-lifecycle-001
+skill: domain-igaming-lifecycle
+kind: kata
+difficulty: 3
+dataset: igaming
+dialects:
+  - postgres
+  - clickhouse
+title: FTD one-and-done rate
+prompt: ./prompt.md
+roles:
+  - product
+  - data
+  - marketing
+competencies:
+  - product-sense
+tags:
+  - domain
+  - igaming
+  - lifecycle
+hints:
+  - Count FTDs from is_first_deposit + completed
+  - Left-anti-join against later completed deposits
+solution:
+  postgres: ./solution.pg.sql
+  clickhouse: ./solution.ch.sql
+check:
+  mode: scalar
+  order_sensitive: false
+  float_epsilon: 0.02
+  hidden_variants:
+    - igaming_v2

@@ -1,0 +1,31 @@
+id: role-igaming-nb-001
+skill: domain-igaming-lifecycle
+kind: notebook
+difficulty: 4
+title: "FTD one-and-done: notebook take-home"
+prompt: ./prompt.md
+runtime: python
+dataset: igaming
+roles:
+  - product
+  - data
+  - marketing
+competencies:
+  - product-sense
+  - python
+tags:
+  - take-home
+  - igaming
+  - lifecycle
+hints:
+  - Define the FTD set before subtracting repeat depositors.
+check:
+  mode: variable
+  expected_variable: result
+  float_epsilon: 0.01
+  hidden_variants:
+    - igaming_v2
+solution:
+  python: ./solution.py
+answer: ./answers.json
+notebook: ./notebook.json

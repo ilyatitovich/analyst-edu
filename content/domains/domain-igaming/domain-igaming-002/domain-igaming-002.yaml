@@ -3,11 +3,15 @@ skill: domain-igaming
 kind: kata
 difficulty: 2
 dataset: igaming
-dialects: [postgres, clickhouse]
-title: "FTDs by channel"
+dialects:
+  - postgres
+  - clickhouse
+title: FTDs by channel
 prompt: ./prompt.md
 roles:
   - product
+  - data
+  - marketing
 competencies:
   - product-sense
 tags:
@@ -15,8 +19,8 @@ tags:
   - igaming
   - metrics
 hints:
-  - "Join deposits to players for channel"
-  - "Filter is_first_deposit and completed status"
+  - Join deposits to players for channel
+  - Filter is_first_deposit and completed status
 solution:
   postgres: ./solution.pg.sql
   clickhouse: ./solution.ch.sql
@@ -24,4 +28,5 @@ check:
   mode: resultset
   order_sensitive: true
   float_epsilon: 0.01
-  hidden_variants: [igaming_v2]
+  hidden_variants:
+    - igaming_v2

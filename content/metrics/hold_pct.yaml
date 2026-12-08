@@ -1,0 +1,40 @@
+slug: hold_pct
+title: Hold %
+domain: igaming
+dataset: igaming
+definition: "House hold as a percent of stakes: GGR divided by total stake in the period (×100)."
+formula: Hold % = 100 * SUM(stake_usd - winnings_usd) / NULLIF(SUM(stake_usd), 0)
+interpretation: |-
+  Hold % shows how much of wagered money the house retained before bonuses.
+  Casino and sportsbook holds differ — always segment by product before comparing operators.
+pitfalls:
+  - Comparing hold across products without a product filter mixes house edges.
+  - Very small stake samples make hold % unstable.
+  - Free-bet accounting can distort stake or winnings — document the rule.
+tags:
+  - igaming
+  - revenue
+  - monetization
+roles:
+  - product
+  - data
+  - marketing
+related:
+  - ggr
+  - ngr
+  - active_players
+sql:
+  postgres: |-
+    SELECT product,
+           ROUND(100.0 * SUM(stake_usd - winnings_usd) / NULLIF(SUM(stake_usd), 0), 2) AS hold_pct
+    FROM bets
+    GROUP BY product
+    ORDER BY product;
+  clickhouse: |-
+    SELECT product,
+           round(100.0 * sum(stake_usd - winnings_usd) / nullIf(sum(stake_usd), 0), 2) AS hold_pct
+    FROM bets
+    GROUP BY product
+    ORDER BY product;
+tasks:
+  - domain-igaming-004

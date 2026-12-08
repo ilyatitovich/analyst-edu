@@ -2,6 +2,7 @@
 
 DROP TABLE IF EXISTS bonuses CASCADE;
 DROP TABLE IF EXISTS bets CASCADE;
+DROP TABLE IF EXISTS ab_assignments CASCADE;
 DROP TABLE IF EXISTS deposits CASCADE;
 DROP TABLE IF EXISTS players CASCADE;
 
@@ -21,6 +22,13 @@ CREATE TABLE deposits (
   amount_usd NUMERIC(12, 2) NOT NULL,
   status TEXT NOT NULL,
   is_first_deposit BOOLEAN NOT NULL DEFAULT FALSE
+);
+
+CREATE TABLE ab_assignments (
+  player_id BIGINT PRIMARY KEY REFERENCES players (player_id),
+  experiment_id TEXT NOT NULL,
+  variant TEXT NOT NULL,
+  assigned_at TIMESTAMPTZ NOT NULL
 );
 
 CREATE TABLE bets (
@@ -47,3 +55,4 @@ CREATE INDEX bets_player_id_idx ON bets (player_id);
 CREATE INDEX bets_placed_at_idx ON bets (placed_at);
 CREATE INDEX bonuses_player_id_idx ON bonuses (player_id);
 CREATE INDEX bonuses_granted_at_idx ON bonuses (granted_at);
+CREATE INDEX ab_assignments_experiment_idx ON ab_assignments (experiment_id, variant);

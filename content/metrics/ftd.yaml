@@ -11,8 +11,8 @@ pitfalls:
   - Chargebacks or voided first deposits need a clear inclusion rule.
   - Cross-brand migrations can double-count without a global player key.
 tags: [igaming, acquisition, growth]
-roles: [product, marketing]
-related: [deposit_conversion, ngr, active_players]
+roles: [product, data, marketing]
+related: [deposit_conversion, ngr, active_players, reactivation_rate]
 sql:
   postgres: |
     SELECT p.channel,

@@ -1,0 +1,17 @@
+[
+  {
+    "id": "brief",
+    "type": "markdown",
+    "source": "## FTD one-and-done\nWhat fraction of FTD players never make a second completed deposit?"
+  },
+  {
+    "id": "analysis",
+    "type": "python",
+    "source": "import pandas as pd\ndeposits = pd.read_csv(\"/data/deposits.csv\")\n# Assign your calculation to result."
+  },
+  {
+    "id": "readout",
+    "type": "markdown",
+    "source": "## Decision memo\nPopulation:\n\nFinding:\n\nLimitation and follow-up:"
+  }
+]

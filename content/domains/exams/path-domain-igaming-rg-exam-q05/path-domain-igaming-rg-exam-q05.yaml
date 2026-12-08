@@ -1,0 +1,32 @@
+id: path-domain-igaming-rg-exam-q05
+skill: domain-igaming-rg
+kind: quiz
+difficulty: 3
+title: "Responsible gaming exam: Jurisdiction"
+prompt: ./prompt.md
+roles:
+  - product
+  - data
+  - marketing
+competencies:
+  - product-sense
+tags:
+  - path-exam
+  - block-assessment
+  - domain
+  - igaming
+  - igaming-rg
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Jurisdictions never affect metrics
+    - id: b
+      text: Only for sports odds
+    - id: c
+      text: Regulatory definitions and RG rules differ by market
+  correct:
+    - c
+  explanation: ./explanation.md
+check:
+  mode: choice

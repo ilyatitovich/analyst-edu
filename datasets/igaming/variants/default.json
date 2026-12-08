@@ -7,6 +7,11 @@
     "house_edge": 0.04,
     "bonus_cost_share": 0.18,
     "ftd_rate": 0.22,
-    "self_exclusion_rate": 0.02
+    "self_exclusion_rate": 0.02,
+    "experiment_id": "welcome_bonus_v2",
+    "treatment_share": 0.5,
+    "control_repeat_rate": 0.32,
+    "treatment_lift": 0.18,
+    "srm": false
   }
 }

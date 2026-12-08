@@ -6,6 +6,8 @@ title: "iGaming domain exam: FTD meaning"
 prompt: ./prompt.md
 roles:
   - product
+  - data
+  - marketing
 competencies:
   - product-sense
 tags:

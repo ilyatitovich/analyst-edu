@@ -1,0 +1,32 @@
+id: path-domain-igaming-lifecycle-exam-q03
+skill: domain-igaming-lifecycle
+kind: quiz
+difficulty: 3
+title: "Player lifecycle exam: Churn propensity"
+prompt: ./prompt.md
+roles:
+  - product
+  - data
+  - marketing
+competencies:
+  - product-sense
+tags:
+  - path-exam
+  - block-assessment
+  - domain
+  - igaming
+  - igaming-lifecycle
+quiz:
+  type: single
+  options:
+    - id: a
+      text: You ban all low-frequency players
+    - id: b
+      text: You rank players for win-back or RG review before they fully lapse
+    - id: c
+      text: You replace NGR reporting entirely
+  correct:
+    - b
+  explanation: ./explanation.md
+check:
+  mode: choice

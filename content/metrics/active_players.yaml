@@ -11,8 +11,8 @@ pitfalls:
   - Responsible-gaming exclusions must be applied consistently.
   - Comparing markets with different activity rules misleads capacity planning.
 tags: [igaming, engagement]
-roles: [product]
-related: [ftd, ggr, ngr]
+roles: [product, data, marketing]
+related: [ftd, ggr, ngr, vip_share]
 sql:
   postgres: |
     SELECT COUNT(DISTINCT b.player_id) AS active_players

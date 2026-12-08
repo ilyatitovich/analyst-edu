@@ -1,0 +1,44 @@
+slug: bonus_efficiency
+title: Bonus Cost Efficiency
+domain: igaming
+dataset: igaming
+definition: NGR earned per dollar of bonus cost (or GGR/bonus when NGR is not yet available). Higher is better.
+formula: Bonus efficiency = NGR / NULLIF(SUM(bonus_cost_usd), 0)
+interpretation: |-
+  Shows whether promotional spend is converting into net gaming revenue.
+  Channel or bonus-type cuts reveal which offers burn margin.
+pitfalls:
+  - Timing mismatch between bonus grant and GGR can distort short windows.
+  - Zero bonus cost makes the ratio undefined — report separately.
+  - Efficiency without FTD or retention context can hide low-quality acquisition.
+tags:
+  - igaming
+  - revenue
+  - crm
+roles:
+  - product
+  - data
+  - marketing
+related:
+  - ngr
+  - ggr
+  - ftd
+sql:
+  postgres: |-
+    WITH ggr AS (
+      SELECT COALESCE(SUM(stake_usd - winnings_usd), 0) AS ggr FROM bets
+    ),
+    bonus AS (
+      SELECT COALESCE(SUM(bonus_cost_usd), 0) AS bonus_cost FROM bonuses
+    )
+    SELECT ROUND(((g.ggr - b.bonus_cost) / NULLIF(b.bonus_cost, 0))::numeric, 4) AS bonus_efficiency
+    FROM ggr g CROSS JOIN bonus b;
+  clickhouse: |-
+    SELECT round(
+             ((SELECT sum(stake_usd - winnings_usd) FROM bets)
+              - (SELECT sum(bonus_cost_usd) FROM bonuses))
+             / nullIf((SELECT sum(bonus_cost_usd) FROM bonuses), 0),
+             4
+           ) AS bonus_efficiency;
+tasks:
+  - domain-igaming-005

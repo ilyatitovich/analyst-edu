@@ -337,6 +337,15 @@ const IGAMING_TABLES: SchemaTable[] = [
     ],
   },
   {
+    name: 'ab_assignments',
+    columns: [
+      { name: 'player_id', type: 'bigint' },
+      { name: 'experiment_id', type: 'text' },
+      { name: 'variant', type: 'text' },
+      { name: 'assigned_at', type: 'timestamptz' },
+    ],
+  },
+  {
     name: 'bets',
     columns: [
       { name: 'bet_id', type: 'bigint' },
@@ -452,7 +461,8 @@ export const DATASET_SCHEMAS: DatasetSchema[] = [
   {
     slug: 'igaming',
     title: 'iGaming',
-    description: 'Players, deposits, bets, and bonuses for casino/sportsbook KPIs.',
+    description:
+      'Players, deposits, A/B assignments, bets, and bonuses for casino/sportsbook KPIs.',
     tables: IGAMING_TABLES,
   },
 ];

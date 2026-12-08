@@ -1,0 +1,32 @@
+id: domain-igaming-lifecycle-002
+skill: domain-igaming-lifecycle
+kind: kata
+difficulty: 3
+dataset: igaming
+dialects:
+  - postgres
+  - clickhouse
+title: RFM snapshot counts
+prompt: ./prompt.md
+roles:
+  - product
+  - data
+  - marketing
+competencies:
+  - product-sense
+tags:
+  - domain
+  - igaming
+  - lifecycle
+hints:
+  - Aggregate per player first
+  - Use the global max deposited_at as “today” for recency
+solution:
+  postgres: ./solution.pg.sql
+  clickhouse: ./solution.ch.sql
+check:
+  mode: resultset
+  order_sensitive: false
+  float_epsilon: 0.02
+  hidden_variants:
+    - igaming_v2

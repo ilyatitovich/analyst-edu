@@ -879,7 +879,7 @@ tracks:
 
   - slug: industry-domains
     title: Industry domain deep-dives
-    description: Vertical metrics and judgment for Product analysts in GameDev, E-commerce, and iGaming.
+    description: Vertical metrics and judgment for Product, Data, and Marketing analysts in GameDev, E-commerce, and iGaming.
     order: 13
     unlocked: true
     skills:
@@ -901,9 +901,27 @@ tracks:
         prerequisites: []
       - slug: domain-igaming
         title: iGaming metrics
-        description: FTD, GGR, NGR, and player-value judgment for online casino and sportsbook analytics — quizzes plus SQL on the igaming sandbox.
+        description: FTD, GGR, NGR, hold, bonus efficiency, reactivation, VIP share — quizzes plus SQL on the igaming sandbox.
         theory: ./domains/domain-igaming/theory.md
         order: 3
-        mastery_kata_count: 3
+        mastery_kata_count: 5
         hard_difficulty_min: 3
         prerequisites: []
+      - slug: domain-igaming-lifecycle
+        title: iGaming player lifecycle
+        description: RFM, cohorts, one-and-done rates, and churn-propensity judgment for casino/sportsbook players.
+        theory: ./domains/domain-igaming-lifecycle/theory.md
+        order: 4
+        mastery_kata_count: 2
+        hard_difficulty_min: 3
+        prerequisites:
+          - domain-igaming
+      - slug: domain-igaming-rg
+        title: iGaming responsible gaming
+        description: Self-exclusion filters, deposit-velocity review queues, and conceptual affordability signals.
+        theory: ./domains/domain-igaming-rg/theory.md
+        order: 5
+        mastery_kata_count: 2
+        hard_difficulty_min: 2
+        prerequisites:
+          - domain-igaming

@@ -1,0 +1,30 @@
+slug: reactivation_rate
+title: Reactivation Rate
+domain: igaming
+dataset: igaming
+definition: "Share of previously deposited players who return with a completed deposit after a quiet gap (sandbox: ≥30 days between completed deposits)."
+formula: Reactivations / eligible lapsed depositors in the window
+interpretation: |-
+  Measures win-back success among players who already deposited once.
+  Pair with NGR from reactivated cohorts — volume without value is vanity.
+pitfalls:
+  - Mixing first-time deposits with reactivations inflates acquisition.
+  - Gap length must be documented (30 vs 60 vs 90 days).
+  - Self-excluded players should be excluded from the eligible base.
+tags:
+  - igaming
+  - retention
+  - crm
+roles:
+  - product
+  - data
+  - marketing
+related:
+  - ftd
+  - active_players
+  - deposit_conversion
+sql:
+  postgres: -- See domain-igaming-006 for the checked kata definition.
+  clickhouse: -- See domain-igaming-006 for the checked kata definition.
+tasks:
+  - domain-igaming-006

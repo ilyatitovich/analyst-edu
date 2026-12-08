@@ -12,8 +12,8 @@ pitfalls:
   - Soft-launch markets with different KYC rules are not comparable.
   - Bot or multi-account noise needs fraud filters.
 tags: [igaming, acquisition, funnel]
-roles: [product, marketing]
-related: [ftd, ngr]
+roles: [product, data, marketing]
+related: [ftd, ngr, reactivation_rate]
 sql:
   postgres: |
     WITH depositors AS (

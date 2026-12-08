@@ -1,0 +1,27 @@
+id: path-domain-igaming-rg-exam
+skill: domain-igaming-rg
+kind: mock
+difficulty: 3
+title: iGaming · Responsible gaming exam
+prompt: ./prompt.md
+roles:
+  - product
+  - data
+  - marketing
+competencies:
+  - product-sense
+tags:
+  - path-exam
+  - block-assessment
+  - domain
+  - igaming
+mock:
+  duration_min: 20
+  tasks:
+    - path-domain-igaming-rg-exam-q01
+    - path-domain-igaming-rg-exam-q02
+    - path-domain-igaming-rg-exam-q03
+    - path-domain-igaming-rg-exam-q04
+    - path-domain-igaming-rg-exam-q05
+check:
+  mode: rubric

@@ -1,0 +1,31 @@
+id: domain-igaming-006
+skill: domain-igaming
+kind: kata
+difficulty: 3
+dataset: igaming
+dialects:
+  - postgres
+  - clickhouse
+title: Reactivated depositors
+prompt: ./prompt.md
+roles:
+  - product
+  - data
+  - marketing
+competencies:
+  - product-sense
+tags:
+  - domain
+  - igaming
+hints:
+  - Use LAG over completed deposits ordered by time per player
+  - Exclude players where is_self_excluded is true
+solution:
+  postgres: ./solution.pg.sql
+  clickhouse: ./solution.ch.sql
+check:
+  mode: scalar
+  order_sensitive: false
+  float_epsilon: 0.02
+  hidden_variants:
+    - igaming_v2

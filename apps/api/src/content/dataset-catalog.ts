@@ -88,7 +88,7 @@ export const DATASET_CATALOG = [
     slug: 'igaming',
     title: 'iGaming',
     description:
-      'Players, deposits, bets, and bonuses for casino/sportsbook analytics (FTD, GGR, NGR).',
+      'Players, deposits, A/B assignments, bets, and bonuses for casino/sportsbook analytics (FTD, GGR, NGR, experiments).',
     domain: 'igaming',
     variants: [
       { slug: 'igaming', title: 'iGaming (visible)', isHidden: false },

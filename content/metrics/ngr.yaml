@@ -12,8 +12,8 @@ pitfalls:
   - Undefined promo cost buckets make NGR incomparable across markets.
   - Celebrating FTD growth while NGR is flat usually means low-quality or over-bonused deposits.
 tags: [igaming, revenue, monetization]
-roles: [product, financial]
-related: [ggr, ftd, deposit_conversion]
+roles: [product, data, marketing, financial]
+related: [ggr, ftd, deposit_conversion, bonus_efficiency, hold_pct]
 sql:
   postgres: |
     WITH ggr AS (

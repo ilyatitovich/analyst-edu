@@ -1,0 +1,32 @@
+id: path-domain-igaming-rg-exam-q02
+skill: domain-igaming-rg
+kind: quiz
+difficulty: 3
+title: "Responsible gaming exam: Affordability signal"
+prompt: ./prompt.md
+roles:
+  - product
+  - data
+  - marketing
+competencies:
+  - product-sense
+tags:
+  - path-exam
+  - block-assessment
+  - domain
+  - igaming
+  - igaming-rg
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Only Hold % by sportsbook
+    - id: b
+      text: Only affiliate CPA
+    - id: c
+      text: Deposit velocity or size vs a peer baseline, plus RG status
+  correct:
+    - c
+  explanation: ./explanation.md
+check:
+  mode: choice

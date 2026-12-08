@@ -53,7 +53,7 @@ TABLES: dict[str, list[str]] = {
         "budgets",
         "monthly_revenue",
     ],
-    "igaming": ["players", "deposits", "bets", "bonuses"],
+    "igaming": ["players", "deposits", "ab_assignments", "bets", "bonuses"],
 }
 
 VARIANT_DOMAIN = {
@@ -174,6 +174,12 @@ def load_postgres_variant(conn: Any, data_dir: Path, variant: str, domain: str) 
 def apply_clickhouse_schema(client: Any, domain: str, database: str) -> None:
     sql_path = ROOT / domain / "schema.clickhouse.sql"
     client.command(f"CREATE DATABASE IF NOT EXISTS `{database}`")
+    # Idempotent reload: drop in reverse FK-ish order, then recreate.
+    for table in reversed(TABLES[domain]):
+        client.command(
+            f"DROP TABLE IF EXISTS `{database}`.`{table}`",
+            settings={"database": database},
+        )
     for statement in split_sql(sql_path.read_text(encoding="utf-8")):
         client.command(statement, settings={"database": database})
 

@@ -1,0 +1,1 @@
+**Project step 4 of 4.** Return one row with `registered_players`, `ftd_players`, `repeat_depositors`, `reg_to_ftd_pct`, and `ftd_to_repeat_pct` (rates as 100 * next/prev, rounded to 2 decimals). Same definitions as steps 1–3.

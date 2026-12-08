@@ -1,0 +1,27 @@
+id: path-domain-igaming-lifecycle-exam
+skill: domain-igaming-lifecycle
+kind: mock
+difficulty: 3
+title: iGaming · Player lifecycle exam
+prompt: ./prompt.md
+roles:
+  - product
+  - data
+  - marketing
+competencies:
+  - product-sense
+tags:
+  - path-exam
+  - block-assessment
+  - domain
+  - igaming
+mock:
+  duration_min: 20
+  tasks:
+    - path-domain-igaming-lifecycle-exam-q01
+    - path-domain-igaming-lifecycle-exam-q02
+    - path-domain-igaming-lifecycle-exam-q03
+    - path-domain-igaming-lifecycle-exam-q04
+    - path-domain-igaming-lifecycle-exam-q05
+check:
+  mode: rubric

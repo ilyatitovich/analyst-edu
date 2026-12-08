@@ -1,0 +1,1 @@
+**Project step 2 of 4.** For each variant of `welcome_bonus_v2` return `variant`, `assigned`, `repeaters` (assigned players with a completed deposit after `assigned_at`), and `conversion_pct` (2 decimals).

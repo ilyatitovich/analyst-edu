@@ -1,0 +1,32 @@
+id: path-domain-igaming-rg-exam-q01
+skill: domain-igaming-rg
+kind: quiz
+difficulty: 3
+title: "Responsible gaming exam: Self-exclusion filter"
+prompt: ./prompt.md
+roles:
+  - product
+  - data
+  - marketing
+competencies:
+  - product-sense
+tags:
+  - path-exam
+  - block-assessment
+  - domain
+  - igaming
+  - igaming-rg
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Hide the flag from compliance
+    - id: b
+      text: Exclude or clearly flag self-excluded accounts in the definition
+    - id: c
+      text: Always count self-excluded players as active
+  correct:
+    - b
+  explanation: ./explanation.md
+check:
+  mode: choice

@@ -16,6 +16,13 @@ CREATE TABLE IF NOT EXISTS deposits (
   is_first_deposit UInt8
 ) ENGINE = MergeTree ORDER BY (player_id, deposited_at);
 
+CREATE TABLE IF NOT EXISTS ab_assignments (
+  player_id UInt64,
+  experiment_id String,
+  variant String,
+  assigned_at DateTime64(3, 'UTC')
+) ENGINE = MergeTree ORDER BY (experiment_id, player_id);
+
 CREATE TABLE IF NOT EXISTS bets (
   bet_id UInt64,
   player_id UInt64,

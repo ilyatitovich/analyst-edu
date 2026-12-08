@@ -1,0 +1,28 @@
+id: proj-igaming-ab-bonus
+skill: ab-test-sql
+kind: project
+difficulty: 4
+dataset: igaming
+dialects:
+  - postgres
+  - clickhouse
+title: Welcome bonus A/B readout
+prompt: ./prompt.md
+roles:
+  - product
+  - data
+  - marketing
+competencies:
+  - product-sense
+tags:
+  - domain
+  - igaming
+  - project
+hints:
+  - Check sample ratio before reading lift
+  - Count deposits after assigned_at only
+check:
+  mode: rubric
+  order_sensitive: false
+  float_epsilon: 0.01
+  hidden_variants: []

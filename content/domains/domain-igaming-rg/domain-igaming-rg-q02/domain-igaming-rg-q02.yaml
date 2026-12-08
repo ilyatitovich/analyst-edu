@@ -1,0 +1,30 @@
+id: domain-igaming-rg-q02
+skill: domain-igaming-rg
+kind: quiz
+difficulty: 2
+title: "iGaming RG: Affordability signal"
+prompt: ./prompt.md
+roles:
+  - product
+  - data
+  - marketing
+competencies:
+  - product-sense
+tags:
+  - domain
+  - igaming
+  - domain-igaming-rg
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Only affiliate CPA
+    - id: b
+      text: Deposit velocity or size vs a peer baseline, plus RG status
+    - id: c
+      text: Only Hold % by sportsbook
+  correct:
+    - b
+  explanation: ./explanation.md
+check:
+  mode: choice

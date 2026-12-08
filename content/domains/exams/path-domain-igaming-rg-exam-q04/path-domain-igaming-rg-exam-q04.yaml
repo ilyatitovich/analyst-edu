@@ -1,0 +1,32 @@
+id: path-domain-igaming-rg-exam-q04
+skill: domain-igaming-rg
+kind: quiz
+difficulty: 3
+title: "Responsible gaming exam: Risk scoring use"
+prompt: ./prompt.md
+roles:
+  - product
+  - data
+  - marketing
+competencies:
+  - product-sense
+tags:
+  - path-exam
+  - block-assessment
+  - domain
+  - igaming
+  - igaming-rg
+quiz:
+  type: single
+  options:
+    - id: a
+      text: A replacement for NGR
+    - id: b
+      text: Prioritisation inputs for specialist review, with documented features
+    - id: c
+      text: Automatic account bans without review
+  correct:
+    - b
+  explanation: ./explanation.md
+check:
+  mode: choice

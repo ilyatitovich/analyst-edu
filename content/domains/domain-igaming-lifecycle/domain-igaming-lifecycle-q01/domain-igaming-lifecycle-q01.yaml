@@ -1,0 +1,30 @@
+id: domain-igaming-lifecycle-q01
+skill: domain-igaming-lifecycle
+kind: quiz
+difficulty: 2
+title: "iGaming lifecycle: RFM meaning"
+prompt: ./prompt.md
+roles:
+  - product
+  - data
+  - marketing
+competencies:
+  - product-sense
+tags:
+  - domain
+  - igaming
+  - domain-igaming-lifecycle
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Retention, Funnel, Monetisation
+    - id: b
+      text: Recency, Frequency, Monetary value
+    - id: c
+      text: Risk, Fraud, Margin
+  correct:
+    - b
+  explanation: ./explanation.md
+check:
+  mode: choice

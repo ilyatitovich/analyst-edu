@@ -1,0 +1,30 @@
+id: domain-igaming-lifecycle-q05
+skill: domain-igaming-lifecycle
+kind: quiz
+difficulty: 2
+title: "iGaming lifecycle: Lifecycle vs acquisition"
+prompt: ./prompt.md
+roles:
+  - product
+  - data
+  - marketing
+competencies:
+  - product-sense
+tags:
+  - domain
+  - igaming
+  - domain-igaming-lifecycle
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Only registration counts
+    - id: b
+      text: Only sportsbook odds
+    - id: c
+      text: Retention, reactivation, and NGR quality alongside FTD volume
+  correct:
+    - c
+  explanation: ./explanation.md
+check:
+  mode: choice

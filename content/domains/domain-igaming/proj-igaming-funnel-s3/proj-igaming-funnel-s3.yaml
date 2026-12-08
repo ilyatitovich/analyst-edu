@@ -1,0 +1,30 @@
+id: proj-igaming-funnel-s3
+skill: domain-igaming
+kind: kata
+difficulty: 3
+dataset: igaming
+dialects:
+  - postgres
+  - clickhouse
+title: "Funnel step 3: repeat depositors"
+prompt: ./prompt.md
+roles:
+  - product
+  - data
+  - marketing
+competencies:
+  - product-sense
+tags:
+  - domain
+  - igaming
+  - project
+hints: []
+solution:
+  postgres: ./solution.pg.sql
+  clickhouse: ./solution.ch.sql
+check:
+  mode: scalar
+  order_sensitive: false
+  float_epsilon: 0.02
+  hidden_variants:
+    - igaming_v2

@@ -144,6 +144,10 @@ iGaming (online casino / sportsbook) analytics centres on **player value**, **ac
 - **FTD (first-time depositor)** — new players who deposit for the first time.
 - **GGR (gross gaming revenue)** — stakes minus player winnings before bonuses.
 - **NGR (net gaming revenue)** — GGR after bonuses, rebates, and similar costs.
+- **Hold %** — GGR as a percent of stakes; compare casino vs sports carefully.
+- **Bonus cost efficiency** — NGR per dollar of bonus cost.
+- **Reactivation rate** — lapsed depositors who return after a quiet gap.
+- **VIP share of stake** — concentration of activity in the top player tier.
 - **Active players** — players with a qualifying bet or login in the period.
 
 ## Analyst habits
@@ -151,6 +155,7 @@ iGaming (online casino / sportsbook) analytics centres on **player value**, **ac
 - Separate acquisition (FTD, CPA) from engagement (active players, bets).
 - Bonus cost belongs in NGR conversations — GGR alone overstates health.
 - Always flag jurisdiction and responsible-gaming filters in definitions.
+- Segment hold and contribution by product before declaring a market healthy.
 `,
     quizzes: [
       [
@@ -210,7 +215,7 @@ async function writeDomainSkill(domain) {
       wrong,
       explanation,
       difficulty: 2,
-      roles: ['product'],
+      roles: domain.slug === 'igaming' ? ['product', 'data', 'marketing'] : ['product'],
       competencies: [domain.competency],
       tags: ['domain', domain.slug, 'metrics'],
     });
@@ -230,7 +235,7 @@ async function writeDomainSkill(domain) {
       wrong,
       explanation,
       difficulty: 3,
-      roles: ['product'],
+      roles: domain.slug === 'igaming' ? ['product', 'data', 'marketing'] : ['product'],
       competencies: [domain.competency],
       tags: ['path-exam', 'block-assessment', 'domain', domain.slug],
     });
@@ -240,12 +245,15 @@ async function writeDomainSkill(domain) {
   await writeMock(join(content, 'domains', 'exams', mockId), {
     id: mockId,
     skill: domain.skill,
-    title: `Product track · ${domain.title} domain exam`,
+    title:
+      domain.slug === 'igaming'
+        ? `iGaming · metrics domain exam`
+        : `Product track · ${domain.title} domain exam`,
     prompt: `Timed check on ${domain.title} metrics and analyst judgment. Aim for ≥70%.`,
     minutes: 20,
     refs: examQuizIds,
     difficulty: 3,
-    roles: ['product'],
+    roles: domain.slug === 'igaming' ? ['product', 'data', 'marketing'] : ['product'],
     competencies: [domain.competency],
     tags: ['path-exam', 'block-assessment', 'domain'],
   });
