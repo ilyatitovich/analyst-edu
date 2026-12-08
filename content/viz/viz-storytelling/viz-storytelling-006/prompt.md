@@ -1,1 +1,1 @@
-A colleague recommends: “Show per-customer visits beside total visits.” Which requirement does this directly address?
+A deck has many charts but no single sentence the room can repeat. Which action best addresses this requirement?

@@ -1,1 +1,1 @@
-A colleague recommends: “Lead with the observed change in returns and the affected segment.” Which requirement does this directly address?
+Charts are drafted before anyone names who decides what. Which action best addresses this requirement?

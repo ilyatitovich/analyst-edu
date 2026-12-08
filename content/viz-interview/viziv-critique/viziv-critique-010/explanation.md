@@ -1,1 +1,1 @@
-Rebuild both with common bin edges. Different bins can create apparent distribution changes.
+Unstable estimates can look compelling in a color encoding.

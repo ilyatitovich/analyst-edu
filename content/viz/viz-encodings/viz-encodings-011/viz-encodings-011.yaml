@@ -1,0 +1,28 @@
+id: viz-encodings-011
+skill: viz-encodings
+kind: kata
+difficulty: 3
+title: Users by channel
+prompt: ./prompt.md
+runtime: sql
+dataset: ecommerce
+dialects:
+  - postgres
+roles: []
+competencies:
+  - visualization
+check:
+  mode: chart
+solution:
+  postgres: ./solution.pg.sql
+chart:
+  mark: bar
+  encodings:
+    x:
+      field: acquisition_channel
+    y:
+      field: users
+      type: quantitative
+  title: Users by channel
+  require_title: true
+  check_data: true

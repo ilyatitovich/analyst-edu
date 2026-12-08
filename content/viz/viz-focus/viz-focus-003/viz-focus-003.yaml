@@ -1,0 +1,23 @@
+id: viz-focus-003
+skill: viz-focus
+kind: quiz
+difficulty: 3
+title: "Enclosure callout: next step"
+prompt: ./prompt.md
+roles: []
+competencies:
+  - visualization
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Grey the context series and accent only the focal series.
+    - id: b
+      text: Draw a light enclosure or band around the focal region.
+    - id: c
+      text: Remove non-data ink and label series directly when feasible.
+  correct:
+    - b
+  explanation: ./explanation.md
+check:
+  mode: choice

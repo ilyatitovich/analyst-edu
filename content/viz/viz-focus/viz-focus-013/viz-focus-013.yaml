@@ -1,0 +1,28 @@
+id: viz-focus-013
+skill: viz-focus
+kind: kata
+difficulty: 1
+title: Category volume focus
+prompt: ./prompt.md
+runtime: sql
+dataset: ecommerce
+dialects:
+  - postgres
+roles: []
+competencies:
+  - visualization
+check:
+  mode: chart
+solution:
+  postgres: ./solution.pg.sql
+chart:
+  mark: bar
+  encodings:
+    x:
+      field: category
+    y:
+      field: items
+      type: quantitative
+  title: Category volume focus
+  require_title: true
+  check_data: true

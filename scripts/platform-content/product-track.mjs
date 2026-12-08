@@ -73,6 +73,9 @@ const examBanks = {
     ['Encoding', 'Position on a common scale is generally:', 'More accurate than angle or area alone', ['Worse than 3D depth', 'Only for maps'], 'Aligned position supports precise comparisons.'],
     ['Time series', 'For irregular event times, prefer:', 'Aggregating to a stable period before plotting', ['Connecting raw timestamps blindly', 'Sorting by value'], 'Stable periods avoid misleading gaps.'],
     ['Story', 'A good analytic story ends with:', 'A recommended action and uncertainty', ['Only a chart dump', 'Unlabeled axes'], 'Decision-makers need the ask, not just visuals.'],
+    ['Big Idea', 'Before building slides, write:', 'One Big Idea sentence naming the point and the stake', ['Every exploratory cut you tried', 'Only axis titles'], 'A crisp Big Idea anchors the explanatory story.'],
+    ['Emphasis', 'Eight equally bright series hide the finding. Prefer:', 'Greying context and accenting one focal series', ['Adding a second y-axis', 'A 3D pie'], 'One preattentive contrast directs attention.'],
+    ['Slopegraph', 'Before/after across many product lines fits:', 'A slopegraph or paired endpoints per line', ['A twenty-slice pie', 'Dual-axis dollars and rates'], 'Paired change is clearer than crowded grouped bars.'],
   ],
   craft: [
     ['Prioritization', 'When two features tie on impact, prefer the one with:', 'Clearer measurement and faster learning', ['Larger engineering estimate', 'More stakeholder emails'], 'Learning speed compounds product judgment.'],
@@ -305,6 +308,8 @@ async function patchTracksYaml(statsSkills, metricsSkill) {
 
 async function main() {
   for (const [block, rows] of Object.entries(examBanks)) {
+    // Expanded stats / modeling / ML exams live in practical-stats-exams.mjs.
+    if (block === 'statistics') continue;
     await writeExam(block, rows);
   }
   await writeCapstone();

@@ -1,0 +1,23 @@
+id: viz-chart-choice-012
+skill: viz-chart-choice
+kind: quiz
+difficulty: 4
+title: "Single takeaway: when to use it"
+prompt: ./prompt.md
+roles: []
+competencies:
+  - visualization
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Leadership must remember one conversion rate from the readout.
+    - id: b
+      text: Category names are long phrases that wrap awkwardly under vertical bars.
+    - id: c
+      text: Compare last quarter versus this quarter across a dozen product lines.
+  correct:
+    - a
+  explanation: ./explanation.md
+check:
+  mode: choice

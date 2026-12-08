@@ -1,1 +1,1 @@
-A colleague recommends: “Rebuild both with common bin edges.” Which requirement does this directly address?
+A pie with many similar slices is used to compare magnitudes. Which action best addresses this requirement?

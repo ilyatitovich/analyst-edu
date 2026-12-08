@@ -2,7 +2,7 @@ id: viziv-critique-007
 skill: viziv-critique
 kind: quiz
 difficulty: 3
-title: "Tiny denominators: when to use it"
+title: "Missing takeaway: next step"
 prompt: ./prompt.md
 roles: []
 competencies:
@@ -11,11 +11,11 @@ quiz:
   type: single
   options:
     - id: a
-      text: A report quietly joins consecutive weeks across an outage.
+      text: Restore a zero baseline or use labeled points for a zoomed comparison.
     - id: b
-      text: Two bars look three times different although the values differ by five percent.
+      text: Rebuild both with common bin edges.
     - id: c
-      text: A map highlights one district with 100% conversion from one visitor.
+      text: Add a takeaway title that states the finding.
   correct:
     - c
   explanation: ./explanation.md

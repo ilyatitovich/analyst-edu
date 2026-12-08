@@ -1,1 +1,1 @@
-A colleague recommends: “Show point estimates with interval whiskers.” Which requirement does this directly address?
+A colleague recommends: “Use small multiples with comparable scales.” Which requirement does this directly address?

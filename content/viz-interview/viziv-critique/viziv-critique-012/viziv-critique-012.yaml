@@ -1,0 +1,23 @@
+id: viziv-critique-012
+skill: viziv-critique
+kind: quiz
+difficulty: 4
+title: "Spaghetti lines: when to use it"
+prompt: ./prompt.md
+roles: []
+competencies:
+  - visualization
+quiz:
+  type: single
+  options:
+    - id: a
+      text: A polished chart has no title beyond the metric name.
+    - id: b
+      text: Twelve regional trends share one plot in matching bright colors.
+    - id: c
+      text: A pie with many similar slices is used to compare magnitudes.
+  correct:
+    - b
+  explanation: ./explanation.md
+check:
+  mode: choice

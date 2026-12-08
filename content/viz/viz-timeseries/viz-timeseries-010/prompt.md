@@ -1,0 +1,1 @@
+Build a line chart titled **Order trend**. From `orders`, group by `ordered_at::date` as `day`; compute `count(*)` as `orders`, casting the measure to double precision. Place the grouped key on x and the numeric measure on y, without a second aggregation.

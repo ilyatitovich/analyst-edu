@@ -1,0 +1,23 @@
+id: viziv-dashboard-012
+skill: viziv-dashboard
+kind: quiz
+difficulty: 4
+title: "Incident ownership: explain the decision"
+prompt: ./prompt.md
+roles: []
+competencies:
+  - visualization
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Relevance depends on the action the audience can take.
+    - id: b
+      text: An alert is useful when someone can verify and respond.
+    - id: c
+      text: A stable metric definition makes the figure reproducible.
+  correct:
+    - b
+  explanation: ./explanation.md
+check:
+  mode: choice

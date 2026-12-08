@@ -105,6 +105,7 @@ blocks:
     order: 7
     skills:
       - viz-chart-choice
+      - viz-focus
       - viz-dashboards
       - viz-storytelling
     assessment: path-product-exam-visualization

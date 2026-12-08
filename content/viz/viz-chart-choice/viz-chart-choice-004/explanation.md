@@ -1,1 +1,1 @@
-Aligned length makes category magnitudes directly comparable.
+One number does not need a decorative pie or gauge.

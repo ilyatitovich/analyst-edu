@@ -1,1 +1,1 @@
-A decision-specific headline links evidence to the next action.
+Who and what come before how to chart.

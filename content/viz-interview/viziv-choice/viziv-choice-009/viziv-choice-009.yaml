@@ -2,7 +2,7 @@ id: viziv-choice-009
 skill: viziv-choice
 kind: quiz
 difficulty: 1
-title: "Before and after: explain the decision"
+title: "Cumulative threshold: when to use it"
 prompt: ./prompt.md
 roles: []
 competencies:
@@ -11,11 +11,11 @@ quiz:
   type: single
   options:
     - id: a
-      text: Separated panels preserve trend shape without excessive overlap.
+      text: Sales dollars and conversion rate share one chart with two y-axes.
     - id: b
-      text: A range communicates sampling uncertainty without hiding the estimate.
+      text: Compare the same stores before and after a merchandising change.
     - id: c
-      text: Pairing preserves store identity across the two observations.
+      text: Support wants the share of requests resolved within any chosen time.
   correct:
     - c
   explanation: ./explanation.md

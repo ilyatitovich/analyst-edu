@@ -1,0 +1,23 @@
+id: viz-focus-009
+skill: viz-focus
+kind: quiz
+difficulty: 1
+title: "Proximity grouping: when to use it"
+prompt: ./prompt.md
+roles: []
+competencies:
+  - visualization
+quiz:
+  type: single
+  options:
+    - id: a
+      text: One annotated finding competes with the rest of the chart chrome.
+    - id: b
+      text: Axis labels and their related callouts feel unrelated across the slide.
+    - id: c
+      text: Several series share a meaning but use unrelated marker styles.
+  correct:
+    - b
+  explanation: ./explanation.md
+check:
+  mode: choice

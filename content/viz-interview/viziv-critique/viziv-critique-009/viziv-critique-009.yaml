@@ -2,7 +2,7 @@ id: viziv-critique-009
 skill: viziv-critique
 kind: quiz
 difficulty: 1
-title: "Truncated bars: explain the decision"
+title: "Changing bins: when to use it"
 prompt: ./prompt.md
 roles: []
 competencies:
@@ -11,11 +11,11 @@ quiz:
   type: single
   options:
     - id: a
-      text: Unstable estimates can look compelling in a color encoding.
+      text: A report quietly joins consecutive weeks across an outage.
     - id: b
-      text: Bars encode magnitude by length from their baseline.
+      text: A slide compares price histograms created with different bin widths.
     - id: c
-      text: Different bins can create apparent distribution changes.
+      text: A map highlights one district with 100% conversion from one visitor.
   correct:
     - b
   explanation: ./explanation.md

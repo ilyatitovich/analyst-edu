@@ -1,0 +1,23 @@
+id: viz-dashboards-009
+skill: viz-dashboards
+kind: quiz
+difficulty: 1
+title: "Summary to detail: explain the decision"
+prompt: ./prompt.md
+roles: []
+competencies:
+  - visualization
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Priority depends on impact and urgency, not just the largest total.
+    - id: b
+      text: Progressive disclosure preserves the overview without losing diagnostic evidence.
+    - id: c
+      text: A visible freshness signal separates old values from a current steady state.
+  correct:
+    - b
+  explanation: ./explanation.md
+check:
+  mode: choice

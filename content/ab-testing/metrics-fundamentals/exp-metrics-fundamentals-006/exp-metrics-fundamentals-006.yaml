@@ -1,7 +1,7 @@
 id: exp-metrics-fundamentals-006
 skill: metrics-fundamentals
 kind: quiz
-difficulty: 2
+difficulty: 3
 title: "ARPU: definition"
 prompt: ./prompt.md
 roles:

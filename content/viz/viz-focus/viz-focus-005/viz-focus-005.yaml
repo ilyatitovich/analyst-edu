@@ -1,0 +1,23 @@
+id: viz-focus-005
+skill: viz-focus
+kind: quiz
+difficulty: 1
+title: "Grey the rest: next step"
+prompt: ./prompt.md
+roles: []
+competencies:
+  - visualization
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Grey the context series and accent only the focal series.
+    - id: b
+      text: Write a title that states the takeaway the audience should remember.
+    - id: c
+      text: Annotate beside the relevant point or segment.
+  correct:
+    - a
+  explanation: ./explanation.md
+check:
+  mode: choice

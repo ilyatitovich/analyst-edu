@@ -1,28 +1,23 @@
 id: viz-chart-choice-009
 skill: viz-chart-choice
-kind: kata
+kind: quiz
 difficulty: 1
-title: Orders by status
+title: "Category comparison: when to use it"
 prompt: ./prompt.md
-runtime: sql
-dataset: ecommerce
-dialects:
-  - postgres
 roles: []
 competencies:
   - visualization
+quiz:
+  type: single
+  options:
+    - id: a
+      text: A buyer wants to compare totals across six unrelated categories.
+    - id: b
+      text: What relationship exists between list price and unit sales for individual products?
+    - id: c
+      text: A report tracks each of three channels as a share of a fixed monthly total.
+  correct:
+    - a
+  explanation: ./explanation.md
 check:
-  mode: chart
-solution:
-  postgres: ./solution.pg.sql
-chart:
-  mark: bar
-  encodings:
-    x:
-      field: status
-    y:
-      field: orders
-      type: quantitative
-  title: Orders by status
-  require_title: true
-  check_data: true
+  mode: choice

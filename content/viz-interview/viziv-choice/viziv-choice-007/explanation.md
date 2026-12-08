@@ -1,1 +1,1 @@
-A range communicates sampling uncertainty without hiding the estimate.
+Separated panels preserve trend shape without excessive overlap.

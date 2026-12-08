@@ -1,0 +1,23 @@
+id: viz-chart-choice-010
+skill: viz-chart-choice
+kind: quiz
+difficulty: 2
+title: "Price relationship: when to use it"
+prompt: ./prompt.md
+roles: []
+competencies:
+  - visualization
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Leadership must remember one conversion rate from the readout.
+    - id: b
+      text: What relationship exists between list price and unit sales for individual products?
+    - id: c
+      text: A report tracks each of three channels as a share of a fixed monthly total.
+  correct:
+    - b
+  explanation: ./explanation.md
+check:
+  mode: choice

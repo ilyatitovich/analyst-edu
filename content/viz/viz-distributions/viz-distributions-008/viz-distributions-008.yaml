@@ -1,28 +1,23 @@
 id: viz-distributions-008
 skill: viz-distributions
-kind: kata
+kind: quiz
 difficulty: 4
-title: Basket line sizes
+title: "Unequal samples: explain the decision"
 prompt: ./prompt.md
-runtime: sql
-dataset: ecommerce
-dialects:
-  - postgres
 roles: []
 competencies:
   - visualization
+quiz:
+  type: single
+  options:
+    - id: a
+      text: High percentiles describe poor experiences that a median can hide.
+    - id: b
+      text: Raw bin counts mostly show cohort volume rather than distribution shape.
+    - id: c
+      text: Modes distinguish subpopulations that can share a misleading combined mean.
+  correct:
+    - b
+  explanation: ./explanation.md
 check:
-  mode: chart
-solution:
-  postgres: ./solution.pg.sql
-chart:
-  mark: bar
-  encodings:
-    x:
-      field: quantity
-    y:
-      field: lines
-      type: quantitative
-  title: Basket line sizes
-  require_title: true
-  check_data: true
+  mode: choice

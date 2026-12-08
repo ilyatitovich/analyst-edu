@@ -19,3 +19,8 @@ sheets:
     description: Cell refs, lookups, conditional aggregates, and spreadsheet formulas.
     trackSlug: excel
     tags: [xlookup, sumif, pivot, dates, references]
+  - slug: visualization
+    title: Visualization
+    description: Chart choice, decluttering, emphasis, and analytic story structure.
+    trackSlug: viz
+    tags: [charts, declutter, emphasis, storytelling, dashboards]

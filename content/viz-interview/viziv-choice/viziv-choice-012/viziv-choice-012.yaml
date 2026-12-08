@@ -1,0 +1,23 @@
+id: viziv-choice-012
+skill: viziv-choice
+kind: quiz
+difficulty: 4
+title: "Many series: explain the decision"
+prompt: ./prompt.md
+roles: []
+competencies:
+  - visualization
+quiz:
+  type: single
+  options:
+    - id: a
+      text: A range communicates sampling uncertainty without hiding the estimate.
+    - id: b
+      text: Each point gives the fraction at or below its threshold.
+    - id: c
+      text: Separated panels preserve trend shape without excessive overlap.
+  correct:
+    - c
+  explanation: ./explanation.md
+check:
+  mode: choice

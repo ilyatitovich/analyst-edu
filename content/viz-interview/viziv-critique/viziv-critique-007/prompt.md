@@ -1,1 +1,1 @@
-A colleague recommends: “Surface the exposure counts and uncertainty.” Which requirement does this directly address?
+A polished chart has no title beyond the metric name. Which action best addresses this requirement?

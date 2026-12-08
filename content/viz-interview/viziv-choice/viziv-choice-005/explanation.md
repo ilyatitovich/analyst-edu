@@ -1,1 +1,1 @@
-Pairing preserves store identity across the two observations.
+Dual axes invite false slope comparisons.

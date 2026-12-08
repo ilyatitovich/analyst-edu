@@ -13,6 +13,6 @@ mock:
     - viziv-critique-001
     - viziv-choice-002
     - viziv-dashboard-003
-    - viziv-dashboard-011
+    - viziv-dashboard-013
 check:
   mode: rubric

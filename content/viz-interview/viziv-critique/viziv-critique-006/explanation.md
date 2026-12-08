@@ -1,1 +1,1 @@
-Different bins can create apparent distribution changes.
+Aligned length beats angle for precise comparison.

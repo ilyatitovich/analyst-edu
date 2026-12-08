@@ -1,0 +1,26 @@
+id: path-product-exam-visualization-q08
+skill: role-product
+kind: quiz
+difficulty: 2
+title: "visualization exam: Slopegraph"
+prompt: ./prompt.md
+roles:
+  - product
+competencies:
+  - product-sense
+tags:
+  - path-exam
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Dual-axis dollars and rates
+    - id: b
+      text: A slopegraph or paired endpoints per line
+    - id: c
+      text: A twenty-slice pie
+  correct:
+    - b
+  explanation: ./explanation.md
+check:
+  mode: choice

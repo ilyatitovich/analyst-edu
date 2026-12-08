@@ -1,0 +1,1 @@
+Build a bar chart titled **Category volume focus**. From `items`, group by `category` as `category`; compute `count(*)` as `items`, casting the measure to double precision. Place the grouped key on x and the numeric measure on y, without a second aggregation.

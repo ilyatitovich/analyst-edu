@@ -1,28 +1,23 @@
 id: viz-timeseries-008
 skill: viz-timeseries
-kind: kata
+kind: quiz
 difficulty: 4
-title: Signup trend
+title: "Missing interval: explain the decision"
 prompt: ./prompt.md
-runtime: sql
-dataset: ecommerce
-dialects:
-  - postgres
 roles: []
 competencies:
   - visualization
+quiz:
+  type: single
+  options:
+    - id: a
+      text: A partial exposure period produces less volume even at constant intensity.
+    - id: b
+      text: Interpolated or zero readings would invent evidence.
+    - id: c
+      text: Weekly seasonality can mask the underlying direction.
+  correct:
+    - b
+  explanation: ./explanation.md
 check:
-  mode: chart
-solution:
-  postgres: ./solution.pg.sql
-chart:
-  mark: line
-  encodings:
-    x:
-      field: day
-    y:
-      field: signups
-      type: quantitative
-  title: Signup trend
-  require_title: true
-  check_data: true
+  mode: choice

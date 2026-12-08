@@ -1,1 +1,1 @@
-Build a bar chart titled **Typical catalog price**. From `items`, group by `category` as `category`; compute `percentile_cont(.5) within group (order by price)` as `median_price`, casting the measure to double precision. Place the grouped key on x and the numeric measure on y, without a second aggregation.
+The same dense annotated chart is used for a live talk and a leave-behind. Which action best addresses this requirement?

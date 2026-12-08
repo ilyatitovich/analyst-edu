@@ -1,7 +1,7 @@
 id: exp-metrics-fundamentals-008
 skill: metrics-fundamentals
 kind: quiz
-difficulty: 4
+difficulty: 2
 title: "Stickiness: definition"
 prompt: ./prompt.md
 roles:
@@ -17,7 +17,7 @@ quiz:
     - id: a
       text: How often monthly users show up daily
     - id: b
-      text: Average spend
+      text: Lifetime spend
     - id: c
       text: NPS
   correct:

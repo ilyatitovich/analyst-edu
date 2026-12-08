@@ -11,9 +11,9 @@ quiz:
   type: single
   options:
     - id: a
-      text: Annotate the release and describe the observed association.
+      text: Keep exploration private and present only the explanatory findings.
     - id: b
-      text: Lead with the observed change in returns and the affected segment.
+      text: Clarify the decision maker and the action you want before choosing a visual.
     - id: c
       text: Show per-customer visits beside total visits.
   correct:

@@ -1,1 +1,1 @@
-Use bars with a common zero baseline. Aligned length makes category magnitudes directly comparable.
+The bridge makes the arithmetic of the change visible.

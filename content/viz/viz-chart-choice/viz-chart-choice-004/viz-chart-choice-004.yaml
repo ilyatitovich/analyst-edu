@@ -2,7 +2,7 @@ id: viz-chart-choice-004
 skill: viz-chart-choice
 kind: quiz
 difficulty: 4
-title: "Category comparison: when to use it"
+title: "Single takeaway: next step"
 prompt: ./prompt.md
 roles: []
 competencies:
@@ -11,11 +11,11 @@ quiz:
   type: single
   options:
     - id: a
-      text: A report tracks each of three channels as a share of a fixed monthly total.
+      text: Use a slopegraph or paired dots for each line.
     - id: b
-      text: A buyer wants to compare totals across six unrelated categories.
+      text: Lead with large simple text for that number.
     - id: c
-      text: What relationship exists between list price and unit sales for individual products?
+      text: Use a horizontal bar chart sorted by magnitude.
   correct:
     - b
   explanation: ./explanation.md

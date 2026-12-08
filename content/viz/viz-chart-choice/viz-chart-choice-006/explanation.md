@@ -1,1 +1,1 @@
-A fixed total isolates composition rather than total volume.
+Paired endpoints show change without a crowded grouped-bar forest.

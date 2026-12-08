@@ -1,1 +1,1 @@
-Build a bar chart titled **Category price**. From `items`, group by `category` as `category`; compute `avg(price)::float` as `mean_price`, casting the measure to double precision. Place the grouped key on x and the numeric measure on y, without a second aggregation.
+A slide shows a twenty-slice pie plus a dual-axis chart for magnitude comparison. Which action best addresses this requirement?

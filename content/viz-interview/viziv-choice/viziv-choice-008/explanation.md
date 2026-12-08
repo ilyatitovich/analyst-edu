@@ -1,1 +1,1 @@
-Each point gives the fraction at or below its threshold.
+A range communicates sampling uncertainty without hiding the estimate.

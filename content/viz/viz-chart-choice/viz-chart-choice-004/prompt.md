@@ -1,1 +1,1 @@
-A colleague recommends: “Use bars with a common zero baseline.” Which requirement does this directly address?
+Leadership must remember one conversion rate from the readout. Which action best addresses this requirement?

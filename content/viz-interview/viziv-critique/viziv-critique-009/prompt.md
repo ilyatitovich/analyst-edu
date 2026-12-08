@@ -1,1 +1,1 @@
-Two bars look three times different although the values differ by five percent. The proposed solution is: “Restore a zero baseline or use labeled points for a zoomed comparison.” Why does it work here?
+A colleague recommends: “Rebuild both with common bin edges.” Which requirement does this directly address?

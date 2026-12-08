@@ -1,0 +1,23 @@
+id: viz-focus-012
+skill: viz-focus
+kind: quiz
+difficulty: 4
+title: "Declutter chrome: when to use it"
+prompt: ./prompt.md
+roles: []
+competencies:
+  - visualization
+quiz:
+  type: single
+  options:
+    - id: a
+      text: The chart title restates the axis names without a finding.
+    - id: b
+      text: Default borders, heavy gridlines, and a redundant legend fight the data.
+    - id: c
+      text: Eight product trends are equally bright so nothing stands out.
+  correct:
+    - b
+  explanation: ./explanation.md
+check:
+  mode: choice

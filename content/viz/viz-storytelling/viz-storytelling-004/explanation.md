@@ -1,1 +1,1 @@
-Timing alone cannot rule out competing causes.
+Audiences need the pearls, not every oyster opened.

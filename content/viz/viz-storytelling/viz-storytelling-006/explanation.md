@@ -1,1 +1,1 @@
-Absolute growth and intensity answer different questions.
+A crisp Big Idea anchors the rest of the story.

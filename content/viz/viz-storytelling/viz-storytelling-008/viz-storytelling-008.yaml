@@ -1,28 +1,23 @@
 id: viz-storytelling-008
 skill: viz-storytelling
-kind: kata
+kind: quiz
 difficulty: 4
-title: Typical catalog price
+title: "Live versus written: next step"
 prompt: ./prompt.md
-runtime: sql
-dataset: ecommerce
-dialects:
-  - postgres
 roles: []
 competencies:
   - visualization
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Lead with the observed change in returns and the affected segment.
+    - id: b
+      text: Progressively reveal in the talk; pack annotations into the written version.
+    - id: c
+      text: Annotate the release and describe the observed association.
+  correct:
+    - b
+  explanation: ./explanation.md
 check:
-  mode: chart
-solution:
-  postgres: ./solution.pg.sql
-chart:
-  mark: bar
-  encodings:
-    x:
-      field: category
-    y:
-      field: median_price
-      type: quantitative
-  title: Typical catalog price
-  require_title: true
-  check_data: true
+  mode: choice

@@ -2,7 +2,7 @@ id: viziv-critique-010
 skill: viziv-critique
 kind: quiz
 difficulty: 2
-title: "Changing bins: explain the decision"
+title: "Tiny denominators: when to use it"
 prompt: ./prompt.md
 roles: []
 competencies:
@@ -11,11 +11,11 @@ quiz:
   type: single
   options:
     - id: a
-      text: Unstable estimates can look compelling in a color encoding.
+      text: A report quietly joins consecutive weeks across an outage.
     - id: b
-      text: A continuous line implies support for measurements in the gap.
+      text: Twelve regional trends share one plot in matching bright colors.
     - id: c
-      text: Different bins can create apparent distribution changes.
+      text: A map highlights one district with 100% conversion from one visitor.
   correct:
     - c
   explanation: ./explanation.md

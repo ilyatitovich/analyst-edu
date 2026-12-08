@@ -1,0 +1,23 @@
+id: viz-storytelling-011
+skill: viz-storytelling
+kind: quiz
+difficulty: 3
+title: "Unequal exposure: when to use it"
+prompt: ./prompt.md
+roles: []
+competencies:
+  - visualization
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Charts are drafted before anyone names who decides what.
+    - id: b
+      text: Visits increased after a region expanded its customer base.
+    - id: c
+      text: An analyst wants to show every cut explored during analysis.
+  correct:
+    - b
+  explanation: ./explanation.md
+check:
+  mode: choice

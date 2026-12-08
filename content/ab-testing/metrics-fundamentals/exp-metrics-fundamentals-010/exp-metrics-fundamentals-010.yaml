@@ -1,7 +1,7 @@
 id: exp-metrics-fundamentals-010
 skill: metrics-fundamentals
 kind: quiz
-difficulty: 2
+difficulty: 1
 title: "Guardrail: definition"
 prompt: ./prompt.md
 roles:

@@ -1,0 +1,23 @@
+id: viziv-choice-011
+skill: viziv-choice
+kind: quiz
+difficulty: 3
+title: "Before and after: explain the decision"
+prompt: ./prompt.md
+roles: []
+competencies:
+  - visualization
+quiz:
+  type: single
+  options:
+    - id: a
+      text: A range communicates sampling uncertainty without hiding the estimate.
+    - id: b
+      text: Pairing preserves store identity across the two observations.
+    - id: c
+      text: Separated panels preserve trend shape without excessive overlap.
+  correct:
+    - b
+  explanation: ./explanation.md
+check:
+  mode: choice

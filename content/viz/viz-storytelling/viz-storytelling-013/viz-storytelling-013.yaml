@@ -1,0 +1,28 @@
+id: viz-storytelling-013
+skill: viz-storytelling
+kind: kata
+difficulty: 1
+title: Acquisition mix
+prompt: ./prompt.md
+runtime: sql
+dataset: ecommerce
+dialects:
+  - postgres
+roles: []
+competencies:
+  - visualization
+check:
+  mode: chart
+solution:
+  postgres: ./solution.pg.sql
+chart:
+  mark: bar
+  encodings:
+    x:
+      field: country
+    y:
+      field: signups
+      type: quantitative
+  title: Acquisition mix
+  require_title: true
+  check_data: true

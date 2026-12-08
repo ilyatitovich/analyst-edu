@@ -1,0 +1,1 @@
+Build a bar chart titled **Catalog price bands**. From `items`, group by `floor(price/20)*20` as `band_start`; compute `count(*)` as `products`, casting the measure to double precision. Place the grouped key on x and the numeric measure on y, without a second aggregation.

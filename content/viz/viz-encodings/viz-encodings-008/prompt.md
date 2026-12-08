@@ -1,1 +1,1 @@
-Build a bar chart titled **Products per category**. From `items`, group by `category` as `category`; compute `count(*)` as `products`, casting the measure to double precision. Place the grouped key on x and the numeric measure on y, without a second aggregation.
+Map budget deviations above and below zero. The proposed solution is: “Use a diverging palette centered at zero.” Why does it work here?

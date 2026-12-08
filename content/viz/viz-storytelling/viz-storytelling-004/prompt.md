@@ -1,1 +1,1 @@
-A colleague recommends: “Annotate the release and describe the observed association.” Which requirement does this directly address?
+An analyst wants to show every cut explored during analysis. Which action best addresses this requirement?

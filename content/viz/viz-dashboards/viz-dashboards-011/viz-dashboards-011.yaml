@@ -1,0 +1,28 @@
+id: viz-dashboards-011
+skill: viz-dashboards
+kind: kata
+difficulty: 3
+title: Device volume panel
+prompt: ./prompt.md
+runtime: sql
+dataset: ecommerce
+dialects:
+  - postgres
+roles: []
+competencies:
+  - visualization
+check:
+  mode: chart
+solution:
+  postgres: ./solution.pg.sql
+chart:
+  mark: bar
+  encodings:
+    x:
+      field: device
+    y:
+      field: sessions
+      type: quantitative
+  title: Device volume panel
+  require_title: true
+  check_data: true

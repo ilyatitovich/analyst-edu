@@ -38,6 +38,7 @@ const oldTheory=new Set([
   'hypothesis-confidence','classical-tests','regression-basics','regression-diagnostics',
   'classification-basics','supervised-ml-basics','unsupervised-basics',
   'probability-models','dependence-mixtures','arrivals-and-states',
+  'viz-chart-choice','viz-focus','viz-storytelling',
 ]);
 const sequentialTracks=new Set(['statistics','modeling','statistical-ml','ab-testing']);
 for(const [i,[slug,title,description,skills,competency,folder=slug]] of tracks.entries()){

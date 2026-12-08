@@ -19,5 +19,8 @@ mock:
     - path-product-exam-visualization-q03
     - path-product-exam-visualization-q04
     - path-product-exam-visualization-q05
+    - path-product-exam-visualization-q06
+    - path-product-exam-visualization-q07
+    - path-product-exam-visualization-q08
 check:
   mode: rubric

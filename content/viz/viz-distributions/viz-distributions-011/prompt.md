@@ -1,0 +1,1 @@
+Build a bar chart titled **Basket line sizes**. From `order_items`, group by `quantity` as `quantity`; compute `count(*)` as `lines`, casting the measure to double precision. Place the grouped key on x and the numeric measure on y, without a second aggregation.

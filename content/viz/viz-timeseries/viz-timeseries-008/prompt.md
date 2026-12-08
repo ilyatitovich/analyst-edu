@@ -1,1 +1,1 @@
-Build a line chart titled **Signup trend**. From `users`, group by `signup_at::date` as `day`; compute `count(*)` as `signups`, casting the measure to double precision. Place the grouped key on x and the numeric measure on y, without a second aggregation.
+A sensor was offline for two days. The proposed solution is: “Show a gap for the missing readings.” Why does it work here?

@@ -1,28 +1,23 @@
 id: viz-encodings-008
 skill: viz-encodings
-kind: kata
+kind: quiz
 difficulty: 4
-title: Products per category
+title: "Reference midpoint: explain the decision"
 prompt: ./prompt.md
-runtime: sql
-dataset: ecommerce
-dialects:
-  - postgres
 roles: []
 competencies:
   - visualization
+quiz:
+  type: single
+  options:
+    - id: a
+      text: A second channel preserves the distinction without color perception.
+    - id: b
+      text: Ordered luminance provides a consistent visual ranking.
+    - id: c
+      text: Two directions from a meaningful midpoint distinguish surplus and deficit.
+  correct:
+    - c
+  explanation: ./explanation.md
 check:
-  mode: chart
-solution:
-  postgres: ./solution.pg.sql
-chart:
-  mark: bar
-  encodings:
-    x:
-      field: category
-    y:
-      field: products
-      type: quantitative
-  title: Products per category
-  require_title: true
-  check_data: true
+  mode: choice

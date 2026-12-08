@@ -1,0 +1,23 @@
+id: viz-focus-010
+skill: viz-focus
+kind: quiz
+difficulty: 2
+title: "Similarity cue: when to use it"
+prompt: ./prompt.md
+roles: []
+competencies:
+  - visualization
+quiz:
+  type: single
+  options:
+    - id: a
+      text: One annotated finding competes with the rest of the chart chrome.
+    - id: b
+      text: Default borders, heavy gridlines, and a redundant legend fight the data.
+    - id: c
+      text: Several series share a meaning but use unrelated marker styles.
+  correct:
+    - c
+  explanation: ./explanation.md
+check:
+  mode: choice

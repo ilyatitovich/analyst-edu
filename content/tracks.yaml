@@ -647,7 +647,7 @@ tracks:
     skills:
       - slug: viz-chart-choice
         title: Choose a chart
-        description: "Start with the comparison: categories, trends, composition or association."
+        description: "Start with the comparison: categories, trends, composition or association. Prefer bars, slopegraphs, and bridges over pies, 3D, and dual axes when magnitudes matter."
         theory: ./viz/viz-chart-choice/theory.md
         order: 1
         mastery_kata_count: 2
@@ -661,11 +661,19 @@ tracks:
         mastery_kata_count: 2
         hard_difficulty_min: 4
         prerequisites: []
+      - slug: viz-focus
+        title: Focus attention
+        description: Remove clutter, use Gestalt grouping, and apply one clear preattentive emphasis so the takeaway is seen first.
+        theory: ./viz/viz-focus/theory.md
+        order: 3
+        mastery_kata_count: 2
+        hard_difficulty_min: 4
+        prerequisites: []
       - slug: viz-timeseries
         title: Time series
         description: Define the time bucket and whether it is complete. Sort by date and keep missing observations distinct from measured zeros.
         theory: ./viz/viz-timeseries/theory.md
-        order: 3
+        order: 4
         mastery_kata_count: 2
         hard_difficulty_min: 4
         prerequisites: []
@@ -673,7 +681,7 @@ tracks:
         title: Distributions
         description: A central estimate alone hides skew, multiple modes and tail risk. Choose comparable bins and sample units.
         theory: ./viz/viz-distributions/theory.md
-        order: 4
+        order: 5
         mastery_kata_count: 2
         hard_difficulty_min: 4
         prerequisites: []
@@ -681,15 +689,15 @@ tracks:
         title: Dashboard design
         description: Design the first screen around a concrete decision, its owner and the frequency at which action is possible.
         theory: ./viz/viz-dashboards/theory.md
-        order: 5
+        order: 6
         mastery_kata_count: 2
         hard_difficulty_min: 4
         prerequisites: []
       - slug: viz-storytelling
         title: Data storytelling
-        description: State the finding, its uncertainty and the decision it supports. Distinguish an observed association from a causal claim.
+        description: Clarify audience and action, lead with a Big Idea, and structure context, tension, and ask. Distinguish association from causation and match density to live versus written delivery.
         theory: ./viz/viz-storytelling/theory.md
-        order: 6
+        order: 7
         mastery_kata_count: 2
         hard_difficulty_min: 4
         prerequisites: []

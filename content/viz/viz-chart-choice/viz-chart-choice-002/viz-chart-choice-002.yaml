@@ -13,7 +13,7 @@ quiz:
     - id: a
       text: Use a 100% stacked display with the same category order each month.
     - id: b
-      text: Use bars with a common zero baseline.
+      text: Lead with large simple text for that number.
     - id: c
       text: Plot each product as a point in price-quantity space.
   correct:

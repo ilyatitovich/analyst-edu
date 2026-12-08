@@ -1,28 +1,23 @@
 id: viz-chart-choice-008
 skill: viz-chart-choice
-kind: kata
+kind: quiz
 difficulty: 4
-title: Category price
+title: "Avoid pie clutter: next step"
 prompt: ./prompt.md
-runtime: sql
-dataset: ecommerce
-dialects:
-  - postgres
 roles: []
 competencies:
   - visualization
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Use bars with a common zero baseline.
+    - id: b
+      text: Plot each product as a point in price-quantity space.
+    - id: c
+      text: Prefer bars (or a table) and a single shared scale.
+  correct:
+    - c
+  explanation: ./explanation.md
 check:
-  mode: chart
-solution:
-  postgres: ./solution.pg.sql
-chart:
-  mark: bar
-  encodings:
-    x:
-      field: category
-    y:
-      field: mean_price
-      type: quantitative
-  title: Category price
-  require_title: true
-  check_data: true
+  mode: choice

@@ -1,1 +1,1 @@
-Build a line chart titled **Order trend**. From `orders`, group by `ordered_at::date` as `day`; compute `count(*)` as `orders`, casting the measure to double precision. Place the grouped key on x and the numeric measure on y, without a second aggregation.
+It is the second day of the current month; monthly totals appear to collapse. The proposed solution is: “Compare matching elapsed-day windows or label the month incomplete.” Why does it work here?

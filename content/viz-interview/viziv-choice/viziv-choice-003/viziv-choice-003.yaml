@@ -13,7 +13,7 @@ quiz:
     - id: a
       text: Plot an empirical cumulative distribution.
     - id: b
-      text: Connect paired store values or plot each store’s change.
+      text: Split into two charts or index both series.
     - id: c
       text: Show point estimates with interval whiskers.
   correct:

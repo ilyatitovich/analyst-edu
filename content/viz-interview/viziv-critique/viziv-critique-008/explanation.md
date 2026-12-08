@@ -1,1 +1,1 @@
-A continuous line implies support for measurements in the gap.
+Bars encode magnitude by length from their baseline.

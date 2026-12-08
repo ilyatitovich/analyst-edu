@@ -2,7 +2,7 @@ id: viz-chart-choice-007
 skill: viz-chart-choice
 kind: quiz
 difficulty: 3
-title: "Category comparison: explain the decision"
+title: "Bridge flow: next step"
 prompt: ./prompt.md
 roles: []
 competencies:
@@ -11,11 +11,11 @@ quiz:
   type: single
   options:
     - id: a
-      text: A fixed total isolates composition rather than total volume.
+      text: Use bars with a common zero baseline.
     - id: b
-      text: Aligned length makes category magnitudes directly comparable.
+      text: Use a waterfall that adds and subtracts from the opening value.
     - id: c
-      text: Paired quantitative observations expose association and outliers.
+      text: Prefer bars (or a table) and a single shared scale.
   correct:
     - b
   explanation: ./explanation.md

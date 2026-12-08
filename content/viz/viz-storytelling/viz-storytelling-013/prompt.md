@@ -1,0 +1,1 @@
+Build a bar chart titled **Acquisition mix**. From `users`, group by `country` as `country`; compute `count(*)` as `signups`, casting the measure to double precision. Place the grouped key on x and the numeric measure on y, without a second aggregation.

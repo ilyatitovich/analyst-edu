@@ -1,0 +1,23 @@
+id: viz-focus-011
+skill: viz-focus
+kind: quiz
+difficulty: 3
+title: "Enclosure callout: when to use it"
+prompt: ./prompt.md
+roles: []
+competencies:
+  - visualization
+quiz:
+  type: single
+  options:
+    - id: a
+      text: One annotated finding competes with the rest of the chart chrome.
+    - id: b
+      text: Default borders, heavy gridlines, and a redundant legend fight the data.
+    - id: c
+      text: Eight product trends are equally bright so nothing stands out.
+  correct:
+    - a
+  explanation: ./explanation.md
+check:
+  mode: choice

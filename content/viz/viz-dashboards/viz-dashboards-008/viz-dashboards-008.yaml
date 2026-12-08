@@ -1,28 +1,23 @@
 id: viz-dashboards-008
 skill: viz-dashboards
-kind: kata
+kind: quiz
 difficulty: 4
-title: Device volume panel
+title: "Triage view: explain the decision"
 prompt: ./prompt.md
-runtime: sql
-dataset: ecommerce
-dialects:
-  - postgres
 roles: []
 competencies:
   - visualization
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Priority depends on impact and urgency, not just the largest total.
+    - id: b
+      text: Progressive disclosure preserves the overview without losing diagnostic evidence.
+    - id: c
+      text: A visible freshness signal separates old values from a current steady state.
+  correct:
+    - a
+  explanation: ./explanation.md
 check:
-  mode: chart
-solution:
-  postgres: ./solution.pg.sql
-chart:
-  mark: bar
-  encodings:
-    x:
-      field: device
-    y:
-      field: sessions
-      type: quantitative
-  title: Device volume panel
-  require_title: true
-  check_data: true
+  mode: choice

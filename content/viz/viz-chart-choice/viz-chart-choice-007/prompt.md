@@ -1,1 +1,1 @@
-A buyer wants to compare totals across six unrelated categories. The proposed solution is: “Use bars with a common zero baseline.” Why does it work here?
+Headcount or revenue must show start, hires, exits, and ending balance. Which action best addresses this requirement?

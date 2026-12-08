@@ -1,1 +1,1 @@
-Build a bar chart titled **Catalog price bands**. From `items`, group by `floor(price/20)*20` as `band_start`; compute `count(*)` as `products`, casting the measure to double precision. Place the grouped key on x and the numeric measure on y, without a second aggregation.
+Median response time looks fine but the slowest requests drive complaints. The proposed solution is: “Show a high percentile and its time trend.” Why does it work here?

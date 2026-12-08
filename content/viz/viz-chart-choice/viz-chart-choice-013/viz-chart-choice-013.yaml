@@ -1,0 +1,28 @@
+id: viz-chart-choice-013
+skill: viz-chart-choice
+kind: kata
+difficulty: 1
+title: Category price
+prompt: ./prompt.md
+runtime: sql
+dataset: ecommerce
+dialects:
+  - postgres
+roles: []
+competencies:
+  - visualization
+check:
+  mode: chart
+solution:
+  postgres: ./solution.pg.sql
+chart:
+  mark: bar
+  encodings:
+    x:
+      field: category
+    y:
+      field: mean_price
+      type: quantitative
+  title: Category price
+  require_title: true
+  check_data: true

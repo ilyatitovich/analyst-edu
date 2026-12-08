@@ -1,1 +1,1 @@
-A colleague recommends: “Plot each product as a point in price-quantity space.” Which requirement does this directly address?
+Category names are long phrases that wrap awkwardly under vertical bars. Which action best addresses this requirement?

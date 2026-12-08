@@ -1,0 +1,23 @@
+id: viz-focus-008
+skill: viz-focus
+kind: quiz
+difficulty: 4
+title: "One emphasis: next step"
+prompt: ./prompt.md
+roles: []
+competencies:
+  - visualization
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Choose a single primary emphasis channel for the main finding.
+    - id: b
+      text: Place related text next to the data it explains.
+    - id: c
+      text: Reuse the same color or shape family for related series.
+  correct:
+    - a
+  explanation: ./explanation.md
+check:
+  mode: choice

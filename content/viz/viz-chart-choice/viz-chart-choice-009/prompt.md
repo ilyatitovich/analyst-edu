@@ -1,1 +1,1 @@
-Build a bar chart titled **Orders by status**. From `orders`, group by `status` as `status`; compute `count(*)` as `orders`, casting the measure to double precision. Place the grouped key on x and the numeric measure on y, without a second aggregation.
+A colleague recommends: “Use bars with a common zero baseline.” Which requirement does this directly address?

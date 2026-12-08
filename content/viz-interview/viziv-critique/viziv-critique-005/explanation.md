@@ -1,1 +1,1 @@
-Bars encode magnitude by length from their baseline.
+Equal emphasis turns every line into noise.

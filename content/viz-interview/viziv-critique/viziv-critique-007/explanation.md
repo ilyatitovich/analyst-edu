@@ -1,1 +1,1 @@
-Unstable estimates can look compelling in a color encoding.
+Viewers should know the point before decoding axes.

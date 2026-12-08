@@ -1,1 +1,1 @@
-Separated panels preserve trend shape without excessive overlap.
+Pairing preserves store identity across the two observations.

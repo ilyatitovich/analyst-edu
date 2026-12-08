@@ -1,0 +1,23 @@
+id: viz-storytelling-012
+skill: viz-storytelling
+kind: quiz
+difficulty: 4
+title: "Exploratory dump: when to use it"
+prompt: ./prompt.md
+roles: []
+competencies:
+  - visualization
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Charts are drafted before anyone names who decides what.
+    - id: b
+      text: A deck has many charts but no single sentence the room can repeat.
+    - id: c
+      text: An analyst wants to show every cut explored during analysis.
+  correct:
+    - c
+  explanation: ./explanation.md
+check:
+  mode: choice

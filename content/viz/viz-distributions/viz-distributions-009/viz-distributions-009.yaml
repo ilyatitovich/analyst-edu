@@ -1,0 +1,23 @@
+id: viz-distributions-009
+skill: viz-distributions
+kind: quiz
+difficulty: 1
+title: "Two modes: explain the decision"
+prompt: ./prompt.md
+roles: []
+competencies:
+  - visualization
+quiz:
+  type: single
+  options:
+    - id: a
+      text: High percentiles describe poor experiences that a median can hide.
+    - id: b
+      text: Raw bin counts mostly show cohort volume rather than distribution shape.
+    - id: c
+      text: Modes distinguish subpopulations that can share a misleading combined mean.
+  correct:
+    - c
+  explanation: ./explanation.md
+check:
+  mode: choice

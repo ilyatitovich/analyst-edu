@@ -1,0 +1,1 @@
+Build a bar chart titled **Device volume panel**. From `sessions`, group by `device` as `device`; compute `count(*)` as `sessions`, casting the measure to double precision. Place the grouped key on x and the numeric measure on y, without a second aggregation.

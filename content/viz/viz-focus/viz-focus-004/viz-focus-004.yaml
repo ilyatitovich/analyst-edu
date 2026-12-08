@@ -1,0 +1,23 @@
+id: viz-focus-004
+skill: viz-focus
+kind: quiz
+difficulty: 4
+title: "Declutter chrome: next step"
+prompt: ./prompt.md
+roles: []
+competencies:
+  - visualization
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Grey the context series and accent only the focal series.
+    - id: b
+      text: Write a title that states the takeaway the audience should remember.
+    - id: c
+      text: Remove non-data ink and label series directly when feasible.
+  correct:
+    - c
+  explanation: ./explanation.md
+check:
+  mode: choice

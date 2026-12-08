@@ -2,7 +2,7 @@ id: viz-storytelling-004
 skill: viz-storytelling
 kind: quiz
 difficulty: 4
-title: "Launch annotation: when to use it"
+title: "Exploratory dump: next step"
 prompt: ./prompt.md
 roles: []
 competencies:
@@ -11,11 +11,11 @@ quiz:
   type: single
   options:
     - id: a
-      text: Conversion changed on the release date but no experiment was run.
+      text: Keep exploration private and present only the explanatory findings.
     - id: b
-      text: A presentation must help a manager choose whether to investigate returns.
+      text: Clarify the decision maker and the action you want before choosing a visual.
     - id: c
-      text: Visits increased after a region expanded its customer base.
+      text: Write one Big Idea sentence that states the point and the stake.
   correct:
     - a
   explanation: ./explanation.md

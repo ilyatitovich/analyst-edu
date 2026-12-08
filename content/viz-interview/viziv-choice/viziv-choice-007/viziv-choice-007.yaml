@@ -2,7 +2,7 @@ id: viziv-choice-007
 skill: viziv-choice
 kind: quiz
 difficulty: 3
-title: "Uncertainty: when to use it"
+title: "Many series: when to use it"
 prompt: ./prompt.md
 roles: []
 competencies:
@@ -11,11 +11,11 @@ quiz:
   type: single
   options:
     - id: a
-      text: A product leader wants to see precision around estimated lift.
+      text: Twenty regional trends obscure each other in one plot.
     - id: b
-      text: Support wants the share of requests resolved within any chosen time.
+      text: A product leader wants to see precision around estimated lift.
     - id: c
-      text: Compare the same stores before and after a merchandising change.
+      text: Support wants the share of requests resolved within any chosen time.
   correct:
     - a
   explanation: ./explanation.md
