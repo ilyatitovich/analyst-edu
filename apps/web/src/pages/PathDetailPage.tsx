@@ -106,24 +106,6 @@ export function PathDetailPage() {
         ) : null}
       </div>
 
-      <section className="mt-10">
-        <h2 className="text-xl font-semibold text-slate-900">Competencies</h2>
-        <ul className="mt-4 grid gap-3 sm:grid-cols-2">
-          {data.competencies.map((c) => (
-            <li
-              key={c.slug}
-              className="rounded-xl border border-slate-200 bg-white px-4 py-3"
-            >
-              <p className="font-medium text-slate-900">{c.title}</p>
-              <p className="mt-1 text-xs text-slate-500">
-                Weight {Math.round(c.weight * 100)}%
-                {c.description ? ` · ${c.description}` : ''}
-              </p>
-            </li>
-          ))}
-        </ul>
-      </section>
-
       {ready ? (
         <section className="mt-8 rounded-xl border border-teal-200 bg-teal-50/70 p-5">
           <div className="flex flex-wrap items-end justify-between gap-4">
