@@ -77,8 +77,11 @@ export function SkillDetailPage() {
           Dashboard
         </Link>
         <span aria-hidden="true"> / </span>
-        <Link to={`/learn/${trackSlug}`} className="hover:underline">
-          {trackSlug}
+        <Link
+          to={trackSlug === 'career-roles' ? '/paths' : `/learn/${trackSlug}`}
+          className="hover:underline"
+        >
+          {trackSlug === 'career-roles' ? 'Career paths' : trackSlug}
         </Link>
         <span aria-hidden="true"> / </span>
         {skill.data.title}

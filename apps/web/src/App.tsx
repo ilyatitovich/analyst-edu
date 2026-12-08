@@ -1,5 +1,5 @@
 import { lazy, Suspense } from 'react';
-import { createBrowserRouter, Link, RouterProvider } from 'react-router';
+import { createBrowserRouter, Link, redirect, RouterProvider } from 'react-router';
 import { AppShell } from './components/AppShell';
 import { RouteErrorBoundary } from './components/RouteErrorBoundary';
 import { Spinner } from './components/Spinner';
@@ -133,6 +133,10 @@ const router = createBrowserRouter([
     errorElement: <RouteErrorBoundary />,
     children: [
       { index: true, Component: DashboardPage },
+      {
+        path: 'learn/career-roles',
+        loader: () => redirect('/paths'),
+      },
       { path: 'learn/:trackSlug', Component: wrap(SkillTreePage) },
       { path: 'learn/:trackSlug/:skillSlug', Component: wrap(SkillDetailPage) },
       { path: 'tasks/:taskId', Component: wrap(TaskWorkspacePage) },

@@ -84,6 +84,7 @@ export class CurriculumService {
 
   async listTracks(): Promise<TrackSummary[]> {
     const tracks = await this.prisma.track.findMany({
+      where: { slug: { not: 'career-roles' } },
       orderBy: { sortOrder: 'asc' },
       include: { _count: { select: { skills: true } } },
     });
