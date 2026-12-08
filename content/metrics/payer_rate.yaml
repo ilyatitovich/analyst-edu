@@ -14,7 +14,7 @@ pitfalls:
   - Younger installs have had less time to pay — compare equal-age cohorts.
   - "A rate by itself hides price: pair it with average revenue per paying user."
 tags: [monetization, product, conversion]
-related: [revenue_per_install, arpdau, experiment_revenue_per_variant]
+related: [revenue_per_install, arpdau, arppu, experiment_revenue_per_variant]
 sql:
   postgres: |
     SELECT i.platform,

@@ -1,0 +1,51 @@
+slug: arppu
+title: Average Revenue Per Paying User
+domain: product
+dataset: ecommerce
+definition: Revenue in a period divided by the number of users who generated revenue in that period (paying users only).
+formula: "ARPPU = revenue / paying_users"
+interpretation: >
+  ARPPU isolates spend among converters. Rising ARPPU with a flat payer rate
+  means existing buyers spend more; rising payer rate with flat ARPPU means
+  more people buy at similar ticket sizes. Always state the period and what
+  counts as a paying user (any completed order, net of refunds, etc.).
+pitfalls:
+  - Mixing ARPU and ARPPU labels — ARPPU excludes non-payers by design.
+  - Including cancelled or refunded orders inflates both revenue and the payer count.
+  - A few whales can dominate ARPPU; pair with median spend or spend percentiles.
+tags: [revenue, product]
+related: [arpu, aov, ltv, payer_rate, arpdau]
+sql:
+  postgres: |
+    WITH payers AS (
+      SELECT DATE_TRUNC('month', o.ordered_at)::date AS month,
+             COUNT(DISTINCT o.user_id) AS paying_users,
+             SUM(oi.quantity * oi.unit_price) AS revenue
+      FROM orders o
+      JOIN order_items oi ON oi.order_id = o.order_id
+      WHERE o.status = 'completed'
+      GROUP BY 1
+    )
+    SELECT month,
+           revenue,
+           paying_users,
+           ROUND(revenue / NULLIF(paying_users, 0), 2) AS arppu
+    FROM payers
+    ORDER BY month;
+  clickhouse: |
+    WITH payers AS (
+      SELECT toStartOfMonth(o.ordered_at) AS month,
+             uniqExact(o.user_id) AS paying_users,
+             sum(oi.quantity * oi.unit_price) AS revenue
+      FROM orders o
+      INNER JOIN order_items oi ON oi.order_id = o.order_id
+      WHERE o.status = 'completed'
+      GROUP BY month
+    )
+    SELECT month,
+           revenue,
+           paying_users,
+           round(revenue / nullIf(paying_users, 0), 2) AS arppu
+    FROM payers
+    ORDER BY month;
+tasks: []

@@ -11,7 +11,7 @@ pitfalls:
   - Using registered users as the denominator dilutes ARPU for dormant bases.
   - Refunds booked in a later period can make daily ARPU jitter.
 tags: [revenue, product]
-related: [aov, ltv, mau, arpa, arpdau]
+related: [aov, ltv, mau, arpa, arpdau, arppu]
 sql:
   postgres: |
     WITH revenue AS (
