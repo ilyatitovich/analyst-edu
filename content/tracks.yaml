@@ -411,7 +411,7 @@ tracks:
   - slug: statistics
     title: Statistics
     description: Reason about probability, inference and statistical uncertainty.
-    order: 4
+    order: 5
     unlocked: true
     skills:
       - slug: eda-fundamentals
@@ -471,7 +471,7 @@ tracks:
   - slug: ab-testing
     title: A/B testing
     description: Design experiments, assess their validity and interpret the decision.
-    order: 7
+    order: 6
     unlocked: true
     skills:
       - slug: metrics-fundamentals
@@ -504,7 +504,7 @@ tracks:
   - slug: excel
     title: Excel / Sheets
     description: Build and evaluate spreadsheet formulas for analyst workflows.
-    order: 8
+    order: 11
     unlocked: true
     skills:
       - slug: excel-basics
@@ -519,7 +519,7 @@ tracks:
   - slug: python-interview
     title: Python Interview
     description: Theory, code tracing, blind pandas problems, function tests and timed interviews.
-    order: 9
+    order: 4
     unlocked: true
     skills:
       - slug: pyiv-theory-core
@@ -606,7 +606,7 @@ tracks:
   - slug: viz
     title: Visualization
     description: Choose and build charts that support an explicit decision.
-    order: 10
+    order: 7
     unlocked: true
     skills:
       - slug: viz-chart-choice
@@ -661,7 +661,7 @@ tracks:
   - slug: viz-interview
     title: Visualization Interview
     description: Critique charts, defend encodings and design dashboards under time pressure.
-    order: 11
+    order: 8
     unlocked: true
     skills:
       - slug: viziv-critique
@@ -747,7 +747,7 @@ tracks:
   - slug: modeling
     title: Modeling
     description: Regression and classification for analyst decisions.
-    order: 5
+    order: 9
     unlocked: true
     skills:
       - slug: regression-basics
@@ -780,7 +780,7 @@ tracks:
   - slug: statistical-ml
     title: Statistical ML
     description: Supervised and unsupervised statistical learning for data analysts.
-    order: 6
+    order: 10
     unlocked: true
     skills:
       - slug: supervised-ml-basics

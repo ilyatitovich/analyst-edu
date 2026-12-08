@@ -21,14 +21,14 @@ import { verifyExcelAnswers } from './verify-excel.mjs';
 const here=dirname(fileURLToPath(import.meta.url)), content=join(here,'../../content');
 const tracks=[
   ['python','Learn Python','Analyze real tables with Python, pandas, NumPy and plotting.',python,'python'],
-  ['statistics','Statistics','Reason about probability, inference and statistical uncertainty.',stats,'statistics'],
-  ['modeling','Modeling','Regression and classification for analyst decisions.',modeling,'statistics'],
-  ['statistical-ml','Statistical ML','Supervised and unsupervised statistical learning for data analysts.',statisticalMl,'statistics'],
-  ['ab-testing','A/B testing','Design experiments, assess their validity and interpret the decision.',ab,'experimentation'],
-  ['excel','Excel / Sheets','Build and evaluate spreadsheet formulas for analyst workflows.',excel,'spreadsheets'],
   ['python-interview','Python Interview','Theory, code tracing, blind pandas problems, function tests and timed interviews.',pythonInterview,'python'],
+  ['statistics','Statistics','Reason about probability, inference and statistical uncertainty.',stats,'statistics'],
+  ['ab-testing','A/B testing','Design experiments, assess their validity and interpret the decision.',ab,'experimentation'],
   ['viz','Visualization','Choose and build charts that support an explicit decision.',viz,'visualization'],
   ['viz-interview','Visualization Interview','Critique charts, defend encodings and design dashboards under time pressure.',vizInterview,'visualization'],
+  ['modeling','Modeling','Regression and classification for analyst decisions.',modeling,'statistics'],
+  ['statistical-ml','Statistical ML','Supervised and unsupervised statistical learning for data analysts.',statisticalMl,'statistics'],
+  ['excel','Excel / Sheets','Build and evaluate spreadsheet formulas for analyst workflows.',excel,'spreadsheets'],
   ['career-roles','Analyst career modules','Practice role-specific decisions, cases and mixed mock interviews.',roles,'','roles'],
 ];
 const skillSlugs=new Set(), tasksById=new Map(), meta=[];

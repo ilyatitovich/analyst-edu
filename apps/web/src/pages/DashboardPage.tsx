@@ -78,34 +78,6 @@ export function DashboardPage() {
               to={`/learn/${track.slug}`}
             />
           ))}
-          <TrackCard
-            title="Metrics dictionary"
-            description="Definitions, formulas, pitfalls, and runnable SQL against edu datasets."
-            unlocked
-            meta="Browse metrics"
-            to="/metrics"
-          />
-          <TrackCard
-            title="Cheat sheets"
-            description="Dense SQL, Python, stats, and spreadsheet formulas for interviews."
-            unlocked
-            meta="Quick reference"
-            to="/cheatsheets"
-          />
-          <TrackCard
-            title="Notebooks"
-            description="Kaggle-style notebooks mixing SQL and Python on edu datasets."
-            unlocked
-            meta="Open notebooks"
-            to="/notebooks"
-          />
-          <TrackCard
-            title="Dataset uploads"
-            description="Load your own CSV into a private sandbox schema for playground queries."
-            unlocked
-            meta="Bring your data"
-            to="/uploads"
-          />
         </div>
         {tracks.isError ? (
           <p className="mt-4 text-sm text-rose-700">
