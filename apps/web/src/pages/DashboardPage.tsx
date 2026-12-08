@@ -1,23 +1,23 @@
-import { Link } from 'react-router';
-import { useQuery } from '@tanstack/react-query';
-import { ApiError, api } from '../lib/api';
+import { Link } from "react-router";
+import { useQuery } from "@tanstack/react-query";
+import { ApiError, api } from "../lib/api";
 
 export function DashboardPage() {
   const tracks = useQuery({
-    queryKey: ['curriculum', 'tracks'],
+    queryKey: ["curriculum", "tracks"],
     queryFn: api.listTracks,
   });
   const paths = useQuery({
-    queryKey: ['paths'],
+    queryKey: ["paths"],
     queryFn: api.listPaths,
   });
   const me = useQuery({
-    queryKey: ['auth', 'me'],
+    queryKey: ["auth", "me"],
     queryFn: api.me,
     retry: false,
   });
   const progress = useQuery({
-    queryKey: ['progress', 'me'],
+    queryKey: ["progress", "me"],
     queryFn: api.progress,
     enabled: Boolean(me.data),
     retry: false,
@@ -29,9 +29,6 @@ export function DashboardPage() {
 
   return (
     <main className="mx-auto max-w-7xl px-4 py-12 sm:px-6">
-      <p className="text-sm font-medium tracking-tight text-[var(--ds-gray-1000)]">
-        Analyst Edu
-      </p>
       <h1 className="mt-3 max-w-2xl text-4xl font-semibold tracking-[-0.04em] text-[var(--ds-gray-1000)] sm:text-5xl sm:leading-[1.1]">
         Prepare for analyst interviews end to end.
       </h1>
@@ -48,7 +45,7 @@ export function DashboardPage() {
               Continue
             </p>
             <p className="mt-1 text-[var(--ds-gray-1000)]">
-              {progress.data.rank} · {progress.data.xp} XP ·{' '}
+              {progress.data.rank} · {progress.data.xp} XP ·{" "}
               {progress.data.streakDays}-day streak
             </p>
           </div>
@@ -97,9 +94,7 @@ export function DashboardPage() {
               description={track.description}
               unlocked={track.unlocked}
               meta={
-                track.unlocked
-                  ? `${track.skillCount} skills`
-                  : 'Soft-locked'
+                track.unlocked ? `${track.skillCount} skills` : "Soft-locked"
               }
               to={`/learn/${track.slug}`}
             />
@@ -178,11 +173,11 @@ function TrackCard({
       <Link
         to={to}
         className={[
-          'block rounded-xl border p-5 transition-[border-color,box-shadow] duration-150',
+          "block rounded-xl border p-5 transition-[border-color,box-shadow] duration-150",
           unlocked
-            ? 'border-[var(--ds-border-color)] bg-[var(--ds-background-100)] hover:border-[var(--ds-border-color-strong)] hover:shadow-[var(--ds-shadow-md)]'
-            : 'border-amber-200/80 bg-amber-50/50',
-        ].join(' ')}
+            ? "border-[var(--ds-border-color)] bg-[var(--ds-background-100)] hover:border-[var(--ds-border-color-strong)] hover:shadow-[var(--ds-shadow-md)]"
+            : "border-amber-200/80 bg-amber-50/50",
+        ].join(" ")}
       >
         {body}
       </Link>

@@ -2,6 +2,7 @@ import { lazy, Suspense } from 'react';
 import { createBrowserRouter, Link, RouterProvider } from 'react-router';
 import { AppShell } from './components/AppShell';
 import { RouteErrorBoundary } from './components/RouteErrorBoundary';
+import { Spinner } from './components/Spinner';
 import { DashboardPage } from './pages/DashboardPage';
 import { LoginPage } from './pages/LoginPage';
 
@@ -96,7 +97,9 @@ function Lazy({ children }: { children: React.ReactNode }) {
   return (
     <Suspense
       fallback={
-        <p className="px-4 py-10 text-sm text-slate-500 sm:px-6">Loading…</p>
+        <div className="page-loading">
+          <Spinner label="Loading" />
+        </div>
       }
     >
       {children}

@@ -1,19 +1,19 @@
-import { Link, NavLink, Outlet } from 'react-router';
-import { useQuery } from '@tanstack/react-query';
-import { ApiError, api } from '../lib/api';
-import { KeyboardProvider, useKeyboard } from '../keyboard';
-import { useRouteFocus } from '../hooks/useRouteFocus';
-import { ShortcutHelpDialog } from './ShortcutHelpDialog';
-import { CommandPalette } from './CommandPalette';
-import { Kbd } from './Kbd';
+import { Link, NavLink, Outlet } from "react-router";
+import { useQuery } from "@tanstack/react-query";
+import { ApiError, api } from "../lib/api";
+import { KeyboardProvider, useKeyboard } from "../keyboard";
+import { useRouteFocus } from "../hooks/useRouteFocus";
+import { ShortcutHelpDialog } from "./ShortcutHelpDialog";
+import { CommandPalette } from "./CommandPalette";
+import { Kbd } from "./Kbd";
 
 const navClass = ({ isActive }: { isActive: boolean }) =>
   [
-    'rounded-md px-3 py-1.5 text-sm font-medium transition-colors',
+    "rounded-md px-3 py-1.5 text-sm font-medium transition-colors",
     isActive
-      ? 'bg-[var(--ds-gray-1000)] text-white'
-      : 'text-[var(--ds-gray-900)] hover:bg-[var(--ds-gray-100)] hover:text-[var(--ds-gray-1000)]',
-  ].join(' ');
+      ? "bg-[var(--ds-gray-1000)] text-white"
+      : "text-[var(--ds-gray-900)] hover:bg-[var(--ds-gray-100)] hover:text-[var(--ds-gray-1000)]",
+  ].join(" ");
 
 function ShortcutsButton() {
   const { setHelpOpen } = useKeyboard();
@@ -33,7 +33,7 @@ function ShortcutsButton() {
 function AppShellInner() {
   useRouteFocus();
   const me = useQuery({
-    queryKey: ['auth', 'me'],
+    queryKey: ["auth", "me"],
     queryFn: api.me,
     retry: false,
   });
@@ -43,7 +43,7 @@ function AppShellInner() {
       : me.data;
 
   return (
-    <div className="min-h-svh">
+    <div className="flex min-h-svh flex-col">
       <a href="#main-content" className="skip-link">
         Skip to main content
       </a>
@@ -57,11 +57,14 @@ function AppShellInner() {
         <div className="mx-auto flex max-w-7xl flex-wrap items-center gap-4 px-4 py-3 sm:px-6">
           <Link
             to="/"
-            className="text-[15px] font-semibold tracking-tight text-[var(--ds-gray-1000)]"
+            className="text-lg font-semibold tracking-tight text-[var(--ds-gray-1000)]"
           >
             Analyst Edu
           </Link>
-          <nav className="flex flex-wrap items-center gap-0.5" aria-label="Primary">
+          <nav
+            className="flex flex-wrap items-center gap-0.5"
+            aria-label="Primary"
+          >
             <NavLink to="/" end className={navClass}>
               Dashboard
             </NavLink>
@@ -114,7 +117,11 @@ function AppShellInner() {
           </div>
         </div>
       </header>
-      <div id="main-content" tabIndex={-1} className="outline-none">
+      <div
+        id="main-content"
+        tabIndex={-1}
+        className="flex flex-1 flex-col outline-none"
+      >
         <Outlet />
       </div>
       <ShortcutHelpDialog />
