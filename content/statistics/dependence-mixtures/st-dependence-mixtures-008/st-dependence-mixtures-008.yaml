@@ -1,0 +1,23 @@
+id: st-dependence-mixtures-008
+skill: dependence-mixtures
+kind: quiz
+difficulty: 4
+title: "Memoryless waits: next step"
+prompt: ./prompt.md
+roles: []
+competencies:
+  - statistics
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Treat the rate as uncertain (Beta-like) rather than a known constant.
+    - id: b
+      text: Cite the LLN for stabilization; cite the CLT for the bell shape of that mean’s sampling distribution.
+    - id: c
+      text: Reject memoryless Exponential — remaining wait still depends on elapsed time.
+  correct:
+    - c
+  explanation: ./explanation.md
+check:
+  mode: choice

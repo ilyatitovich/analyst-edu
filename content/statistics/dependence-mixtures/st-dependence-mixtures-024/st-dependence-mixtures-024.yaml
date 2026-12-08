@@ -1,0 +1,23 @@
+id: st-dependence-mixtures-024
+skill: dependence-mixtures
+kind: quiz
+difficulty: 4
+title: "Conditional independence: explain the decision"
+prompt: ./prompt.md
+roles: []
+competencies:
+  - statistics
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Conditioning on a shared driver can restore independence inside slices.
+    - id: b
+      text: Positive dependence inflates the variance of a sum.
+    - id: c
+      text: Zero correlation is weaker than independence except in special cases.
+  correct:
+    - a
+  explanation: ./explanation.md
+check:
+  mode: choice

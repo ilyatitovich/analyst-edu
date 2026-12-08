@@ -1,1 +1,1 @@
-A permutation test builds a null by:
+A small p-value means:

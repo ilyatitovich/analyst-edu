@@ -1,0 +1,23 @@
+id: st-dependence-mixtures-026
+skill: dependence-mixtures
+kind: quiz
+difficulty: 2
+title: "Uncorrelated vs independent: explain the decision"
+prompt: ./prompt.md
+roles: []
+competencies:
+  - statistics
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Shares that must sum to one are dependent by construction.
+    - id: b
+      text: "E[X] = E[E[X "
+    - id: c
+      text: Zero correlation is weaker than independence except in special cases.
+  correct:
+    - c
+  explanation: ./explanation.md
+check:
+  mode: choice

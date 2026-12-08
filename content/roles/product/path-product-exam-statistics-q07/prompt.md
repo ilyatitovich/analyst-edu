@@ -1,1 +1,1 @@
-A small p-value means:
+Overall metric variance across segments equals:

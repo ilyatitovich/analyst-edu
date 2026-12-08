@@ -1,0 +1,23 @@
+id: st-dependence-mixtures-003
+skill: dependence-mixtures
+kind: quiz
+difficulty: 3
+title: "Covariance in sums: next step"
+prompt: ./prompt.md
+roles: []
+competencies:
+  - statistics
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Add both variances and twice the covariance.
+    - id: b
+      text: Do not assume full independence — only that linear co-movement is gone.
+    - id: c
+      text: Use a Multinomial (or one Multinomial row) rather than three independent Binomials.
+  correct:
+    - a
+  explanation: ./explanation.md
+check:
+  mode: choice

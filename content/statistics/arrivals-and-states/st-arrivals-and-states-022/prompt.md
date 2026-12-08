@@ -1,0 +1,1 @@
+Someone wants next-week churn odds from the full six-month path, not today’s state. The proposed solution is: “Stay with today’s state under a Markov model unless the data reject that assumption.” Why does it work here?

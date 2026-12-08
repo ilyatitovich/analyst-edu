@@ -1,0 +1,1 @@
+One Poisson signup stream is randomly tagged email vs ads with fixed shares. The proposed solution is: “Thin into two Poisson streams with rates equal to share times the parent rate.” Why does it work here?

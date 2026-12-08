@@ -1,0 +1,23 @@
+id: st-dependence-mixtures-025
+skill: dependence-mixtures
+kind: quiz
+difficulty: 1
+title: "Covariance in sums: explain the decision"
+prompt: ./prompt.md
+roles: []
+competencies:
+  - statistics
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Shares that must sum to one are dependent by construction.
+    - id: b
+      text: Positive dependence inflates the variance of a sum.
+    - id: c
+      text: Zero correlation is weaker than independence except in special cases.
+  correct:
+    - b
+  explanation: ./explanation.md
+check:
+  mode: choice

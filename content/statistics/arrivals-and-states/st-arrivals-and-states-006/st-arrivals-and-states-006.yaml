@@ -1,0 +1,23 @@
+id: st-arrivals-and-states-006
+skill: arrivals-and-states
+kind: quiz
+difficulty: 2
+title: "History trap: next step"
+prompt: ./prompt.md
+roles: []
+competencies:
+  - statistics
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Add rates to merge, then multiply by severity shares to thin.
+    - id: b
+      text: Treat churn as absorbing — the long-run active share can still be positive if other states refill.
+    - id: c
+      text: Stay with today’s state under a Markov model unless the data reject that assumption.
+  correct:
+    - c
+  explanation: ./explanation.md
+check:
+  mode: choice

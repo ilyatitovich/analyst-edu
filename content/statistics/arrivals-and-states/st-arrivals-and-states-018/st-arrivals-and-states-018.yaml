@@ -1,0 +1,23 @@
+id: st-arrivals-and-states-018
+skill: arrivals-and-states
+kind: quiz
+difficulty: 2
+title: "Stationary mix: explain the decision"
+prompt: ./prompt.md
+roles: []
+competencies:
+  - statistics
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Independent Poisson streams superpose into one Poisson stream.
+    - id: b
+      text: Independent type splits preserve the Poisson shape at reduced rates.
+    - id: c
+      text: Short-run mix can differ from the long-run balance of the transitions.
+  correct:
+    - c
+  explanation: ./explanation.md
+check:
+  mode: choice

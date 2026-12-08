@@ -1,0 +1,23 @@
+id: st-dependence-mixtures-028
+skill: dependence-mixtures
+kind: quiz
+difficulty: 4
+title: "Law of total expectation: explain the decision"
+prompt: ./prompt.md
+roles: []
+competencies:
+  - statistics
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Many product waits age; Exponential assumes the remaining wait never does.
+    - id: b
+      text: "E[X] = E[E[X "
+    - id: c
+      text: Total variance = average within variance + variance of group means.
+  correct:
+    - b
+  explanation: ./explanation.md
+check:
+  mode: choice

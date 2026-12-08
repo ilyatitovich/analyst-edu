@@ -2,7 +2,7 @@ id: path-product-exam-statistics-q07
 skill: role-product
 kind: quiz
 difficulty: 2
-title: "Product track · statistics block exam: Hypothesis test"
+title: "Product track · statistics block exam: Mix variance"
 prompt: ./prompt.md
 roles:
   - product
@@ -14,11 +14,11 @@ quiz:
   type: single
   options:
     - id: a
-      text: Data are surprising under the null model
+      text: Average within-segment variance plus variance of segment means
     - id: b
-      text: The alternative is true
+      text: Only the largest segment’s variance
     - id: c
-      text: Effect size is large
+      text: Covariance of independent sums only
   correct:
     - a
   explanation: ./explanation.md

@@ -1,0 +1,23 @@
+id: st-arrivals-and-states-001
+skill: arrivals-and-states
+kind: quiz
+difficulty: 1
+title: "Markov lifecycle: next step"
+prompt: ./prompt.md
+roles: []
+competencies:
+  - statistics
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Read next-state odds from the transition matrix given today’s state.
+    - id: b
+      text: Separate the current distribution from the stationary distribution of the chain.
+    - id: c
+      text: Add the rates — the merged count is Poisson with the summed rate.
+  correct:
+    - a
+  explanation: ./explanation.md
+check:
+  mode: choice

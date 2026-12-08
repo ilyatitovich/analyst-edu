@@ -1,0 +1,1 @@
+Users move among new, active, and churned with estimated week-to-week transition rates. The proposed solution is: “Read next-state odds from the transition matrix given today’s state.” Why does it work here?

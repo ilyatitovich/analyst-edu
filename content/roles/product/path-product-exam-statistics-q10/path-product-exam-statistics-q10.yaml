@@ -2,7 +2,7 @@ id: path-product-exam-statistics-q10
 skill: role-product
 kind: quiz
 difficulty: 2
-title: "Product track · statistics block exam: Power"
+title: "Product track · statistics block exam: Classical test"
 prompt: ./prompt.md
 roles:
   - product
@@ -14,11 +14,11 @@ quiz:
   type: single
   options:
     - id: a
-      text: MDE, variability, α and desired power
+      text: One-way ANOVA / an F test
     - id: b
-      text: Only how many rows fit in memory
+      text: A single unpaired t ignoring groups
     - id: c
-      text: The p-value from a pilot peek
+      text: Only a correlation
   correct:
     - a
   explanation: ./explanation.md

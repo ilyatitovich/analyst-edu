@@ -1,0 +1,23 @@
+id: st-arrivals-and-states-011
+skill: arrivals-and-states
+kind: quiz
+difficulty: 3
+title: "Poisson merge: when to use it"
+prompt: ./prompt.md
+roles: []
+competencies:
+  - statistics
+quiz:
+  type: single
+  options:
+    - id: a
+      text: A proposed lifecycle matrix has a row that does not sum to one.
+    - id: b
+      text: Two independent incident streams each look Poisson; you need total incidents.
+    - id: c
+      text: One Poisson signup stream is randomly tagged email vs ads with fixed shares.
+  correct:
+    - b
+  explanation: ./explanation.md
+check:
+  mode: choice

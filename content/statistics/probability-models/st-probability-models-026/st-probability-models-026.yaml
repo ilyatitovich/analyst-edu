@@ -1,0 +1,23 @@
+id: st-probability-models-026
+skill: probability-models
+kind: quiz
+difficulty: 2
+title: "Binomial to Poisson: explain the decision"
+prompt: ./prompt.md
+roles: []
+competencies:
+  - statistics
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Combinations ignore order; permutations treat each ordering as distinct.
+    - id: b
+      text: Rare independent events in many trials converge to a Poisson count.
+    - id: c
+      text: PMF is point mass; CDF accumulates up to a cutoff.
+  correct:
+    - b
+  explanation: ./explanation.md
+check:
+  mode: choice

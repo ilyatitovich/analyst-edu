@@ -24,5 +24,7 @@ mock:
     - path-product-exam-statistics-q08
     - path-product-exam-statistics-q09
     - path-product-exam-statistics-q10
+    - path-product-exam-statistics-q11
+    - path-product-exam-statistics-q12
 check:
   mode: rubric

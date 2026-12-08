@@ -1,0 +1,23 @@
+id: st-probability-models-008
+skill: probability-models
+kind: quiz
+difficulty: 4
+title: "Binomial to Poisson: next step"
+prompt: ./prompt.md
+roles: []
+competencies:
+  - statistics
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Use combinations — order inside the cohort does not matter.
+    - id: b
+      text: Approximate with Poisson(λ = np).
+    - id: c
+      text: Use the PMF for exact counts and the CDF for cumulative thresholds.
+  correct:
+    - b
+  explanation: ./explanation.md
+check:
+  mode: choice

@@ -1,0 +1,23 @@
+id: st-probability-models-001
+skill: probability-models
+kind: quiz
+difficulty: 1
+title: "Combinations vs permutations: next step"
+prompt: ./prompt.md
+roles: []
+competencies:
+  - statistics
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Use combinations — order inside the cohort does not matter.
+    - id: b
+      text: Model draws without replacement so earlier picks change later odds.
+    - id: c
+      text: Prefer Hypergeometric over Binomial — the list is finite and draws deplete it.
+  correct:
+    - a
+  explanation: ./explanation.md
+check:
+  mode: choice

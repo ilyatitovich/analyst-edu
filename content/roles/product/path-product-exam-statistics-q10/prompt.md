@@ -1,1 +1,1 @@
-Sample size for an experiment should be driven by:
+Comparing means across three randomized groups usually starts with:

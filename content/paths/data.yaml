@@ -67,13 +67,16 @@ blocks:
     assessment: path-product-exam-python
   - slug: statistics
     title: Statistics
-    description: EDA, probability, distributions, inference, hypothesis tests and classical procedures.
+    description: EDA, probability models, mixtures, arrivals and states, distributions, inference and classical procedures.
     competency: statistics
     order: 4
     skills:
       - eda-fundamentals
       - probability-fundamentals
+      - probability-models
+      - dependence-mixtures
       - distributions-sampling
+      - arrivals-and-states
       - inference-basics
       - hypothesis-confidence
       - classical-tests

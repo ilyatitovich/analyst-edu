@@ -1,0 +1,23 @@
+id: st-probability-models-003
+skill: probability-models
+kind: quiz
+difficulty: 3
+title: "Hypergeometric vs Binomial: next step"
+prompt: ./prompt.md
+roles: []
+competencies:
+  - statistics
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Use a Geometric model for trials until the first success.
+    - id: b
+      text: Use Negative Binomial for trials until a fixed number of successes.
+    - id: c
+      text: Prefer Hypergeometric over Binomial — the list is finite and draws deplete it.
+  correct:
+    - c
+  explanation: ./explanation.md
+check:
+  mode: choice

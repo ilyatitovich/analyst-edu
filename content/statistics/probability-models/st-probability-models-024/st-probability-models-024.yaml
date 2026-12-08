@@ -1,0 +1,23 @@
+id: st-probability-models-024
+skill: probability-models
+kind: quiz
+difficulty: 4
+title: "Indicator linearity: explain the decision"
+prompt: ./prompt.md
+roles: []
+competencies:
+  - statistics
+quiz:
+  type: single
+  options:
+    - id: a
+      text: A nonlinear transform of the mean is not the mean of the transform.
+    - id: b
+      text: Rare independent events in many trials converge to a Poisson count.
+    - id: c
+      text: Linearity of expectation holds even when indicators are dependent.
+  correct:
+    - c
+  explanation: ./explanation.md
+check:
+  mode: choice

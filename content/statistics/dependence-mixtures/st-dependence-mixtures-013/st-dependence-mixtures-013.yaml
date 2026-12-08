@@ -1,0 +1,23 @@
+id: st-dependence-mixtures-013
+skill: dependence-mixtures
+kind: quiz
+difficulty: 1
+title: "Conditional independence: when to use it"
+prompt: ./prompt.md
+roles: []
+competencies:
+  - statistics
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Two metrics have correlation near zero after a linear adjustment.
+    - id: b
+      text: Fraud flags look dependent overall but independent inside each risk tier.
+    - id: c
+      text: Two campaign spends rise and fall together; you need Var of their total.
+  correct:
+    - b
+  explanation: ./explanation.md
+check:
+  mode: choice

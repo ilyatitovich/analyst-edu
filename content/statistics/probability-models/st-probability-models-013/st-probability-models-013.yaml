@@ -1,0 +1,23 @@
+id: st-probability-models-013
+skill: probability-models
+kind: quiz
+difficulty: 1
+title: "Geometric waiting: when to use it"
+prompt: ./prompt.md
+roles: []
+competencies:
+  - statistics
+quiz:
+  type: single
+  options:
+    - id: a
+      text: You need the chance a salesperson closes on the first successful call under constant p.
+    - id: b
+      text: A launch needs three independent wins before declaring readiness, each with fixed p.
+    - id: c
+      text: Several overlapping promo tags can fire on the same order; you want expected tag count.
+  correct:
+    - a
+  explanation: ./explanation.md
+check:
+  mode: choice

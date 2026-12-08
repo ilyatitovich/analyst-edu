@@ -1,0 +1,23 @@
+id: st-dependence-mixtures-002
+skill: dependence-mixtures
+kind: quiz
+difficulty: 2
+title: "Conditional independence: next step"
+prompt: ./prompt.md
+roles: []
+competencies:
+  - statistics
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Add both variances and twice the covariance.
+    - id: b
+      text: Do not assume full independence — only that linear co-movement is gone.
+    - id: c
+      text: State independence conditional on the tier, not marginally.
+  correct:
+    - c
+  explanation: ./explanation.md
+check:
+  mode: choice

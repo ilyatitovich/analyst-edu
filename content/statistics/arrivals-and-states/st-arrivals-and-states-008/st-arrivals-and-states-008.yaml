@@ -1,0 +1,23 @@
+id: st-arrivals-and-states-008
+skill: arrivals-and-states
+kind: quiz
+difficulty: 4
+title: "Absorbing churn: next step"
+prompt: ./prompt.md
+roles: []
+competencies:
+  - statistics
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Separate the current distribution from the stationary distribution of the chain.
+    - id: b
+      text: Treat churn as absorbing — the long-run active share can still be positive if other states refill.
+    - id: c
+      text: Read next-state odds from the transition matrix given today’s state.
+  correct:
+    - b
+  explanation: ./explanation.md
+check:
+  mode: choice

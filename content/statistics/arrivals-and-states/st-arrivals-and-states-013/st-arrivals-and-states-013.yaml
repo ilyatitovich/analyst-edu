@@ -1,0 +1,23 @@
+id: st-arrivals-and-states-013
+skill: arrivals-and-states
+kind: quiz
+difficulty: 1
+title: "Transition sanity: when to use it"
+prompt: ./prompt.md
+roles: []
+competencies:
+  - statistics
+quiz:
+  type: single
+  options:
+    - id: a
+      text: A proposed lifecycle matrix has a row that does not sum to one.
+    - id: b
+      text: Someone wants next-week churn odds from the full six-month path, not today’s state.
+    - id: c
+      text: Ops merges two Poisson alert feeds then splits the total by severity with fixed shares.
+  correct:
+    - a
+  explanation: ./explanation.md
+check:
+  mode: choice

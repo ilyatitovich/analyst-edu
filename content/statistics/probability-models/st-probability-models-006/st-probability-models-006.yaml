@@ -1,0 +1,23 @@
+id: st-probability-models-006
+skill: probability-models
+kind: quiz
+difficulty: 2
+title: "Indicator linearity: next step"
+prompt: ./prompt.md
+roles: []
+competencies:
+  - statistics
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Refuse E[g(X)] ≈ g(E[X]) — recompute from totals or the right mixture.
+    - id: b
+      text: Approximate with Poisson(λ = np).
+    - id: c
+      text: Sum the tag probabilities via indicator expectation — overlaps are fine.
+  correct:
+    - c
+  explanation: ./explanation.md
+check:
+  mode: choice

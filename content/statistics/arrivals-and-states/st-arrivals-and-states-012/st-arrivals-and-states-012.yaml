@@ -1,0 +1,23 @@
+id: st-arrivals-and-states-012
+skill: arrivals-and-states
+kind: quiz
+difficulty: 4
+title: "Poisson thin: when to use it"
+prompt: ./prompt.md
+roles: []
+competencies:
+  - statistics
+quiz:
+  type: single
+  options:
+    - id: a
+      text: A proposed lifecycle matrix has a row that does not sum to one.
+    - id: b
+      text: Someone wants next-week churn odds from the full six-month path, not today’s state.
+    - id: c
+      text: One Poisson signup stream is randomly tagged email vs ads with fixed shares.
+  correct:
+    - c
+  explanation: ./explanation.md
+check:
+  mode: choice

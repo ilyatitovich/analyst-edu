@@ -1,0 +1,23 @@
+id: st-probability-models-010
+skill: probability-models
+kind: quiz
+difficulty: 2
+title: "Combinations vs permutations: when to use it"
+prompt: ./prompt.md
+roles: []
+competencies:
+  - statistics
+quiz:
+  type: single
+  options:
+    - id: a
+      text: A team counts unordered cohorts of five users for a research panel.
+    - id: b
+      text: You sample support tickets from a small queue and do not put them back.
+    - id: c
+      text: You draw a fixed audit sample from a finite list of flagged accounts.
+  correct:
+    - a
+  explanation: ./explanation.md
+check:
+  mode: choice

@@ -1,0 +1,23 @@
+id: st-probability-models-007
+skill: probability-models
+kind: quiz
+difficulty: 3
+title: "Nonlinear expectation: next step"
+prompt: ./prompt.md
+roles: []
+competencies:
+  - statistics
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Refuse E[g(X)] ≈ g(E[X]) — recompute from totals or the right mixture.
+    - id: b
+      text: Approximate with Poisson(λ = np).
+    - id: c
+      text: Use the PMF for exact counts and the CDF for cumulative thresholds.
+  correct:
+    - a
+  explanation: ./explanation.md
+check:
+  mode: choice

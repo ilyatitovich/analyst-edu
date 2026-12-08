@@ -1,0 +1,23 @@
+id: st-arrivals-and-states-020
+skill: arrivals-and-states
+kind: quiz
+difficulty: 4
+title: "Poisson thin: explain the decision"
+prompt: ./prompt.md
+roles: []
+competencies:
+  - statistics
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Extra history is unused once the present state summarizes the relevant risk.
+    - id: b
+      text: Independent type splits preserve the Poisson shape at reduced rates.
+    - id: c
+      text: Outgoing probabilities from a state are exhaustive and mutually exclusive.
+  correct:
+    - b
+  explanation: ./explanation.md
+check:
+  mode: choice

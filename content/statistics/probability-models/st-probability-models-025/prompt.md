@@ -1,0 +1,1 @@
+Someone averages conversion rates across days then treats that as the overall rate. The proposed solution is: “Refuse E[g(X)] ≈ g(E[X]) — recompute from totals or the right mixture.” Why does it work here?

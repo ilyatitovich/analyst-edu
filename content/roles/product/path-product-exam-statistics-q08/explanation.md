@@ -1,1 +1,1 @@
-ANOVA generalizes two-group mean comparisons.
+Coverage is a property of the procedure over repeated samples.

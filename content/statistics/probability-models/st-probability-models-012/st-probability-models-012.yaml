@@ -1,0 +1,23 @@
+id: st-probability-models-012
+skill: probability-models
+kind: quiz
+difficulty: 4
+title: "Hypergeometric vs Binomial: when to use it"
+prompt: ./prompt.md
+roles: []
+competencies:
+  - statistics
+quiz:
+  type: single
+  options:
+    - id: a
+      text: You need the chance a salesperson closes on the first successful call under constant p.
+    - id: b
+      text: A launch needs three independent wins before declaring readiness, each with fixed p.
+    - id: c
+      text: You draw a fixed audit sample from a finite list of flagged accounts.
+  correct:
+    - c
+  explanation: ./explanation.md
+check:
+  mode: choice

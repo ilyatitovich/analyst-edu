@@ -1,0 +1,1 @@
+Leadership asks whether this week’s active share is the long-run mix. The proposed solution is: “Separate the current distribution from the stationary distribution of the chain.” Why does it work here?

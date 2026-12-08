@@ -1,0 +1,23 @@
+id: st-arrivals-and-states-016
+skill: arrivals-and-states
+kind: quiz
+difficulty: 4
+title: "Absorbing churn: when to use it"
+prompt: ./prompt.md
+roles: []
+competencies:
+  - statistics
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Churned users never return in the lifecycle matrix.
+    - id: b
+      text: Users move among new, active, and churned with estimated week-to-week transition rates.
+    - id: c
+      text: Leadership asks whether this week’s active share is the long-run mix.
+  correct:
+    - a
+  explanation: ./explanation.md
+check:
+  mode: choice

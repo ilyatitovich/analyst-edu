@@ -1,0 +1,1 @@
+Ops merges two Poisson alert feeds then splits the total by severity with fixed shares. The proposed solution is: “Add rates to merge, then multiply by severity shares to thin.” Why does it work here?

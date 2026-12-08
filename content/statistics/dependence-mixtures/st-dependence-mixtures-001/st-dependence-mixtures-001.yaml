@@ -1,0 +1,23 @@
+id: st-dependence-mixtures-001
+skill: dependence-mixtures
+kind: quiz
+difficulty: 1
+title: "Law of total probability: next step"
+prompt: ./prompt.md
+roles: []
+competencies:
+  - statistics
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Add both variances and twice the covariance.
+    - id: b
+      text: Weight each segment’s churn by its share of users.
+    - id: c
+      text: State independence conditional on the tier, not marginally.
+  correct:
+    - b
+  explanation: ./explanation.md
+check:
+  mode: choice

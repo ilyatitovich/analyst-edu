@@ -37,6 +37,7 @@ const oldTheory=new Set([
   'probability-fundamentals','inference-basics','eda-fundamentals','distributions-sampling',
   'hypothesis-confidence','classical-tests','regression-basics','regression-diagnostics',
   'classification-basics','supervised-ml-basics','unsupervised-basics',
+  'probability-models','dependence-mixtures','arrivals-and-states',
 ]);
 const sequentialTracks=new Set(['statistics','modeling','statistical-ml','ab-testing']);
 for(const [i,[slug,title,description,skills,competency,folder=slug]] of tracks.entries()){
@@ -55,7 +56,8 @@ for(const [i,[slug,title,description,skills,competency,folder=slug]] of tracks.e
     const sequential = sequentialTracks.has(slug) && j>0 ? [skills[j-1].slug] : [];
     const pythonChain = slug==='python' && j>0 && j<5 ? [skills[j-1].slug] : [];
     const legacy = ['inference-basics','ab-analysis'].includes(s.slug) ? [skills[0].slug] : [];
-    const prerequisites = sequential.length ? sequential : pythonChain.length ? pythonChain : legacy;
+    const prerequisites = s.prerequisites
+      ?? (sequential.length ? sequential : pythonChain.length ? pythonChain : legacy);
     const kataCount = s.tasks.filter(t=>t.kind!=='quiz' && t.kind!=='mock').length;
     skillRows.push({slug:s.slug,title:s.title,description:s.description,theory:`./${section}/theory.md`,
       order:j+1,mastery_kata_count:Math.min(5, kataCount || 5),hard_difficulty_min:Math.min(4,Math.max(...s.tasks.map(t=>t.difficulty))),
@@ -76,7 +78,8 @@ for(const p of paths){
 // Keep ordinary generation Node-only. Refreshing (or verifying) answer keys
 // uses the real Python solutions and both deterministic dev CSV variants.
 const referenceTasks=[...tasksById.values()].filter(t=>t.runtime==='python' && ['variable','function'].includes(t.check?.mode))
-  .map(({id,dataset,code,check,tests})=>({id,dataset,code,check,tests}));
+  .map(({id,dataset,code,check,tests})=>({id,dataset,code,check,tests}))
+  .sort((a,b)=>a.id.localeCompare(b.id));
 const fingerprint=createHash('sha256').update(JSON.stringify(referenceTasks)).digest('hex');
 const snapshotFile=join(here,'reference-answers.json');
 if(process.argv.includes('--refresh-answers')){

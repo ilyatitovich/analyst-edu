@@ -1,0 +1,23 @@
+id: st-dependence-mixtures-015
+skill: dependence-mixtures
+kind: quiz
+difficulty: 3
+title: "Uncorrelated vs independent: when to use it"
+prompt: ./prompt.md
+roles: []
+competencies:
+  - statistics
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Two metrics have correlation near zero after a linear adjustment.
+    - id: b
+      text: Each user lands in exactly one of three channels.
+    - id: c
+      text: Overall ARPU must reconcile two plan tiers with different means.
+  correct:
+    - a
+  explanation: ./explanation.md
+check:
+  mode: choice

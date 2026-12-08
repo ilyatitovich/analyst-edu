@@ -2,7 +2,7 @@ id: path-product-exam-statistics-q06
 skill: role-product
 kind: quiz
 difficulty: 2
-title: "Product track · statistics block exam: CI meaning"
+title: "Product track · statistics block exam: Hypergeometric"
 prompt: ./prompt.md
 roles:
   - product
@@ -14,11 +14,11 @@ quiz:
   type: single
   options:
     - id: a
-      text: 95% probability the parameter is random
+      text: Binomial with the same p forever
     - id: b
-      text: Practical importance
+      text: A memoryless Exponential wait
     - id: c
-      text: Long-run coverage of the parameter under its assumptions
+      text: Hypergeometric over Binomial
   correct:
     - c
   explanation: ./explanation.md

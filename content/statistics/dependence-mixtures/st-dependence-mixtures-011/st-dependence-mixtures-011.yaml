@@ -1,0 +1,23 @@
+id: st-dependence-mixtures-011
+skill: dependence-mixtures
+kind: quiz
+difficulty: 3
+title: "Chebyshev bound: next step"
+prompt: ./prompt.md
+roles: []
+competencies:
+  - statistics
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Weight each segment’s churn by its share of users.
+    - id: b
+      text: State independence conditional on the tier, not marginally.
+    - id: c
+      text: Apply Chebyshev, and expect a loose bound.
+  correct:
+    - c
+  explanation: ./explanation.md
+check:
+  mode: choice

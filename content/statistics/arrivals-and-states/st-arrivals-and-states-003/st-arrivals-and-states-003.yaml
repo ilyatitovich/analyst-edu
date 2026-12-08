@@ -1,0 +1,23 @@
+id: st-arrivals-and-states-003
+skill: arrivals-and-states
+kind: quiz
+difficulty: 3
+title: "Poisson merge: next step"
+prompt: ./prompt.md
+roles: []
+competencies:
+  - statistics
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Thin into two Poisson streams with rates equal to share times the parent rate.
+    - id: b
+      text: Reject it — each row must be a probability distribution over next states.
+    - id: c
+      text: Add the rates — the merged count is Poisson with the summed rate.
+  correct:
+    - c
+  explanation: ./explanation.md
+check:
+  mode: choice

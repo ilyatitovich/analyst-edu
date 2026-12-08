@@ -1,0 +1,23 @@
+id: st-probability-models-015
+skill: probability-models
+kind: quiz
+difficulty: 3
+title: "Indicator linearity: when to use it"
+prompt: ./prompt.md
+roles: []
+competencies:
+  - statistics
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Someone averages conversion rates across days then treats that as the overall rate.
+    - id: b
+      text: n is huge, per-user failure chance is tiny, and you care about rare failure counts.
+    - id: c
+      text: Several overlapping promo tags can fire on the same order; you want expected tag count.
+  correct:
+    - c
+  explanation: ./explanation.md
+check:
+  mode: choice

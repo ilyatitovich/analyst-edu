@@ -1,0 +1,23 @@
+id: st-dependence-mixtures-014
+skill: dependence-mixtures
+kind: quiz
+difficulty: 2
+title: "Covariance in sums: when to use it"
+prompt: ./prompt.md
+roles: []
+competencies:
+  - statistics
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Two metrics have correlation near zero after a linear adjustment.
+    - id: b
+      text: Each user lands in exactly one of three channels.
+    - id: c
+      text: Two campaign spends rise and fall together; you need Var of their total.
+  correct:
+    - c
+  explanation: ./explanation.md
+check:
+  mode: choice

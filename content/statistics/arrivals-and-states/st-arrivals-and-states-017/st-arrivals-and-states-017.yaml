@@ -1,0 +1,23 @@
+id: st-arrivals-and-states-017
+skill: arrivals-and-states
+kind: quiz
+difficulty: 1
+title: "Markov lifecycle: explain the decision"
+prompt: ./prompt.md
+roles: []
+competencies:
+  - statistics
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Independent Poisson streams superpose into one Poisson stream.
+    - id: b
+      text: The Markov property says the next state depends on the present, not the full history.
+    - id: c
+      text: Short-run mix can differ from the long-run balance of the transitions.
+  correct:
+    - b
+  explanation: ./explanation.md
+check:
+  mode: choice

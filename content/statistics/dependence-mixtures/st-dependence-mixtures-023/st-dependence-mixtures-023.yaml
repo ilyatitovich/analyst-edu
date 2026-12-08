@@ -1,0 +1,23 @@
+id: st-dependence-mixtures-023
+skill: dependence-mixtures
+kind: quiz
+difficulty: 3
+title: "Law of total probability: explain the decision"
+prompt: ./prompt.md
+roles: []
+competencies:
+  - statistics
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Conditioning on a shared driver can restore independence inside slices.
+    - id: b
+      text: Positive dependence inflates the variance of a sum.
+    - id: c
+      text: Total probability mixes conditional rates by the segment mix.
+  correct:
+    - c
+  explanation: ./explanation.md
+check:
+  mode: choice

@@ -1,0 +1,23 @@
+id: st-dependence-mixtures-009
+skill: dependence-mixtures
+kind: quiz
+difficulty: 1
+title: "Beta on a rate: next step"
+prompt: ./prompt.md
+roles: []
+competencies:
+  - statistics
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Treat the rate as uncertain (Beta-like) rather than a known constant.
+    - id: b
+      text: Cite the LLN for stabilization; cite the CLT for the bell shape of that mean’s sampling distribution.
+    - id: c
+      text: Apply Chebyshev, and expect a loose bound.
+  correct:
+    - a
+  explanation: ./explanation.md
+check:
+  mode: choice

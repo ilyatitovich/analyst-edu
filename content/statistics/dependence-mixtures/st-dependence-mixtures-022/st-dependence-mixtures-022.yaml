@@ -1,0 +1,23 @@
+id: st-dependence-mixtures-022
+skill: dependence-mixtures
+kind: quiz
+difficulty: 2
+title: "Chebyshev bound: when to use it"
+prompt: ./prompt.md
+roles: []
+competencies:
+  - statistics
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Fraud flags look dependent overall but independent inside each risk tier.
+    - id: b
+      text: You need a distribution-free guarantee that X is rarely many SDs from its mean.
+    - id: c
+      text: Overall churn mixes new and returning users with different rates.
+  correct:
+    - b
+  explanation: ./explanation.md
+check:
+  mode: choice

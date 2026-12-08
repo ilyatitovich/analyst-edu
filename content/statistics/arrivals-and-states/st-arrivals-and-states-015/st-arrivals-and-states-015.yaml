@@ -1,0 +1,23 @@
+id: st-arrivals-and-states-015
+skill: arrivals-and-states
+kind: quiz
+difficulty: 3
+title: "Rate inventory: when to use it"
+prompt: ./prompt.md
+roles: []
+competencies:
+  - statistics
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Churned users never return in the lifecycle matrix.
+    - id: b
+      text: Users move among new, active, and churned with estimated week-to-week transition rates.
+    - id: c
+      text: Ops merges two Poisson alert feeds then splits the total by severity with fixed shares.
+  correct:
+    - c
+  explanation: ./explanation.md
+check:
+  mode: choice

@@ -36,6 +36,9 @@ If events are mutually exclusive, \(P(A \cap B) = 0\) and \(P(A \cup B) = P(A) +
 | Variance | \(\mathrm{Var}(X) = E[X^2] - (E[X])^2\) |
 | Scaling | \(\mathrm{Var}(aX + b) = a^2 \mathrm{Var}(X)\) |
 | Independence | \(\mathrm{Var}(X+Y) = \mathrm{Var}(X) + \mathrm{Var}(Y)\) if independent |
+| Dependent sum | \(\mathrm{Var}(X+Y) = \mathrm{Var}(X)+\mathrm{Var}(Y)+2\,\mathrm{Cov}(X,Y)\) |
+
+\(E[g(X)]\) is generally not \(g(E[X])\). Indicator: \(E[I_A] = P(A)\); expected overlap counts sum even when events depend.
 
 ## Common distributions
 
@@ -43,13 +46,32 @@ If events are mutually exclusive, \(P(A \cap B) = 0\) and \(P(A \cup B) = P(A) +
 | --- | --- | --- |
 | Bernoulli(\(p\)) | Single success/fail | \(E=p\), \(\mathrm{Var}=p(1-p)\) |
 | Binomial(\(n,p\)) | Count of successes in n trials | \(E=np\), \(\mathrm{Var}=np(1-p)\) |
-| Poisson(\(\lambda\)) | Rare counts per interval | \(E=\mathrm{Var}=\lambda\) |
+| Hypergeometric | Draws without replacement from a finite list | Pool shrinks; not independent trials |
+| Geometric(\(p\)) | Trials until first success | \(E=1/p\) (trials version) |
+| Negative Binomial | Trials until \(r\) successes | Geometric when \(r=1\) |
+| Poisson(\(\lambda\)) | Rare counts per interval | \(E=\mathrm{Var}=\lambda\); \(\approx\) Binomial when \(n\) large, \(p\) small, \(\lambda=np\) |
+| Multinomial | One outcome among 3+ categories | Shares sum to 1 (dependent) |
 | Normal(\(\mu, \sigma^2\)) | Continuous approx / errors | Symmetry; 68–95–99.7 rule |
 | Standard normal \(Z\) | \(Z = (X - \mu) / \sigma\) | Mean 0, sd 1 |
 
 For large \(n\) and moderate \(p\): \(\mathrm{Binomial}(n,p) \approx \mathrm{Normal}(np, np(1-p))\).
 
+## Probability decisions
+
+| Situation | Tool |
+| --- | --- |
+| Finite audit sample without replacement | Hypergeometric (not Binomial) |
+| Wait until first / \(r\)-th win at fixed \(p\) | Geometric / Negative Binomial |
+| Overall rate from segment rates | Law of total probability / expectation (weight by mix) |
+| Why overall variance exceeds within-segment noise | Law of total variance (add variance of segment means) |
+| Two metrics move together | Include \(2\,\mathrm{Cov}\) in \(\mathrm{Var}(X+Y)\) |
+| More data settles the average | LLN |
+| Sampling distribution of the mean looks bell-shaped | CLT |
+| Distribution-free SD bound | Chebyshev (usually loose) |
+
 ## Sampling and CLT
+
+**Law of large numbers:** sample means of i.i.d. draws settle near the population mean as \(n\) grows.
 
 **Central Limit Theorem:** for i.i.d. samples with mean \(\mu\) and variance \(\sigma^2\), as \(n\) grows the sample mean is approximately:
 
@@ -58,6 +80,8 @@ For large \(n\) and moderate \(p\): \(\mathrm{Binomial}(n,p) \approx \mathrm{Nor
 \]
 
 Standard error of the mean: \(\mathrm{SE} = s / \sqrt{n}\).
+
+Further reading (concepts): *Introduction to Probability* (Blitzstein & Hwang) for counting, mixtures, and named models beyond this sheet.
 
 ## Confidence intervals
 

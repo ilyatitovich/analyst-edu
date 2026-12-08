@@ -1,0 +1,23 @@
+id: st-arrivals-and-states-014
+skill: arrivals-and-states
+kind: quiz
+difficulty: 2
+title: "History trap: when to use it"
+prompt: ./prompt.md
+roles: []
+competencies:
+  - statistics
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Churned users never return in the lifecycle matrix.
+    - id: b
+      text: Someone wants next-week churn odds from the full six-month path, not today’s state.
+    - id: c
+      text: Ops merges two Poisson alert feeds then splits the total by severity with fixed shares.
+  correct:
+    - b
+  explanation: ./explanation.md
+check:
+  mode: choice

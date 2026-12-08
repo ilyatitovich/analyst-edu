@@ -1,0 +1,23 @@
+id: st-dependence-mixtures-007
+skill: dependence-mixtures
+kind: quiz
+difficulty: 3
+title: "Law of total variance: next step"
+prompt: ./prompt.md
+roles: []
+competencies:
+  - statistics
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Treat the rate as uncertain (Beta-like) rather than a known constant.
+    - id: b
+      text: Report within-segment variance plus between-segment variance of means.
+    - id: c
+      text: Reject memoryless Exponential — remaining wait still depends on elapsed time.
+  correct:
+    - b
+  explanation: ./explanation.md
+check:
+  mode: choice

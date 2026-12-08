@@ -101,6 +101,43 @@ Effect then test|Stakeholders ask only “is p < 0.05?”|Report the effect size
 Paired permutation|Same users provide A/B measurements in a crossover.|Permute within pairs (sign flips) rather than pooling unpaired.|Within-pair shuffles honor the paired design.
 `;
 
+const probabilityModelsCards = `
+Combinations vs permutations|A team counts unordered cohorts of five users for a research panel.|Use combinations — order inside the cohort does not matter.|Combinations ignore order; permutations treat each ordering as distinct.
+With vs without replacement|You sample support tickets from a small queue and do not put them back.|Model draws without replacement so earlier picks change later odds.|Without replacement the remaining pool shrinks after each draw.
+Hypergeometric vs Binomial|You draw a fixed audit sample from a finite list of flagged accounts.|Prefer Hypergeometric over Binomial — the list is finite and draws deplete it.|Binomial assumes independent trials with a stable success probability.
+Geometric waiting|You need the chance a salesperson closes on the first successful call under constant p.|Use a Geometric model for trials until the first success.|Geometric counts how long you wait for the first success.
+Negative Binomial|A launch needs three independent wins before declaring readiness, each with fixed p.|Use Negative Binomial for trials until a fixed number of successes.|Negative Binomial generalizes Geometric from one success to r successes.
+Indicator linearity|Several overlapping promo tags can fire on the same order; you want expected tag count.|Sum the tag probabilities via indicator expectation — overlaps are fine.|Linearity of expectation holds even when indicators are dependent.
+Nonlinear expectation|Someone averages conversion rates across days then treats that as the overall rate.|Refuse E[g(X)] ≈ g(E[X]) — recompute from totals or the right mixture.|A nonlinear transform of the mean is not the mean of the transform.
+Binomial to Poisson|n is huge, per-user failure chance is tiny, and you care about rare failure counts.|Approximate with Poisson(λ = np).|Rare independent events in many trials converge to a Poisson count.
+PMF vs CDF|Stakeholders ask for P(X = k) vs P(X ≤ k) on a discrete ticket count.|Use the PMF for exact counts and the CDF for cumulative thresholds.|PMF is point mass; CDF accumulates up to a cutoff.
+`;
+
+const dependenceMixturesCards = `
+Law of total probability|Overall churn mixes new and returning users with different rates.|Weight each segment’s churn by its share of users.|Total probability mixes conditional rates by the segment mix.
+Conditional independence|Fraud flags look dependent overall but independent inside each risk tier.|State independence conditional on the tier, not marginally.|Conditioning on a shared driver can restore independence inside slices.
+Covariance in sums|Two campaign spends rise and fall together; you need Var of their total.|Add both variances and twice the covariance.|Positive dependence inflates the variance of a sum.
+Uncorrelated vs independent|Two metrics have correlation near zero after a linear adjustment.|Do not assume full independence — only that linear co-movement is gone.|Zero correlation is weaker than independence except in special cases.
+Multinomial categories|Each user lands in exactly one of three channels.|Use a Multinomial (or one Multinomial row) rather than three independent Binomials.|Shares that must sum to one are dependent by construction.
+Law of total expectation|Overall ARPU must reconcile two plan tiers with different means.|Mix each tier’s mean by its user weight.|E[X] = E[E[X | segment]] recovers the population mean from slices.
+Law of total variance|Segment means differ and each segment still has within noise.|Report within-segment variance plus between-segment variance of means.|Total variance = average within variance + variance of group means.
+Memoryless waits|Support replies often get faster after a long silence, yet someone assumes Exponential.|Reject memoryless Exponential — remaining wait still depends on elapsed time.|Many product waits age; Exponential assumes the remaining wait never does.
+Beta on a rate|A conversion estimate is a single fraction with little history.|Treat the rate as uncertain (Beta-like) rather than a known constant.|A point estimate hides uncertainty about the underlying probability.
+LLN vs CLT|More i.i.d. orders make the sample mean settle near the true mean.|Cite the LLN for stabilization; cite the CLT for the bell shape of that mean’s sampling distribution.|LLN is about converging averages; CLT is about their approximate normality.
+Chebyshev bound|You need a distribution-free guarantee that X is rarely many SDs from its mean.|Apply Chebyshev, and expect a loose bound.|Chebyshev needs only mean and variance; tighter laws need stronger assumptions.
+`;
+
+const arrivalsAndStatesCards = `
+Markov lifecycle|Users move among new, active, and churned with estimated week-to-week transition rates.|Read next-state odds from the transition matrix given today’s state.|The Markov property says the next state depends on the present, not the full history.
+Stationary mix|Leadership asks whether this week’s active share is the long-run mix.|Separate the current distribution from the stationary distribution of the chain.|Short-run mix can differ from the long-run balance of the transitions.
+Poisson merge|Two independent incident streams each look Poisson; you need total incidents.|Add the rates — the merged count is Poisson with the summed rate.|Independent Poisson streams superpose into one Poisson stream.
+Poisson thin|One Poisson signup stream is randomly tagged email vs ads with fixed shares.|Thin into two Poisson streams with rates equal to share times the parent rate.|Independent type splits preserve the Poisson shape at reduced rates.
+Transition sanity|A proposed lifecycle matrix has a row that does not sum to one.|Reject it — each row must be a probability distribution over next states.|Outgoing probabilities from a state are exhaustive and mutually exclusive.
+History trap|Someone wants next-week churn odds from the full six-month path, not today’s state.|Stay with today’s state under a Markov model unless the data reject that assumption.|Extra history is unused once the present state summarizes the relevant risk.
+Rate inventory|Ops merges two Poisson alert feeds then splits the total by severity with fixed shares.|Add rates to merge, then multiply by severity shares to thin.|Superposition and independent thinning compose cleanly for Poisson counts.
+Absorbing churn|Churned users never return in the lifecycle matrix.|Treat churn as absorbing — the long-run active share can still be positive if other states refill.|Absorbing states trap probability mass unless inflows exist elsewhere.
+`;
+
 const edaOps = [
   ['Central tendency', 'return its median', 's.median()'],
   ['Population variance', 'return its population variance', 's.var(ddof=0)'],
@@ -141,6 +178,20 @@ const skills = [
     edaOps,
   ],
   [
+    'probability-models',
+    'Probability models',
+    'Choose counting schemes and named discrete models — Hypergeometric, Geometric, Negative Binomial, Poisson limits — and apply linearity of indicators without forcing independence.',
+    probabilityModelsCards,
+    null,
+  ],
+  [
+    'dependence-mixtures',
+    'Dependence and mixtures',
+    'Mix segment rates with total probability and expectation, add covariance when summing dependent metrics, and separate LLN stabilization from CLT shape.',
+    dependenceMixturesCards,
+    null,
+  ],
+  [
     'distributions-sampling',
     'Distributions and sampling',
     'Connect common distributions to product metrics and reason about sampling error, bootstrap uncertainty and long-tailed data.',
@@ -168,13 +219,22 @@ const skills = [
     classicalCards,
     classicalOps,
   ],
+  [
+    'arrivals-and-states',
+    'Arrivals and states',
+    'Read lifecycle transition matrices and long-run mix, and combine or split Poisson event streams without inventing dependence.',
+    arrivalsAndStatesCards,
+    null,
+    ['distributions-sampling'],
+  ],
 ];
 
-export const stats = skills.map(([slug, title, desc, cardText, ops]) => {
-  const tasks = deck(cards(cardText), 28);
+export const stats = skills.map(([slug, title, desc, cardText, ops, prerequisites]) => {
+  const parsed = cards(cardText);
+  const tasks = deck(parsed, Math.min(28, 3 * parsed.length));
   if (ops) tasks.push(...descriptiveKatas(ops));
   tasks.forEach((t, i) => {
     t.id = numbered(`st-${slug}`, i);
   });
-  return lesson(slug, title, desc, tasks);
+  return lesson(slug, title, desc, tasks, prerequisites ? { prerequisites } : {});
 });

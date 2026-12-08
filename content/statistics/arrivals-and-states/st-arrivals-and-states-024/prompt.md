@@ -1,0 +1,1 @@
+Churned users never return in the lifecycle matrix. The proposed solution is: “Treat churn as absorbing — the long-run active share can still be positive if other states refill.” Why does it work here?

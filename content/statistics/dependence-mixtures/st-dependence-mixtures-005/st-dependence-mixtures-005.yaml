@@ -1,0 +1,23 @@
+id: st-dependence-mixtures-005
+skill: dependence-mixtures
+kind: quiz
+difficulty: 1
+title: "Multinomial categories: next step"
+prompt: ./prompt.md
+roles: []
+competencies:
+  - statistics
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Mix each tier’s mean by its user weight.
+    - id: b
+      text: Report within-segment variance plus between-segment variance of means.
+    - id: c
+      text: Use a Multinomial (or one Multinomial row) rather than three independent Binomials.
+  correct:
+    - c
+  explanation: ./explanation.md
+check:
+  mode: choice

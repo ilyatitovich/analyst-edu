@@ -1,0 +1,23 @@
+id: st-dependence-mixtures-010
+skill: dependence-mixtures
+kind: quiz
+difficulty: 2
+title: "LLN vs CLT: next step"
+prompt: ./prompt.md
+roles: []
+competencies:
+  - statistics
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Weight each segment’s churn by its share of users.
+    - id: b
+      text: Cite the LLN for stabilization; cite the CLT for the bell shape of that mean’s sampling distribution.
+    - id: c
+      text: Apply Chebyshev, and expect a loose bound.
+  correct:
+    - b
+  explanation: ./explanation.md
+check:
+  mode: choice

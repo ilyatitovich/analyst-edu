@@ -1,0 +1,23 @@
+id: st-probability-models-021
+skill: probability-models
+kind: quiz
+difficulty: 1
+title: "Hypergeometric vs Binomial: explain the decision"
+prompt: ./prompt.md
+roles: []
+competencies:
+  - statistics
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Geometric counts how long you wait for the first success.
+    - id: b
+      text: Negative Binomial generalizes Geometric from one success to r successes.
+    - id: c
+      text: Binomial assumes independent trials with a stable success probability.
+  correct:
+    - c
+  explanation: ./explanation.md
+check:
+  mode: choice

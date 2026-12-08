@@ -1,0 +1,23 @@
+id: st-probability-models-009
+skill: probability-models
+kind: quiz
+difficulty: 1
+title: "PMF vs CDF: next step"
+prompt: ./prompt.md
+roles: []
+competencies:
+  - statistics
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Use combinations — order inside the cohort does not matter.
+    - id: b
+      text: Model draws without replacement so earlier picks change later odds.
+    - id: c
+      text: Use the PMF for exact counts and the CDF for cumulative thresholds.
+  correct:
+    - c
+  explanation: ./explanation.md
+check:
+  mode: choice

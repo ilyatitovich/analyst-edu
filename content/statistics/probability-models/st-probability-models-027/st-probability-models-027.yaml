@@ -1,0 +1,23 @@
+id: st-probability-models-027
+skill: probability-models
+kind: quiz
+difficulty: 3
+title: "PMF vs CDF: explain the decision"
+prompt: ./prompt.md
+roles: []
+competencies:
+  - statistics
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Combinations ignore order; permutations treat each ordering as distinct.
+    - id: b
+      text: Without replacement the remaining pool shrinks after each draw.
+    - id: c
+      text: PMF is point mass; CDF accumulates up to a cutoff.
+  correct:
+    - c
+  explanation: ./explanation.md
+check:
+  mode: choice

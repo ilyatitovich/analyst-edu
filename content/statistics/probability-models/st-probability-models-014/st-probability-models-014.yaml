@@ -1,0 +1,23 @@
+id: st-probability-models-014
+skill: probability-models
+kind: quiz
+difficulty: 2
+title: "Negative Binomial: when to use it"
+prompt: ./prompt.md
+roles: []
+competencies:
+  - statistics
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Someone averages conversion rates across days then treats that as the overall rate.
+    - id: b
+      text: A launch needs three independent wins before declaring readiness, each with fixed p.
+    - id: c
+      text: Several overlapping promo tags can fire on the same order; you want expected tag count.
+  correct:
+    - b
+  explanation: ./explanation.md
+check:
+  mode: choice

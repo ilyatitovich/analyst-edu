@@ -1,0 +1,23 @@
+id: st-arrivals-and-states-007
+skill: arrivals-and-states
+kind: quiz
+difficulty: 3
+title: "Rate inventory: next step"
+prompt: ./prompt.md
+roles: []
+competencies:
+  - statistics
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Add rates to merge, then multiply by severity shares to thin.
+    - id: b
+      text: Treat churn as absorbing — the long-run active share can still be positive if other states refill.
+    - id: c
+      text: Read next-state odds from the transition matrix given today’s state.
+  correct:
+    - a
+  explanation: ./explanation.md
+check:
+  mode: choice

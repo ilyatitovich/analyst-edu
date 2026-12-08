@@ -1,0 +1,23 @@
+id: st-dependence-mixtures-020
+skill: dependence-mixtures
+kind: quiz
+difficulty: 4
+title: "Beta on a rate: when to use it"
+prompt: ./prompt.md
+roles: []
+competencies:
+  - statistics
+quiz:
+  type: single
+  options:
+    - id: a
+      text: More i.i.d. orders make the sample mean settle near the true mean.
+    - id: b
+      text: You need a distribution-free guarantee that X is rarely many SDs from its mean.
+    - id: c
+      text: A conversion estimate is a single fraction with little history.
+  correct:
+    - c
+  explanation: ./explanation.md
+check:
+  mode: choice

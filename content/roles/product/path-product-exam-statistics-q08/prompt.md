@@ -1,1 +1,1 @@
-Comparing means across three randomized groups usually starts with:
+A 95% CI procedure promises:

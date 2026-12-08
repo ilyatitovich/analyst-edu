@@ -431,20 +431,38 @@ tracks:
         hard_difficulty_min: 4
         prerequisites:
           - eda-fundamentals
-      - slug: distributions-sampling
-        title: Distributions and sampling
-        description: Connect common distributions to product metrics and reason about sampling error, bootstrap uncertainty and long-tailed data.
-        theory: ./statistics/distributions-sampling/theory.md
+      - slug: probability-models
+        title: Probability models
+        description: Choose counting schemes and named discrete models — Hypergeometric, Geometric, Negative Binomial, Poisson limits — and apply linearity of indicators without forcing independence.
+        theory: ./statistics/probability-models/theory.md
         order: 3
         mastery_kata_count: 5
         hard_difficulty_min: 4
         prerequisites:
           - probability-fundamentals
+      - slug: dependence-mixtures
+        title: Dependence and mixtures
+        description: Mix segment rates with total probability and expectation, add covariance when summing dependent metrics, and separate LLN stabilization from CLT shape.
+        theory: ./statistics/dependence-mixtures/theory.md
+        order: 4
+        mastery_kata_count: 5
+        hard_difficulty_min: 4
+        prerequisites:
+          - probability-models
+      - slug: distributions-sampling
+        title: Distributions and sampling
+        description: Connect common distributions to product metrics and reason about sampling error, bootstrap uncertainty and long-tailed data.
+        theory: ./statistics/distributions-sampling/theory.md
+        order: 5
+        mastery_kata_count: 5
+        hard_difficulty_min: 4
+        prerequisites:
+          - dependence-mixtures
       - slug: inference-basics
         title: Inference basics
         description: Uncertainty depends on design and independence, not just row count. Specify the estimator and distinguish statistical evidence from practical importance.
         theory: ./statistics/inference-basics/theory.md
-        order: 4
+        order: 6
         mastery_kata_count: 5
         hard_difficulty_min: 4
         prerequisites:
@@ -453,7 +471,7 @@ tracks:
         title: Hypothesis tests and confidence intervals
         description: Design tests, interpret p-values and intervals, and separate statistical from practical significance.
         theory: ./statistics/hypothesis-confidence/theory.md
-        order: 5
+        order: 7
         mastery_kata_count: 5
         hard_difficulty_min: 4
         prerequisites:
@@ -462,11 +480,20 @@ tracks:
         title: Classical hypothesis tests
         description: Choose permutation, t, ANOVA and χ² procedures with appropriate degrees of freedom, and size studies for power and MDE.
         theory: ./statistics/classical-tests/theory.md
-        order: 6
+        order: 8
         mastery_kata_count: 5
         hard_difficulty_min: 4
         prerequisites:
           - hypothesis-confidence
+      - slug: arrivals-and-states
+        title: Arrivals and states
+        description: Read lifecycle transition matrices and long-run mix, and combine or split Poisson event streams without inventing dependence.
+        theory: ./statistics/arrivals-and-states/theory.md
+        order: 9
+        mastery_kata_count: 5
+        hard_difficulty_min: 4
+        prerequisites:
+          - distributions-sampling
 
   - slug: ab-testing
     title: A/B testing

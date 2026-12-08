@@ -1,0 +1,1 @@
+A launch needs three independent wins before declaring readiness, each with fixed p. The proposed solution is: “Use Negative Binomial for trials until a fixed number of successes.” Why does it work here?

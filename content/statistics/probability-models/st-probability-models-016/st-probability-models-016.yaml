@@ -1,0 +1,23 @@
+id: st-probability-models-016
+skill: probability-models
+kind: quiz
+difficulty: 4
+title: "Nonlinear expectation: when to use it"
+prompt: ./prompt.md
+roles: []
+competencies:
+  - statistics
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Someone averages conversion rates across days then treats that as the overall rate.
+    - id: b
+      text: n is huge, per-user failure chance is tiny, and you care about rare failure counts.
+    - id: c
+      text: Stakeholders ask for P(X = k) vs P(X ≤ k) on a discrete ticket count.
+  correct:
+    - a
+  explanation: ./explanation.md
+check:
+  mode: choice

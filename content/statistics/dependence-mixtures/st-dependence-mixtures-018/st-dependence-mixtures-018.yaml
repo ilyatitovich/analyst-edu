@@ -1,0 +1,23 @@
+id: st-dependence-mixtures-018
+skill: dependence-mixtures
+kind: quiz
+difficulty: 2
+title: "Law of total variance: when to use it"
+prompt: ./prompt.md
+roles: []
+competencies:
+  - statistics
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Segment means differ and each segment still has within noise.
+    - id: b
+      text: Support replies often get faster after a long silence, yet someone assumes Exponential.
+    - id: c
+      text: A conversion estimate is a single fraction with little history.
+  correct:
+    - a
+  explanation: ./explanation.md
+check:
+  mode: choice

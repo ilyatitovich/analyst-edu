@@ -1,0 +1,23 @@
+id: st-probability-models-020
+skill: probability-models
+kind: quiz
+difficulty: 4
+title: "With vs without replacement: explain the decision"
+prompt: ./prompt.md
+roles: []
+competencies:
+  - statistics
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Geometric counts how long you wait for the first success.
+    - id: b
+      text: Without replacement the remaining pool shrinks after each draw.
+    - id: c
+      text: Binomial assumes independent trials with a stable success probability.
+  correct:
+    - b
+  explanation: ./explanation.md
+check:
+  mode: choice

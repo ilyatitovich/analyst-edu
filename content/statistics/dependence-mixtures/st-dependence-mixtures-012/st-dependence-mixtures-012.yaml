@@ -1,0 +1,23 @@
+id: st-dependence-mixtures-012
+skill: dependence-mixtures
+kind: quiz
+difficulty: 4
+title: "Law of total probability: when to use it"
+prompt: ./prompt.md
+roles: []
+competencies:
+  - statistics
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Overall churn mixes new and returning users with different rates.
+    - id: b
+      text: Fraud flags look dependent overall but independent inside each risk tier.
+    - id: c
+      text: Two campaign spends rise and fall together; you need Var of their total.
+  correct:
+    - a
+  explanation: ./explanation.md
+check:
+  mode: choice

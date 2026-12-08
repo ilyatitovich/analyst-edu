@@ -1,0 +1,23 @@
+id: st-dependence-mixtures-019
+skill: dependence-mixtures
+kind: quiz
+difficulty: 3
+title: "Memoryless waits: when to use it"
+prompt: ./prompt.md
+roles: []
+competencies:
+  - statistics
+quiz:
+  type: single
+  options:
+    - id: a
+      text: More i.i.d. orders make the sample mean settle near the true mean.
+    - id: b
+      text: Support replies often get faster after a long silence, yet someone assumes Exponential.
+    - id: c
+      text: A conversion estimate is a single fraction with little history.
+  correct:
+    - b
+  explanation: ./explanation.md
+check:
+  mode: choice

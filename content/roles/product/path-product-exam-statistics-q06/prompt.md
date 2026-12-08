@@ -1,1 +1,1 @@
-A 95% CI procedure promises:
+You draw a fixed audit sample without replacement from a finite flagged-account list. Prefer:

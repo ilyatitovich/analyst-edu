@@ -1,0 +1,23 @@
+id: st-probability-models-018
+skill: probability-models
+kind: quiz
+difficulty: 2
+title: "PMF vs CDF: when to use it"
+prompt: ./prompt.md
+roles: []
+competencies:
+  - statistics
+quiz:
+  type: single
+  options:
+    - id: a
+      text: A team counts unordered cohorts of five users for a research panel.
+    - id: b
+      text: You sample support tickets from a small queue and do not put them back.
+    - id: c
+      text: Stakeholders ask for P(X = k) vs P(X ≤ k) on a discrete ticket count.
+  correct:
+    - c
+  explanation: ./explanation.md
+check:
+  mode: choice

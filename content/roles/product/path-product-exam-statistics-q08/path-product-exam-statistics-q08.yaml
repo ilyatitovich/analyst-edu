@@ -2,7 +2,7 @@ id: path-product-exam-statistics-q08
 skill: role-product
 kind: quiz
 difficulty: 2
-title: "Product track · statistics block exam: Classical test"
+title: "Product track · statistics block exam: CI meaning"
 prompt: ./prompt.md
 roles:
   - product
@@ -14,11 +14,11 @@ quiz:
   type: single
   options:
     - id: a
-      text: Only a correlation
+      text: Practical importance
     - id: b
-      text: One-way ANOVA / an F test
+      text: Long-run coverage of the parameter under its assumptions
     - id: c
-      text: A single unpaired t ignoring groups
+      text: 95% probability the parameter is random
   correct:
     - b
   explanation: ./explanation.md

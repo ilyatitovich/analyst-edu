@@ -1,0 +1,23 @@
+id: st-dependence-mixtures-027
+skill: dependence-mixtures
+kind: quiz
+difficulty: 3
+title: "Multinomial categories: explain the decision"
+prompt: ./prompt.md
+roles: []
+competencies:
+  - statistics
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Shares that must sum to one are dependent by construction.
+    - id: b
+      text: "E[X] = E[E[X "
+    - id: c
+      text: Total variance = average within variance + variance of group means.
+  correct:
+    - a
+  explanation: ./explanation.md
+check:
+  mode: choice

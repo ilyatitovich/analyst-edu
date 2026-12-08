@@ -1,0 +1,23 @@
+id: st-probability-models-004
+skill: probability-models
+kind: quiz
+difficulty: 4
+title: "Geometric waiting: next step"
+prompt: ./prompt.md
+roles: []
+competencies:
+  - statistics
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Use a Geometric model for trials until the first success.
+    - id: b
+      text: Use Negative Binomial for trials until a fixed number of successes.
+    - id: c
+      text: Sum the tag probabilities via indicator expectation — overlaps are fine.
+  correct:
+    - a
+  explanation: ./explanation.md
+check:
+  mode: choice

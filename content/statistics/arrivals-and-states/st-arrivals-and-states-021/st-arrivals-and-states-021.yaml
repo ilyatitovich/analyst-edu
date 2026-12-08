@@ -1,0 +1,23 @@
+id: st-arrivals-and-states-021
+skill: arrivals-and-states
+kind: quiz
+difficulty: 1
+title: "Transition sanity: explain the decision"
+prompt: ./prompt.md
+roles: []
+competencies:
+  - statistics
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Extra history is unused once the present state summarizes the relevant risk.
+    - id: b
+      text: Superposition and independent thinning compose cleanly for Poisson counts.
+    - id: c
+      text: Outgoing probabilities from a state are exhaustive and mutually exclusive.
+  correct:
+    - c
+  explanation: ./explanation.md
+check:
+  mode: choice

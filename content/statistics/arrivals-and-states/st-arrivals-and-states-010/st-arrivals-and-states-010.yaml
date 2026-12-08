@@ -1,0 +1,23 @@
+id: st-arrivals-and-states-010
+skill: arrivals-and-states
+kind: quiz
+difficulty: 2
+title: "Stationary mix: when to use it"
+prompt: ./prompt.md
+roles: []
+competencies:
+  - statistics
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Leadership asks whether this week’s active share is the long-run mix.
+    - id: b
+      text: Two independent incident streams each look Poisson; you need total incidents.
+    - id: c
+      text: One Poisson signup stream is randomly tagged email vs ads with fixed shares.
+  correct:
+    - a
+  explanation: ./explanation.md
+check:
+  mode: choice

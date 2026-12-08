@@ -1,0 +1,1 @@
+Several overlapping promo tags can fire on the same order; you want expected tag count. The proposed solution is: “Sum the tag probabilities via indicator expectation — overlaps are fine.” Why does it work here?

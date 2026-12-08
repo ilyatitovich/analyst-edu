@@ -1,0 +1,23 @@
+id: st-probability-models-005
+skill: probability-models
+kind: quiz
+difficulty: 1
+title: "Negative Binomial: next step"
+prompt: ./prompt.md
+roles: []
+competencies:
+  - statistics
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Refuse E[g(X)] ≈ g(E[X]) — recompute from totals or the right mixture.
+    - id: b
+      text: Use Negative Binomial for trials until a fixed number of successes.
+    - id: c
+      text: Sum the tag probabilities via indicator expectation — overlaps are fine.
+  correct:
+    - b
+  explanation: ./explanation.md
+check:
+  mode: choice

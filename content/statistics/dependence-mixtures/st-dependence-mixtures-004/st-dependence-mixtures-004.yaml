@@ -1,0 +1,23 @@
+id: st-dependence-mixtures-004
+skill: dependence-mixtures
+kind: quiz
+difficulty: 4
+title: "Uncorrelated vs independent: next step"
+prompt: ./prompt.md
+roles: []
+competencies:
+  - statistics
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Mix each tier’s mean by its user weight.
+    - id: b
+      text: Do not assume full independence — only that linear co-movement is gone.
+    - id: c
+      text: Use a Multinomial (or one Multinomial row) rather than three independent Binomials.
+  correct:
+    - b
+  explanation: ./explanation.md
+check:
+  mode: choice

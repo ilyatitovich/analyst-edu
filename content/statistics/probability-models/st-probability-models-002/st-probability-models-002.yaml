@@ -1,0 +1,23 @@
+id: st-probability-models-002
+skill: probability-models
+kind: quiz
+difficulty: 2
+title: "With vs without replacement: next step"
+prompt: ./prompt.md
+roles: []
+competencies:
+  - statistics
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Use a Geometric model for trials until the first success.
+    - id: b
+      text: Model draws without replacement so earlier picks change later odds.
+    - id: c
+      text: Prefer Hypergeometric over Binomial — the list is finite and draws deplete it.
+  correct:
+    - b
+  explanation: ./explanation.md
+check:
+  mode: choice

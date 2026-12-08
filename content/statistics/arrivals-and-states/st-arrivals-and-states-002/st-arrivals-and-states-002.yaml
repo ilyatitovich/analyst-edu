@@ -1,0 +1,23 @@
+id: st-arrivals-and-states-002
+skill: arrivals-and-states
+kind: quiz
+difficulty: 2
+title: "Stationary mix: next step"
+prompt: ./prompt.md
+roles: []
+competencies:
+  - statistics
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Thin into two Poisson streams with rates equal to share times the parent rate.
+    - id: b
+      text: Separate the current distribution from the stationary distribution of the chain.
+    - id: c
+      text: Add the rates — the merged count is Poisson with the summed rate.
+  correct:
+    - b
+  explanation: ./explanation.md
+check:
+  mode: choice

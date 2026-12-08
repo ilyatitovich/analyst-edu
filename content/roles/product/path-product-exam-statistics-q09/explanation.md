@@ -1,1 +1,1 @@
-Resampling respects the assignment mechanism under H0.
+P-values quantify extremeness under H0, not effect magnitude.
