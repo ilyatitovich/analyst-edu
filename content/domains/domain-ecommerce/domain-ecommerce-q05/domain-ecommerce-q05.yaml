@@ -1,0 +1,28 @@
+id: domain-ecommerce-q05
+skill: domain-ecommerce
+kind: quiz
+difficulty: 2
+title: "E-commerce: Discount tradeoff"
+prompt: ./prompt.md
+roles:
+  - product
+competencies:
+  - product-sense
+tags:
+  - domain
+  - ecommerce
+  - metrics
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Only report GMV
+    - id: b
+      text: Hide margin from stakeholders
+    - id: c
+      text: Report both volume and margin impact before celebrating GMV
+  correct:
+    - c
+  explanation: ./explanation.md
+check:
+  mode: choice

@@ -1,0 +1,29 @@
+id: path-domain-igaming-exam-q03
+skill: domain-igaming
+kind: quiz
+difficulty: 3
+title: "iGaming domain exam: FTD meaning"
+prompt: ./prompt.md
+roles:
+  - product
+competencies:
+  - product-sense
+tags:
+  - path-exam
+  - block-assessment
+  - domain
+  - igaming
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Any registered account
+    - id: b
+      text: Any player who places a free bet
+    - id: c
+      text: A player who makes their first qualifying deposit
+  correct:
+    - c
+  explanation: ./explanation.md
+check:
+  mode: choice

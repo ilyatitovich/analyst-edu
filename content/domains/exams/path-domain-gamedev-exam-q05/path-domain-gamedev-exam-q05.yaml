@@ -1,0 +1,29 @@
+id: path-domain-gamedev-exam-q05
+skill: domain-gamedev
+kind: quiz
+difficulty: 3
+title: "GameDev domain exam: Live ops spike"
+prompt: ./prompt.md
+roles:
+  - product
+competencies:
+  - product-sense
+tags:
+  - path-exam
+  - block-assessment
+  - domain
+  - gamedev
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Drop weekend data forever
+    - id: b
+      text: Report the spike and compare to a rolling baseline
+    - id: c
+      text: Treat the spike as the new permanent baseline
+  correct:
+    - b
+  explanation: ./explanation.md
+check:
+  mode: choice

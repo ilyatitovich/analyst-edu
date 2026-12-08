@@ -1,0 +1,24 @@
+id: path-domain-gamedev-exam
+skill: domain-gamedev
+kind: mock
+difficulty: 3
+title: Product track · GameDev domain exam
+prompt: ./prompt.md
+roles:
+  - product
+competencies:
+  - product-sense
+tags:
+  - path-exam
+  - block-assessment
+  - domain
+mock:
+  duration_min: 20
+  tasks:
+    - path-domain-gamedev-exam-q01
+    - path-domain-gamedev-exam-q02
+    - path-domain-gamedev-exam-q03
+    - path-domain-gamedev-exam-q04
+    - path-domain-gamedev-exam-q05
+check:
+  mode: rubric

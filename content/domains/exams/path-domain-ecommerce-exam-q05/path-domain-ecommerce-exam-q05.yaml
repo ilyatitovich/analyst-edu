@@ -1,0 +1,29 @@
+id: path-domain-ecommerce-exam-q05
+skill: domain-ecommerce
+kind: quiz
+difficulty: 3
+title: "E-commerce domain exam: Discount tradeoff"
+prompt: ./prompt.md
+roles:
+  - product
+competencies:
+  - product-sense
+tags:
+  - path-exam
+  - block-assessment
+  - domain
+  - ecommerce
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Report both volume and margin impact before celebrating GMV
+    - id: b
+      text: Only report GMV
+    - id: c
+      text: Hide margin from stakeholders
+  correct:
+    - a
+  explanation: ./explanation.md
+check:
+  mode: choice

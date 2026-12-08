@@ -5,6 +5,9 @@ import type {
   CommunitySolution,
   CheatsheetDetail,
   CheatsheetSummary,
+  DomainSpecializationSummary,
+  EnrollPathRequest,
+  JourneySummary,
   MetricDetail,
   MetricDomainSummary,
   MetricSummary,
@@ -21,6 +24,7 @@ import type {
   RunQueryRequest,
   SubmitTaskRequest,
   SubmitTaskResponse,
+  UpdatePathEnrollmentRequest,
   UpdateProfileRequest,
   UserProfile,
   UserProgress,
@@ -425,8 +429,30 @@ export const api = {
     request<PathBlockDetail>(
       `/paths/${encodeURIComponent(slug)}/blocks/${encodeURIComponent(blockSlug)}`,
     ),
-  enrollPath: (slug: string) =>
+  listDomains: (role?: string) => {
+    const params = new URLSearchParams();
+    if (role) params.set('role', role);
+    const q = params.toString();
+    return request<DomainSpecializationSummary[]>(
+      `/domains${q ? `?${q}` : ''}`,
+    );
+  },
+  listJourneys: () => request<JourneySummary[]>('/me/journeys'),
+  enrollPath: (slug: string, body?: EnrollPathRequest) =>
     request<CareerPathDetail>(`/paths/${encodeURIComponent(slug)}/enroll`, {
+      method: 'POST',
+      body: JSON.stringify(body ?? {}),
+    }),
+  updatePathEnrollment: (slug: string, body: UpdatePathEnrollmentRequest) =>
+    request<CareerPathDetail>(
+      `/paths/${encodeURIComponent(slug)}/enrollment`,
+      {
+        method: 'PATCH',
+        body: JSON.stringify(body),
+      },
+    ),
+  pausePath: (slug: string) =>
+    request<CareerPathDetail>(`/paths/${encodeURIComponent(slug)}/pause`, {
       method: 'POST',
     }),
   getPathReadiness: (slug: string) =>

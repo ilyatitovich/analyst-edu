@@ -1,0 +1,28 @@
+id: domain-gamedev-q01
+skill: domain-gamedev
+kind: quiz
+difficulty: 2
+title: "GameDev: ARPDAU meaning"
+prompt: ./prompt.md
+roles:
+  - product
+competencies:
+  - product-sense
+tags:
+  - domain
+  - gamedev
+  - metrics
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Total IAP revenue that day
+    - id: b
+      text: Revenue per paying user only
+    - id: c
+      text: Average net revenue per daily active user
+  correct:
+    - c
+  explanation: ./explanation.md
+check:
+  mode: choice

@@ -18,7 +18,8 @@ export function PathsListPage() {
       </h1>
       <p className="mt-4 max-w-2xl text-lg leading-relaxed text-[var(--ds-gray-900)]">
         Pick a role track — block curriculum, exit exams, portfolio cases, and a
-        capstone mock for Product, BI, Data, Marketing, or Finance interviews.
+        capstone mock. Product Analyst onboarding adds an industry deep-dive
+        (GameDev, E-commerce, or iGaming). You can start another path anytime.
       </p>
 
       <section className="mt-10">

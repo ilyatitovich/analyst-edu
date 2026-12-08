@@ -1,0 +1,29 @@
+id: path-domain-ecommerce-exam-q03
+skill: domain-ecommerce
+kind: quiz
+difficulty: 3
+title: "E-commerce domain exam: Checkout abandon"
+prompt: ./prompt.md
+roles:
+  - product
+competencies:
+  - product-sense
+tags:
+  - path-exam
+  - block-assessment
+  - domain
+  - ecommerce
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Warehouse picking speed only
+    - id: b
+      text: Friction in the checkout steps or payment options
+    - id: c
+      text: Homepage hero copy only
+  correct:
+    - b
+  explanation: ./explanation.md
+check:
+  mode: choice

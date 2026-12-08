@@ -1,0 +1,29 @@
+id: path-domain-igaming-exam-q01
+skill: domain-igaming
+kind: quiz
+difficulty: 3
+title: "iGaming domain exam: GGR definition"
+prompt: ./prompt.md
+roles:
+  - product
+competencies:
+  - product-sense
+tags:
+  - path-exam
+  - block-assessment
+  - domain
+  - igaming
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Player stakes minus winnings before bonus costs
+    - id: b
+      text: Deposits minus withdrawals
+    - id: c
+      text: Only sportsbook margin fees
+  correct:
+    - a
+  explanation: ./explanation.md
+check:
+  mode: choice

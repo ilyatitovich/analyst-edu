@@ -6,17 +6,26 @@ import {
 import {
   BLOCK_ASSESSMENT_PASS_SCORE,
   CareerPathContentSchema,
+  DomainSpecializationContentSchema,
+  EnrollPathRequestSchema,
+  UpdatePathEnrollmentRequestSchema,
   PublishPortfolioRequestSchema,
   type BlockProgressStatus,
   type CareerPathDetail,
   type CareerPathReadiness,
   type CareerPathSummary,
   type CompetencyReadiness,
+  type DomainSpecializationSummary,
+  type EnrollPathRequest,
+  type ExperienceLevel,
+  type JourneySummary,
   type PathBlockDetail,
   type PathBlockSummary,
   type PathEnrollment,
+  type PathEnrollmentStatus,
   type PortfolioArtifact,
   type PublishPortfolioRequest,
+  type UpdatePathEnrollmentRequest,
 } from '@analyst-edu/shared';
 import { readdir, readFile } from 'node:fs/promises';
 import { join } from 'node:path';
@@ -24,6 +33,21 @@ import { parse as parseYaml } from 'yaml';
 import type { AuthUser } from '../auth/auth.types.js';
 import { resolveContentRoot } from '../content/resolve-content-root.js';
 import { PrismaService } from '../prisma/prisma.service.js';
+
+type PathBlockRow = {
+  id: string;
+  slug: string;
+  title: string;
+  description: string;
+  competency: string | null;
+  sortOrder: number;
+  skillSlugs: string[];
+  assessmentTaskId: string | null;
+  assessmentTask: { slug: string } | null;
+  portfolioTaskIds: string[];
+  masteryRequired: number | null;
+  domainSlug: string | null;
+};
 
 type PathRow = {
   id: string;
@@ -41,19 +65,15 @@ type PathRow = {
     taskId: string | null;
     skillSlug: string | null;
   }[];
-  blocks: {
-    id: string;
-    slug: string;
-    title: string;
-    description: string;
-    competency: string | null;
-    sortOrder: number;
-    skillSlugs: string[];
-    assessmentTaskId: string | null;
-    assessmentTask: { slug: string } | null;
-    portfolioTaskIds: string[];
-    masteryRequired: number | null;
-  }[];
+  blocks: PathBlockRow[];
+};
+
+type DomainMeta = {
+  slug: string;
+  title: string;
+  insertAfter: string;
+  portfolioTaskIds: string[];
+  portfolioTaskSlugs: string[];
 };
 
 @Injectable()
@@ -86,7 +106,13 @@ export class PathsService {
     user?: AuthUser | null,
   ): Promise<PathBlockDetail> {
     const row = await this.loadPath(pathSlug);
-    const block = row.blocks.find((b) => b.slug === blockSlug);
+    const enrollment = user
+      ? await this.prisma.pathEnrollment.findUnique({
+          where: { userId_pathId: { userId: user.id, pathId: row.id } },
+        })
+      : null;
+    const composed = await this.composeBlocks(row, enrollment?.domainSlug ?? null);
+    const block = composed.find((b) => b.slug === blockSlug);
     if (!block) {
       throw new NotFoundException(`Block ${blockSlug} not found`);
     }
@@ -98,22 +124,15 @@ export class PathsService {
     }
 
     const skills = await this.skillProgressFor(block.skillSlugs, user?.id);
-    const index = row.blocks.findIndex((b) => b.slug === blockSlug);
+    const index = composed.findIndex((b) => b.slug === blockSlug);
     let lastMistakes: PathBlockDetail['lastMistakes'];
-    if (user) {
-      const enrollment = await this.prisma.pathEnrollment.findUnique({
-        where: {
-          userId_pathId: { userId: user.id, pathId: row.id },
-        },
+    if (enrollment) {
+      const attempt = await this.prisma.blockAttempt.findFirst({
+        where: { enrollmentId: enrollment.id, blockId: block.id },
+        orderBy: { createdAt: 'desc' },
       });
-      if (enrollment) {
-        const attempt = await this.prisma.blockAttempt.findFirst({
-          where: { enrollmentId: enrollment.id, blockId: block.id },
-          orderBy: { createdAt: 'desc' },
-        });
-        if (attempt?.mistakesJson && Array.isArray(attempt.mistakesJson)) {
-          lastMistakes = attempt.mistakesJson as PathBlockDetail['lastMistakes'];
-        }
+      if (attempt?.mistakesJson && Array.isArray(attempt.mistakesJson)) {
+        lastMistakes = attempt.mistakesJson as PathBlockDetail['lastMistakes'];
       }
     }
 
@@ -122,34 +141,214 @@ export class PathsService {
       pathSlug: row.slug,
       pathTitle: row.title,
       skills,
-      previousBlockSlug: index > 0 ? row.blocks[index - 1]?.slug ?? null : null,
+      previousBlockSlug: index > 0 ? composed[index - 1]?.slug ?? null : null,
       nextBlockSlug:
-        index >= 0 && index < row.blocks.length - 1
-          ? (row.blocks[index + 1]?.slug ?? null)
+        index >= 0 && index < composed.length - 1
+          ? (composed[index + 1]?.slug ?? null)
           : null,
       lastMistakes,
     };
   }
 
-  async enroll(slug: string, user: AuthUser): Promise<CareerPathDetail> {
+  async listDomains(role?: string): Promise<DomainSpecializationSummary[]> {
+    const rows = await this.prisma.domainSpecialization.findMany({
+      orderBy: { sortOrder: 'asc' },
+    });
+    const filtered = role
+      ? rows.filter((row) => row.roles.includes(role))
+      : rows;
+    const outlines = await this.domainBlockOutlines(
+      filtered.map((row) => row.slug),
+      role,
+    );
+    return filtered.map((row) =>
+      this.toDomainSummary(row, outlines.get(row.slug) ?? []),
+    );
+  }
+
+  async listJourneys(user: AuthUser): Promise<JourneySummary[]> {
+    const me = await this.prisma.user.findUnique({
+      where: { id: user.id },
+      select: { focusedPathSlug: true },
+    });
+    const enrollments = await this.prisma.pathEnrollment.findMany({
+      where: { userId: user.id },
+      include: { path: { select: { slug: true, title: true } } },
+      orderBy: { updatedAt: 'desc' },
+    });
+    const domainTitles = new Map(
+      (
+        await this.prisma.domainSpecialization.findMany({
+          select: { slug: true, title: true },
+        })
+      ).map((d) => [d.slug, d.title]),
+    );
+
+    const journeys: JourneySummary[] = [];
+    for (const enr of enrollments) {
+      const detail = await this.get(enr.path.slug, user);
+      const continueBlock =
+        detail.blocks.find(
+          (b) => b.status === 'in_progress' || b.status === 'available',
+        ) ?? detail.blocks[0];
+      let nextTaskId: string | null = null;
+      try {
+        const ready = await this.readiness(enr.path.slug, user);
+        nextTaskId = ready.nextTaskId;
+      } catch {
+        nextTaskId = null;
+      }
+      journeys.push({
+        pathSlug: enr.path.slug,
+        pathTitle: enr.path.title,
+        status: this.normalizeStatus(enr.status),
+        domainSlug: enr.domainSlug,
+        domainTitle: enr.domainSlug
+          ? (domainTitles.get(enr.domainSlug) ?? enr.domainSlug)
+          : null,
+        experienceLevel: this.normalizeExperience(enr.experienceLevel),
+        currentBlockSlug: enr.currentBlockSlug,
+        focused: me?.focusedPathSlug === enr.path.slug,
+        nextTaskId,
+        continueBlockSlug: continueBlock?.slug ?? null,
+      });
+    }
+    return journeys;
+  }
+
+  async enroll(
+    slug: string,
+    user: AuthUser,
+    body?: unknown,
+  ): Promise<CareerPathDetail> {
+    const input = EnrollPathRequestSchema.parse(body ?? {});
     const row = await this.loadPath(slug);
-    if (row.blocks.length === 0) {
+    const coreBlocks = row.blocks.filter((b) => !b.domainSlug);
+    if (coreBlocks.length === 0) {
       throw new BadRequestException(
         'This path does not support enrollment yet. Choose a block-based track.',
       );
     }
-    const first = row.blocks[0];
-    await this.prisma.pathEnrollment.upsert({
+
+    const available = await this.domainsForRole(slug);
+    const existing = await this.prisma.pathEnrollment.findUnique({
       where: { userId_pathId: { userId: user.id, pathId: row.id } },
-      create: {
-        userId: user.id,
-        pathId: row.id,
-        status: 'active',
-        currentBlockSlug: first.slug,
-      },
-      update: {},
     });
+
+    if (!existing && available.length > 0 && !input.domainSlug) {
+      throw new BadRequestException(
+        'Choose an industry domain to personalize this career path.',
+      );
+    }
+
+    let domainSlug = existing?.domainSlug ?? null;
+    let experienceLevel = existing?.experienceLevel ?? null;
+
+    if (input.domainSlug) {
+      const domain = available.find((d) => d.slug === input.domainSlug);
+      if (!domain) {
+        throw new BadRequestException(
+          `Domain ${input.domainSlug} is not available for this path`,
+        );
+      }
+      domainSlug = domain.slug;
+    }
+    if (input.experienceLevel) {
+      experienceLevel = input.experienceLevel;
+    }
+
+    const composed = await this.composeBlocks(row, domainSlug);
+    const first = composed[0];
+    if (!first) {
+      throw new BadRequestException('Path has no blocks to enroll in');
+    }
+
+    if (existing) {
+      const stillOnFoundations =
+        !existing.currentBlockSlug ||
+        coreBlocks.some((b) => b.slug === existing.currentBlockSlug);
+      await this.prisma.pathEnrollment.update({
+        where: { id: existing.id },
+        data: {
+          status: 'active',
+          domainSlug,
+          experienceLevel,
+          completedAt: null,
+          ...(input.domainSlug && stillOnFoundations
+            ? { currentBlockSlug: first.slug }
+            : {}),
+        },
+      });
+    } else {
+      await this.prisma.pathEnrollment.create({
+        data: {
+          userId: user.id,
+          pathId: row.id,
+          status: 'active',
+          currentBlockSlug: first.slug,
+          domainSlug,
+          experienceLevel,
+        },
+      });
+    }
+
+    await this.prisma.user.update({
+      where: { id: user.id },
+      data: { focusedPathSlug: slug },
+    });
+
     return this.toDetail(row, user);
+  }
+
+  async updateEnrollment(
+    slug: string,
+    user: AuthUser,
+    body: unknown,
+  ): Promise<CareerPathDetail> {
+    const input = UpdatePathEnrollmentRequestSchema.parse(body);
+    const row = await this.loadPath(slug);
+    const existing = await this.prisma.pathEnrollment.findUnique({
+      where: { userId_pathId: { userId: user.id, pathId: row.id } },
+    });
+    if (!existing) {
+      throw new BadRequestException('Enroll in this path before updating it');
+    }
+
+    if (input.domainSlug || input.experienceLevel) {
+      return this.enroll(slug, user, {
+        domainSlug: input.domainSlug,
+        experienceLevel: input.experienceLevel,
+      } satisfies EnrollPathRequest);
+    }
+
+    if (input.status) {
+      await this.prisma.pathEnrollment.update({
+        where: { id: existing.id },
+        data: {
+          status: input.status,
+          ...(input.status === 'active' ? { completedAt: null } : {}),
+        },
+      });
+    }
+
+    if (input.focus) {
+      await this.prisma.user.update({
+        where: { id: user.id },
+        data: { focusedPathSlug: slug },
+      });
+      if (existing.status === 'paused') {
+        await this.prisma.pathEnrollment.update({
+          where: { id: existing.id },
+          data: { status: 'active' },
+        });
+      }
+    }
+
+    return this.toDetail(row, user);
+  }
+
+  async pause(slug: string, user: AuthUser): Promise<CareerPathDetail> {
+    return this.updateEnrollment(slug, user, { status: 'paused' });
   }
 
   async readiness(
@@ -207,11 +406,13 @@ export class PathsService {
       if (current?.assessmentUnlocked && current.assessmentTaskSlug) {
         nextTaskId = current.assessmentTaskSlug;
       } else if (current) {
+        const row = await this.loadPath(slug);
+        const composed = await this.composeBlocks(
+          row,
+          path.enrollment?.domainSlug ?? null,
+        );
         const skills = await this.skillProgressFor(
-          path.blocks.find((b) => b.slug === current.slug)
-            ? (await this.loadPath(slug)).blocks.find((b) => b.slug === current.slug)
-                ?.skillSlugs ?? []
-            : [],
+          composed.find((b) => b.slug === current.slug)?.skillSlugs ?? [],
           user.id,
         );
         const nextSkill = skills.find((s) => !s.mastered);
@@ -280,12 +481,10 @@ export class PathsService {
 
     if (!passed) return;
 
-    const blocks = await this.prisma.careerPathBlock.findMany({
-      where: { pathId: block.pathId },
-      orderBy: { sortOrder: 'asc' },
-    });
-    const index = blocks.findIndex((b) => b.id === block.id);
-    const next = index >= 0 ? blocks[index + 1] : undefined;
+    const pathRow = await this.loadPath(block.path.slug);
+    const composed = await this.composeBlocks(pathRow, enrollment.domainSlug);
+    const index = composed.findIndex((b) => b.id === block.id);
+    const next = index >= 0 ? composed[index + 1] : undefined;
 
     if (next) {
       await this.prisma.pathEnrollment.update({
@@ -317,15 +516,16 @@ export class PathsService {
       throw new NotFoundException(`Task ${input.taskId} not found`);
     }
 
-    const path = await this.prisma.careerPath.findUnique({
-      where: { slug: input.pathSlug },
-      include: { blocks: true, enrollments: { where: { userId: user.id } } },
+    const pathRow = await this.loadPath(input.pathSlug);
+    const enrollment = await this.prisma.pathEnrollment.findUnique({
+      where: { userId_pathId: { userId: user.id, pathId: pathRow.id } },
     });
-    if (!path || path.enrollments.length === 0) {
+    if (!enrollment) {
       throw new BadRequestException('Start the career track before publishing');
     }
+    const composed = await this.composeBlocks(pathRow, enrollment.domainSlug);
     const allowedTaskIds = new Set(
-      path.blocks.flatMap((b) => b.portfolioTaskIds),
+      composed.flatMap((b) => b.portfolioTaskIds),
     );
     if (!allowedTaskIds.has(task.id)) {
       throw new BadRequestException(
@@ -469,7 +669,9 @@ export class PathsService {
         });
       }
 
-      await this.prisma.careerPathBlock.deleteMany({ where: { pathId: db.id } });
+      await this.prisma.careerPathBlock.deleteMany({
+        where: { pathId: db.id, domainSlug: null },
+      });
       for (const block of path.blocks) {
         let assessmentTaskId: string | null = null;
         if (block.assessment) {
@@ -480,9 +682,9 @@ export class PathsService {
           assessmentTaskId = task?.id ?? null;
         }
         const portfolioTaskIds: string[] = [];
-        for (const slug of block.portfolio_tasks) {
+        for (const taskSlug of block.portfolio_tasks) {
           const task = await this.prisma.task.findUnique({
-            where: { slug },
+            where: { slug: taskSlug },
             select: { id: true },
           });
           if (task) portfolioTaskIds.push(task.id);
@@ -499,12 +701,127 @@ export class PathsService {
             assessmentTaskId,
             portfolioTaskIds,
             masteryRequired: block.mastery_required ?? null,
+            domainSlug: null,
           },
         });
       }
       count += 1;
     }
+
+    await this.syncDomainsFromContent(root);
     return count;
+  }
+
+  private async syncDomainsFromContent(root: string): Promise<void> {
+    const dir = join(root, 'domain-specializations');
+    let files: string[] = [];
+    try {
+      files = (await readdir(dir)).filter((f) => /\.ya?ml$/i.test(f));
+    } catch {
+      return;
+    }
+
+    const seen = new Set<string>();
+    for (const file of files) {
+      const raw = parseYaml(await readFile(join(dir, file), 'utf8'));
+      const domain = DomainSpecializationContentSchema.parse(raw);
+      seen.add(domain.slug);
+
+      const portfolioTaskIds: string[] = [];
+      for (const taskSlug of domain.portfolio_tasks) {
+        const task = await this.prisma.task.findUnique({
+          where: { slug: taskSlug },
+          select: { id: true },
+        });
+        if (task) portfolioTaskIds.push(task.id);
+      }
+
+      await this.prisma.domainSpecialization.upsert({
+        where: { slug: domain.slug },
+        create: {
+          slug: domain.slug,
+          title: domain.title,
+          description: domain.description,
+          roles: domain.roles,
+          dataset: domain.dataset ?? null,
+          metricSlugs: domain.metric_slugs,
+          insertAfter: domain.insert_after,
+          portfolioTaskIds,
+          portfolioTaskSlugs: domain.portfolio_tasks,
+          sortOrder: domain.order,
+        },
+        update: {
+          title: domain.title,
+          description: domain.description,
+          roles: domain.roles,
+          dataset: domain.dataset ?? null,
+          metricSlugs: domain.metric_slugs,
+          insertAfter: domain.insert_after,
+          portfolioTaskIds,
+          portfolioTaskSlugs: domain.portfolio_tasks,
+          sortOrder: domain.order,
+        },
+      });
+
+      for (const roleSlug of domain.roles) {
+        const path = await this.prisma.careerPath.findUnique({
+          where: { slug: roleSlug },
+          select: { id: true },
+        });
+        if (!path) continue;
+
+        await this.prisma.careerPathBlock.deleteMany({
+          where: { pathId: path.id, domainSlug: domain.slug },
+        });
+
+        for (const block of domain.blocks) {
+          let assessmentTaskId: string | null = null;
+          if (block.assessment) {
+            const task = await this.prisma.task.findUnique({
+              where: { slug: block.assessment },
+              select: { id: true },
+            });
+            assessmentTaskId = task?.id ?? null;
+          }
+          const blockPortfolioIds: string[] = [];
+          for (const taskSlug of block.portfolio_tasks) {
+            const task = await this.prisma.task.findUnique({
+              where: { slug: taskSlug },
+              select: { id: true },
+            });
+            if (task) blockPortfolioIds.push(task.id);
+          }
+          await this.prisma.careerPathBlock.create({
+            data: {
+              pathId: path.id,
+              slug: block.slug,
+              title: block.title,
+              description: block.description,
+              competency: block.competency,
+              sortOrder: block.order,
+              skillSlugs: block.skills,
+              assessmentTaskId,
+              portfolioTaskIds: blockPortfolioIds,
+              masteryRequired: block.mastery_required ?? null,
+              domainSlug: domain.slug,
+            },
+          });
+        }
+      }
+    }
+
+    const stale = await this.prisma.domainSpecialization.findMany({
+      where: { slug: { notIn: [...seen] } },
+      select: { slug: true },
+    });
+    for (const row of stale) {
+      await this.prisma.careerPathBlock.deleteMany({
+        where: { domainSlug: row.slug },
+      });
+      await this.prisma.domainSpecialization.delete({
+        where: { slug: row.slug },
+      });
+    }
   }
 
   private async loadPath(slug: string): Promise<PathRow> {
@@ -550,16 +867,24 @@ export class PathsService {
     );
 
     const blocks = await this.buildBlockSummaries(row, user);
+    const availableDomains = await this.domainsForRole(row.slug);
     let enrollment: PathEnrollment | null = null;
     if (user) {
       const enr = await this.prisma.pathEnrollment.findUnique({
         where: { userId_pathId: { userId: user.id, pathId: row.id } },
       });
       if (enr) {
+        const domainTitle = enr.domainSlug
+          ? (availableDomains.find((d) => d.slug === enr.domainSlug)?.title ??
+            enr.domainSlug)
+          : null;
         enrollment = {
           pathSlug: row.slug,
-          status: enr.status === 'completed' ? 'completed' : 'active',
+          status: this.normalizeStatus(enr.status),
           currentBlockSlug: enr.currentBlockSlug,
+          domainSlug: enr.domainSlug,
+          domainTitle,
+          experienceLevel: this.normalizeExperience(enr.experienceLevel),
           startedAt: enr.startedAt.toISOString(),
           completedAt: enr.completedAt?.toISOString() ?? null,
         };
@@ -573,8 +898,10 @@ export class PathsService {
       sortOrder: row.sortOrder,
       competencies:
         (row.competenciesJson as CareerPathDetail['competencies']) ?? [],
-      hasBlocks: row.blocks.length > 0,
+      hasBlocks: row.blocks.some((b) => !b.domainSlug),
       enrollment,
+      requiresDomain: availableDomains.length > 0,
+      availableDomains,
       blocks,
       items: row.items.map((item) => {
         const skillSlug =
@@ -612,8 +939,12 @@ export class PathsService {
         })
       : null;
 
+    const composed = await this.composeBlocks(
+      row,
+      enrollment?.domainSlug ?? null,
+    );
+
     const mastered = await this.masteredSkillSlugs(user?.id);
-    const solved = await this.solvedTaskSlugs(user?.id);
 
     const passedBlockIds = new Set<string>();
     const scores = new Map<string, number>();
@@ -641,7 +972,7 @@ export class PathsService {
 
     const portfolioSlugById = new Map<string, string>();
     const allPortfolioIds = [
-      ...new Set(row.blocks.flatMap((b) => b.portfolioTaskIds)),
+      ...new Set(composed.flatMap((b) => b.portfolioTaskIds)),
     ];
     if (allPortfolioIds.length) {
       const tasks = await this.prisma.task.findMany({
@@ -652,7 +983,7 @@ export class PathsService {
     }
 
     let previousPassed = true;
-    return row.blocks.map((block, index) => {
+    return composed.map((block, index) => {
       const skillsTotal = block.skillSlugs.length;
       const skillsMastered = block.skillSlugs.filter((s) =>
         mastered.has(s),
@@ -707,7 +1038,7 @@ export class PathsService {
         title: block.title,
         description: block.description,
         competency: block.competency ?? undefined,
-        order: block.sortOrder,
+        order: index + 1,
         status,
         skillsMastered,
         skillsTotal,
@@ -720,6 +1051,145 @@ export class PathsService {
         portfolioTotal: block.portfolioTaskIds.length,
       };
     });
+  }
+
+  private async composeBlocks(
+    row: PathRow,
+    domainSlug: string | null,
+  ): Promise<PathBlockRow[]> {
+    const core = row.blocks
+      .filter((b) => !b.domainSlug)
+      .sort((a, b) => a.sortOrder - b.sortOrder);
+
+    if (!domainSlug) {
+      return core;
+    }
+
+    const domain = await this.prisma.domainSpecialization.findUnique({
+      where: { slug: domainSlug },
+    });
+    const domainBlocks = row.blocks
+      .filter((b) => b.domainSlug === domainSlug)
+      .sort((a, b) => a.sortOrder - b.sortOrder);
+
+    if (!domain || domainBlocks.length === 0) {
+      return core.map((block) =>
+        this.applyPortfolioOverride(block, domain ?? null),
+      );
+    }
+
+    const result: PathBlockRow[] = [];
+    let inserted = false;
+    for (const block of core) {
+      result.push(this.applyPortfolioOverride(block, domain));
+      if (block.slug === domain.insertAfter) {
+        result.push(...domainBlocks);
+        inserted = true;
+      }
+    }
+    if (!inserted) {
+      result.push(...domainBlocks);
+    }
+    return result;
+  }
+
+  private applyPortfolioOverride(
+    block: PathBlockRow,
+    domain: DomainMeta | null,
+  ): PathBlockRow {
+    if (
+      !domain ||
+      block.portfolioTaskIds.length === 0 ||
+      domain.portfolioTaskIds.length === 0
+    ) {
+      return block;
+    }
+    return { ...block, portfolioTaskIds: [...domain.portfolioTaskIds] };
+  }
+
+  private async domainsForRole(
+    roleSlug: string,
+  ): Promise<DomainSpecializationSummary[]> {
+    const rows = await this.prisma.domainSpecialization.findMany({
+      orderBy: { sortOrder: 'asc' },
+    });
+    const filtered = rows.filter((row) => row.roles.includes(roleSlug));
+    const outlines = await this.domainBlockOutlines(
+      filtered.map((row) => row.slug),
+      roleSlug,
+    );
+    return filtered.map((row) =>
+      this.toDomainSummary(row, outlines.get(row.slug) ?? []),
+    );
+  }
+
+  private async domainBlockOutlines(
+    domainSlugs: string[],
+    roleSlug?: string,
+  ): Promise<Map<string, { slug: string; title: string }[]>> {
+    const map = new Map<string, { slug: string; title: string }[]>();
+    if (domainSlugs.length === 0) return map;
+    const blocks = await this.prisma.careerPathBlock.findMany({
+      where: {
+        domainSlug: { in: domainSlugs },
+        ...(roleSlug ? { path: { slug: roleSlug } } : {}),
+      },
+      orderBy: { sortOrder: 'asc' },
+      select: { domainSlug: true, slug: true, title: true },
+    });
+    for (const block of blocks) {
+      if (!block.domainSlug) continue;
+      const list = map.get(block.domainSlug) ?? [];
+      list.push({ slug: block.slug, title: block.title });
+      map.set(block.domainSlug, list);
+    }
+    return map;
+  }
+
+  private toDomainSummary(
+    row: {
+      slug: string;
+      title: string;
+      description: string;
+      roles: string[];
+      dataset: string | null;
+      metricSlugs: string[];
+      insertAfter: string;
+      portfolioTaskSlugs: string[];
+      sortOrder: number;
+    },
+    blockOutline: { slug: string; title: string }[] = [],
+  ): DomainSpecializationSummary {
+    return {
+      slug: row.slug,
+      title: row.title,
+      description: row.description,
+      roles: row.roles,
+      dataset: row.dataset,
+      metricSlugs: row.metricSlugs,
+      insertAfter: row.insertAfter,
+      portfolioTaskSlugs: row.portfolioTaskSlugs,
+      sortOrder: row.sortOrder,
+      blockOutline,
+    };
+  }
+
+  private normalizeStatus(status: string): PathEnrollmentStatus {
+    if (status === 'completed' || status === 'paused') return status;
+    return 'active';
+  }
+
+  private normalizeExperience(
+    value: string | null | undefined,
+  ): ExperienceLevel | null {
+    if (
+      value === 'beginner' ||
+      value === 'intermediate' ||
+      value === 'advanced'
+    ) {
+      return value;
+    }
+    return null;
   }
 
   private async skillProgressFor(
@@ -841,16 +1311,14 @@ export class PathsService {
     pathSlug: string,
     _taskSlug: string,
   ): Promise<void> {
-    const path = await this.prisma.careerPath.findUnique({
-      where: { slug: pathSlug },
-      include: {
-        blocks: { orderBy: { sortOrder: 'asc' } },
-        enrollments: { where: { userId } },
-      },
+    const pathRow = await this.loadPath(pathSlug);
+    const enrollment = await this.prisma.pathEnrollment.findUnique({
+      where: { userId_pathId: { userId, pathId: pathRow.id } },
     });
-    if (!path || path.enrollments.length === 0) return;
-    const enrollment = path.enrollments[0];
-    const current = path.blocks.find(
+    if (!enrollment) return;
+
+    const composed = await this.composeBlocks(pathRow, enrollment.domainSlug);
+    const current = composed.find(
       (b) => b.slug === enrollment.currentBlockSlug,
     );
     if (!current || current.assessmentTaskId) return;
@@ -872,8 +1340,8 @@ export class PathsService {
       },
     });
 
-    const index = path.blocks.findIndex((b) => b.id === current.id);
-    const next = path.blocks[index + 1];
+    const index = composed.findIndex((b) => b.id === current.id);
+    const next = composed[index + 1];
     if (next) {
       await this.prisma.pathEnrollment.update({
         where: { id: enrollment.id },

@@ -1,0 +1,29 @@
+id: path-domain-igaming-exam-q02
+skill: domain-igaming
+kind: quiz
+difficulty: 3
+title: "iGaming domain exam: NGR vs GGR"
+prompt: ./prompt.md
+roles:
+  - product
+competencies:
+  - product-sense
+tags:
+  - path-exam
+  - block-assessment
+  - domain
+  - igaming
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Ignores all casino games
+    - id: b
+      text: Subtracts bonuses, rebates, and similar player incentives
+    - id: c
+      text: Adds affiliate CPA
+  correct:
+    - b
+  explanation: ./explanation.md
+check:
+  mode: choice

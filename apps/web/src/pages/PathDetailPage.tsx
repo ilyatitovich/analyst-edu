@@ -21,6 +21,21 @@ export function PathDetailPage() {
     onSuccess: (data) => {
       queryClient.setQueryData(['paths', slug], data);
       void queryClient.invalidateQueries({ queryKey: ['paths'] });
+      void queryClient.invalidateQueries({ queryKey: ['journeys'] });
+    },
+  });
+  const focus = useMutation({
+    mutationFn: () => api.updatePathEnrollment(slug, { focus: true }),
+    onSuccess: (data) => {
+      queryClient.setQueryData(['paths', slug], data);
+      void queryClient.invalidateQueries({ queryKey: ['journeys'] });
+    },
+  });
+  const pause = useMutation({
+    mutationFn: () => api.pausePath(slug),
+    onSuccess: (data) => {
+      queryClient.setQueryData(['paths', slug], data);
+      void queryClient.invalidateQueries({ queryKey: ['journeys'] });
     },
   });
 
@@ -46,8 +61,9 @@ export function PathDetailPage() {
 
   const data = path.data;
   const ready = readiness.data;
-  const hasBlocks = (data.blocks?.length ?? 0) > 0;
+  const hasBlocks = data.hasBlocks ?? (data.blocks?.length ?? 0) > 0;
   const enrollment = data.enrollment;
+  const requiresDomain = Boolean(data.requiresDomain);
   const continueBlock =
     data.blocks?.find(
       (b) => b.status === 'in_progress' || b.status === 'available',
@@ -63,6 +79,15 @@ export function PathDetailPage() {
       <h1 className="mt-2 text-4xl font-semibold text-slate-900">{data.title}</h1>
       <p className="mt-2 max-w-2xl text-slate-600">{data.description}</p>
 
+      {enrollment?.domainTitle ? (
+        <p className="mt-3 inline-flex items-center rounded-full border border-teal-200 bg-teal-50 px-3 py-1 text-sm font-medium text-teal-900">
+          Domain: {enrollment.domainTitle}
+          {enrollment.experienceLevel
+            ? ` · ${enrollment.experienceLevel}`
+            : ''}
+        </p>
+      ) : null}
+
       <div className="mt-6 flex flex-wrap items-center gap-3">
         {hasBlocks && !enrollment ? (
           ready === undefined && readiness.isError ? (
@@ -71,6 +96,13 @@ export function PathDetailPage() {
               className="rounded-md bg-teal-700 px-4 py-2 text-sm font-medium text-white hover:bg-teal-800"
             >
               Log in to start track
+            </Link>
+          ) : requiresDomain ? (
+            <Link
+              to={`/paths/${data.slug}/onboarding`}
+              className="rounded-md bg-teal-700 px-4 py-2 text-sm font-medium text-white hover:bg-teal-800"
+            >
+              Personalize &amp; start
             </Link>
           ) : (
             <button
@@ -90,6 +122,34 @@ export function PathDetailPage() {
           >
             {enrollment.status === 'completed' ? 'Review track' : 'Continue'}
           </Link>
+        ) : null}
+        {enrollment && requiresDomain ? (
+          <Link
+            to={`/paths/${data.slug}/onboarding`}
+            className="rounded-md border border-slate-200 bg-white px-4 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50"
+          >
+            Change specialization
+          </Link>
+        ) : null}
+        {enrollment && enrollment.status !== 'paused' ? (
+          <button
+            type="button"
+            className="rounded-md border border-slate-200 bg-white px-4 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50 disabled:opacity-50"
+            disabled={pause.isPending}
+            onClick={() => pause.mutate()}
+          >
+            Pause
+          </button>
+        ) : null}
+        {enrollment ? (
+          <button
+            type="button"
+            className="rounded-md border border-slate-200 bg-white px-4 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50 disabled:opacity-50"
+            disabled={focus.isPending}
+            onClick={() => focus.mutate()}
+          >
+            Focus this journey
+          </button>
         ) : null}
         {enroll.isError ? (
           <p className="text-sm text-rose-700">

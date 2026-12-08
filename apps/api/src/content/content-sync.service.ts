@@ -554,35 +554,45 @@ const DOMAIN_META: Record<
     description: 'Orders, revenue, and catalog performance.',
     sortOrder: 2,
   },
+  gamedev: {
+    title: 'GameDev',
+    description: 'Mobile and live-ops retention, ARPDAU, and progression.',
+    sortOrder: 3,
+  },
+  igaming: {
+    title: 'iGaming',
+    description: 'FTD, GGR, NGR, and player-value metrics.',
+    sortOrder: 4,
+  },
   saas: {
     title: 'SaaS',
     description: 'Subscriptions, MRR, and account health.',
-    sortOrder: 3,
+    sortOrder: 5,
   },
   growth: {
     title: 'Growth',
     description: 'Acquisition funnels and conversion.',
-    sortOrder: 4,
+    sortOrder: 6,
   },
   ab_testing: {
     title: 'A/B testing',
     description: 'Experiment sanity checks and readout metrics.',
-    sortOrder: 5,
+    sortOrder: 7,
   },
   marketing: {
     title: 'Marketing / Growth',
     description: 'Acquisition, attribution, CAC, and ROAS.',
-    sortOrder: 6,
+    sortOrder: 8,
   },
   finance: {
     title: 'Finance',
     description: 'Margins, burn, runway, and variance.',
-    sortOrder: 7,
+    sortOrder: 9,
   },
   data_quality: {
     title: 'Data quality',
     description: 'Freshness, completeness, and duplicate rates.',
-    sortOrder: 8,
+    sortOrder: 10,
   },
 };
 

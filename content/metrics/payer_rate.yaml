@@ -1,6 +1,6 @@
 slug: payer_rate
 title: Payer Rate
-domain: product
+domain: gamedev
 dataset: mobile_game
 definition: Share of installs that have made at least one non-refunded purchase.
 formula: "payer_rate = installs_with_purchase / installs"

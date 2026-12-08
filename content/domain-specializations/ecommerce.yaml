@@ -1,0 +1,31 @@
+slug: ecommerce
+title: E-commerce
+description: Retail and marketplace analytics — GMV, AOV, checkout funnels, and repurchase.
+roles:
+  - product
+dataset: ecommerce
+metric_slugs:
+  - gmv
+  - aov
+  - checkout_abandonment
+  - repeat_purchase_rate
+  - net_revenue
+  - cancel_rate
+  - refund_rate
+  - items_per_order
+insert_after: metrics-ab
+portfolio_tasks:
+  - role-product-nb-001
+  - proj-ecommerce-funnel
+  - proj-ab-readout
+order: 2
+blocks:
+  - slug: domain-ecommerce
+    title: E-commerce metrics
+    description: GMV, AOV, checkout abandonment and repurchase for retail product analysts.
+    competency: product-sense
+    order: 1
+    skills:
+      - domain-ecommerce
+    mastery_required: 3
+    assessment: path-domain-ecommerce-exam

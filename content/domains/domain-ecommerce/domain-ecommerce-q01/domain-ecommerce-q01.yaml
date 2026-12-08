@@ -1,0 +1,28 @@
+id: domain-ecommerce-q01
+skill: domain-ecommerce
+kind: quiz
+difficulty: 2
+title: "E-commerce: GMV vs revenue"
+prompt: ./prompt.md
+roles:
+  - product
+competencies:
+  - product-sense
+tags:
+  - domain
+  - ecommerce
+  - metrics
+quiz:
+  type: single
+  options:
+    - id: a
+      text: GMV only counts completed pickups
+    - id: b
+      text: It often includes cancelled or refunded orders and ignores take rate
+    - id: c
+      text: GMV is always net of refunds
+  correct:
+    - b
+  explanation: ./explanation.md
+check:
+  mode: choice

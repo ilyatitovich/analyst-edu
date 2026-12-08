@@ -115,14 +115,105 @@ export const PathBlockSummarySchema = z.object({
 });
 export type PathBlockSummary = z.infer<typeof PathBlockSummarySchema>;
 
+export const ExperienceLevelSchema = z.enum([
+  'beginner',
+  'intermediate',
+  'advanced',
+]);
+export type ExperienceLevel = z.infer<typeof ExperienceLevelSchema>;
+
+export const PathEnrollmentStatusSchema = z.enum([
+  'active',
+  'completed',
+  'paused',
+]);
+export type PathEnrollmentStatus = z.infer<typeof PathEnrollmentStatusSchema>;
+
 export const PathEnrollmentSchema = z.object({
   pathSlug: z.string(),
-  status: z.enum(['active', 'completed']),
+  status: PathEnrollmentStatusSchema,
   currentBlockSlug: z.string().nullable(),
+  domainSlug: z.string().nullable().optional(),
+  domainTitle: z.string().nullable().optional(),
+  experienceLevel: ExperienceLevelSchema.nullable().optional(),
   startedAt: z.string().datetime(),
   completedAt: z.string().datetime().nullable(),
 });
 export type PathEnrollment = z.infer<typeof PathEnrollmentSchema>;
+
+/** YAML content schema for content/domains/<domain>.yaml */
+export const DomainSpecializationContentSchema = z.object({
+  slug: z.string().min(1),
+  title: z.string().min(1),
+  description: z.string().default(''),
+  roles: z.array(z.string().min(1)).min(1),
+  dataset: z.string().min(1).optional(),
+  metric_slugs: z.array(z.string().min(1)).default([]),
+  insert_after: z.string().min(1),
+  portfolio_tasks: z.array(z.string().min(1)).default([]),
+  order: z.number().int().default(0),
+  blocks: z.array(CareerPathBlockContentSchema).default([]),
+});
+export type DomainSpecializationContent = z.infer<
+  typeof DomainSpecializationContentSchema
+>;
+
+export const DomainSpecializationSummarySchema = z.object({
+  slug: z.string(),
+  title: z.string(),
+  description: z.string(),
+  roles: z.array(z.string()),
+  dataset: z.string().nullable().optional(),
+  metricSlugs: z.array(z.string()).default([]),
+  insertAfter: z.string(),
+  portfolioTaskSlugs: z.array(z.string()).default([]),
+  sortOrder: z.number().int(),
+  blockOutline: z
+    .array(z.object({ slug: z.string(), title: z.string() }))
+    .default([]),
+});
+export type DomainSpecializationSummary = z.infer<
+  typeof DomainSpecializationSummarySchema
+>;
+
+export const EnrollPathRequestSchema = z.object({
+  domainSlug: z.string().min(1).optional(),
+  experienceLevel: ExperienceLevelSchema.optional(),
+});
+export type EnrollPathRequest = z.infer<typeof EnrollPathRequestSchema>;
+
+export const UpdatePathEnrollmentRequestSchema = z
+  .object({
+    domainSlug: z.string().min(1).optional(),
+    experienceLevel: ExperienceLevelSchema.optional(),
+    focus: z.boolean().optional(),
+    status: z.enum(['active', 'paused']).optional(),
+  })
+  .refine(
+    (value) =>
+      value.domainSlug !== undefined ||
+      value.experienceLevel !== undefined ||
+      value.focus !== undefined ||
+      value.status !== undefined,
+    { message: 'At least one field is required' },
+  );
+export type UpdatePathEnrollmentRequest = z.infer<
+  typeof UpdatePathEnrollmentRequestSchema
+>;
+
+export const JourneySummarySchema = z.object({
+  pathSlug: z.string(),
+  pathTitle: z.string(),
+  status: PathEnrollmentStatusSchema,
+  domainSlug: z.string().nullable(),
+  domainTitle: z.string().nullable(),
+  experienceLevel: ExperienceLevelSchema.nullable(),
+  currentBlockSlug: z.string().nullable(),
+  focused: z.boolean(),
+  nextTaskId: z.string().nullable().optional(),
+  continueBlockSlug: z.string().nullable().optional(),
+});
+export type JourneySummary = z.infer<typeof JourneySummarySchema>;
 
 export const CareerPathDetailSchema = CareerPathSummarySchema.extend({
   items: z.array(
@@ -135,6 +226,8 @@ export const CareerPathDetailSchema = CareerPathSummarySchema.extend({
   ),
   blocks: z.array(PathBlockSummarySchema).default([]),
   enrollment: PathEnrollmentSchema.nullable().optional(),
+  requiresDomain: z.boolean().optional(),
+  availableDomains: z.array(DomainSpecializationSummarySchema).optional(),
 });
 export type CareerPathDetail = z.infer<typeof CareerPathDetailSchema>;
 

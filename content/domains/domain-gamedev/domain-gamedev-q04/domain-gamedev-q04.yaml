@@ -1,0 +1,28 @@
+id: domain-gamedev-q04
+skill: domain-gamedev
+kind: quiz
+difficulty: 2
+title: "GameDev: Level metric"
+prompt: ./prompt.md
+roles:
+  - product
+competencies:
+  - product-sense
+tags:
+  - domain
+  - gamedev
+  - metrics
+quiz:
+  type: single
+  options:
+    - id: a
+      text: You want a pure revenue KPI
+    - id: b
+      text: You only care about ad impressions
+    - id: c
+      text: You need a progression proxy tied to content depth
+  correct:
+    - c
+  explanation: ./explanation.md
+check:
+  mode: choice

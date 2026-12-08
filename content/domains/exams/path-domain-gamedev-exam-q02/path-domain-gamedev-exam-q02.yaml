@@ -1,0 +1,29 @@
+id: path-domain-gamedev-exam-q02
+skill: domain-gamedev
+kind: quiz
+difficulty: 3
+title: "GameDev domain exam: Retention pair"
+prompt: ./prompt.md
+roles:
+  - product
+competencies:
+  - product-sense
+tags:
+  - path-exam
+  - block-assessment
+  - domain
+  - gamedev
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Ignore retention because revenue rose
+    - id: b
+      text: Whether fewer returning users offset monetisation gains in LTV
+    - id: c
+      text: Ship the change immediately
+  correct:
+    - b
+  explanation: ./explanation.md
+check:
+  mode: choice

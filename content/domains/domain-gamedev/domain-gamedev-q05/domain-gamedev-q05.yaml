@@ -1,0 +1,28 @@
+id: domain-gamedev-q05
+skill: domain-gamedev
+kind: quiz
+difficulty: 2
+title: "GameDev: Live ops spike"
+prompt: ./prompt.md
+roles:
+  - product
+competencies:
+  - product-sense
+tags:
+  - domain
+  - gamedev
+  - metrics
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Report the spike and compare to a rolling baseline
+    - id: b
+      text: Treat the spike as the new permanent baseline
+    - id: c
+      text: Drop weekend data forever
+  correct:
+    - a
+  explanation: ./explanation.md
+check:
+  mode: choice

@@ -1,0 +1,31 @@
+slug: gamedev
+title: GameDev
+description: Mobile and live-ops game analytics — retention, ARPDAU, payer rate, and progression.
+roles:
+  - product
+dataset: mobile_game
+metric_slugs:
+  - arpdau
+  - payer_rate
+  - revenue_per_install
+  - avg_level_reached
+  - retention_d1
+  - retention_d7
+  - retention_d30
+  - avg_session_length_sec
+insert_after: metrics-ab
+portfolio_tasks:
+  - role-product-nb-001
+  - proj-ab-readout
+  - proj-ecommerce-funnel
+order: 1
+blocks:
+  - slug: domain-gamedev
+    title: GameDev metrics
+    description: Retention, ARPDAU, payer rate and progression metrics for live games.
+    competency: product-sense
+    order: 1
+    skills:
+      - domain-gamedev
+    mastery_required: 3
+    assessment: path-domain-gamedev-exam

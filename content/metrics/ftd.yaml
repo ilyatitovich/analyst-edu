@@ -1,0 +1,17 @@
+slug: ftd
+title: First-Time Depositors
+domain: igaming
+dataset: mobile_game
+definition: Count of players who complete their first qualifying deposit in the period (registration alone does not count).
+formula: "FTD(period) = COUNT(DISTINCT player_id with first_deposit_at in period)"
+interpretation: |
+  FTDs measure acquisition quality beyond signups. Pair with CPA, deposit size, and early NGR to judge channel health.
+pitfalls:
+  - Counting registrations as FTDs inflates acquisition.
+  - Chargebacks or voided first deposits need a clear inclusion rule.
+  - Cross-brand migrations can double-count without a global player key.
+tags: [igaming, acquisition, growth]
+roles: [product, marketing]
+related: [deposit_conversion, ngr, active_players]
+sql: {}
+tasks: []

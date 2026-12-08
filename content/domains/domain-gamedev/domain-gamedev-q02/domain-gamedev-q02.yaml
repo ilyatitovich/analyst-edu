@@ -1,0 +1,28 @@
+id: domain-gamedev-q02
+skill: domain-gamedev
+kind: quiz
+difficulty: 2
+title: "GameDev: Retention pair"
+prompt: ./prompt.md
+roles:
+  - product
+competencies:
+  - product-sense
+tags:
+  - domain
+  - gamedev
+  - metrics
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Whether fewer returning users offset monetisation gains in LTV
+    - id: b
+      text: Ship the change immediately
+    - id: c
+      text: Ignore retention because revenue rose
+  correct:
+    - a
+  explanation: ./explanation.md
+check:
+  mode: choice

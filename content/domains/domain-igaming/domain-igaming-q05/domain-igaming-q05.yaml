@@ -1,0 +1,28 @@
+id: domain-igaming-q05
+skill: domain-igaming
+kind: quiz
+difficulty: 2
+title: "iGaming: Compliance lens"
+prompt: ./prompt.md
+roles:
+  - product
+competencies:
+  - product-sense
+tags:
+  - domain
+  - igaming
+  - metrics
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Document jurisdiction filters and responsible-gaming exclusions
+    - id: b
+      text: Hide self-excluded players inside active totals quietly
+    - id: c
+      text: Mix all markets without labels
+  correct:
+    - a
+  explanation: ./explanation.md
+check:
+  mode: choice

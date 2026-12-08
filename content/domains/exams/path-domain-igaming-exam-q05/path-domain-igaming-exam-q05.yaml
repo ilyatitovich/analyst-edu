@@ -1,0 +1,29 @@
+id: path-domain-igaming-exam-q05
+skill: domain-igaming
+kind: quiz
+difficulty: 3
+title: "iGaming domain exam: Compliance lens"
+prompt: ./prompt.md
+roles:
+  - product
+competencies:
+  - product-sense
+tags:
+  - path-exam
+  - block-assessment
+  - domain
+  - igaming
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Mix all markets without labels
+    - id: b
+      text: Document jurisdiction filters and responsible-gaming exclusions
+    - id: c
+      text: Hide self-excluded players inside active totals quietly
+  correct:
+    - b
+  explanation: ./explanation.md
+check:
+  mode: choice

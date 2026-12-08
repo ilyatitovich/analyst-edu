@@ -1,0 +1,28 @@
+id: domain-igaming-q01
+skill: domain-igaming
+kind: quiz
+difficulty: 2
+title: "iGaming: GGR definition"
+prompt: ./prompt.md
+roles:
+  - product
+competencies:
+  - product-sense
+tags:
+  - domain
+  - igaming
+  - metrics
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Deposits minus withdrawals
+    - id: b
+      text: Only sportsbook margin fees
+    - id: c
+      text: Player stakes minus winnings before bonus costs
+  correct:
+    - c
+  explanation: ./explanation.md
+check:
+  mode: choice

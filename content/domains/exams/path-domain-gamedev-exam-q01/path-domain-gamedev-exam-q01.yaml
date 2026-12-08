@@ -1,0 +1,29 @@
+id: path-domain-gamedev-exam-q01
+skill: domain-gamedev
+kind: quiz
+difficulty: 3
+title: "GameDev domain exam: ARPDAU meaning"
+prompt: ./prompt.md
+roles:
+  - product
+competencies:
+  - product-sense
+tags:
+  - path-exam
+  - block-assessment
+  - domain
+  - gamedev
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Average net revenue per daily active user
+    - id: b
+      text: Total IAP revenue that day
+    - id: c
+      text: Revenue per paying user only
+  correct:
+    - a
+  explanation: ./explanation.md
+check:
+  mode: choice

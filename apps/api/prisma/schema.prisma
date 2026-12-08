@@ -67,6 +67,7 @@ model User {
   rank            String    @default("Novice")
   streakDays      Int       @default(0)
   lastActiveOn    DateTime? @db.Date
+  focusedPathSlug String?
   createdAt       DateTime  @default(now())
   updatedAt       DateTime  @updatedAt
 
@@ -444,12 +445,31 @@ model CareerPathBlock {
   assessmentTask   Task?      @relation(fields: [assessmentTaskId], references: [id], onDelete: SetNull)
   portfolioTaskIds String[]   @default([])
   masteryRequired  Int?
+  /// null = core role block; set = only shown when enrollment.domainSlug matches
+  domainSlug       String?
 
   attempts BlockAttempt[]
 
   @@unique([pathId, slug])
   @@index([pathId, sortOrder])
   @@index([assessmentTaskId])
+  @@index([pathId, domainSlug])
+}
+
+model DomainSpecialization {
+  id                   String   @id @default(cuid())
+  slug                 String   @unique
+  title                String
+  description          String   @default("")
+  roles                String[] @default([])
+  dataset              String?
+  metricSlugs          String[] @default([])
+  insertAfter          String
+  portfolioTaskIds     String[] @default([])
+  portfolioTaskSlugs   String[] @default([])
+  sortOrder            Int      @default(0)
+  createdAt            DateTime @default(now())
+  updatedAt            DateTime @updatedAt
 }
 
 model PathEnrollment {
@@ -460,6 +480,9 @@ model PathEnrollment {
   path             CareerPath @relation(fields: [pathId], references: [id], onDelete: Cascade)
   status           String     @default("active")
   currentBlockSlug String?
+  domainSlug       String?
+  experienceLevel  String?
+  preferencesJson  Json?
   startedAt        DateTime   @default(now())
   completedAt      DateTime?
   updatedAt        DateTime   @updatedAt

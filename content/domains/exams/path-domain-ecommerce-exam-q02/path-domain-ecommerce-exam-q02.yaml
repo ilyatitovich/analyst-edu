@@ -1,0 +1,29 @@
+id: path-domain-ecommerce-exam-q02
+skill: domain-ecommerce
+kind: quiz
+difficulty: 3
+title: "E-commerce domain exam: AOV use"
+prompt: ./prompt.md
+roles:
+  - product
+competencies:
+  - product-sense
+tags:
+  - path-exam
+  - block-assessment
+  - domain
+  - ecommerce
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Order count or conversion so you see mix vs volume
+    - id: b
+      text: DAU alone
+    - id: c
+      text: Server uptime
+  correct:
+    - a
+  explanation: ./explanation.md
+check:
+  mode: choice

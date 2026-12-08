@@ -1,0 +1,29 @@
+id: path-domain-gamedev-exam-q03
+skill: domain-gamedev
+kind: quiz
+difficulty: 3
+title: "GameDev domain exam: Payer rate"
+prompt: ./prompt.md
+roles:
+  - product
+competencies:
+  - product-sense
+tags:
+  - path-exam
+  - block-assessment
+  - domain
+  - gamedev
+quiz:
+  type: single
+  options:
+    - id: a
+      text: How much each payer spent
+    - id: b
+      text: How many installs happened
+    - id: c
+      text: What share of active users purchased in the period
+  correct:
+    - c
+  explanation: ./explanation.md
+check:
+  mode: choice

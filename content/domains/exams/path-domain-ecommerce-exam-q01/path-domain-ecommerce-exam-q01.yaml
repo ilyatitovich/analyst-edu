@@ -1,0 +1,29 @@
+id: path-domain-ecommerce-exam-q01
+skill: domain-ecommerce
+kind: quiz
+difficulty: 3
+title: "E-commerce domain exam: GMV vs revenue"
+prompt: ./prompt.md
+roles:
+  - product
+competencies:
+  - product-sense
+tags:
+  - path-exam
+  - block-assessment
+  - domain
+  - ecommerce
+quiz:
+  type: single
+  options:
+    - id: a
+      text: GMV is always net of refunds
+    - id: b
+      text: GMV only counts completed pickups
+    - id: c
+      text: It often includes cancelled or refunded orders and ignores take rate
+  correct:
+    - c
+  explanation: ./explanation.md
+check:
+  mode: choice

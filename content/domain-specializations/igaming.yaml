@@ -1,0 +1,28 @@
+slug: igaming
+title: iGaming
+description: Online casino and sportsbook analytics — FTD, GGR, NGR, and player value.
+roles:
+  - product
+dataset: mobile_game
+metric_slugs:
+  - ggr
+  - ngr
+  - ftd
+  - active_players
+  - deposit_conversion
+insert_after: metrics-ab
+portfolio_tasks:
+  - role-product-nb-001
+  - proj-ab-readout
+  - proj-ecommerce-funnel
+order: 3
+blocks:
+  - slug: domain-igaming
+    title: iGaming metrics
+    description: FTD, GGR, NGR and player-value judgment for iGaming product analysts.
+    competency: product-sense
+    order: 1
+    skills:
+      - domain-igaming
+    mastery_required: 3
+    assessment: path-domain-igaming-exam

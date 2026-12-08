@@ -1,6 +1,6 @@
 slug: avg_level_reached
 title: Average Level Reached
-domain: product
+domain: gamedev
 dataset: mobile_game
 definition: Mean of each install's highest level_reached across its sessions.
 formula: "avg_level_reached = AVG(MAX(level_reached) per install)"

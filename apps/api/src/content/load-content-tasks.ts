@@ -152,6 +152,7 @@ const CONTENT_TASK_DIRS = [
   'viz',
   'viz-interview',
   'roles',
+  'domains',
 ] as const;
 
 /** Load and resolve every kata/project/quiz/mock YAML under content/. */

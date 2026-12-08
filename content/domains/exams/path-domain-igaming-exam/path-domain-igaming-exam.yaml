@@ -1,0 +1,24 @@
+id: path-domain-igaming-exam
+skill: domain-igaming
+kind: mock
+difficulty: 3
+title: Product track · iGaming domain exam
+prompt: ./prompt.md
+roles:
+  - product
+competencies:
+  - product-sense
+tags:
+  - path-exam
+  - block-assessment
+  - domain
+mock:
+  duration_min: 20
+  tasks:
+    - path-domain-igaming-exam-q01
+    - path-domain-igaming-exam-q02
+    - path-domain-igaming-exam-q03
+    - path-domain-igaming-exam-q04
+    - path-domain-igaming-exam-q05
+check:
+  mode: rubric

@@ -1,0 +1,18 @@
+slug: ngr
+title: Net Gaming Revenue
+domain: igaming
+dataset: mobile_game
+definition: Gross gaming revenue after subtracting bonuses, rebates, and similar player incentives allocated to the period.
+formula: "NGR = GGR - bonuses - rebates (operator-defined promo cost)"
+interpretation: |
+  NGR is the closer commercial view of gaming revenue after promotional spend.
+  Product and growth teams should prefer NGR when judging acquisition or bonus campaigns.
+pitfalls:
+  - Bonus accrual timing can lag GGR and distort recent days.
+  - Undefined promo cost buckets make NGR incomparable across markets.
+  - Celebrating FTD growth while NGR is flat usually means low-quality or over-bonused deposits.
+tags: [igaming, revenue, monetization]
+roles: [product, financial]
+related: [ggr, ftd, deposit_conversion]
+sql: {}
+tasks: []

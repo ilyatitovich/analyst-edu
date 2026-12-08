@@ -1,0 +1,28 @@
+id: domain-gamedev-q03
+skill: domain-gamedev
+kind: quiz
+difficulty: 2
+title: "GameDev: Payer rate"
+prompt: ./prompt.md
+roles:
+  - product
+competencies:
+  - product-sense
+tags:
+  - domain
+  - gamedev
+  - metrics
+quiz:
+  type: single
+  options:
+    - id: a
+      text: How many installs happened
+    - id: b
+      text: What share of active users purchased in the period
+    - id: c
+      text: How much each payer spent
+  correct:
+    - b
+  explanation: ./explanation.md
+check:
+  mode: choice

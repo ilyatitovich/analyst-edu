@@ -1,0 +1,24 @@
+id: path-domain-ecommerce-exam
+skill: domain-ecommerce
+kind: mock
+difficulty: 3
+title: Product track · E-commerce domain exam
+prompt: ./prompt.md
+roles:
+  - product
+competencies:
+  - product-sense
+tags:
+  - path-exam
+  - block-assessment
+  - domain
+mock:
+  duration_min: 20
+  tasks:
+    - path-domain-ecommerce-exam-q01
+    - path-domain-ecommerce-exam-q02
+    - path-domain-ecommerce-exam-q03
+    - path-domain-ecommerce-exam-q04
+    - path-domain-ecommerce-exam-q05
+check:
+  mode: rubric

@@ -876,3 +876,34 @@ tracks:
         hard_difficulty_min: 4
         prerequisites:
           - supervised-ml-basics
+
+  - slug: industry-domains
+    title: Industry domain deep-dives
+    description: Vertical metrics and judgment for Product analysts in GameDev, E-commerce, and iGaming.
+    order: 13
+    unlocked: true
+    skills:
+      - slug: domain-gamedev
+        title: GameDev metrics
+        description: Retention, ARPDAU, payer rate, and progression for live-ops and mobile games.
+        theory: ./domains/domain-gamedev/theory.md
+        order: 1
+        mastery_kata_count: 3
+        hard_difficulty_min: 3
+        prerequisites: []
+      - slug: domain-ecommerce
+        title: E-commerce metrics
+        description: GMV, AOV, checkout abandonment, and repurchase for retail product analytics.
+        theory: ./domains/domain-ecommerce/theory.md
+        order: 2
+        mastery_kata_count: 3
+        hard_difficulty_min: 3
+        prerequisites: []
+      - slug: domain-igaming
+        title: iGaming metrics
+        description: FTD, GGR, NGR, and player-value judgment for online casino and sportsbook analytics.
+        theory: ./domains/domain-igaming/theory.md
+        order: 3
+        mastery_kata_count: 3
+        hard_difficulty_min: 3
+        prerequisites: []

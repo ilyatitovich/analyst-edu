@@ -1,0 +1,29 @@
+id: path-domain-gamedev-exam-q04
+skill: domain-gamedev
+kind: quiz
+difficulty: 3
+title: "GameDev domain exam: Level metric"
+prompt: ./prompt.md
+roles:
+  - product
+competencies:
+  - product-sense
+tags:
+  - path-exam
+  - block-assessment
+  - domain
+  - gamedev
+quiz:
+  type: single
+  options:
+    - id: a
+      text: You need a progression proxy tied to content depth
+    - id: b
+      text: You want a pure revenue KPI
+    - id: c
+      text: You only care about ad impressions
+  correct:
+    - a
+  explanation: ./explanation.md
+check:
+  mode: choice

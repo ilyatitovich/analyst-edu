@@ -1,0 +1,28 @@
+id: domain-ecommerce-q03
+skill: domain-ecommerce
+kind: quiz
+difficulty: 2
+title: "E-commerce: Checkout abandon"
+prompt: ./prompt.md
+roles:
+  - product
+competencies:
+  - product-sense
+tags:
+  - domain
+  - ecommerce
+  - metrics
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Friction in the checkout steps or payment options
+    - id: b
+      text: Homepage hero copy only
+    - id: c
+      text: Warehouse picking speed only
+  correct:
+    - a
+  explanation: ./explanation.md
+check:
+  mode: choice

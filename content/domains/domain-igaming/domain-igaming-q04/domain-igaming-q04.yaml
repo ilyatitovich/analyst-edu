@@ -1,0 +1,28 @@
+id: domain-igaming-q04
+skill: domain-igaming
+kind: quiz
+difficulty: 2
+title: "iGaming: Bonus trap"
+prompt: ./prompt.md
+roles:
+  - product
+competencies:
+  - product-sense
+tags:
+  - domain
+  - igaming
+  - metrics
+quiz:
+  type: single
+  options:
+    - id: a
+      text: The warehouse is offline
+    - id: b
+      text: ARPDAU always rises with FTDs
+    - id: c
+      text: Bonus cost and low-quality depositors offset GGR
+  correct:
+    - c
+  explanation: ./explanation.md
+check:
+  mode: choice

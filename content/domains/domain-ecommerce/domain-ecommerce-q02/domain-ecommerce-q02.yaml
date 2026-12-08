@@ -1,0 +1,28 @@
+id: domain-ecommerce-q02
+skill: domain-ecommerce
+kind: quiz
+difficulty: 2
+title: "E-commerce: AOV use"
+prompt: ./prompt.md
+roles:
+  - product
+competencies:
+  - product-sense
+tags:
+  - domain
+  - ecommerce
+  - metrics
+quiz:
+  type: single
+  options:
+    - id: a
+      text: DAU alone
+    - id: b
+      text: Server uptime
+    - id: c
+      text: Order count or conversion so you see mix vs volume
+  correct:
+    - c
+  explanation: ./explanation.md
+check:
+  mode: choice

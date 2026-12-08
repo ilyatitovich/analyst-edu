@@ -1,6 +1,6 @@
 slug: revenue_per_install
 title: Revenue per Install
-domain: growth
+domain: gamedev
 dataset: mobile_game
 definition: Net in-app purchase revenue (excluding refunds) divided by the number of installs.
 formula: "revenue_per_install = SUM(amount_usd WHERE is_refunded = false) / COUNT(installs)"

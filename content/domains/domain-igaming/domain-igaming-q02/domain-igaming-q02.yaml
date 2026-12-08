@@ -1,0 +1,28 @@
+id: domain-igaming-q02
+skill: domain-igaming
+kind: quiz
+difficulty: 2
+title: "iGaming: NGR vs GGR"
+prompt: ./prompt.md
+roles:
+  - product
+competencies:
+  - product-sense
+tags:
+  - domain
+  - igaming
+  - metrics
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Subtracts bonuses, rebates, and similar player incentives
+    - id: b
+      text: Adds affiliate CPA
+    - id: c
+      text: Ignores all casino games
+  correct:
+    - a
+  explanation: ./explanation.md
+check:
+  mode: choice

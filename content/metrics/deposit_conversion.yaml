@@ -1,0 +1,18 @@
+slug: deposit_conversion
+title: Deposit Conversion
+domain: igaming
+dataset: mobile_game
+definition: Share of registered (or visited) players who complete at least one deposit in the period — funnel definition must be stated.
+formula: "DepositConversion = depositors / eligible_players"
+interpretation: |
+  Deposit conversion diagnoses onboarding and payment friction between registration and first money-in.
+  Segment by channel and device before changing KYC or cashier UX.
+pitfalls:
+  - Mixing FTD-only conversion with any-deposit conversion confuses acquisition vs reactivation.
+  - Soft-launch markets with different KYC rules are not comparable.
+  - Bot or multi-account noise needs fraud filters.
+tags: [igaming, acquisition, funnel]
+roles: [product, marketing]
+related: [ftd, ngr]
+sql: {}
+tasks: []

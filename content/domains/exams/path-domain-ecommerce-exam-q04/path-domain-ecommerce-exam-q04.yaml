@@ -1,0 +1,29 @@
+id: path-domain-ecommerce-exam-q04
+skill: domain-ecommerce
+kind: quiz
+difficulty: 3
+title: "E-commerce domain exam: Repeat purchase"
+prompt: ./prompt.md
+roles:
+  - product
+competencies:
+  - product-sense
+tags:
+  - path-exam
+  - block-assessment
+  - domain
+  - ecommerce
+quiz:
+  type: single
+  options:
+    - id: a
+      text: First-session activation
+    - id: b
+      text: Ad click-through
+    - id: c
+      text: Loyalty / repurchase among buyers in a window
+  correct:
+    - c
+  explanation: ./explanation.md
+check:
+  mode: choice

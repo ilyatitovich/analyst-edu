@@ -1,0 +1,29 @@
+id: path-domain-igaming-exam-q04
+skill: domain-igaming
+kind: quiz
+difficulty: 3
+title: "iGaming domain exam: Bonus trap"
+prompt: ./prompt.md
+roles:
+  - product
+competencies:
+  - product-sense
+tags:
+  - path-exam
+  - block-assessment
+  - domain
+  - igaming
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Bonus cost and low-quality depositors offset GGR
+    - id: b
+      text: The warehouse is offline
+    - id: c
+      text: ARPDAU always rises with FTDs
+  correct:
+    - a
+  explanation: ./explanation.md
+check:
+  mode: choice

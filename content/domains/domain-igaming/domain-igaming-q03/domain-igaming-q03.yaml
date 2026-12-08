@@ -1,0 +1,28 @@
+id: domain-igaming-q03
+skill: domain-igaming
+kind: quiz
+difficulty: 2
+title: "iGaming: FTD meaning"
+prompt: ./prompt.md
+roles:
+  - product
+competencies:
+  - product-sense
+tags:
+  - domain
+  - igaming
+  - metrics
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Any player who places a free bet
+    - id: b
+      text: A player who makes their first qualifying deposit
+    - id: c
+      text: Any registered account
+  correct:
+    - b
+  explanation: ./explanation.md
+check:
+  mode: choice

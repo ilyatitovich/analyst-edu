@@ -1,6 +1,6 @@
 slug: avg_session_length_sec
 title: Average Session Length (Mobile)
-domain: product
+domain: gamedev
 dataset: mobile_game
 definition: Mean session duration in seconds, taken from the recorded duration_sec of mobile game sessions.
 formula: "avg_session_length_sec = AVG(duration_sec)"
