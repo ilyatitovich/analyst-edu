@@ -1,5 +1,6 @@
 import { Link, useParams } from 'react-router';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
+import { PageTitle } from '../components/PageTitle';
 import { ApiError, api } from '../lib/api';
 
 export function PathBlockPage() {
@@ -51,6 +52,7 @@ export function PathBlockPage() {
 
   return (
     <main className="mx-auto max-w-7xl px-4 py-10 sm:px-6">
+      <PageTitle title={data.title} />
       <p className="text-sm text-slate-500">
         <Link to={`/paths/${data.pathSlug}`} className="hover:underline">
           {data.pathTitle}

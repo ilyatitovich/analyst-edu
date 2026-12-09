@@ -9,6 +9,7 @@ import { PythonWorkspace } from '../components/PythonWorkspace';
 import { QuizPanel } from '../components/QuizPanel';
 import { ResultsGrid } from '../components/ResultsGrid';
 import { SqlEditor } from '../components/SqlEditor';
+import { PageTitle } from '../components/PageTitle';
 import { WrittenFeedbackPanel } from '../components/WrittenFeedbackPanel';
 import { ApiError, api } from '../lib/api';
 
@@ -81,6 +82,7 @@ export function MockAttemptPage() {
   if (data.finishedAt) {
     return (
       <main className="mx-auto max-w-3xl px-4 py-10 sm:px-6">
+        <PageTitle title={data.title} />
         <h1 className="text-3xl font-semibold text-slate-900">
           Mock complete: {data.title}
         </h1>
@@ -137,6 +139,7 @@ export function MockAttemptPage() {
 
   return (
     <main className="mx-auto max-w-6xl px-4 py-6 sm:px-6">
+      <PageTitle title={data.title} />
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
           <p className="text-sm text-teal-700">

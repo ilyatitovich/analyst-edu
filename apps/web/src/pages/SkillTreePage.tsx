@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router';
 import { useQuery } from '@tanstack/react-query';
+import { PageTitle } from '../components/PageTitle';
 import { ProgressRing } from '../components/ProgressRing';
 import { useRovingFocus } from '../hooks/useRovingFocus';
 import { usePageScopes } from '../keyboard';
@@ -77,6 +78,7 @@ export function SkillTreePage() {
 
   return (
     <main className="mx-auto max-w-7xl px-4 py-10 sm:px-6">
+      <PageTitle title={track.data.title} />
       <p className="text-sm font-medium text-teal-700">
         <Link to="/" className="hover:underline">
           Dashboard

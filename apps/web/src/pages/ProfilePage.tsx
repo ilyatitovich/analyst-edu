@@ -1,5 +1,6 @@
 import { Link, useParams } from 'react-router';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
+import { PageTitle } from '../components/PageTitle';
 import { ApiError, api } from '../lib/api';
 import { ActivityHeatmap } from '../components/profile/ActivityHeatmap';
 import { LanguagesPanel } from '../components/profile/LanguagesPanel';
@@ -80,6 +81,7 @@ export function ProfilePage() {
 
   return (
     <main className="mx-auto max-w-7xl px-4 py-10 sm:px-6">
+      <PageTitle title={user.displayName || user.username} />
       {isOwner && progress.data ? (
         <section className="mb-6 flex flex-wrap items-center gap-4 rounded-xl border border-[var(--ds-border-color)] bg-[var(--ds-background-100)] px-5 py-4 shadow-[var(--ds-shadow-sm)]">
           <div>

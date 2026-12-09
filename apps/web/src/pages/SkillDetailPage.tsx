@@ -3,8 +3,8 @@ import { Link, useNavigate, useParams } from 'react-router';
 import { useQuery } from '@tanstack/react-query';
 import { KataStatusBadge } from '../components/KataStatusBadge';
 import { Markdown } from '../components/Markdown';
-import { useRovingFocus } from '../hooks/useRovingFocus';
-import { usePageScopes } from '../keyboard';
+import { PageTitle } from '../components/PageTitle';
+import { useRovingFocus } from '../hooks/useRovingFocus';import { usePageScopes } from '../keyboard';
 import { ApiError, api } from '../lib/api';
 import {
   kataStatusMap,
@@ -72,6 +72,7 @@ export function SkillDetailPage() {
 
   return (
     <main className="mx-auto max-w-7xl px-4 py-10 sm:px-6">
+      <PageTitle title={skill.data.title} />
       <p className="text-sm font-medium text-teal-700">
         <Link to="/" className="hover:underline">
           Dashboard

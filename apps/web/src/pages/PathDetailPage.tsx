@@ -1,5 +1,6 @@
 import { Link, useParams } from 'react-router';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
+import { PageTitle } from '../components/PageTitle';
 import { ApiError, api } from '../lib/api';
 
 export function PathDetailPage() {
@@ -71,6 +72,7 @@ export function PathDetailPage() {
 
   return (
     <main className="mx-auto max-w-7xl px-4 py-10 sm:px-6">
+      <PageTitle title={data.title} />
       <p className="text-sm font-semibold tracking-[0.2em] text-teal-700 uppercase">
         <Link to="/paths" className="hover:underline">
           Career paths

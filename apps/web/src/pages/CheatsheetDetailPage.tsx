@@ -2,6 +2,7 @@ import { useMemo } from 'react';
 import { Link, useParams } from 'react-router';
 import { useQuery } from '@tanstack/react-query';
 import { Markdown, slugifyHeading } from '../components/Markdown';
+import { PageTitle } from '../components/PageTitle';
 import { usePageScopes } from '../keyboard';
 import { ApiError, api } from '../lib/api';
 
@@ -68,6 +69,7 @@ export function CheatsheetDetailPage() {
 
   return (
     <main className="mx-auto max-w-6xl px-4 py-10 sm:px-6">
+      <PageTitle title={data.title} />
       <p className="text-sm font-medium text-teal-700">
         <Link to="/cheatsheets" className="hover:underline">
           Cheat sheets

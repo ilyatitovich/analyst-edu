@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react';
 import { Link, useParams } from 'react-router';
 import { useQuery } from '@tanstack/react-query';
+import { PageTitle } from '../components/PageTitle';
 import { ApiError, api } from '../lib/api';
 
 export function MetricDetailPage() {
@@ -64,6 +65,7 @@ export function MetricDetailPage() {
 
   return (
     <main className="mx-auto max-w-7xl px-4 py-10 sm:px-6">
+      <PageTitle title={data.title} />
       <p className="text-sm font-medium text-teal-700">
         <Link to="/metrics" className="hover:underline">
           Metrics

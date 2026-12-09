@@ -3,6 +3,7 @@ import { Link, useNavigate, useParams } from 'react-router';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import type { Dialect, NotebookCell } from '@analyst-edu/shared';
 import { Markdown } from '../components/Markdown';
+import { PageTitle } from '../components/PageTitle';
 import { ResultsGrid } from '../components/ResultsGrid';
 import { SqlEditor } from '../components/SqlEditor';
 import { VegaChart } from '../components/VegaChart';
@@ -291,6 +292,7 @@ export function NotebookPage() {
 
   return (
     <main className="mx-auto max-w-5xl px-4 py-8 sm:px-6">
+      <PageTitle title={title || 'Notebook'} />
       <div className="mb-4 flex flex-wrap items-center gap-3">
         <Link to="/notebooks" className="text-sm text-teal-700 hover:underline">
           ← Notebooks

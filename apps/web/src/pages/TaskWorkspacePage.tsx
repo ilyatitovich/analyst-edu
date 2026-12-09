@@ -24,6 +24,7 @@ import { KataStatusBadge } from '../components/KataStatusBadge';
 import { Kbd } from '../components/Kbd';
 import { useAriaKeyshortcuts } from '../hooks/useAriaKeyshortcuts';
 import { Markdown } from '../components/Markdown';
+import { PageTitle } from '../components/PageTitle';
 import { PythonWorkspace } from '../components/PythonWorkspace';
 import { nextTaskTarget } from '../components/NextTaskLink';
 import { QuizPanel } from '../components/QuizPanel';
@@ -73,29 +74,45 @@ export function TaskWorkspacePage() {
     );
   }
 
+  const title = <PageTitle title={task.data.title} />;
+
   if (task.data.check.mode === 'chart' && task.data.runtime !== 'python') {
     return (
-      <RuntimeShell task={task.data}>
-        <ChartWorkspace task={task.data} />
-      </RuntimeShell>
+      <>
+        {title}
+        <RuntimeShell task={task.data}>
+          <ChartWorkspace task={task.data} />
+        </RuntimeShell>
+      </>
     );
   }
   if (task.data.runtime === 'python') {
     return (
-      <RuntimeShell task={task.data}>
-        <PythonWorkspace task={task.data} />
-      </RuntimeShell>
+      <>
+        {title}
+        <RuntimeShell task={task.data}>
+          <PythonWorkspace task={task.data} />
+        </RuntimeShell>
+      </>
     );
   }
   if (task.data.runtime === 'excel') {
     return (
-      <RuntimeShell task={task.data}>
-        <ExcelWorkspace task={task.data} />
-      </RuntimeShell>
+      <>
+        {title}
+        <RuntimeShell task={task.data}>
+          <ExcelWorkspace task={task.data} />
+        </RuntimeShell>
+      </>
     );
   }
 
-  return <TaskWorkspace key={task.data.id} task={task.data} />;
+  return (
+    <>
+      {title}
+      <TaskWorkspace key={task.data.id} task={task.data} />
+    </>
+  );
 }
 
 function preferredDialect(dialects: string[]): SqlDialect {

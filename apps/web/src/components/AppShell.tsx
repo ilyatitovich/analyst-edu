@@ -1,8 +1,9 @@
-import { Link, NavLink, Outlet } from "react-router";
+import { Link, NavLink, Outlet, useMatches } from "react-router";
 import { useQuery } from "@tanstack/react-query";
 import { ApiError, api } from "../lib/api";
 import { KeyboardProvider, useKeyboard } from "../keyboard";
 import { useRouteFocus } from "../hooks/useRouteFocus";
+import { PageTitle, type RouteHandle } from "./PageTitle";
 import { ShortcutHelpDialog } from "./ShortcutHelpDialog";
 import { CommandPalette } from "./CommandPalette";
 import { Kbd } from "./Kbd";
@@ -30,8 +31,22 @@ function ShortcutsButton() {
   );
 }
 
+function routeTitleFromMatches(
+  matches: ReturnType<typeof useMatches>,
+): string | undefined {
+  for (let i = matches.length - 1; i >= 0; i--) {
+    const title = (matches[i]?.handle as RouteHandle | undefined)?.title;
+    if (typeof title === "string" && title.trim()) {
+      return title;
+    }
+  }
+  return undefined;
+}
+
 function AppShellInner() {
   useRouteFocus();
+  const matches = useMatches();
+  const routeTitle = routeTitleFromMatches(matches);
   const me = useQuery({
     queryKey: ["auth", "me"],
     queryFn: api.me,
@@ -47,6 +62,7 @@ function AppShellInner() {
 
   return (
     <div className="flex min-h-svh flex-col">
+      <PageTitle title={routeTitle} />
       <a href="#main-content" className="skip-link">
         Skip to main content
       </a>

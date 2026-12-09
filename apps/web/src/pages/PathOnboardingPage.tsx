@@ -2,6 +2,7 @@ import { useMemo, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import type { ExperienceLevel } from '@analyst-edu/shared';
+import { PageTitle } from '../components/PageTitle';
 import { ApiError, api } from '../lib/api';
 
 const EXPERIENCE: { id: ExperienceLevel; title: string; blurb: string }[] = [
@@ -87,6 +88,7 @@ export function PathOnboardingPage() {
   if (!requiresDomain) {
     return (
       <main className="mx-auto max-w-3xl px-4 py-10 sm:px-6">
+        <PageTitle title={`${data.title} · Onboarding`} />
         <p className="text-sm font-semibold tracking-[0.2em] text-teal-700 uppercase">
           <Link to={`/paths/${slug}`} className="hover:underline">
             {data.title}
@@ -120,6 +122,7 @@ export function PathOnboardingPage() {
 
   return (
     <main className="mx-auto max-w-3xl px-4 py-10 sm:px-6">
+      <PageTitle title={`${data.title} · Onboarding`} />
       <p className="text-sm font-semibold tracking-[0.2em] text-teal-700 uppercase">
         <Link to={`/paths/${slug}`} className="hover:underline">
           {data.title}
