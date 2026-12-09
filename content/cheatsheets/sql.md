@@ -114,21 +114,97 @@ first || ' ' || last  -- Postgres
 
 ## Dates and time series
 
-```sql
--- Postgres
-DATE_TRUNC('day', created_at)
-created_at::date
-created_at + INTERVAL '7 days'
-EXTRACT(DOW FROM created_at)  -- 0=Sunday
+Sandbox timestamps are **UTC**. Bucket → filter with half-open ranges → compare periods. Prefer `timestamptz` + convert once before truncating.
 
--- ClickHouse (common)
-toStartOfDay(created_at)
-toDate(created_at)
-created_at + INTERVAL 7 DAY
-toDayOfWeek(created_at)
+### Truncate / bucket
+
+| Unit | Postgres | ClickHouse |
+| --- | --- | --- |
+| day | `date_trunc('day', ts)` / `ts::date` | `toStartOfDay(ts)` / `toDate(ts)` |
+| week (Mon) | `date_trunc('week', ts)` | `toStartOfWeek(ts, 1)` — mode `0` is Sunday |
+| month | `date_trunc('month', ts)` | `toStartOfMonth(ts)` |
+| label | `to_char(x, 'YYYY-MM')` | `formatDateTime(x, '%Y-%m')` |
+
+```sql
+SELECT date_trunc('month', ordered_at) AS month, count(*) AS orders
+FROM orders
+GROUP BY 1;
 ```
 
-Typical pattern: truncate to day/week → `GROUP BY` → fill gaps in the app or with a calendar table.
+### Half-open ranges (always)
+
+```sql
+WHERE ordered_at >= '2025-10-01'
+  AND ordered_at <  '2026-01-01'   -- Q4 2025, all of 31 Dec included
+```
+
+Avoid `BETWEEN '2025-10-01' AND '2025-12-31'` on timestamps: the upper bound is midnight at the **start** of 31 Dec, so that day’s events are dropped.
+
+### Extract parts
+
+| Part | Postgres | ClickHouse |
+| --- | --- | --- |
+| hour | `extract(hour FROM ts)` | `toHour(ts)` |
+| weekday | `extract(isodow FROM ts)` — Mon=1 | `toDayOfWeek(ts)` |
+| month # | `extract(month FROM ts)` | `toMonth(ts)` |
+
+Prefer `isodow` over `dow` (Postgres `dow` makes Sunday = 0).
+
+Weekday averages are **two-step**: count per calendar day, then `avg` those daily counts by weekday — never average raw event rows in one pass.
+
+### Date spine (fill zeros)
+
+`GROUP BY day` skips empty days. Build a calendar, left-join facts, `coalesce(n, 0)`:
+
+```sql
+-- Postgres spine
+SELECT d::date AS day
+FROM generate_series(date '2025-10-01', date '2025-12-31', interval '1 day') d;
+
+-- ClickHouse spine
+SELECT toDate('2025-10-01') + number AS day
+FROM numbers(dateDiff('day', toDate('2025-10-01'), toDate('2025-12-31')) + 1);
+```
+
+### MoM / YoY / YTD
+
+Percent change: `100 * (current - prior) / nullif(prior, 0)`. In ClickHouse cast counts with `toInt64` before subtracting (unsigned wrap).
+
+| Compare | Meaning | Join / window |
+| --- | --- | --- |
+| **MoM** | vs previous month | `prior.month = current.month - interval '1 month'` |
+| **YoY** | vs same month last year | `prior.month = current.month - interval '1 year'` |
+| **YTD** | sum from year start through as-of | running `sum(...) OVER (PARTITION BY year ORDER BY month …)` |
+
+```sql
+-- MoM / YoY: aggregate by month, self-join prior period
+JOIN monthly prior ON prior.month_start = c.month_start - INTERVAL '1 month'  -- MoM
+JOIN monthly prior ON prior.month_start = c.month_start - INTERVAL '1 year'   -- YoY
+
+-- YTD within each year
+sum(orders) OVER (
+  PARTITION BY date_trunc('year', month_start)
+  ORDER BY month_start
+  ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW
+) AS ytd_orders
+```
+
+Fair YTD vs last year: same as-of day in both years (Jan–Mar 2025 vs Jan–Mar 2024), never open YTD vs full prior year.
+
+### Rolling and multi-period
+
+Spine first, then window — a 7-row frame on sparse days is not 7 calendar days.
+
+```sql
+sum(orders) OVER (ORDER BY day ROWS BETWEEN 6 PRECEDING AND CURRENT ROW)  -- 7-day
+avg(orders) OVER (ORDER BY month ROWS BETWEEN 3 PRECEDING AND 1 PRECEDING) -- vs prior 3
+```
+
+### Timezone pitfalls
+
+- `current_date` / `now()` use session `TimeZone` (often **UTC** in Docker) — may differ from your local calendar day.
+- Convert once (`AT TIME ZONE 'Europe/Berlin'` / `toTimeZone`) **before** `date_trunc`; never mix zones inside one metric.
+- Partial current periods bias MoM/YoY/YTD — label incomplete months.
 
 ## Subqueries
 
@@ -253,27 +329,13 @@ SELECT
 FROM orders;
 ```
 
-## Analysis patterns (time series, cohorts, anomalies)
+## Analysis patterns (cohorts, experiments, anomalies)
+
+Timeline MoM / YoY / YTD, spines, and rolling windows: see **Dates and time series** above.
 
 ```sql
--- Index to a base period
-100.0 * month_orders / jan_orders AS index_value
-
--- MoM on a month spine (join prior month)
-JOIN monthly prior ON prior.month = current.month - INTERVAL '1 month'
-
--- YoY on a month spine (join prior year)
-JOIN monthly prior ON prior.month = current.month - INTERVAL '1 year'
-
--- YTD running sum within each year
-sum(orders) OVER (
-  PARTITION BY date_trunc('year', month_start)
-  ORDER BY month_start
-  ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW
-)
-
--- Calendar rolling 7-day sum (spine first, then)
-sum(orders) OVER (ORDER BY day ROWS BETWEEN 6 PRECEDING AND CURRENT ROW)
+-- Index to a base period (rescale so base = 100)
+100.0 * month_orders / nullif(jan_orders, 0) AS index_value
 
 -- Cohort variants
 -- retention: active on exact day N
