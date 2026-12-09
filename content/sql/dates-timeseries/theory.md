@@ -117,11 +117,29 @@ Use a window or a scalar year total. Shares must add to ~100 for a complete part
 
 ## yoy-mom
 
-**Year-over-year** compares the same calendar bucket across years. Prefer a monthly series joined to itself with a 12-month offset (`LAG(..., 12)` on a dense month spine, or `month_start - interval '1 year'`).
+**Month-over-month (MoM)** compares each month to the immediately previous month (`month_start - interval '1 month'` / `addMonths(..., -1)`). Use it for short-term momentum; seasonality often dominates MoM in retail and travel.
+
+**Year-over-year (YoY)** compares the same calendar bucket across years. Prefer a monthly series joined to itself with a 12-month offset (`LAG(..., 12)` on a dense month spine, or `month_start - interval '1 year'`).
 
 Hard-coding two date filters works for one ad-hoc slide; a spine scales when you need every month.
 
 Same-month-last-year **ratio** is `current / prior_year` (guard with `NULLIF`).
+
+Percent change for both MoM and YoY is `100 * (current - prior) / prior` with `NULLIF(prior, 0)`.
+
+## ytd
+
+**Year-to-date (YTD)** is a running sum from the year start through an as-of month (or day):
+
+```sql
+sum(orders) OVER (
+  PARTITION BY year
+  ORDER BY month_start
+  ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW
+)
+```
+
+A fair **YTD vs prior year** readout aligns the as-of day: Jan–Mar 2025 versus Jan–Mar 2024 — never current YTD versus the full prior calendar year while the year is still open.
 
 ## calendar-rolling
 

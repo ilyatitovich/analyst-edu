@@ -1,0 +1,1 @@
+YoY compares the same calendar bucket across years, so December seasonality cancels. MoM compares November to December and confuses seasonality with growth. Full-year 2024 is a longer window than YTD-through-December only when the year is incomplete — and here the ask is specifically December vs December.

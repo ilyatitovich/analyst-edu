@@ -1,0 +1,26 @@
+id: sql-dates-timeseries-q-001
+skill: dates-timeseries
+kind: quiz
+difficulty: 2
+title: MoM vs YoY vs YTD
+prompt: ./prompt.md
+competencies:
+  - sql
+tags:
+  - timeline
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Month-over-month change versus November 2025
+    - id: b
+      text: Year-over-year change for December (2025 vs 2024)
+    - id: c
+      text: Year-to-date total through 31 December 2025 versus full-year 2024
+    - id: d
+      text: Seven-day rolling average ending 31 December 2025
+  correct:
+    - b
+  explanation: ./explanation.md
+check:
+  mode: choice

@@ -133,7 +133,7 @@ tracks:
 
       - slug: dates-timeseries
         title: Dates and time series
-        description: Truncation, ranges, index-to-base, YoY, and calendar rolling windows.
+        description: Truncation, ranges, MoM/YoY/YTD timeline comparisons, index-to-base, and calendar rolling windows.
         theory: ./sql/dates-timeseries/theory.md
         order: 15
         mastery_kata_count: 5

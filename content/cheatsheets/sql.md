@@ -259,8 +259,18 @@ FROM orders;
 -- Index to a base period
 100.0 * month_orders / jan_orders AS index_value
 
+-- MoM on a month spine (join prior month)
+JOIN monthly prior ON prior.month = current.month - INTERVAL '1 month'
+
 -- YoY on a month spine (join prior year)
 JOIN monthly prior ON prior.month = current.month - INTERVAL '1 year'
+
+-- YTD running sum within each year
+sum(orders) OVER (
+  PARTITION BY date_trunc('year', month_start)
+  ORDER BY month_start
+  ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW
+)
 
 -- Calendar rolling 7-day sum (spine first, then)
 sum(orders) OVER (ORDER BY day ROWS BETWEEN 6 PRECEDING AND CURRENT ROW)

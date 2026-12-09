@@ -1,0 +1,27 @@
+id: sql-dates-timeseries-q-002
+skill: dates-timeseries
+kind: quiz
+difficulty: 2
+title: Fair YTD comparison window
+prompt: ./prompt.md
+competencies:
+  - sql
+tags:
+  - timeline
+  - ytd
+quiz:
+  type: single
+  options:
+    - id: a
+      text: Compare 2025 YTD through 15 March to the full calendar year 2024
+    - id: b
+      text: Compare 2025 YTD through 15 March to 2024 YTD through 15 March
+    - id: c
+      text: Compare March 2025 alone to March 2024 and call it YTD
+    - id: d
+      text: Annualize March by multiplying by 12
+  correct:
+    - b
+  explanation: ./explanation.md
+check:
+  mode: choice

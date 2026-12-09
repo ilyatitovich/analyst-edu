@@ -1,0 +1,59 @@
+slug: mom_change
+title: Month-over-Month Change (MoM)
+domain: ecommerce
+dataset: ecommerce
+definition: >
+  Percent change of a metric in the current calendar month versus the immediately
+  preceding calendar month.
+formula: "mom_pct = 100 * (value_current_month - value_prior_month) / value_prior_month"
+interpretation: >
+  MoM answers "did this month move versus last month?". It is sensitive to seasonality,
+  unequal month lengths, and incomplete current months — pair it with YoY when the
+  calendar pattern matters.
+pitfalls:
+  - Comparing a partial current month to a complete prior month understates (or overstates) the change.
+  - Seasonality makes raw MoM misleading (December vs November retail); use YoY for seasonal series.
+  - Divide-by-zero when the prior month is empty — guard with NULLIF and report null, not infinity.
+tags: [timeline, growth, ecommerce]
+related: [yoy_change, ytd, gmv, aov]
+sql:
+  postgres: |
+    WITH monthly AS (
+      SELECT date_trunc('month', ordered_at)::date AS month_start,
+             count(*)::bigint AS orders
+      FROM orders
+      WHERE status = 'completed'
+      GROUP BY 1
+    )
+    SELECT to_char(c.month_start, 'YYYY-MM') AS month,
+           c.orders,
+           p.orders AS orders_prior_month,
+           round(
+             100.0 * (c.orders - p.orders) / nullif(p.orders, 0),
+             2
+           ) AS mom_pct
+    FROM monthly c
+    LEFT JOIN monthly p ON p.month_start = (c.month_start - interval '1 month')::date
+    ORDER BY c.month_start;
+  clickhouse: |
+    WITH monthly AS (
+      SELECT toStartOfMonth(ordered_at) AS month_start,
+             count() AS orders
+      FROM orders
+      WHERE status = 'completed'
+      GROUP BY month_start
+    )
+    SELECT formatDateTime(c.month_start, '%Y-%m') AS month,
+           c.orders,
+           p.orders AS orders_prior_month,
+           round(
+             100.0 * (toInt64(c.orders) - toInt64(p.orders))
+               / nullIf(toFloat64(p.orders), 0),
+             2
+           ) AS mom_pct
+    FROM monthly c
+    LEFT JOIN monthly p ON p.month_start = addMonths(c.month_start, -1)
+    ORDER BY c.month_start;
+tasks:
+  - sql-dates-timeseries-007
+  - sql-dates-timeseries-016

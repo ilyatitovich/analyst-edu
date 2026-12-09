@@ -1,0 +1,1 @@
+Retail completed-order volume always spikes in December. Leadership asks whether December 2025 was stronger than last year's December after accounting for that seasonality. Which comparison should you lead with?

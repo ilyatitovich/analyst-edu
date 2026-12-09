@@ -1,0 +1,25 @@
+id: sql-dates-timeseries-018
+skill: dates-timeseries
+kind: kata
+difficulty: 4
+dataset: ecommerce
+dialects:
+  - postgres
+  - clickhouse
+title: YTD vs prior-year YTD for completed orders
+prompt: ./prompt.md
+theory_refs:
+  - dates-timeseries/ytd
+hints:
+  - Build monthly completed counts for 2024 and 2025, then running YTD sums within each year
+  - Align months by calendar month number (January to January) before comparing
+  - ytd_yoy_pct = 100 * (ytd_orders - ytd_prior_year) / ytd_prior_year
+solution:
+  postgres: ./solution.pg.sql
+  clickhouse: ./solution.ch.sql
+check:
+  mode: resultset
+  order_sensitive: false
+  float_epsilon: 0.02
+  hidden_variants:
+    - ecommerce_v2

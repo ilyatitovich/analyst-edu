@@ -1,0 +1,59 @@
+slug: yoy_change
+title: Year-over-Year Change (YoY)
+domain: ecommerce
+dataset: ecommerce
+definition: >
+  Percent change of a metric in the current period versus the same calendar period
+  one year earlier (same month, week, or day-of-year window).
+formula: "yoy_pct = 100 * (value_current - value_same_period_prior_year) / value_same_period_prior_year"
+interpretation: >
+  YoY removes calendar seasonality so December this year is compared to December last
+  year. Prefer a dense month (or day) spine with a 12-month lag over hard-coded date
+  filters when you need a full series.
+pitfalls:
+  - Leap days and fiscal calendars shift "same period" — document calendar vs fiscal.
+  - Comparing a complete prior-year month to a partial current month biases YoY down.
+  - Small prior-year denominators make percent changes explode; also show absolute deltas.
+tags: [timeline, growth, ecommerce]
+related: [mom_change, ytd, gmv]
+sql:
+  postgres: |
+    WITH monthly AS (
+      SELECT date_trunc('month', ordered_at)::date AS month_start,
+             count(*)::bigint AS orders
+      FROM orders
+      WHERE status = 'completed'
+      GROUP BY 1
+    )
+    SELECT to_char(c.month_start, 'YYYY-MM') AS month,
+           c.orders,
+           p.orders AS orders_prior_year,
+           round(
+             100.0 * (c.orders - p.orders) / nullif(p.orders, 0),
+             2
+           ) AS yoy_pct
+    FROM monthly c
+    JOIN monthly p ON p.month_start = (c.month_start - interval '1 year')::date
+    ORDER BY c.month_start;
+  clickhouse: |
+    WITH monthly AS (
+      SELECT toStartOfMonth(ordered_at) AS month_start,
+             count() AS orders
+      FROM orders
+      WHERE status = 'completed'
+      GROUP BY month_start
+    )
+    SELECT formatDateTime(c.month_start, '%Y-%m') AS month,
+           c.orders,
+           p.orders AS orders_prior_year,
+           round(
+             100.0 * (toInt64(c.orders) - toInt64(p.orders))
+               / nullIf(toFloat64(p.orders), 0),
+             2
+           ) AS yoy_pct
+    FROM monthly c
+    INNER JOIN monthly p ON p.month_start = addMonths(c.month_start, -12)
+    ORDER BY c.month_start;
+tasks:
+  - sql-dates-timeseries-012
+  - sql-dates-timeseries-014
