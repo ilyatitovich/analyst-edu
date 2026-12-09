@@ -116,6 +116,32 @@ first || ' ' || last  -- Postgres
 
 Sandbox timestamps are **UTC**. Bucket → filter with half-open ranges → compare periods. Prefer `timestamptz` + convert once before truncating.
 
+### Current date and time (Postgres)
+
+| Function | Type | Zone | Notes |
+| --- | --- | --- | --- |
+| `current_date` | `date` | session | Calendar date only |
+| `current_time` | `timetz` | session | Time of day + offset |
+| `current_timestamp` | `timestamptz` | session | Same idea as `now()` |
+| `now()` | `timestamptz` | session | Transaction start time |
+| `localtime` | `time` | session | Time of day, no zone |
+| `localtimestamp` | `timestamp` | session | Timestamp **without** time zone |
+| `timeofday()` | `text` | wall clock | Human-readable string; advances within a transaction |
+
+```sql
+SELECT current_date;
+SELECT current_timestamp, now();          -- timestamptz (session TimeZone)
+SELECT localtimestamp, localtime;         -- no zone on the value
+SELECT timeofday();                       -- e.g. 'Wed Dec 09 08:42:00.123456 2026 CET'
+```
+
+`SHOW TimeZone;` — Docker Postgres is often **UTC**, so `current_date` can lag your local calendar near midnight.
+
+| Elsewhere | Equivalent idea |
+| --- | --- |
+| SQL Server | `GETDATE()` → datetime (not Postgres) |
+| ClickHouse | `today()`, `now()` |
+
 ### Truncate / bucket
 
 | Unit | Postgres | ClickHouse |
@@ -145,10 +171,18 @@ Avoid `BETWEEN '2025-10-01' AND '2025-12-31'` on timestamps: the upper bound is 
 | Part | Postgres | ClickHouse |
 | --- | --- | --- |
 | hour | `extract(hour FROM ts)` | `toHour(ts)` |
+| day of month | `extract(day FROM ts)` / `date_part('day', ts)` | `toDayOfMonth(ts)` |
 | weekday | `extract(isodow FROM ts)` — Mon=1 | `toDayOfWeek(ts)` |
 | month # | `extract(month FROM ts)` | `toMonth(ts)` |
 
-Prefer `isodow` over `dow` (Postgres `dow` makes Sunday = 0).
+```sql
+-- Postgres: date_part returns double precision; extract is the SQL-standard twin
+SELECT date_part('day', current_timestamp);   -- day of month, e.g. 9
+SELECT extract(day FROM current_timestamp);     -- same field via extract
+```
+
+Prefer `isodow` over `dow` (Postgres `dow` makes Sunday = 0).  
+`date_part(field, ts)` ≡ `extract(field FROM ts)` for the usual calendar fields (`year`, `month`, `day`, `hour`, …).
 
 Weekday averages are **two-step**: count per calendar day, then `avg` those daily counts by weekday — never average raw event rows in one pass.
 
