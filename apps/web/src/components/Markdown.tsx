@@ -1,10 +1,17 @@
 import type { Components } from 'react-markdown';
 import type { ReactNode } from 'react';
+import bash from 'highlight.js/lib/languages/bash';
+import python from 'highlight.js/lib/languages/python';
+import sql from 'highlight.js/lib/languages/sql';
 import ReactMarkdown from 'react-markdown';
+import rehypeHighlight from 'rehype-highlight';
 import rehypeKatex from 'rehype-katex';
 import remarkGfm from 'remark-gfm';
 import remarkMath from 'remark-math';
+import 'highlight.js/styles/github-dark.css';
 import 'katex/dist/katex.min.css';
+
+const highlightLanguages = { bash, python, sql };
 
 export function flattenText(node: ReactNode): string {
   if (typeof node === 'string' || typeof node === 'number') {
@@ -126,7 +133,10 @@ export function Markdown({
     <div className={['prose-lite', className].filter(Boolean).join(' ')}>
       <ReactMarkdown
         remarkPlugins={[remarkGfm, remarkMath]}
-        rehypePlugins={[rehypeKatex]}
+        rehypePlugins={[
+          rehypeKatex,
+          [rehypeHighlight, { languages: highlightLanguages }],
+        ]}
         components={components}
       >
         {normalizeMathDelimiters(children)}

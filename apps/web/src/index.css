@@ -555,6 +555,13 @@ select:not([multiple]):disabled {
   padding: 0;
 }
 
+/* Keep highlight.js token colors; let our slate pre own the chrome. */
+.prose-lite pre code.hljs {
+  background: transparent;
+  color: #c9d1d9;
+  padding: 0;
+}
+
 .prose-lite .katex {
   font-size: 1.05em;
 }
