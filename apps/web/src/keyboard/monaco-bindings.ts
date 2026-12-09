@@ -62,7 +62,8 @@ export function registerMonacoBindings(
     }
 
     const precondition =
-      command.id === 'workspace.exitEditor'
+      command.id === 'workspace.exitEditor' ||
+      command.id === 'notebook.exitEdit'
         ? '!suggestWidgetVisible && !findWidgetVisible && !inSnippetMode'
         : undefined;
 

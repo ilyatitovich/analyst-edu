@@ -13,6 +13,7 @@ const GROUP_ORDER: CommandGroup[] = [
   'Navigation',
   'Workspace',
   'Playground',
+  'Notebook',
   'Metrics',
   'Editor',
   'Lists',

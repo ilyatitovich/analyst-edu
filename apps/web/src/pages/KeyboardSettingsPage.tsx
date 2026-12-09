@@ -30,7 +30,15 @@ export function KeyboardSettingsPage() {
   const conflicts = useMemo(
     () =>
       findConflicts(
-        ['global', 'workspace', 'playground', 'metrics', 'list', 'modal'],
+        [
+          'global',
+          'workspace',
+          'playground',
+          'notebook',
+          'metrics',
+          'list',
+          'modal',
+        ],
         overrides,
         platform,
       ),

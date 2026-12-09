@@ -5,8 +5,9 @@ import type { Dialect, NotebookCell } from '@analyst-edu/shared';
 import { Markdown } from '../components/Markdown';
 import { PageTitle } from '../components/PageTitle';
 import { ResultsGrid } from '../components/ResultsGrid';
-import { SqlEditor } from '../components/SqlEditor';
+import { SqlEditor, type SqlEditorHandle } from '../components/SqlEditor';
 import { VegaChart } from '../components/VegaChart';
+import { useCommand, usePageScopes } from '../keyboard';
 import { ApiError, api } from '../lib/api';
 import {
   initPyodide,
@@ -29,6 +30,8 @@ type CellOutput = {
   empty?: boolean;
 };
 
+type NotebookMode = 'command' | 'edit';
+
 function newCell(type: NotebookCell['type']): NotebookCell {
   const source =
     type === 'sql'
@@ -42,6 +45,19 @@ function newCell(type: NotebookCell['type']): NotebookCell {
     source,
     dialect: type === 'sql' ? 'postgres' : undefined,
     bindAs: type === 'sql' ? 'df' : undefined,
+  };
+}
+
+function withCellType(
+  cell: NotebookCell,
+  type: NotebookCell['type'],
+): NotebookCell {
+  if (cell.type === type) return cell;
+  return {
+    ...cell,
+    type,
+    dialect: type === 'sql' ? (cell.dialect ?? 'postgres') : undefined,
+    bindAs: type === 'sql' ? (cell.bindAs ?? 'df') : undefined,
   };
 }
 
@@ -110,6 +126,8 @@ export function NotebooksListPage() {
 }
 
 export function NotebookPage() {
+  usePageScopes(['notebook']);
+
   const { id = '' } = useParams();
   const queryClient = useQueryClient();
   const notebook = useQuery({
@@ -123,8 +141,25 @@ export function NotebookPage() {
   const [outputs, setOutputs] = useState<Record<string, CellOutput>>({});
   const [busyCell, setBusyCell] = useState<string | null>(null);
   const [execCounter, setExecCounter] = useState(1);
+  const [selectedIndex, setSelectedIndex] = useState(0);
+  const [mode, setMode] = useState<NotebookMode>('command');
   const hydratedId = useRef<string | null>(null);
   const dirty = useRef(false);
+  const cellsRef = useRef(cells);
+  const selectedIndexRef = useRef(selectedIndex);
+  const busyCellRef = useRef(busyCell);
+  const monacoRefs = useRef(new Map<string, SqlEditorHandle | null>());
+  const textareaRefs = useRef(new Map<string, HTMLTextAreaElement | null>());
+  const cellEls = useRef(new Map<string, HTMLDivElement | null>());
+  const pendingFocusRef = useRef<
+    | { cellId: string; target: 'shell' }
+    | { cellId: string; target: 'editor'; type: NotebookCell['type'] }
+    | null
+  >(null);
+
+  cellsRef.current = cells;
+  selectedIndexRef.current = selectedIndex;
+  busyCellRef.current = busyCell;
 
   useEffect(() => {
     if (!notebook.data) return;
@@ -136,7 +171,53 @@ export function NotebookPage() {
     setTitle(notebook.data.title);
     setCells(notebook.data.cells);
     setDataset(notebook.data.dataset);
+    setSelectedIndex(0);
+    setMode('command');
   }, [notebook.data]);
+
+  useEffect(() => {
+    if (cells.length === 0) {
+      setSelectedIndex(0);
+      return;
+    }
+    setSelectedIndex((index) => Math.min(index, cells.length - 1));
+  }, [cells.length]);
+
+  useEffect(() => {
+    const cell = cells[selectedIndex];
+    if (!cell) return;
+    cellEls.current.get(cell.id)?.scrollIntoView({ block: 'nearest' });
+  }, [selectedIndex, cells]);
+
+  useEffect(() => {
+    const pending = pendingFocusRef.current;
+    if (!pending) return;
+    if (!cells.some((cell) => cell.id === pending.cellId)) return;
+    pendingFocusRef.current = null;
+
+    let attempts = 0;
+    const tryFocus = () => {
+      if (pending.target === 'shell') {
+        cellEls.current.get(pending.cellId)?.focus();
+        return;
+      }
+      if (pending.type === 'markdown') {
+        const el = textareaRefs.current.get(pending.cellId);
+        if (el) {
+          el.focus();
+          return;
+        }
+      } else {
+        const handle = monacoRefs.current.get(pending.cellId);
+        if (handle) {
+          handle.focus();
+          return;
+        }
+      }
+      if (attempts++ < 8) requestAnimationFrame(tryFocus);
+    };
+    requestAnimationFrame(tryFocus);
+  }, [cells, selectedIndex]);
 
   const save = useMutation({
     mutationFn: () =>
@@ -181,87 +262,137 @@ export function NotebookPage() {
     [tablesCache],
   );
 
-  async function runCell(cell: NotebookCell) {
-    setBusyCell(cell.id);
-    try {
-      if (cell.type === 'markdown') return;
-      if (cell.type === 'sql') {
-        if (!dataset) throw new Error('Pick a dataset first');
-        const result = await api.runQuery({
-          dialect: (cell.dialect as Dialect) ?? 'postgres',
-          dataset: dataset as never,
-          sql: cell.source,
+  const focusCellShell = useCallback((cellId: string, defer = false) => {
+    if (defer) {
+      pendingFocusRef.current = { cellId, target: 'shell' };
+      return;
+    }
+    requestAnimationFrame(() => {
+      cellEls.current.get(cellId)?.focus();
+    });
+  }, []);
+
+  const focusCellEditor = useCallback(
+    (cellId: string, type: NotebookCell['type'], defer = false) => {
+      if (defer) {
+        pendingFocusRef.current = { cellId, target: 'editor', type };
+        return;
+      }
+      requestAnimationFrame(() => {
+        if (type === 'markdown') {
+          textareaRefs.current.get(cellId)?.focus();
+        } else {
+          monacoRefs.current.get(cellId)?.focus();
+        }
+      });
+    },
+    [],
+  );
+
+  const enterCommandMode = useCallback(() => {
+    const active = document.activeElement;
+    if (active instanceof HTMLElement) active.blur();
+    setMode('command');
+    const cell = cellsRef.current[selectedIndexRef.current];
+    if (cell) focusCellShell(cell.id);
+  }, [focusCellShell]);
+
+  const enterEditMode = useCallback(
+    (index = selectedIndexRef.current) => {
+      const cell = cellsRef.current[index];
+      if (!cell) return;
+      selectedIndexRef.current = index;
+      setSelectedIndex(index);
+      setMode('edit');
+      focusCellEditor(cell.id, cell.type);
+    },
+    [focusCellEditor],
+  );
+
+  const runCell = useCallback(
+    async (cell: NotebookCell) => {
+      setBusyCell(cell.id);
+      try {
+        if (cell.type === 'markdown') return;
+        if (cell.type === 'sql') {
+          if (!dataset) throw new Error('Pick a dataset first');
+          const result = await api.runQuery({
+            dialect: (cell.dialect as Dialect) ?? 'postgres',
+            dataset: dataset as never,
+            sql: cell.source,
+          });
+          const cols = result.columns.map((c) => c.name);
+          setOutputs((prev) => ({
+            ...prev,
+            [cell.id]: {
+              result,
+            },
+          }));
+          // Bind into Pyodide as DataFrame.
+          if (cell.bindAs) {
+            await initPyodide();
+            const records = result.rows.map((row) =>
+              Object.fromEntries(cols.map((name, i) => [name, row[i]])),
+            );
+            // json.loads handles JSON null/true/false; raw JSON.stringify does not.
+            await runPython({
+              code: `import json\nimport pandas as pd\n${cell.bindAs} = pd.DataFrame(json.loads(${JSON.stringify(JSON.stringify(records))}))\n`,
+              persistGlobals: true,
+            });
+          }
+          setCells((prev) =>
+            prev.map((c) =>
+              c.id === cell.id ? { ...c, executionCount: execCounter } : c,
+            ),
+          );
+          setExecCounter((n) => n + 1);
+          return;
+        }
+
+        await initPyodide();
+        const tables = dataset ? await loadTables(dataset) : [];
+        const result = await runPython({
+          code: cell.source,
+          tables,
+          persistGlobals: true,
         });
-        const cols = result.columns.map((c) => c.name);
+        const displays = (result.displays as CellDisplay[] | undefined) ?? [];
+        const charts = (result.charts as Record<string, unknown>[]) ?? [];
+        const images = result.images ?? [];
+        const stdout = result.stdout ?? '';
         setOutputs((prev) => ({
           ...prev,
           [cell.id]: {
-            result,
+            stdout,
+            images,
+            charts,
+            displays,
+            empty:
+              !stdout &&
+              displays.length === 0 &&
+              charts.length === 0 &&
+              images.length === 0,
           },
         }));
-        // Bind into Pyodide as DataFrame.
-        if (cell.bindAs) {
-          await initPyodide();
-          const records = result.rows.map((row) =>
-            Object.fromEntries(cols.map((name, i) => [name, row[i]])),
-          );
-          // json.loads handles JSON null/true/false; raw JSON.stringify does not.
-          await runPython({
-            code: `import json\nimport pandas as pd\n${cell.bindAs} = pd.DataFrame(json.loads(${JSON.stringify(JSON.stringify(records))}))\n`,
-            persistGlobals: true,
-          });
-        }
         setCells((prev) =>
           prev.map((c) =>
             c.id === cell.id ? { ...c, executionCount: execCounter } : c,
           ),
         );
         setExecCounter((n) => n + 1);
-        return;
+      } catch (err) {
+        setOutputs((prev) => ({
+          ...prev,
+          [cell.id]: {
+            error: err instanceof Error ? err.message : String(err),
+          },
+        }));
+      } finally {
+        setBusyCell(null);
       }
-
-      await initPyodide();
-      const tables = dataset ? await loadTables(dataset) : [];
-      const result = await runPython({
-        code: cell.source,
-        tables,
-        persistGlobals: true,
-      });
-      const displays = (result.displays as CellDisplay[] | undefined) ?? [];
-      const charts = (result.charts as Record<string, unknown>[]) ?? [];
-      const images = result.images ?? [];
-      const stdout = result.stdout ?? '';
-      setOutputs((prev) => ({
-        ...prev,
-        [cell.id]: {
-          stdout,
-          images,
-          charts,
-          displays,
-          empty:
-            !stdout &&
-            displays.length === 0 &&
-            charts.length === 0 &&
-            images.length === 0,
-        },
-      }));
-      setCells((prev) =>
-        prev.map((c) =>
-          c.id === cell.id ? { ...c, executionCount: execCounter } : c,
-        ),
-      );
-      setExecCounter((n) => n + 1);
-    } catch (err) {
-      setOutputs((prev) => ({
-        ...prev,
-        [cell.id]: {
-          error: err instanceof Error ? err.message : String(err),
-        },
-      }));
-    } finally {
-      setBusyCell(null);
-    }
-  }
+    },
+    [dataset, execCounter, loadTables],
+  );
 
   async function runAll() {
     for (const cell of cells) {
@@ -269,6 +400,141 @@ export function NotebookPage() {
       await runCell(cell);
     }
   }
+
+  const insertAt = useCallback(
+    (index: number, type?: NotebookCell['type']) => {
+      const current = cellsRef.current[selectedIndexRef.current];
+      const cellType = type ?? current?.type ?? 'python';
+      const cell = newCell(cellType);
+      setCells((prev) => {
+        const next = [...prev];
+        next.splice(index, 0, cell);
+        return next;
+      });
+      selectedIndexRef.current = index;
+      setSelectedIndex(index);
+      setMode('command');
+      focusCellShell(cell.id, true);
+    },
+    [focusCellShell],
+  );
+
+  const deleteSelected = useCallback(() => {
+    const index = selectedIndexRef.current;
+    if (cellsRef.current.length === 0) return;
+    setCells((prev) => {
+      if (prev.length === 0) return prev;
+      const next = prev.filter((_, i) => i !== index);
+      return next;
+    });
+    setSelectedIndex((prev) => Math.max(0, Math.min(prev, cellsRef.current.length - 2)));
+    enterCommandMode();
+  }, [enterCommandMode]);
+
+  const setSelectedType = useCallback((type: NotebookCell['type']) => {
+    const index = selectedIndexRef.current;
+    setCells((prev) =>
+      prev.map((cell, i) => (i === index ? withCellType(cell, type) : cell)),
+    );
+  }, []);
+
+  useCommand('notebook.run', () => {
+    const cell = cellsRef.current[selectedIndexRef.current];
+    if (!cell || busyCellRef.current) return;
+    void runCell(cell).then(() => enterCommandMode());
+  });
+
+  useCommand('notebook.runSelectBelow', () => {
+    const index = selectedIndexRef.current;
+    const cell = cellsRef.current[index];
+    if (!cell || busyCellRef.current) return;
+    void (async () => {
+      await runCell(cell);
+      if (index >= cellsRef.current.length - 1) {
+        const created = newCell('python');
+        setCells((prev) => [...prev, created]);
+        selectedIndexRef.current = index + 1;
+        setSelectedIndex(index + 1);
+        const active = document.activeElement;
+        if (active instanceof HTMLElement) active.blur();
+        setMode('command');
+        focusCellShell(created.id, true);
+        return;
+      }
+      selectedIndexRef.current = index + 1;
+      setSelectedIndex(index + 1);
+      enterCommandMode();
+    })();
+  });
+
+  useCommand('notebook.runInsertBelow', () => {
+    const index = selectedIndexRef.current;
+    const cell = cellsRef.current[index];
+    if (!cell || busyCellRef.current) return;
+    void (async () => {
+      await runCell(cell);
+      const created = newCell(
+        cell.type === 'markdown' ? 'python' : cell.type,
+      );
+      setCells((prev) => {
+        const next = [...prev];
+        next.splice(index + 1, 0, created);
+        return next;
+      });
+      selectedIndexRef.current = index + 1;
+      setSelectedIndex(index + 1);
+      setMode('edit');
+      focusCellEditor(created.id, created.type, true);
+    })();
+  });
+
+  useCommand('notebook.edit', () => {
+    if (cellsRef.current.length === 0) return;
+    enterEditMode();
+  });
+
+  useCommand('notebook.exitEdit', () => {
+    enterCommandMode();
+  });
+
+  useCommand('notebook.selectPrev', () => {
+    const next = Math.max(0, selectedIndexRef.current - 1);
+    selectedIndexRef.current = next;
+    setSelectedIndex(next);
+    enterCommandMode();
+  });
+
+  useCommand('notebook.selectNext', () => {
+    const next = Math.min(
+      Math.max(0, cellsRef.current.length - 1),
+      selectedIndexRef.current + 1,
+    );
+    selectedIndexRef.current = next;
+    setSelectedIndex(next);
+    enterCommandMode();
+  });
+
+  useCommand('notebook.insertAbove', () => {
+    insertAt(selectedIndexRef.current);
+  });
+
+  useCommand('notebook.insertBelow', () => {
+    insertAt(selectedIndexRef.current + 1);
+  });
+
+  useCommand('notebook.delete', () => {
+    deleteSelected();
+  });
+
+  useCommand('notebook.toMarkdown', () => setSelectedType('markdown'));
+  useCommand('notebook.toPython', () => setSelectedType('python'));
+  useCommand('notebook.toSql', () => setSelectedType('sql'));
+
+  useCommand('notebook.save', () => {
+    if (save.isPending) return;
+    dirty.current = false;
+    save.mutate();
+  });
 
   if (notebook.isLoading) {
     return (
@@ -364,194 +630,241 @@ export function NotebookPage() {
       </div>
 
       <div className="space-y-4">
-        {cells.map((cell, index) => (
-          <div
-            key={cell.id}
-            className="rounded-xl border border-slate-200 bg-white p-3 shadow-sm"
-          >
-            <div className="mb-2 flex flex-wrap items-center gap-2 text-xs text-slate-500">
-              <span className="rounded bg-slate-100 px-2 py-0.5 font-medium uppercase">
-                {cell.type}
-              </span>
-              {cell.executionCount != null ? (
-                <span>[{cell.executionCount}]</span>
-              ) : null}
-              {cell.type === 'sql' ? (
-                <>
-                  <select
-                    className="rounded border border-slate-300 px-1 py-0.5"
-                    value={cell.dialect ?? 'postgres'}
-                    onChange={(e) =>
-                      setCells((prev) =>
-                        prev.map((c) =>
-                          c.id === cell.id
-                            ? { ...c, dialect: e.target.value as Dialect }
-                            : c,
-                        ),
-                      )
-                    }
-                  >
-                    <option value="postgres">postgres</option>
-                    <option value="clickhouse">clickhouse</option>
-                    <option value="mysql">mysql</option>
-                  </select>
-                  <input
-                    className="w-24 rounded border border-slate-300 px-1 py-0.5"
-                    value={cell.bindAs ?? ''}
-                    placeholder="bind as"
-                    onChange={(e) =>
-                      setCells((prev) =>
-                        prev.map((c) =>
-                          c.id === cell.id
-                            ? { ...c, bindAs: e.target.value }
-                            : c,
-                        ),
-                      )
-                    }
-                  />
-                </>
-              ) : null}
-              <button
-                type="button"
-                disabled={busyCell === cell.id}
-                onClick={() => void runCell(cell)}
-                className="rounded bg-teal-700 px-2 py-0.5 text-white disabled:opacity-60"
-              >
-                Run
-              </button>
-              <button
-                type="button"
-                onClick={() =>
-                  setCells((prev) => prev.filter((c) => c.id !== cell.id))
+        {cells.map((cell, index) => {
+          const selected = index === selectedIndex;
+          return (
+            <div
+              key={cell.id}
+              ref={(el) => {
+                cellEls.current.set(cell.id, el);
+              }}
+              tabIndex={-1}
+              onClick={(event) => {
+                selectedIndexRef.current = index;
+                setSelectedIndex(index);
+                const target = event.target;
+                if (
+                  target instanceof Element &&
+                  (target.closest('textarea') ||
+                    target.closest('.monaco-editor') ||
+                    target.closest('input') ||
+                    target.closest('select') ||
+                    target.closest('button'))
+                ) {
+                  return;
                 }
-                className="rounded border border-slate-300 px-2 py-0.5"
-              >
-                Delete
-              </button>
-              <button
-                type="button"
-                onClick={() =>
-                  setCells((prev) => {
-                    const next = [...prev];
-                    next.splice(index + 1, 0, newCell(cell.type));
-                    return next;
-                  })
-                }
-                className="rounded border border-slate-300 px-2 py-0.5"
-              >
-                + Below
-              </button>
-            </div>
-            {cell.type === 'markdown' ? (
-              <div className="grid gap-3 md:grid-cols-2">
-                <textarea
-                  className="min-h-[100px] w-full rounded-md border border-slate-300 p-2 font-mono text-sm"
-                  value={cell.source}
-                  onChange={(e) =>
-                    setCells((prev) =>
-                      prev.map((c) =>
-                        c.id === cell.id ? { ...c, source: e.target.value } : c,
-                      ),
-                    )
-                  }
-                />
-                <Markdown>{cell.source}</Markdown>
+                setMode('command');
+                cellEls.current.get(cell.id)?.focus();
+              }}
+              className={`rounded-xl border bg-white p-3 shadow-sm outline-none ${
+                selected
+                  ? mode === 'edit'
+                    ? 'border-teal-500 border-l-4 border-l-teal-400 ring-2 ring-teal-200'
+                    : 'border-teal-600 border-l-4 border-l-teal-700 ring-2 ring-teal-100'
+                  : 'border-slate-200'
+              }`}
+            >
+              <div className="mb-2 flex flex-wrap items-center gap-2 text-xs text-slate-500">
+                <span className="rounded bg-slate-100 px-2 py-0.5 font-medium uppercase">
+                  {cell.type}
+                </span>
+                {cell.executionCount != null ? (
+                  <span>[{cell.executionCount}]</span>
+                ) : null}
+                {cell.type === 'sql' ? (
+                  <>
+                    <select
+                      className="rounded border border-slate-300 px-1 py-0.5"
+                      value={cell.dialect ?? 'postgres'}
+                      onChange={(e) =>
+                        setCells((prev) =>
+                          prev.map((c) =>
+                            c.id === cell.id
+                              ? { ...c, dialect: e.target.value as Dialect }
+                              : c,
+                          ),
+                        )
+                      }
+                    >
+                      <option value="postgres">postgres</option>
+                      <option value="clickhouse">clickhouse</option>
+                      <option value="mysql">mysql</option>
+                    </select>
+                    <input
+                      className="w-24 rounded border border-slate-300 px-1 py-0.5"
+                      value={cell.bindAs ?? ''}
+                      placeholder="bind as"
+                      onChange={(e) =>
+                        setCells((prev) =>
+                          prev.map((c) =>
+                            c.id === cell.id
+                              ? { ...c, bindAs: e.target.value }
+                              : c,
+                          ),
+                        )
+                      }
+                    />
+                  </>
+                ) : null}
+                <button
+                  type="button"
+                  disabled={busyCell === cell.id}
+                  onClick={() => void runCell(cell)}
+                  className="rounded bg-teal-700 px-2 py-0.5 text-white disabled:opacity-60"
+                >
+                  Run
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    selectedIndexRef.current = index;
+                    setSelectedIndex(index);
+                    deleteSelected();
+                  }}
+                  className="rounded border border-slate-300 px-2 py-0.5"
+                >
+                  Delete
+                </button>
+                <button
+                  type="button"
+                  onClick={() => insertAt(index + 1, cell.type)}
+                  className="rounded border border-slate-300 px-2 py-0.5"
+                >
+                  + Below
+                </button>
               </div>
-            ) : (
-              <SqlEditor
-                key={cell.id}
-                value={cell.source}
-                onChange={(source) =>
-                  setCells((prev) =>
-                    prev.map((c) =>
-                      c.id === cell.id ? { ...c, source } : c,
-                    ),
-                  )
-                }
-                language={cell.type === 'python' ? 'python' : 'sql'}
-                path={`${cell.id}.${cell.type === 'python' ? 'py' : 'sql'}`}
-                height="180px"
-              />
-            )}
-            {outputs[cell.id]?.error ? (
-              <p className="mt-2 text-sm text-rose-700">
-                {outputs[cell.id]?.error}
-              </p>
-            ) : null}
-            {outputs[cell.id]?.stdout ? (
-              <pre className="mt-2 max-h-40 overflow-auto rounded bg-slate-950 p-2 text-xs text-slate-100">
-                {outputs[cell.id]?.stdout}
-              </pre>
-            ) : null}
-            {(outputs[cell.id]?.displays ?? []).map((item, i) => (
-              <div key={i} className="mt-2">
-                {item.type === 'dataframe' ? (
-                  <ResultsGrid
-                    result={{
-                      columns: item.columns.map((name) => ({
-                        name,
-                        type: 'text',
-                      })),
-                      rows: item.data.map((row) =>
-                        item.columns.map((name) => {
-                          const value = row[name];
-                          if (
-                            value === null ||
-                            value === undefined ||
-                            typeof value === 'string' ||
-                            typeof value === 'number' ||
-                            typeof value === 'boolean'
-                          ) {
-                            return value ?? null;
-                          }
-                          return JSON.stringify(value);
-                        }),
-                      ),
-                      rowCount: item.data.length,
-                      truncated: false,
-                      durationMs: 0,
+              {cell.type === 'markdown' ? (
+                <div className="grid gap-3 md:grid-cols-2">
+                  <textarea
+                    ref={(el) => {
+                      textareaRefs.current.set(cell.id, el);
                     }}
+                    className="min-h-[100px] w-full rounded-md border border-slate-300 p-2 font-mono text-sm"
+                    value={cell.source}
+                    onFocus={() => {
+                      selectedIndexRef.current = index;
+                      setSelectedIndex(index);
+                      setMode('edit');
+                    }}
+                    onChange={(e) =>
+                      setCells((prev) =>
+                        prev.map((c) =>
+                          c.id === cell.id
+                            ? { ...c, source: e.target.value }
+                            : c,
+                        ),
+                      )
+                    }
                   />
-                ) : (
-                  <pre className="max-h-60 overflow-auto rounded bg-slate-950 p-2 text-xs text-slate-100">
-                    {typeof item.data === 'string'
-                      ? item.data
-                      : JSON.stringify(item.data, null, 2)}
-                  </pre>
-                )}
-              </div>
-            ))}
-            {outputs[cell.id]?.empty ? (
-              <p className="mt-2 text-xs text-slate-500">
-                Ran with no visible output. End the cell with an expression
-                (e.g. <code className="font-mono">orders.head()</code>), or use{' '}
-                <code className="font-mono">print(...)</code> /{' '}
-                <code className="font-mono">edu.display(...)</code>.
-              </p>
-            ) : null}
-            {outputs[cell.id]?.result ? (
-              <div className="mt-2">
-                <ResultsGrid result={outputs[cell.id]!.result!} />
-              </div>
-            ) : null}
-            {(outputs[cell.id]?.images ?? []).map((src, i) => (
-              <img
-                key={i}
-                src={src}
-                alt={`fig-${i}`}
-                className="mt-2 max-h-72 rounded border"
-              />
-            ))}
-            {(outputs[cell.id]?.charts ?? []).map((spec, i) =>
-              spec.vegaLite ? (
-                <VegaChart
+                  <Markdown>{cell.source}</Markdown>
+                </div>
+              ) : (
+                <div
+                  onFocusCapture={() => {
+                    selectedIndexRef.current = index;
+                    setSelectedIndex(index);
+                    setMode('edit');
+                  }}
+                >
+                  <SqlEditor
+                    key={`${cell.id}-${cell.type}`}
+                    ref={(handle) => {
+                      monacoRefs.current.set(cell.id, handle);
+                    }}
+                    value={cell.source}
+                    onChange={(source) =>
+                      setCells((prev) =>
+                        prev.map((c) =>
+                          c.id === cell.id ? { ...c, source } : c,
+                        ),
+                      )
+                    }
+                    language={cell.type === 'python' ? 'python' : 'sql'}
+                    path={`${cell.id}.${cell.type === 'python' ? 'py' : 'sql'}`}
+                    height="180px"
+                  />
+                </div>
+              )}
+              {outputs[cell.id]?.error ? (
+                <p className="mt-2 text-sm text-rose-700">
+                  {outputs[cell.id]?.error}
+                </p>
+              ) : null}
+              {outputs[cell.id]?.stdout ? (
+                <pre className="mt-2 max-h-40 overflow-auto rounded bg-slate-950 p-2 text-xs text-slate-100">
+                  {outputs[cell.id]?.stdout}
+                </pre>
+              ) : null}
+              {(outputs[cell.id]?.displays ?? []).map((item, i) => (
+                <div key={i} className="mt-2">
+                  {item.type === 'dataframe' ? (
+                    <ResultsGrid
+                      result={{
+                        columns: item.columns.map((name) => ({
+                          name,
+                          type: 'text',
+                        })),
+                        rows: item.data.map((row) =>
+                          item.columns.map((name) => {
+                            const value = row[name];
+                            if (
+                              value === null ||
+                              value === undefined ||
+                              typeof value === 'string' ||
+                              typeof value === 'number' ||
+                              typeof value === 'boolean'
+                            ) {
+                              return value ?? null;
+                            }
+                            return JSON.stringify(value);
+                          }),
+                        ),
+                        rowCount: item.data.length,
+                        truncated: false,
+                        durationMs: 0,
+                      }}
+                    />
+                  ) : (
+                    <pre className="max-h-60 overflow-auto rounded bg-slate-950 p-2 text-xs text-slate-100">
+                      {typeof item.data === 'string'
+                        ? item.data
+                        : JSON.stringify(item.data, null, 2)}
+                    </pre>
+                  )}
+                </div>
+              ))}
+              {outputs[cell.id]?.empty ? (
+                <p className="mt-2 text-xs text-slate-500">
+                  Ran with no visible output. End the cell with an expression
+                  (e.g. <code className="font-mono">orders.head()</code>), or
+                  use <code className="font-mono">print(...)</code> /{' '}
+                  <code className="font-mono">edu.display(...)</code>.
+                </p>
+              ) : null}
+              {outputs[cell.id]?.result ? (
+                <div className="mt-2">
+                  <ResultsGrid result={outputs[cell.id]!.result!} />
+                </div>
+              ) : null}
+              {(outputs[cell.id]?.images ?? []).map((src, i) => (
+                <img
                   key={i}
-                  spec={spec.vegaLite as Record<string, unknown>}
+                  src={src}
+                  alt={`fig-${i}`}
+                  className="mt-2 max-h-72 rounded border"
                 />
-              ) : null,
-            )}
-          </div>
-        ))}
+              ))}
+              {(outputs[cell.id]?.charts ?? []).map((spec, i) =>
+                spec.vegaLite ? (
+                  <VegaChart
+                    key={i}
+                    spec={spec.vegaLite as Record<string, unknown>}
+                  />
+                ) : null,
+              )}
+            </div>
+          );
+        })}
       </div>
 
       <div className="mt-4 flex flex-wrap gap-2">
@@ -559,7 +872,7 @@ export function NotebookPage() {
           <button
             key={type}
             type="button"
-            onClick={() => setCells((prev) => [...prev, newCell(type)])}
+            onClick={() => insertAt(cellsRef.current.length, type)}
             className="rounded-md border border-slate-300 px-3 py-1.5 text-sm"
           >
             + {type} cell

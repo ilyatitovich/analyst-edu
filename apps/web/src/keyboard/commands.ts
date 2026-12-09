@@ -2,6 +2,7 @@ export type CommandScope =
   | 'global'
   | 'workspace'
   | 'playground'
+  | 'notebook'
   | 'metrics'
   | 'cheatsheets'
   | 'list'
@@ -12,6 +13,7 @@ export type CommandGroup =
   | 'Editor'
   | 'Workspace'
   | 'Playground'
+  | 'Notebook'
   | 'Metrics'
   | 'Cheat sheets'
   | 'Lists'
@@ -205,6 +207,117 @@ export const COMMANDS: CommandDefinition[] = [
     group: 'Playground',
     scope: 'playground',
     defaultBindings: ['e'],
+  },
+
+  // Notebook (Jupyter-style)
+  {
+    id: 'notebook.run',
+    title: 'Run cell',
+    group: 'Notebook',
+    scope: 'notebook',
+    defaultBindings: ['Mod+Enter'],
+    allowInEditable: true,
+    editor: true,
+  },
+  {
+    id: 'notebook.runSelectBelow',
+    title: 'Run cell and select below',
+    group: 'Notebook',
+    scope: 'notebook',
+    defaultBindings: ['Shift+Enter'],
+    allowInEditable: true,
+    editor: true,
+  },
+  {
+    id: 'notebook.runInsertBelow',
+    title: 'Run cell and insert below',
+    group: 'Notebook',
+    scope: 'notebook',
+    defaultBindings: ['Alt+Enter'],
+    allowInEditable: true,
+    editor: true,
+  },
+  {
+    id: 'notebook.edit',
+    title: 'Enter edit mode',
+    group: 'Notebook',
+    scope: 'notebook',
+    defaultBindings: ['Enter'],
+  },
+  {
+    id: 'notebook.exitEdit',
+    title: 'Leave edit mode',
+    group: 'Editor',
+    scope: 'notebook',
+    defaultBindings: ['Escape'],
+    allowInEditable: true,
+    editor: true,
+    hidden: true,
+  },
+  {
+    id: 'notebook.selectPrev',
+    title: 'Select previous cell',
+    group: 'Notebook',
+    scope: 'notebook',
+    defaultBindings: ['ArrowUp', 'k'],
+  },
+  {
+    id: 'notebook.selectNext',
+    title: 'Select next cell',
+    group: 'Notebook',
+    scope: 'notebook',
+    defaultBindings: ['ArrowDown', 'j'],
+  },
+  {
+    id: 'notebook.insertAbove',
+    title: 'Insert cell above',
+    group: 'Notebook',
+    scope: 'notebook',
+    defaultBindings: ['a'],
+  },
+  {
+    id: 'notebook.insertBelow',
+    title: 'Insert cell below',
+    group: 'Notebook',
+    scope: 'notebook',
+    defaultBindings: ['b'],
+  },
+  {
+    id: 'notebook.delete',
+    title: 'Delete cell',
+    group: 'Notebook',
+    scope: 'notebook',
+    defaultBindings: ['d d'],
+  },
+  {
+    id: 'notebook.toMarkdown',
+    title: 'Change cell to markdown',
+    group: 'Notebook',
+    scope: 'notebook',
+    defaultBindings: ['m'],
+  },
+  {
+    id: 'notebook.toPython',
+    title: 'Change cell to python',
+    group: 'Notebook',
+    scope: 'notebook',
+    defaultBindings: ['y'],
+  },
+  {
+    id: 'notebook.toSql',
+    title: 'Change cell to SQL',
+    group: 'Notebook',
+    scope: 'notebook',
+    defaultBindings: ['s'],
+  },
+  {
+    id: 'notebook.save',
+    title: 'Save notebook',
+    group: 'Notebook',
+    scope: 'notebook',
+    defaultBindings: ['Mod+s'],
+    allowInEditable: true,
+    editor: true,
   },
 
   // Metrics
